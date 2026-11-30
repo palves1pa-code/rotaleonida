@@ -165,7 +165,8 @@ const flags = (p) =>
   (p.status.naoConfirmado ? 8 : 0) |
   (p.temPagina ? 16 : 0) |
   (p.fotos.some((f) => f.tipo === "jogo") ? 32 : 0) |
-  (p.fotos.some((f) => f.tipo === "real") ? 64 : 0);
+  (p.fotos.some((f) => f.tipo === "real") ? 64 : 0) |
+  (p.premium ? 128 : 0);
 const compacto = {
   versao: 1,
   fonte: FONTE,

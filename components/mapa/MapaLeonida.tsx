@@ -6,8 +6,9 @@ import { Protocol } from "pmtiles";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { ENQUADRAMENTO_INICIAL, LIMITES } from "@/lib/coords";
 import type { PontoCliente } from "@/lib/pontos-cliente";
-import { TILES_URL } from "@/lib/site";
-import { imagensDosMarcadores } from "./icones";
+import { CREDITO_MAPA, TILES_URL } from "@/lib/site";
+import { COR } from "@/lib/marca";
+import { ESCALA, imagensDoMapa } from "./icones";
 
 let protocoloRegistrado = false;
 function registrarPmtiles() {
@@ -16,8 +17,11 @@ function registrarPmtiles() {
   protocoloRegistrado = true;
 }
 
-const OCEANO = "#2f90b0";
-const ROSA = "#ff3ea5";
+// Cor do mar nas imagens do mapa (tiles do gtadb), para o fundo emendar com elas
+const OCEANO_DOS_TILES = "#2f90b0";
+// Glyphs gerados da Barlow Condensed em public/glyphs (ver README)
+const FONTE_DISPLAY = "Barlow Condensed ExtraBold";
+const FONTE_ROTULO = "Barlow Condensed SemiBold";
 // Escala do MapLibre: mundo = 512·2^z px. Tiles de 256 px => detalhe máximo no zoom 7 (gtadb z6).
 const ZOOM_DETALHE = 5.6;
 
@@ -32,7 +36,7 @@ interface Props {
   onSelecionar(id: string | null): void;
 }
 
-type Feicao = GeoJSON.Feature<GeoJSON.Point, { id: string; c: string; a: number; n: string }>;
+type Feicao = GeoJSON.Feature<GeoJSON.Point, { id: string; c: string; a: number; pr: number; n: string }>;
 
 function paraGeoJSON(pontos: PontoCliente[], achados: ReadonlySet<string>): GeoJSON.FeatureCollection<GeoJSON.Point> {
   return {
@@ -41,7 +45,7 @@ function paraGeoJSON(pontos: PontoCliente[], achados: ReadonlySet<string>): GeoJ
       (p): Feicao => ({
         type: "Feature",
         geometry: { type: "Point", coordinates: p.lngLat },
-        properties: { id: p.id, c: p.categoria, a: achados.has(p.id) ? 1 : 0, n: p.nome ?? "" },
+        properties: { id: p.id, c: p.categoria, a: achados.has(p.id) ? 1 : 0, pr: p.premium ? 1 : 0, n: p.nome ?? "" },
       }),
     ),
   };
@@ -94,8 +98,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             type: "raster",
             url: `pmtiles://${tiles}`,
             tileSize: 256,
-            attribution:
-              '<a href="/sobre">Mapa e pontos: GTA VI Mapping Community / gtadb.org (CC BY 4.0)</a>',
+            attribution: `<a href="/sobre">${CREDITO_MAPA}</a>`,
           },
           pontos: {
             type: "geojson",
@@ -109,44 +112,23 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
           rotulos: { type: "geojson", data: `${origem}/data/rotulos.json` },
         },
         layers: [
-          { id: "fundo", type: "background", paint: { "background-color": OCEANO } },
+          { id: "fundo", type: "background", paint: { "background-color": OCEANO_DOS_TILES } },
           { id: "leonida", type: "raster", source: "leonida", paint: { "raster-fade-duration": 150 } },
           {
-            id: "cluster-brilho",
-            type: "circle",
-            source: "pontos",
-            filter: ["has", "point_count"],
-            paint: {
-              "circle-color": ROSA,
-              "circle-opacity": 0.35,
-              "circle-blur": 0.6,
-              "circle-radius": ["step", ["get", "point_count"], 24, 25, 30, 100, 36, 400, 44],
-            },
-          },
-          {
+            // Cluster: quadrado verde com moldura branca (marcador sem ponta), 36 / 44 / 52 px
             id: "clusters",
-            type: "circle",
-            source: "pontos",
-            filter: ["has", "point_count"],
-            paint: {
-              "circle-color": "#1a0b33",
-              "circle-stroke-color": ROSA,
-              "circle-stroke-width": 2.5,
-              "circle-radius": ["step", ["get", "point_count"], 15, 25, 19, 100, 23, 400, 28],
-            },
-          },
-          {
-            id: "cluster-contagem",
             type: "symbol",
             source: "pontos",
             filter: ["has", "point_count"],
             layout: {
+              "icon-image": ["step", ["get", "point_count"], "cluster-36", 25, "cluster-44", 150, "cluster-52"],
               "text-field": ["get", "point_count_abbreviated"],
-              "text-font": ["Open Sans Semibold"],
-              "text-size": 13,
+              "text-font": [FONTE_DISPLAY],
+              "text-size": ["step", ["get", "point_count"], 17, 25, 20, 150, 23],
+              "icon-allow-overlap": true,
               "text-allow-overlap": true,
             },
-            paint: { "text-color": "#ffffff" },
+            paint: { "text-color": COR.branco },
           },
           {
             id: "pontos",
@@ -154,23 +136,26 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             source: "pontos",
             filter: ["!", ["has", "point_count"]],
             layout: {
-              "icon-image": ["concat", "cat-", ["get", "c"], ["case", ["==", ["get", "a"], 1], "-ok", ""]],
-              "icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.55, 7, 0.8, 9, 1],
+              "icon-image": [
+                "case",
+                ["==", ["get", "a"], 1], "marcador-achado",
+                ["==", ["get", "pr"], 1], "marcador-premium",
+                ["concat", "cat-", ["get", "c"]],
+              ],
+              // Âncora no centro da base: a ponta do marcador é o local exato
+              "icon-anchor": "bottom",
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 4, 0.5, 7, 0.68, 9, 0.85],
               "icon-allow-overlap": true,
               "symbol-sort-key": ["get", "a"],
               "text-field": ["step", ["zoom"], "", 6.5, ["get", "n"]],
-              "text-font": ["Open Sans Semibold"],
-              "text-size": 12,
-              "text-offset": [0, 1.5],
+              "text-font": [FONTE_ROTULO],
+              "text-size": 14,
+              "text-offset": [0, 0.2],
               "text-anchor": "top",
               "text-optional": true,
               "text-max-width": 9,
             },
-            paint: {
-              "text-color": "#ffffff",
-              "text-halo-color": "#1a0b33",
-              "text-halo-width": 1.6,
-            },
+            paint: { "text-color": COR.branco, "text-halo-color": COR.asfalto, "text-halo-width": 1.6 },
           },
           {
             id: "rotulo-agua",
@@ -181,12 +166,13 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             filter: ["==", ["get", "tipo"], "agua"],
             layout: {
               "text-field": ["get", "nome"],
-              "text-font": ["Open Sans Semibold"],
-              "text-size": 13,
-              "text-letter-spacing": 0.25,
+              "text-font": [FONTE_ROTULO],
+              "text-size": 15,
+              "text-letter-spacing": 0.14,
+              "text-transform": "uppercase",
               "text-max-width": 8,
             },
-            paint: { "text-color": "#d4fbff", "text-opacity": 0.85, "text-halo-color": "#1d6f8a", "text-halo-width": 1 },
+            paint: { "text-color": COR.branco, "text-opacity": 0.8 },
           },
           {
             id: "rotulo-area",
@@ -196,13 +182,13 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             filter: ["all", ["==", ["get", "tipo"], "area"], ["<=", ["get", "zmin"], ["zoom"]]],
             layout: {
               "text-field": ["get", "nome"],
-              "text-font": ["Open Sans Semibold"],
-              "text-size": ["interpolate", ["linear"], ["zoom"], 3, 12, 5, 14, 8, 17],
+              "text-font": [FONTE_ROTULO],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 3, 14, 5, 16, 8, 19],
               "text-max-width": 7,
               "symbol-sort-key": ["get", "ordem"],
               "text-padding": 4,
             },
-            paint: { "text-color": "#ffffff", "text-halo-color": "#0f3646", "text-halo-width": 2 },
+            paint: { "text-color": COR.branco, "text-halo-color": COR.asfalto, "text-halo-width": 1.8 },
           },
           {
             id: "rotulo-cidade",
@@ -213,44 +199,49 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             filter: ["all", ["==", ["get", "tipo"], "cidade"], ["<=", ["get", "zmin"], ["zoom"]]],
             layout: {
               "text-field": ["get", "nome"],
-              "text-font": ["Open Sans Semibold"],
-              "text-size": ["interpolate", ["linear"], ["zoom"], 2, 15, 4, 19, 6, 23],
-              "text-letter-spacing": 0.04,
+              "text-font": [FONTE_DISPLAY],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 2, 17, 4, 22, 6, 27],
               "text-max-width": 8,
               "symbol-sort-key": ["get", "ordem"],
             },
-            paint: { "text-color": "#ffffff", "text-halo-color": "#1a0b33", "text-halo-width": 2.4 },
+            paint: { "text-color": COR.branco, "text-halo-color": COR.asfalto, "text-halo-width": 2.2 },
           },
           {
+            // Estilo placa: "CONDADO DE" pequeno em manga, nome em Barlow Condensed 800
             id: "rotulo-condado",
             type: "symbol",
             source: "rotulos",
             maxzoom: 4.2,
             filter: ["==", ["get", "tipo"], "condado"],
             layout: {
-              "text-field": ["format", "CONDADO DE\n", { "font-scale": 0.55 }, ["get", "nome"], {}],
-              "text-font": ["Open Sans Semibold"],
-              "text-size": ["interpolate", ["linear"], ["zoom"], 0.5, 16, 4, 24],
-              "text-letter-spacing": 0.18,
+              "text-field": [
+                "format",
+                "CONDADO DE\n", { "font-scale": 0.5, "text-font": ["literal", [FONTE_ROTULO]], "text-color": COR.manga },
+                ["get", "nome"], {},
+              ],
+              "text-font": [FONTE_DISPLAY],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 0.5, 22, 4, 32],
+              "text-letter-spacing": 0.08,
               "text-allow-overlap": true,
             },
             paint: {
-              "text-color": "#ffffff",
-              "text-halo-color": "rgba(255, 62, 165, 0.9)",
-              "text-halo-width": 2,
-              "text-halo-blur": 1.5,
+              "text-color": COR.branco,
+              "text-halo-color": COR.asfalto,
+              "text-halo-width": 2.4,
               "text-opacity": ["interpolate", ["linear"], ["zoom"], 3.4, 1, 4.2, 0],
             },
           },
           {
+            // Destaque: ponto selecionado com o marcador rosa da marca
             id: "selecao",
-            type: "circle",
+            type: "symbol",
             source: "selecao",
-            paint: {
-              "circle-radius": 22,
-              "circle-color": "rgba(0,0,0,0)",
-              "circle-stroke-color": "#2ef2ff",
-              "circle-stroke-width": 3,
+            layout: {
+              "icon-image": "marcador-destaque",
+              "icon-anchor": "bottom",
+              "icon-size": 1,
+              "icon-allow-overlap": true,
+              "icon-ignore-placement": true,
             },
           },
         ],
@@ -274,10 +265,8 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
       if (!new URLSearchParams(window.location.search).get("p")) {
         m.fitBounds(ENQUADRAMENTO_INICIAL, { padding: folgaInicial(), animate: false });
       }
-      const imagens = await Promise.all(
-        imagensDosMarcadores().map(async ([nome, img]) => [nome, await img] as const),
-      );
-      for (const [nome, img] of imagens) if (!m.hasImage(nome)) m.addImage(nome, img, { pixelRatio: 2 });
+      const imagens = await imagensDoMapa();
+      for (const [nome, img] of imagens) if (!m.hasImage(nome)) m.addImage(nome, img, { pixelRatio: ESCALA });
       setPronto(true);
     });
 
@@ -320,5 +309,13 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
     });
   }, [pronto, selecionado]);
 
-  return <div ref={container} className="mapa" aria-label="Mapa interativo de Leonida" />;
+  return (
+    <div
+      ref={container}
+      className="mapa"
+      aria-label="Mapa interativo de Leonida"
+      // fora da área desenhada aparece o fundo: mesma cor do mar dos tiles, para não haver emenda
+      style={{ background: OCEANO_DOS_TILES }}
+    />
+  );
 });

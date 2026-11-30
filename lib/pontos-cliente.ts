@@ -21,6 +21,7 @@ export interface PontoCliente {
   temPagina: boolean;
   fotoJogo: boolean;
   fotoReal: boolean;
+  premium: boolean;
   busca: string;
 }
 
@@ -45,6 +46,7 @@ export function decodificar(json: { pontos: Linha[] }): PontoCliente[] {
     temPagina: !!(f & 16),
     fotoJogo: !!(f & 32),
     fotoReal: !!(f & 64),
+    premium: !!(f & 128),
     busca: normalizar([nome, bairro, regiao, condado, realNome, realEnd].filter(Boolean).join(" | ")),
   }));
 }

@@ -1,71 +1,76 @@
-// Gera os ícones dos pontos (SVG -> imagem) a partir dos ícones Lucide (licença ISC).
+// Imagens do mapa a partir dos SVGs oficiais de /brand/markers (48×56, ponta embaixo = local exato).
+//
+// - "cat-<id>": marcador padrão da marca com o ícone da categoria (Lucide, ISC) em branco no centro,
+//   para distinguir os tipos de lugar. Forma, cores, moldura e ponta são as do arquivo da marca.
+// - "marcador-achado" / "marcador-destaque" / "marcador-premium": arquivos da marca sem alteração.
+// - "cluster-36|44|52": o mesmo marcador padrão sem a ponta (quadrado verde com moldura branca),
+//   nos tamanhos 36 / 44 / 52 px descritos no BRAND.md.
 import {
-  Building, Building2, Briefcase, Check, Factory, FerrisWheel, Hotel, House, Landmark, Martini,
+  Building, Building2, Briefcase, Factory, FerrisWheel, Hotel, House, Landmark, Martini,
   ShoppingBag, TrainFront, Trees, Utensils, Wrench,
   type IconNode,
 } from "lucide";
 import { CATEGORIAS } from "@/lib/categorias";
+import { COR, MARCA } from "@/lib/marca";
 
-export const ICONES: Record<string, IconNode> = {
-  hotel: Hotel,
-  utensils: Utensils,
-  martini: Martini,
-  "shopping-bag": ShoppingBag,
-  wrench: Wrench,
-  "train-front": TrainFront,
-  "ferris-wheel": FerrisWheel,
-  landmark: Landmark,
-  "building-2": Building2,
-  briefcase: Briefcase,
-  house: House,
-  factory: Factory,
-  trees: Trees,
-  building: Building,
+const ICONES: Record<string, IconNode> = {
+  hotel: Hotel, utensils: Utensils, martini: Martini, "shopping-bag": ShoppingBag, wrench: Wrench,
+  "train-front": TrainFront, "ferris-wheel": FerrisWheel, landmark: Landmark, "building-2": Building2,
+  briefcase: Briefcase, house: House, factory: Factory, trees: Trees, building: Building,
 };
 
-const attrs = (a: Record<string, string | number | undefined>) =>
-  Object.entries(a)
-    .filter(([, v]) => v !== undefined)
-    .map(([k, v]) => `${k}="${v}"`)
-    .join(" ");
+export const ESCALA = 2; // imagens rasterizadas em 2x (pixelRatio 2)
+export const TAMANHOS_CLUSTER = [36, 44, 52] as const;
 
-export function svgDoIcone(no: IconNode, cor: string, largura = 2) {
-  const filhos = no.map(([tag, a]) => `<${tag} ${attrs(a as Record<string, string>)}/>`).join("");
-  return `<g fill="none" stroke="${cor}" stroke-width="${largura}" stroke-linecap="round" stroke-linejoin="round">${filhos}</g>`;
+function svgDoIcone(no: IconNode) {
+  const filhos = no
+    .map(([tag, a]) => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}/>`)
+    .join("");
+  return `<g fill="none" stroke="${COR.branco}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${filhos}</g>`;
 }
 
-const TAM = 64; // px reais (pixelRatio 2 => 32 px na tela)
-
-function marcador(cor: string, icone: IconNode, achado: boolean) {
-  const fundo = achado ? cor : "#140a26";
-  const traco = achado ? "#140a26" : cor;
-  const check = achado
-    ? `<g transform="translate(40 38)"><circle cx="11" cy="11" r="11" fill="#3dff9e" stroke="#140a26" stroke-width="3"/><g transform="translate(4 4) scale(0.58)">${svgDoIcone(Check, "#140a26", 4)}</g></g>`
-    : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${TAM}" height="${TAM}" viewBox="0 0 ${TAM} ${TAM}">
-    <circle cx="30" cy="30" r="25" fill="${cor}" opacity="${achado ? 0.25 : 0.35}"/>
-    <circle cx="30" cy="30" r="20" fill="${fundo}" stroke="${cor}" stroke-width="3" ${achado ? 'opacity="0.75"' : ""}/>
-    <g transform="translate(18 18)">${svgDoIcone(icone, traco)}</g>
-    ${check}
-  </svg>`;
+/** Ajusta width/height do SVG (mantendo o viewBox) para rasterizar no tamanho certo */
+function redimensionar(svg: string, w: number, h: number) {
+  return svg.replace(/<svg([^>]*?)\swidth="[^"]*"\s+height="[^"]*"/, `<svg$1 width="${w}" height="${h}"`);
 }
 
-function carregar(svg: string): Promise<HTMLImageElement> {
+function carregar(svg: string, w: number, h: number): Promise<HTMLImageElement> {
   return new Promise((ok, erro) => {
-    const img = new Image(TAM, TAM);
+    const img = new Image(w, h);
     img.onload = () => ok(img);
     img.onerror = erro;
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   });
 }
 
-/** Lista de [nome da imagem, promessa da imagem] para registrar no mapa */
-export function imagensDosMarcadores() {
-  return CATEGORIAS.flatMap((c) => {
-    const icone = ICONES[c.icone] ?? Building;
-    return [
-      [`cat-${c.id}`, carregar(marcador(c.cor, icone, false))],
-      [`cat-${c.id}-ok`, carregar(marcador(c.cor, icone, true))],
-    ] as const;
-  });
+const texto = (url: string) => fetch(url).then((r) => r.text());
+
+export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
+  const [padrao, achado, destaque, premium] = await Promise.all([
+    texto(MARCA.marcador.padrao),
+    texto(MARCA.marcador.achado),
+    texto(MARCA.marcador.destaque),
+    texto(MARCA.marcador.premium),
+  ]);
+  const W = 48 * ESCALA, H = 56 * ESCALA;
+  const tarefas: [string, Promise<HTMLImageElement>][] = [];
+
+  // Área interna do marcador: quadrado de 36 px a partir de (6,6); ícone Lucide de 24 px centralizado
+  for (const c of CATEGORIAS) {
+    const icone = svgDoIcone(ICONES[c.icone] ?? Building);
+    const svg = padrao.replace("</svg>", `<g transform="translate(12 12)">${icone}</g></svg>`);
+    tarefas.push([`cat-${c.id}`, carregar(redimensionar(svg, W, H), W, H)]);
+  }
+  tarefas.push(["marcador-achado", carregar(redimensionar(achado, W, H), W, H)]);
+  tarefas.push(["marcador-destaque", carregar(redimensionar(destaque, W, H), W, H)]);
+  tarefas.push(["marcador-premium", carregar(redimensionar(premium, W, H), W, H)]);
+
+  // Cluster = marcador sem a ponta (remove o <path> e corta o viewBox em 48×48)
+  const semPonta = padrao.replace(/<path[^>]*\/>/, "").replace('viewBox="0 0 48 56"', 'viewBox="0 0 48 48"');
+  for (const t of TAMANHOS_CLUSTER) {
+    const px = t * ESCALA;
+    tarefas.push([`cluster-${t}`, carregar(redimensionar(semPonta, px, px), px, px)]);
+  }
+
+  return Promise.all(tarefas.map(async ([nome, p]) => [nome, await p] as [string, HTMLImageElement]));
 }
