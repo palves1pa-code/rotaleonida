@@ -1,0 +1,188 @@
+// Converte data/fontes/gtadb-landmarks.json no modelo da Rota Leonida.
+//
+// Saídas:
+//   data/pontos.json            modelo completo (usado nas páginas estáticas)
+//   public/data/pontos.min.json formato compacto (carregado pelo mapa no navegador)
+//
+// Formato de origem (gtadb, CC BY 4.0):
+//   "L1": ["Nome no jogo, [rua,] [bairro,] região", [x, y], [w, h] foto do jogo,
+//          "Lugar real, endereço", [lat, lng], [w, h] foto real, [tags], hash, [timestamps]]
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+
+const raiz = new URL("../", import.meta.url);
+const ler = async (p) => JSON.parse(await readFile(new URL(p, raiz), "utf8"));
+
+const fonte = await ler("data/fontes/gtadb-landmarks.json");
+const categorias = await ler("data/categorias.json");
+
+const FONTE = {
+  id: "gtadb",
+  nome: "GTA VI Mapping Community / gtadb.org",
+  licenca: "CC BY 4.0",
+  url: "https://map.gtadb.org",
+};
+
+const slugify = (s) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " e ")
+    .replace(/['’"]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+// Coordenadas do jogo -> lng/lat "falsos" em Web Mercator.
+// O mundo do jogo (32768 x 32768 unidades, centro em 0,0) ocupa o mundo Mercator inteiro.
+const MUNDO = 32768;
+export function jogoParaLngLat(x, y) {
+  const u = (x + MUNDO / 2) / MUNDO;
+  const v = (MUNDO / 2 - y) / MUNDO;
+  const lng = u * 360 - 180;
+  const lat = (Math.atan(Math.sinh(Math.PI * (1 - 2 * v))) * 180) / Math.PI;
+  return [round(lng, 6), round(lat, 6)];
+}
+const round = (n, d) => Math.round(n * 10 ** d) / 10 ** d;
+
+function separarNome(texto) {
+  const partes = texto.split(", ").map((p) => p.trim());
+  const regiao = partes.length > 1 ? partes.pop() : "";
+  const nome = partes.shift() ?? "";
+  const bairro = partes.length ? partes.pop() : null;
+  const rua = partes.length ? partes.join(", ") : null;
+  const limpo = nome.replace(/^"|"$/g, "");
+  return {
+    nome: limpo === "" || /^\?(\s|$)/.test(limpo) ? null : limpo,
+    rua,
+    bairro: bairro || null,
+    regiao: regiao || null,
+  };
+}
+
+function separarLugarReal(texto, coords) {
+  if (!texto) return null;
+  const partes = texto.split(", ");
+  // Primeiro trecho é nome se não começar com número (endereço) nem for um Plus Code.
+  const primeiro = partes[0];
+  const ehEndereco = /^\d/.test(primeiro) || /^[A-Z0-9]{4}\+/.test(primeiro);
+  const nome = ehEndereco ? null : primeiro;
+  const endereco = (ehEndereco ? partes : partes.slice(1)).join(", ") || null;
+  const [lat, lng] = coords ?? [];
+  return {
+    nome,
+    endereco,
+    lat: typeof lat === "number" ? round(lat, 6) : null,
+    lng: typeof lng === "number" ? round(lng, 6) : null,
+  };
+}
+
+// Casa palavras inteiras; vence a expressão mais longa ("police station" > "station").
+const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const regras = categorias.flatMap((c) =>
+  c.palavras.map((p) => ({ cat: c.id, tam: p.trim().length, re: new RegExp(`\\b${escapar(p.trim().toLowerCase())}\\b`) })),
+);
+function porPalavra(texto) {
+  if (!texto || texto === "?") return null;
+  const t = texto.toLowerCase();
+  let melhor = null;
+  for (const r of regras) if ((!melhor || r.tam > melhor.tam) && r.re.test(t)) melhor = r;
+  return melhor?.cat ?? null;
+}
+
+function classificar(tags, nomeJogo, nomeReal) {
+  // 1) tags específicas do jogo (#gas, #guns...) 2) tags gerais 3) palavras no nome do jogo 4) no nome real
+  for (const c of categorias) if (c.tags.some((t) => t.startsWith("#") && tags.includes(t))) return c.id;
+  for (const c of categorias) if (c.tags.some((t) => !t.startsWith("#") && tags.includes(t))) return c.id;
+  return porPalavra(nomeJogo) ?? porPalavra(nomeReal) ?? "edificios";
+}
+
+const temFoto = (dim) => Array.isArray(dim) && dim[0] > 0;
+
+const pontos = [];
+const slugsUsados = new Map();
+
+const ids = Object.keys(fonte).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+for (const chave of ids) {
+  const [nomeCompleto, [x, y], fotoJogo, real, realCoords, fotoReal, tags, , tempos] = fonte[chave];
+  const { nome, rua, bairro, regiao } = separarNome(nomeCompleto);
+  const lugarReal = separarLugarReal(real, realCoords);
+  const categoria = classificar(tags, nome, lugarReal?.nome);
+
+  const local = bairro || regiao || "leonida";
+  let base = nome ? slugify(`${nome}-${local}`) : slugify(`edificio-${local}-${chave}`);
+  if (!base) base = slugify(`ponto-${chave}`);
+  const n = (slugsUsados.get(base) ?? 0) + 1;
+  slugsUsados.set(base, n);
+  const slug = n === 1 ? base : `${base}-${n}`;
+
+  const fotos = [];
+  if (temFoto(fotoJogo)) fotos.push({ tipo: "jogo", arquivo: `${chave},ig`, largura: fotoJogo[0], altura: fotoJogo[1], fonte: FONTE.id });
+  if (temFoto(fotoReal)) fotos.push({ tipo: "real", arquivo: `${chave},rl`, largura: fotoReal[0], altura: fotoReal[1], fonte: FONTE.id });
+
+  pontos.push({
+    id: `gtadb-${chave}`,
+    origemId: chave,
+    slug,
+    nome,
+    rua,
+    bairro,
+    regiao,
+    categoria,
+    camada: "leonida",
+    coords: { x: round(x, 2), y: round(y, 2) },
+    lngLat: jogoParaLngLat(x, y),
+    lugarReal,
+    status: {
+      interior: tags.includes("enterable"),
+      demolido: tags.includes("demolished"),
+      fechado: tags.includes("closed"),
+      naoConfirmado: tags.includes("unconfirmed") || tags.includes("//may-not-exist"),
+    },
+    descricao: null,
+    fotos,
+    capitulo: null,
+    spoiler: 0,
+    premium: false,
+    temPagina: Boolean(nome),
+    fonte: FONTE.id,
+    atualizadoEm: Array.isArray(tempos) && tempos[0] ? new Date(tempos[0] * 1000).toISOString() : null,
+  });
+}
+
+await writeFile(new URL("data/pontos.json", raiz), JSON.stringify(pontos));
+
+// Formato compacto para o navegador (posições fixas, ver lib/pontos-cliente.ts)
+const catIndex = Object.fromEntries(categorias.map((c, i) => [c.id, i]));
+const flags = (p) =>
+  (p.status.interior ? 1 : 0) |
+  (p.status.demolido ? 2 : 0) |
+  (p.status.fechado ? 4 : 0) |
+  (p.status.naoConfirmado ? 8 : 0) |
+  (p.temPagina ? 16 : 0) |
+  (p.fotos.some((f) => f.tipo === "jogo") ? 32 : 0) |
+  (p.fotos.some((f) => f.tipo === "real") ? 64 : 0);
+const compacto = {
+  versao: 1,
+  fonte: FONTE,
+  pontos: pontos.map((p) => [
+    p.origemId,
+    p.slug,
+    p.nome ?? "",
+    p.bairro ?? "",
+    p.regiao ?? "",
+    catIndex[p.categoria],
+    p.lngLat[0],
+    p.lngLat[1],
+    p.lugarReal?.nome ?? "",
+    p.lugarReal?.endereco ?? "",
+    flags(p),
+  ]),
+};
+await mkdir(new URL("public/data/", raiz), { recursive: true });
+await writeFile(new URL("public/data/pontos.min.json", raiz), JSON.stringify(compacto));
+
+// Resumo
+const porCat = {};
+for (const p of pontos) porCat[p.categoria] = (porCat[p.categoria] ?? 0) + 1;
+console.log(`${pontos.length} pontos, ${pontos.filter((p) => p.temPagina).length} com página`);
+console.table(porCat);

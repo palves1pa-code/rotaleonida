@@ -1,0 +1,11 @@
+[
+  {
+    "id": "gtadb",
+    "nome": "GTA VI Mapping Community / gtadb.org",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0/deed.pt_BR",
+    "url": "https://map.gtadb.org",
+    "repositorio": "https://github.com/rolux/gtadb.org",
+    "usado": "Imagens do mapa (tiles), pontos de referência, nomes, lugares reais e fotos"
+  }
+]
