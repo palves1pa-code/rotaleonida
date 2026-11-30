@@ -1,0 +1,71 @@
+"use client";
+import { useSyncExternalStore } from "react";
+
+export interface LocalMissao {
+  nome: string;
+  lngLat: [number, number];
+  slug?: string;
+  id?: string;
+  /** true = só a área (cidade/bairro) é conhecida, não o prédio exato */
+  aproximado: boolean;
+}
+export interface Missao {
+  id: string;
+  titulo: string;
+  capitulo: number | null;
+  ordem: number | null;
+  protagonistas: string[] | null;
+  contato: string | null;
+  resumo: string | null;
+  locais: LocalMissao[];
+  escolha: string | null;
+  spoiler: boolean;
+  fonte: { url: string };
+  premium: boolean;
+  edicao: string | null;
+}
+export interface Capitulo {
+  numero: number;
+  titulo: string;
+  original: string;
+  resumo: string | null;
+}
+export interface DadosMissoes {
+  fonte: { nome: string; licenca: string; url: string };
+  capitulos: Capitulo[];
+  principais: Missao[];
+  secundarias: Missao[];
+}
+
+// ---- Anti-spoiler: capítulo em que o jogador está (some tudo o que vem depois) ----
+const CHAVE = "rotaleonida:capitulo:v1";
+export const CAPITULO_PADRAO = 1;
+const ouvintes = new Set<() => void>();
+
+function ler(): number {
+  try {
+    const v = Number(localStorage.getItem(CHAVE));
+    return Number.isFinite(v) && localStorage.getItem(CHAVE) !== null ? v : CAPITULO_PADRAO;
+  } catch {
+    return CAPITULO_PADRAO;
+  }
+}
+export function definirCapitulo(n: number) {
+  try {
+    localStorage.setItem(CHAVE, String(n));
+  } catch {}
+  ouvintes.forEach((f) => f());
+}
+export function useCapitulo() {
+  return useSyncExternalStore(
+    (f) => {
+      ouvintes.add(f);
+      return () => ouvintes.delete(f);
+    },
+    ler,
+    () => CAPITULO_PADRAO,
+  );
+}
+/** 99 = "terminei a história" */
+export const TERMINEI = 99;
+export const visivel = (m: Missao, capitulo: number) => m.capitulo === null || m.capitulo <= capitulo;

@@ -1,0 +1,1370 @@
+{
+ "_fonte": "GTA Wiki (Fandom), CC BY-SA 3.0. Resumos traduzidos e adaptados. Capítulos II–V: só títulos, ordem não confirmada.",
+ "capitulos": [
+  {
+   "numero": 0,
+   "titulo": "Prólogo",
+   "original": "Prologue",
+   "resumo": "Cerca de dois anos antes da história principal: como Jason e Lucia se conheceram e o que levou Lucia à prisão."
+  },
+  {
+   "numero": 1,
+   "titulo": "Capítulo I: Just Like Paradise",
+   "original": "Just Like Paradise",
+   "resumo": "Nas Leonida Keys, Jason trabalha para o traficante Brian Heder enquanto se prepara para a saída de Lucia da prisão."
+  },
+  {
+   "numero": 2,
+   "titulo": "Capítulo II: Paradise Lost",
+   "original": "Paradise Lost",
+   "resumo": null
+  },
+  {
+   "numero": 3,
+   "titulo": "Capítulo III: T*** A** Drug Money",
+   "original": "T*** A** Drug Money",
+   "resumo": null
+  },
+  {
+   "numero": 4,
+   "titulo": "Capítulo IV: Vice City, Baby",
+   "original": "Vice City, Baby",
+   "resumo": null
+  },
+  {
+   "numero": 5,
+   "titulo": "Capítulo V: Top of the World, Ma",
+   "original": "Top of the World, Ma",
+   "resumo": null
+  }
+ ],
+ "principais": [
+  {
+   "id": "m-prologue",
+   "titulo": "Prologue",
+   "capitulo": 0,
+   "ordem": 1,
+   "protagonistas": [
+    "Lucia Caminos"
+   ],
+   "contato": null,
+   "resumo": "Lucia conversa com uma conselheira da Penitenciária de Leonida sobre o passado e a chance de sair mais cedo, revivendo os acontecimentos que levaram à sua prisão.",
+   "locais": [],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Prologue_(Grand_Theft_Auto_VI)"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-gone-fishing",
+   "titulo": "Gone Fishing",
+   "capitulo": 1,
+   "ordem": 1,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Cal Hampton",
+   "resumo": "Jason e Cal ajudam Donnie numa entrega de cocaína com um hidroavião de Brian. Quando a gangue Kingfishers encontra um problema na carga e faz Donnie de refém, Jason precisa resgatá-lo e fugir com o avião.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Mariana County",
+     "rotulo": "condado"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Gone_Fishing_(Grand_Theft_Auto_VI)"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-gear-up",
+   "titulo": "Gear Up",
+   "capitulo": 1,
+   "ordem": 2,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Andrew",
+   "resumo": "Jason vai à Ammu-Nation comprar uma arma longa, preparando-se para trabalhos mais perigosos.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Key Lento",
+     "rotulo": "cidade"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Gear_Up"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-just-a-scratch",
+   "titulo": "Just a Scratch",
+   "capitulo": 1,
+   "ordem": 3,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Lucia Caminos & Joey",
+   "resumo": "Jason leva seu Ganado à Coastal Auto Care para conserto e repintura. A missão apresenta o conserto e a personalização de veículos.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Key Lento",
+     "rotulo": "cidade"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Just_a_Scratch"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-lab-fees",
+   "titulo": "Lab Fees",
+   "capitulo": 1,
+   "ordem": 4,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Brian Heder",
+   "resumo": "Jason vai a uma loja de souvenirs cobrar o aluguel atrasado em nome de Brian Heder e descobre que o negócio vende mais do que lembrancinhas.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Key Lento",
+     "rotulo": "cidade"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Lab_Fees"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-unwanted-attention",
+   "titulo": "Unwanted Attention",
+   "capitulo": 1,
+   "ordem": 5,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Cal Hampton",
+   "resumo": "Jason encontra Cal pescando e os dois vão a um pátio de veículos apreendidos da polícia em Hamlet recuperar um carro. Depois do roubo, Jason precisa despistar a polícia e voltar para casa.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Hamlet",
+     "rotulo": "cidade"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Unwanted_Attention"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-pipework",
+   "titulo": "Pipework",
+   "capitulo": 1,
+   "ordem": 6,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Brian Heder",
+   "resumo": "Jason vai cobrar o aluguel atrasado de Mandy, inquilina de Brian. Ela só paga se a pia entupida for consertada, e Jason vira encanador enquanto lida com as investidas dela.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "mandys-house-peach-palm-dr"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Pipework"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-hey-arnold",
+   "titulo": "Hey Arnold!",
+   "capitulo": 1,
+   "ordem": 7,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Brian Heder",
+   "resumo": "Brian pede a Jason e Cal que encontrem Arnold, um ex-sócio que anda fugindo dele por causa de problemas com os Kingfishers. Depois de confrontá-lo, Jason o persegue e pode escolher entre matá-lo ou poupá-lo.",
+   "locais": [],
+   "escolha": "Matar ou poupar Arnold",
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Hey_Arnold!"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-island-dreams",
+   "titulo": "Island Dreams",
+   "capitulo": 1,
+   "ordem": 8,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Kenton Rees",
+   "resumo": "Jason acompanha Kenton num mergulho disfarçado de despedida de solteiro, procurando objetos de valor num naufrágio. Quando um mergulhador fica preso e um tubarão se aproxima, Jason precisa resolver a situação.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "island-dreams-boat-charters-key-lento"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-feng-shui",
+   "titulo": "Feng Shui",
+   "capitulo": 1,
+   "ordem": 9,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Cal visita Jason e percebe que ele está se preparando para a volta de Lucia. Os dois rearrumam os móveis enquanto conversam sobre o passado de Jason com Lucia e os planos para o futuro.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "jasons-house-key-lento"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-coming-home",
+   "titulo": "Coming Home",
+   "capitulo": 1,
+   "ordem": 10,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Lucia Caminos",
+   "resumo": "Jason busca Lucia na saída da Hamlet Correctional e a leva ao The Rusty Anchor, onde ela reencontra Kat, amiga da prisão, e conhece Mattia. Uma briga com membros dos Aviators obriga os dois a fugir da polícia.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "the-rusty-anchor-key-lento"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-clean-up-after-donnie",
+   "titulo": "Clean Up After Donnie",
+   "capitulo": 1,
+   "ordem": 11,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Donnie",
+   "resumo": "Depois de mais uma entrega malsucedida, Donnie perde um pacote em Grassrivers. Cal localiza o sinal, e Jason recupera a droga de um grupo de pescadores e a entrega no trailer de Donnie.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Grassrivers",
+     "rotulo": "area"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-buck-me",
+   "titulo": "Buck Me",
+   "capitulo": 1,
+   "ordem": 12,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Lucia Caminos",
+   "resumo": "Lucia pede os dados bancários de Jason e descobre que ele não tem conta. Numa agência Fleeca, o histórico de crédito ruim de Jason impede a abertura da conta, e os dois conhecem o aplicativo BuckMe.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "fleeca-bank-key-lento"
+    },
+    {
+     "tipo": "ponto",
+     "slug": "jasons-house-key-lento"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Buck_Me"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-down-to-earth",
+   "titulo": "Down to Earth",
+   "capitulo": 1,
+   "ordem": 13,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Brian chama Jason à sua marina para outra entrega de cocaína com um novo intermediário. Lucia vai junto num hidroavião Dodo, mas tudo vira tiroteio quando o intermediário não paga. De volta em casa, Lucia precisa explicar a ausência à agente da condicional.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "brians-boat-works-e-marina-key-lento"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-clear-skies",
+   "titulo": "Clear Skies",
+   "capitulo": 1,
+   "ordem": 14,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Brian manda Jason supervisionar Donnie em mais um contrabando perto de Southwind e da Mile Zero Air Station. Donnie faz um acordo escondido com The Devil's Dozen, que o fazem refém, e Jason precisa resgatá-lo.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "mile-zero-air-station-goose-key"
+    }
+   ],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-building-a-life",
+   "titulo": "Building a Life",
+   "capitulo": 1,
+   "ordem": 15,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Jason chega em casa e encontra Lucia montando uma mesa. Os dois apostam quem monta sua parte mais rápido; uma montagem mostra o dia a dia do casal.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "jasons-house-key-lento"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-day-release",
+   "titulo": "Day Release",
+   "capitulo": 1,
+   "ordem": 16,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Jason e Lucia encontram Kat e Mattia no The Rusty Anchor e embarcam no iate de Mattia. Lucia disputa uma corrida de Seashark, e o grupo segue para Vice City, onde visitam um hotel e a NINE1NINE. Mattia oferece ao casal um trabalho de US$ 10.000.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "the-rusty-anchor-key-lento"
+    },
+    {
+     "tipo": "ponto",
+     "slug": "nine1nine-downtown"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-swamped",
+   "titulo": "Swamped",
+   "capitulo": 1,
+   "ordem": 17,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Brian leva Jason a um acampamento dos Kingfishers para acertar as contas e os dois descobrem que Donnie foi morto. A reunião vira emboscada, os Kingfishers sequestram Lori, e Jason e Brian perseguem os sequestradores de helicóptero e barco.",
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-don-gone",
+   "titulo": "Don Gone",
+   "capitulo": 1,
+   "ordem": 18,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Depois da morte de Donnie, Brian manda Jason apagar os rastros do envolvimento deles. Jason vai ao trailer de Donnie, recolhe os pertences e destrói o carro para parecer que Donnie foi embora da cidade.",
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-recalibration",
+   "titulo": "Recalibration",
+   "capitulo": 1,
+   "ordem": 19,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Preocupados com Cal depois da morte de Donnie, Jason e Lucia vão visitá-lo. Os três pescam juntos e depois preparam uma refeição na casa de Cal.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "cals-house-key-lento"
+    }
+   ],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-tourist-trap",
+   "titulo": "Tourist Trap",
+   "capitulo": 1,
+   "ordem": 20,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Jason e Lucia aceitam o trabalho de Mattia e vão a um centro de visitantes pegar uma bolsa num armário. É uma armadilha com policiais corruptos: Jason sai gravemente ferido, e Lucia precisa abrir caminho e fugir de barco.",
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-home-sweet-home",
+   "titulo": "Home Sweet Home",
+   "capitulo": 1,
+   "ordem": 21,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Com Jason em tratamento, Lucia volta à casa do casal em Key Lento para buscar as coisas dele. Ela encontra invasores, precisa escapar quando a casa pega fogo e despistar a busca da polícia.",
+   "locais": [
+    {
+     "tipo": "ponto",
+     "slug": "jasons-house-key-lento"
+    }
+   ],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-discharge-time",
+   "titulo": "Discharge Time",
+   "capitulo": 1,
+   "ordem": 22,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Lucia vai a um hospital em Vice City reencontrar Jason, mas os dois são atacados por homens armados. Eles abrem caminho para fora do hospital e fogem para o Condado de Kelly, encerrando o primeiro capítulo.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Vice City",
+     "rotulo": "cidade"
+    }
+   ],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-whats-in-the-bag",
+   "titulo": "What's in the Bag?",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-ambulance-chaser",
+   "titulo": "Ambulance Chaser",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-just-moved-in",
+   "titulo": "Just Moved In",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-girls-trip",
+   "titulo": "Girls' Trip",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-moses",
+   "titulo": "Moses",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-daily-driver",
+   "titulo": "Daily Driver",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-slam-dunk",
+   "titulo": "Slam Dunk",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-breakfast-run",
+   "titulo": "Breakfast Run",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-coffee-break",
+   "titulo": "Coffee Break",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-afternoon-delight",
+   "titulo": "Afternoon Delight",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-checking-out",
+   "titulo": "Checking Out",
+   "capitulo": 2,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-welcome-to-vice-city",
+   "titulo": "Welcome to Vice City",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-dealers-choice",
+   "titulo": "Dealer's Choice",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-top-billing",
+   "titulo": "Top Billing",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-ride-or-die",
+   "titulo": "Ride or Die",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-cooties",
+   "titulo": "Cooties",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-dubious-provenance",
+   "titulo": "Dubious Provenance",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-caught-slipping",
+   "titulo": "Caught Slipping",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-tyrone",
+   "titulo": "Tyrone",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-here,-kitty-kitty",
+   "titulo": "Here, Kitty Kitty",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-boobie-time",
+   "titulo": "Boobie Time",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-bricked-up",
+   "titulo": "Bricked Up",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-mami-knows-best",
+   "titulo": "Mami Knows Best",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-meet-the-heders",
+   "titulo": "Meet the Heders",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-company-property",
+   "titulo": "Company Property",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-car-service",
+   "titulo": "Car Service",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-first-impressions",
+   "titulo": "First Impressions",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-crosstown-traffic",
+   "titulo": "Crosstown Traffic",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-credit-check",
+   "titulo": "Credit Check",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-sinfrontera-national-bank",
+   "titulo": "Sinfrontera National Bank",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-security-expert",
+   "titulo": "Security Expert",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-the-cartel-heist",
+   "titulo": "The Cartel Heist",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-clonin-keys,-makin-gs",
+   "titulo": "Clonin' Keys, Makin' Gs",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-safe-word",
+   "titulo": "Safe Word",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-the-missing-link",
+   "titulo": "The Missing Link",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-hidden-charges",
+   "titulo": "Hidden Charges",
+   "capitulo": 3,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-ocean-beach",
+   "titulo": "Ocean Beach",
+   "capitulo": 4,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-another-life",
+   "titulo": "Another Life",
+   "capitulo": 4,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-bird-in-the-hand",
+   "titulo": "Bird in the Hand",
+   "capitulo": 5,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-taking-liberties",
+   "titulo": "Taking Liberties",
+   "capitulo": 5,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-doggie-bag",
+   "titulo": "Doggie Bag",
+   "capitulo": 5,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-operation-savage-glory",
+   "titulo": "Operation Savage Glory",
+   "capitulo": 5,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-vc-baby",
+   "titulo": "VC Baby",
+   "capitulo": 5,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-protective-custody",
+   "titulo": "Protective Custody",
+   "capitulo": 5,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  },
+  {
+   "id": "m-the-end-of-the-road",
+   "titulo": "The End of the Road",
+   "capitulo": 5,
+   "ordem": null,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": null,
+   "locais": [],
+   "escolha": null,
+   "spoiler": true,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
+   },
+   "premium": false,
+   "edicao": null
+  }
+ ],
+ "secundarias": [
+  {
+   "id": "s-ptt-youngins-illegal-goods-store",
+   "titulo": "PTT Youngin$ Illegal Goods Store",
+   "capitulo": null,
+   "ordem": 1,
+   "protagonistas": null,
+   "contato": null,
+   "resumo": "Invada o complexo de uma das gangues mais barulhentas de Southside, em Vice City, e fuja com itens especiais e contrabando exclusivo.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Vice City",
+     "rotulo": "cidade"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": "Ultimate Edition"
+  },
+  {
+   "id": "s-classic-car-collection",
+   "titulo": "Classic Car Collection",
+   "capitulo": null,
+   "ordem": 2,
+   "protagonistas": null,
+   "contato": "Wyman",
+   "resumo": "Encontre carros clássicos abandonados e projetos inacabados e restaure-os, numa encomenda especial do colecionador Wyman.",
+   "locais": [],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": "Ultimate Edition"
+  }
+ ]
+}
