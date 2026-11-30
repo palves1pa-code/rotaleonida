@@ -2,6 +2,22 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Categorias renomeadas na taxonomia por objetivo
+  async redirects() {
+    const mapa: Record<string, string> = {
+      comida: "restaurantes",
+      "vida-noturna": "bares",
+      servicos: "oficinas",
+      transporte: "estacoes",
+      lazer: "atracoes",
+      "servicos-publicos": "governo",
+    };
+    return Object.entries(mapa).map(([de, para]) => ({
+      source: `/categoria/${de}`,
+      destination: `/categoria/${para}`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

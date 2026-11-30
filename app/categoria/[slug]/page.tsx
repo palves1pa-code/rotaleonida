@@ -3,13 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Map } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
-import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
+import { CATEGORIAS, CATEGORIA_POR_ID, GRUPO_POR_ID } from "@/lib/categorias";
 import { agruparPorRegiao, pontosDaCategoria } from "@/lib/dados";
 import { formatarNumero } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => CATEGORIAS.map((c) => ({ slug: c.id }));
+export const generateStaticParams = () => CATEGORIAS.filter((c) => pontosDaCategoria(c.id).length > 0).map((c) => ({ slug: c.id }));
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = pontosDaCategoria(c.id).length;
   return {
     title: `${c.nome} em Leonida: mapa com ${formatarNumero(n)} locais`,
-    description: `${c.descricao} Veja os ${formatarNumero(n)} locais no mapa interativo, por região, com o lugar real na Flórida.`,
+    description: `${c.oQueFazer ?? GRUPO_POR_ID[c.grupo].descricao} Veja os ${formatarNumero(n)} locais no mapa interativo, por região, com o lugar real na Flórida.`,
     alternates: { canonical: `/categoria/${c.id}` },
   };
 }
@@ -41,7 +41,7 @@ export default async function PaginaCategoria({ params }: Props) {
       </p>
       <h1>{c.nome} em Leonida</h1>
       <p>
-        {c.descricao} São <strong>{formatarNumero(pontos.length)}</strong> locais mapeados nesta categoria
+        {c.oQueFazer ?? GRUPO_POR_ID[c.grupo].descricao} São <strong>{formatarNumero(pontos.length)}</strong> locais mapeados nesta categoria
         {semNome > 0 && <>, {formatarNumero(semNome)} deles ainda sem nome conhecido no jogo</>}.
       </p>
       <p>

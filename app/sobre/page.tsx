@@ -43,8 +43,8 @@ export default function Sobre() {
             <a href={f.licencaUrl} target="_blank" rel="noopener noreferrer">
               {f.licenca}
             </a>
-            . Fonte: <a href={f.url} target="_blank" rel="noopener noreferrer">{f.url.replace("https://", "")}</a> ·{" "}
-            <a href={f.repositorio} target="_blank" rel="noopener noreferrer">repositório</a>.
+            . Fonte: <a href={f.url} target="_blank" rel="noopener noreferrer">{new URL(f.url).hostname}</a> ·{" "}
+            <a href={f.repositorio} target="_blank" rel="noopener noreferrer">mais informações</a>.
           </li>
         ))}
       </ul>
@@ -52,6 +52,10 @@ export default function Sobre() {
         Alterações feitas por nós sobre os dados do gtadb: tradução e agrupamento em categorias em português (incluindo
         classificação automática pelo nome do local), conversão das imagens do mapa para WebP e reorganização em um único
         arquivo PMTiles. Os dados derivados seguem sob a mesma licença CC BY 4.0.
+      </p>
+      <p>
+        Categorias e classificação dos lugares são nossas, feitas a partir das etiquetas e dos nomes do gtadb. Não
+        copiamos dados de outros mapas.
       </p>
       <p>Componentes de software:</p>
       <ul>

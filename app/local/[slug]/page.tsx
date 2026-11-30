@@ -68,6 +68,17 @@ export default async function PaginaLocal({ params }: Props) {
         <IconeCategoria id={p.categoria} /> {cat.singular} em {onde(p)}
       </p>
       <p>{p.descricao ?? descricaoPadrao(p)}</p>
+      {cat.oQueFazer && (
+        <div className="o-que-fazer-bloco">
+          <span className="rotulo-placa">O que fazer aqui</span>
+          <p>{cat.oQueFazer}</p>
+          {cat.fonteOQueFazer && (
+            <a href={cat.fonteOQueFazer.url} target="_blank" rel="noopener noreferrer" className="fonte-link">
+              Fonte: {cat.fonteOQueFazer.titulo} (CC BY-SA)
+            </a>
+          )}
+        </div>
+      )}
       <p>
         <Link className="btn btn-principal" href={`/?p=${p.slug}`}>
           <Map size={16} aria-hidden /> Ver no mapa

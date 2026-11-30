@@ -7,5 +7,14 @@
     "url": "https://map.gtadb.org",
     "repositorio": "https://github.com/rolux/gtadb.org",
     "usado": "Imagens do mapa (tiles), pontos de referência, nomes, lugares reais e fotos"
+  },
+  {
+    "id": "gtawiki",
+    "nome": "GTA Wiki (Fandom)",
+    "licenca": "CC BY-SA 3.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR",
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI",
+    "repositorio": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI",
+    "usado": "Lista e resumos das missões da história (traduzidos e adaptados) e os textos \"o que fazer aqui\". Esses textos derivados ficam disponíveis sob a mesma licença CC BY-SA"
   }
 ]
