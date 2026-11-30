@@ -35,6 +35,9 @@ export interface Ponto {
   rua: string | null;
   bairro: string | null;
   regiao: string | null;
+  /** Condado e área do polígono do gtadb onde o ponto cai */
+  condado: string | null;
+  area: string | null;
   categoria: CategoriaId;
   subcategoria?: string;
   camada: Camada;

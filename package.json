@@ -9,7 +9,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "dados:baixar": "node scripts/fetch-landmarks.mjs",
-    "dados:gerar": "node scripts/build-pontos.mjs"
+    "dados:gerar": "node scripts/build-pontos.mjs && node scripts/build-rotulos.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -217,7 +217,8 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: 
   font-family: var(--fonte-titulo), sans-serif; text-transform: none; letter-spacing: 0.01em;
   font-size: 22px; color: #fff; margin: 6px 40px 2px 0; line-height: 1.2;
 }
-.cartao-local { display: flex; align-items: center; gap: 4px; margin: 0 0 10px; color: var(--texto-suave); }
+.cartao-local { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; color: var(--texto-suave); }
+.cartao-condado { opacity: 0.8; }
 .selos { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 12px; }
 .selos li { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--borda); color: var(--texto-suave); }
 .selos li.selo-bom { border-color: var(--verde); color: var(--verde); }

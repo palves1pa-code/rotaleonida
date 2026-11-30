@@ -1,0 +1,56 @@
+{
+ "USA": {
+  "Leonida": {
+   "Kelly County": {
+    "Ambrosia": {},
+    "Port Gellhorn": {}
+   },
+   "Leonard County": {
+    "Belville": {},
+    "Waning Sands": {}
+   },
+   "Lummox County": {
+    "Redhill": {},
+    "St. Joseph": {},
+    "Yorktown": {}
+   },
+   "Mariana County": {
+    "Capri": {},
+    "Key Lento": {},
+    "Watson Bay": {}
+   },
+   "Vice-Dale County": {
+    "Hamlet": {},
+    "Vice City": {
+     "Bayside": {},
+     "Bohemia": {},
+     "Crosstown": {},
+     "Downtown": {},
+     "Gables Estates": {},
+     "La Perle": {},
+     "Little Cuba": {},
+     "Peacock Bay": {},
+     "Port Vice City": {},
+     "Rockridge": {},
+     "Salton": {},
+     "Southside": {},
+     "Stockyard": {},
+     "Tequesta": {},
+     "Tequesta Retreat": {},
+     "Tisha-Wocka": {},
+     "Unknown": {},
+     "Vice City International Airport": {}
+    },
+    "Vice Beach": {
+     "Leaf Links": {},
+     "Nautilus": {},
+     "Ocean Beach": {},
+     "Washington Beach": {}
+    }
+   }
+  }
+ },
+ "Atlantic Ocean": {},
+ "Gulf of Leonida": {},
+ "Leonida Straits": {}
+}

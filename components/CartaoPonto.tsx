@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Check, ExternalLink, MapPin, Share2, X } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
-import { localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
+import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { urlFoto } from "@/lib/site";
 import { IconeCategoria } from "./IconeCategoria";
 
@@ -57,6 +57,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado }: Pr
       <h2>{tituloPonto(p)}</h2>
       <p className="cartao-local">
         <MapPin size={14} aria-hidden /> {localPonto(p)}
+        {p.condado && <span className="cartao-condado"> · {nomeCondado(p.condado)}</span>}
       </p>
 
       {(p.interior || p.demolido || p.fechado || p.naoConfirmado) && (
@@ -82,7 +83,9 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado }: Pr
 
       {(p.realNome || p.realEndereco) && (
         <div className="cartao-real">
-          <span className="rotulo">Lugar real na Flórida</span>
+          <span className="rotulo" title="Prédio ou lugar da Flórida que serviu de modelo para este local do jogo, identificado pela comunidade de mapeamento">
+            Inspirado na vida real (Flórida)
+          </span>
           {p.realNome && <b>{p.realNome}</b>}
           {p.realEndereco && <span>{p.realEndereco}</span>}
           <a href={linkMapsReal(p)} target="_blank" rel="noopener noreferrer">

@@ -104,6 +104,12 @@ export default async function PaginaLocal({ params }: Props) {
         )}
         <dt>Região</dt>
         <dd>{p.regiao ?? "Leonida"}</dd>
+        {p.condado && (
+          <>
+            <dt>Condado</dt>
+            <dd>{p.condado.replace(/ County$/, "")}</dd>
+          </>
+        )}
         {p.status.interior && (
           <>
             <dt>Interior</dt>
@@ -112,7 +118,7 @@ export default async function PaginaLocal({ params }: Props) {
         )}
         {real && (
           <>
-            <dt>Lugar real</dt>
+            <dt>Inspirado em (vida real)</dt>
             <dd>
               {[real.nome, real.endereco].filter(Boolean).join(", ")}{" "}
               {p.status.demolido && "(demolido) "}

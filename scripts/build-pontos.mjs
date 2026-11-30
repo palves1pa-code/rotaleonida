@@ -8,12 +8,19 @@
 //   "L1": ["Nome no jogo, [rua,] [bairro,] região", [x, y], [w, h] foto do jogo,
 //          "Lugar real, endereço", [lat, lng], [w, h] foto real, [tags], hash, [timestamps]]
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { jogoParaLngLat } from "./coords.mjs";
+import { area, dentro } from "./geo.mjs";
 
 const raiz = new URL("../", import.meta.url);
 const ler = async (p) => JSON.parse(await readFile(new URL(p, raiz), "utf8"));
 
 const fonte = await ler("data/fontes/gtadb-landmarks.json");
 const categorias = await ler("data/categorias.json");
+// Polígonos das áreas (gtadb, CC BY 4.0): menores primeiro, para pegar a área mais específica
+const regioes = (await ler("data/fontes/gtadb-regions.json"))
+  .filter((r) => r.county)
+  .sort((a, b) => area(a.points) - area(b.points));
+const areaDoPonto = (x, y) => regioes.find((r) => dentro(x, y, r.points)) ?? null;
 
 const FONTE = {
   id: "gtadb",
@@ -32,16 +39,6 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-// Coordenadas do jogo -> lng/lat "falsos" em Web Mercator.
-// O mundo do jogo (32768 x 32768 unidades, centro em 0,0) ocupa o mundo Mercator inteiro.
-const MUNDO = 32768;
-export function jogoParaLngLat(x, y) {
-  const u = (x + MUNDO / 2) / MUNDO;
-  const v = (MUNDO / 2 - y) / MUNDO;
-  const lng = u * 360 - 180;
-  const lat = (Math.atan(Math.sinh(Math.PI * (1 - 2 * v))) * 180) / Math.PI;
-  return [round(lng, 6), round(lat, 6)];
-}
 const round = (n, d) => Math.round(n * 10 ** d) / 10 ** d;
 
 function separarNome(texto) {
@@ -104,7 +101,13 @@ const slugsUsados = new Map();
 const ids = Object.keys(fonte).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 for (const chave of ids) {
   const [nomeCompleto, [x, y], fotoJogo, real, realCoords, fotoReal, tags, , tempos] = fonte[chave];
-  const { nome, rua, bairro, regiao } = separarNome(nomeCompleto);
+  const separado = separarNome(nomeCompleto);
+  const { nome, rua } = separado;
+  const poligono = areaDoPonto(x, y);
+  // Sem região no nome? usa a cidade/área do polígono onde o ponto cai
+  const regiao = separado.regiao ?? poligono?.municipality ?? poligono?.name ?? null;
+  const bairro = separado.bairro;
+  const condado = poligono?.county ?? null;
   const lugarReal = separarLugarReal(real, realCoords);
   const categoria = classificar(tags, nome, lugarReal?.nome);
 
@@ -127,6 +130,8 @@ for (const chave of ids) {
     rua,
     bairro,
     regiao,
+    condado,
+    area: poligono?.name ?? null,
     categoria,
     camada: "leonida",
     coords: { x: round(x, 2), y: round(y, 2) },
@@ -176,6 +181,7 @@ const compacto = {
     p.lugarReal?.nome ?? "",
     p.lugarReal?.endereco ?? "",
     flags(p),
+    p.condado ?? "",
   ]),
 };
 await mkdir(new URL("public/data/", raiz), { recursive: true });
