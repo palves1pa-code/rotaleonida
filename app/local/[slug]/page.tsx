@@ -69,7 +69,7 @@ export default async function PaginaLocal({ params }: Props) {
       </p>
       <p>{p.descricao ?? descricaoPadrao(p)}</p>
       <p>
-        <Link className="btn-mapa" href={`/?p=${p.slug}`}>
+        <Link className="btn btn-principal" href={`/?p=${p.slug}`}>
           <Map size={16} aria-hidden /> Ver no mapa
         </Link>
       </p>

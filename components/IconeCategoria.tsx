@@ -15,7 +15,7 @@ export function IconeCategoria({ id, tamanho = 18 }: { id: CategoriaId; tamanho?
   const c = CATEGORIA_POR_ID[id];
   const Icone = ICONES[c.icone] ?? Building;
   return (
-    <span className="icone-cat" style={{ "--cor": c.cor } as React.CSSProperties} aria-hidden>
+    <span className="icone-cat" aria-hidden>
       <Icone size={tamanho} strokeWidth={2.2} />
     </span>
   );

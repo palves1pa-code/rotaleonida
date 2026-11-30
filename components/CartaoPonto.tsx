@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Check, ExternalLink, MapPin, Share2, X } from "lucide-react";
+import { Check, ExternalLink, Share2, X } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { urlFoto } from "@/lib/site";
@@ -45,19 +45,18 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado }: Pr
   }
 
   return (
-    <article className="cartao" aria-label={tituloPonto(p)} style={{ "--cor": cat.cor } as React.CSSProperties}>
+    <article className="cartao" aria-label={tituloPonto(p)}>
       <button className="icone-btn cartao-fechar" onClick={onFechar} aria-label="Fechar">
         <X size={20} />
       </button>
 
       <div className="cartao-cat">
         <IconeCategoria id={p.categoria} tamanho={14} />
-        {cat.singular}
+        <span className="rotulo-placa">{cat.singular}</span>
       </div>
       <h2>{tituloPonto(p)}</h2>
-      <p className="cartao-local">
-        <MapPin size={14} aria-hidden /> {localPonto(p)}
-        {p.condado && <span className="cartao-condado"> · {nomeCondado(p.condado)}</span>}
+      <p className="cartao-local rotulo-placa">
+        {[localPonto(p), nomeCondado(p.condado)].filter(Boolean).join(" · ")}
       </p>
 
       {(p.interior || p.demolido || p.fechado || p.naoConfirmado) && (
@@ -83,7 +82,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado }: Pr
 
       {(p.realNome || p.realEndereco) && (
         <div className="cartao-real">
-          <span className="rotulo" title="Prédio ou lugar da Flórida que serviu de modelo para este local do jogo, identificado pela comunidade de mapeamento">
+          <span className="rotulo-placa" title="Prédio ou lugar da Flórida que serviu de modelo para este local do jogo, identificado pela comunidade de mapeamento">
             Inspirado na vida real (Flórida)
           </span>
           {p.realNome && <b>{p.realNome}</b>}
@@ -95,7 +94,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado }: Pr
       )}
 
       <div className="cartao-acoes">
-        <button className={`btn-achado ${achado ? "feito" : ""}`} onClick={onAlternarAchado} aria-pressed={achado}>
+        <button className={`btn btn-principal btn-achado ${achado ? "feito" : ""}`} onClick={onAlternarAchado} aria-pressed={achado}>
           <Check size={18} aria-hidden />
           {achado ? "Achado!" : "Marcar como achado"}
         </button>

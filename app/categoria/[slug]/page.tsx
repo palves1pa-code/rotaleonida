@@ -45,7 +45,7 @@ export default async function PaginaCategoria({ params }: Props) {
         {semNome > 0 && <>, {formatarNumero(semNome)} deles ainda sem nome conhecido no jogo</>}.
       </p>
       <p>
-        <Link className="btn-mapa" href={`/?categoria=${c.id}`}>
+        <Link className="btn btn-principal" href={`/?categoria=${c.id}`}>
           <Map size={16} aria-hidden /> Ver só {c.nome.toLowerCase()} no mapa
         </Link>
       </p>
