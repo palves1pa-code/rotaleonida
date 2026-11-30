@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import fontes from "@/data/fontes.json";
+import { Pagina } from "@/components/Pagina";
+import { PONTOS } from "@/lib/dados";
+import { formatarNumero } from "@/lib/texto";
+
+export const metadata: Metadata = {
+  title: "Sobre, créditos e licenças",
+  description: "Quem faz a Rota Leonida, de onde vêm os dados do mapa e as licenças de cada parte.",
+  alternates: { canonical: "/sobre" },
+};
+
+export default function Sobre() {
+  return (
+    <Pagina>
+      <h1>Sobre a Rota Leonida</h1>
+      <p>
+        A Rota Leonida é um mapa interativo de Leonida feito por fãs, em português, pensado para usar no celular ao lado do
+        console. Hoje ele reúne {formatarNumero(PONTOS.length)} pontos de referência, com o tipo de cada lugar, a região e o
+        lugar real na Flórida que inspirou cada construção. Você pode marcar o que já encontrou, e o progresso fica salvo
+        neste aparelho.
+      </p>
+      <p>
+        Vêm aí: login para salvar o progresso na nuvem, favoritos, sugestão de locais, colecionáveis, missões por capítulo,
+        modo sem spoiler de verdade e rotas prontas.
+      </p>
+
+      <h2>Aviso</h2>
+      <p>
+        A Rota Leonida é um <strong>projeto de fã</strong>, sem fins oficiais, <strong>sem qualquer vínculo</strong> com a
+        Rockstar Games, a Take-Two Interactive ou empresas relacionadas, e não é endossado por elas. Grand Theft Auto e
+        todas as marcas citadas pertencem aos seus respectivos donos. Não usamos logos nem artes oficiais.
+      </p>
+
+      <h2>Créditos e licenças</h2>
+      <ul>
+        {fontes.map((f) => (
+          <li key={f.id}>
+            <strong>{f.nome}</strong>: {f.usado}. Licença{" "}
+            <a href={f.licencaUrl} target="_blank" rel="noopener noreferrer">
+              {f.licenca}
+            </a>
+            . Fonte: <a href={f.url} target="_blank" rel="noopener noreferrer">{f.url.replace("https://", "")}</a> ·{" "}
+            <a href={f.repositorio} target="_blank" rel="noopener noreferrer">repositório</a>.
+          </li>
+        ))}
+      </ul>
+      <p>
+        Alterações feitas por nós sobre os dados do gtadb: tradução e agrupamento em categorias em português (incluindo
+        classificação automática pelo nome do local), conversão das imagens do mapa para WebP e reorganização em um único
+        arquivo PMTiles. Os dados derivados seguem sob a mesma licença CC BY 4.0.
+      </p>
+      <p>Componentes de software:</p>
+      <ul>
+        <li>
+          <a href="https://maplibre.org" target="_blank" rel="noopener noreferrer">MapLibre GL JS</a> (BSD-3-Clause) e{" "}
+          <a href="https://protomaps.com/docs/pmtiles" target="_blank" rel="noopener noreferrer">PMTiles</a> (BSD-3-Clause)
+        </li>
+        <li>
+          Ícones <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a> (ISC)
+        </li>
+        <li>Fontes Inter, Audiowide, Mr Dafoe e Open Sans (SIL Open Font License)</li>
+      </ul>
+
+      <h2>Seus dados</h2>
+      <p>
+        Nesta versão não há cadastro. O que você marca como achado fica só no armazenamento local do seu navegador. Se
+        limpar os dados do site, o progresso some.
+      </p>
+
+      <h2>Achou um erro?</h2>
+      <p>
+        Os pontos vêm da comunidade de mapeamento do GTA VI. Correções nos dados de origem podem ser enviadas no{" "}
+        <a href="https://github.com/rolux/gtadb.org" target="_blank" rel="noopener noreferrer">projeto gtadb.org</a>. Em breve
+        você também poderá sugerir locais direto pela Rota Leonida.
+      </p>
+      <p>
+        <Link href="/categorias">Ver todas as categorias →</Link>
+      </p>
+    </Pagina>
+  );
+}
