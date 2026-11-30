@@ -40,6 +40,18 @@ O gtadb trata o mundo do GTA VI como um quadrado de 32.768 unidades com centro e
 `{z},{linha},{coluna}` equivale ao tile XYZ `(z+2, coluna, linha)`, e as coordenadas do jogo viram lng/lat
 "falsos" em Web Mercator (`lib/coords.ts`).
 
+## Identidade visual
+
+A marca oficial fica em `brand/` (leia `brand/BRAND.md`). Não redesenhe o logo em CSS.
+
+- `brand/tokens/tokens.css` é importado no layout raiz; todo estilo usa as variáveis `--rl-*`.
+  Código que não lê CSS (MapLibre, manifest) usa `lib/marca.ts`, que lê `brand/tokens/tokens.json`.
+- `scripts/copiar-marca.mjs` copia logos, ícones, marcadores e imagem social para `public/marca/`
+  antes do `dev` e do `build` (a cópia não vai para o git).
+- Marcadores do mapa: `components/mapa/icones.ts` monta as imagens a partir de `brand/markers/*.svg`.
+- Os textos do mapa usam Barlow Condensed em glyphs PBF (`public/glyphs/`), gerados com `fontnik`
+  a partir dos TTF do Google Fonts (OFL), faixas `0-255`, `256-511` e `8192-8447`.
+
 ## Variáveis de ambiente (opcionais)
 
 | Variável | Uso |
