@@ -9,3 +9,6 @@ next-env.d.ts
 .DS_Store
 # cache local de tiles/fotos (gerado por scripts/)
 .cache/
+# cópia gerada de /brand (scripts/copiar-marca.mjs)
+public/marca/
+public/favicon.ico

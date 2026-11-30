@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/copiar-marca.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copiar-marca.mjs",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
