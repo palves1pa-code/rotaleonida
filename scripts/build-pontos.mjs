@@ -15,7 +15,13 @@ const raiz = new URL("../", import.meta.url);
 const ler = async (p) => JSON.parse(await readFile(new URL(p, raiz), "utf8"));
 
 const fonte = await ler("data/fontes/gtadb-landmarks.json");
-const categorias = await ler("data/categorias.json");
+const grupos = await ler("data/categorias.json");
+// Lista plana de categorias (folhas), com o grupo de cada uma
+const categorias = grupos.flatMap((g) => g.categorias.map((c) => ({ ...c, grupo: g.id })));
+// O nome do LUGAR REAL descreve o prédio da Flórida, não a função no jogo. Ele só pode
+// classificar categorias "físicas"; as de jogabilidade exigem tag de jogo ou o nome no jogo.
+const correcoes = await ler("data/correcoes-categorias.json");
+const GRUPOS_PELO_NOME_REAL = new Set(["lugares", "transporte", "publico", "diversao", "hospedagem"]);
 // Polígonos das áreas (gtadb, CC BY 4.0): menores primeiro, para pegar a área mais específica
 const regioes = (await ler("data/fontes/gtadb-regions.json"))
   .filter((r) => r.county)
@@ -76,21 +82,27 @@ function separarLugarReal(texto, coords) {
 // Casa palavras inteiras; vence a expressão mais longa ("police station" > "station").
 const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const regras = categorias.flatMap((c) =>
-  c.palavras.map((p) => ({ cat: c.id, tam: p.trim().length, re: new RegExp(`\\b${escapar(p.trim().toLowerCase())}\\b`) })),
+  c.palavras.map((p) => ({ cat: c.id, grupo: c.grupo, tam: p.trim().length, re: new RegExp(`(^|[^a-z0-9])${escapar(p.trim().toLowerCase())}($|[^a-z0-9])`) })),
 );
-function porPalavra(texto) {
+function porPalavra(texto, soFisicas = false) {
   if (!texto || texto === "?") return null;
   const t = texto.toLowerCase();
   let melhor = null;
-  for (const r of regras) if ((!melhor || r.tam > melhor.tam) && r.re.test(t)) melhor = r;
+  for (const r of regras) {
+    if (soFisicas && !GRUPOS_PELO_NOME_REAL.has(r.grupo)) continue;
+    if ((!melhor || r.tam > melhor.tam) && r.re.test(t)) melhor = r;
+  }
   return melhor?.cat ?? null;
 }
 
 function classificar(tags, nomeJogo, nomeReal) {
-  // 1) tags específicas do jogo (#gas, #guns...) 2) tags gerais 3) palavras no nome do jogo 4) no nome real
+  // 1) tags de jogo do gtadb (#guns, #bank...) 2) nome no jogo 3) tags gerais do gtadb
+  // 4) nome do lugar real, só para categorias físicas
   for (const c of categorias) if (c.tags.some((t) => t.startsWith("#") && tags.includes(t))) return c.id;
+  const pelonome = porPalavra(nomeJogo);
+  if (pelonome) return pelonome;
   for (const c of categorias) if (c.tags.some((t) => !t.startsWith("#") && tags.includes(t))) return c.id;
-  return porPalavra(nomeJogo) ?? porPalavra(nomeReal) ?? "edificios";
+  return porPalavra(nomeReal, true) ?? "edificios";
 }
 
 const temFoto = (dim) => Array.isArray(dim) && dim[0] > 0;
@@ -109,7 +121,7 @@ for (const chave of ids) {
   const bairro = separado.bairro;
   const condado = poligono?.county ?? null;
   const lugarReal = separarLugarReal(real, realCoords);
-  const categoria = classificar(tags, nome, lugarReal?.nome);
+  const categoria = (nome && correcoes[nome]) || classificar(tags, nome, lugarReal?.nome);
 
   const local = bairro || regiao || "leonida";
   let base = nome ? slugify(`${nome}-${local}`) : slugify(`edificio-${local}-${chave}`);
@@ -190,6 +202,7 @@ await writeFile(new URL("public/data/pontos.min.json", raiz), JSON.stringify(com
 
 // Resumo
 const porCat = {};
+const grupoDe = Object.fromEntries(categorias.map((c) => [c.id, c.grupo]));
 for (const p of pontos) porCat[p.categoria] = (porCat[p.categoria] ?? 0) + 1;
 console.log(`${pontos.length} pontos, ${pontos.filter((p) => p.temPagina).length} com página`);
 console.table(porCat);

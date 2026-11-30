@@ -1,0 +1,14 @@
+{
+  "_sobre": "Revisão manual: nome no jogo -> categoria. Tem prioridade sobre a classificação automática (scripts/build-pontos.mjs).",
+  "Corked Wine Bank": "bares",
+  "Leonida Credit Union Car Park": "vias",
+  "Diamond Sands Hotel": "hoteis",
+  "Motorcycle Memorial": "pontos-turisticos",
+  "Gellhorn Taxi": "edificios",
+  "Leaf Links Golf Club?": "esportes",
+  "Leaf Links Golf Club": "esportes",
+  "Capri Country Club": "esportes",
+  "Happy Juice Juice Bar": "restaurantes",
+  "Acai Dreams": "restaurantes",
+  "Full Plate Brasserie": "restaurantes"
+}

@@ -1,22 +1,29 @@
 // Modelo de dados da Rota Leonida. Pensado para as próximas fases:
 // camadas (veículos, easter eggs, colecionáveis, online), capítulos/spoiler, premium e fotos próprias.
 
-export type CategoriaId =
-  | "hoteis" | "comida" | "vida-noturna" | "lojas" | "servicos" | "transporte" | "lazer"
-  | "pontos-turisticos" | "servicos-publicos" | "escritorios" | "residencial" | "industria"
-  | "natureza" | "edificios";
+export type CategoriaId = string;
 
 export type Camada = "leonida" | "veiculos" | "easter-eggs" | "colecionaveis" | "missoes" | "online";
 
 export interface Categoria {
   id: CategoriaId;
+  grupo: string;
   nome: string;
   singular: string;
-  cor: string;
   icone: string;
-  descricao: string;
   tags: string[];
   palavras: string[];
+  /** "O que fazer aqui": só fatos confirmados em fonte aberta (ver fonteOQueFazer) */
+  oQueFazer: string | null;
+  fonteOQueFazer: { titulo: string; url: string } | null;
+  ocultaPorPadrao: boolean;
+}
+
+export interface Grupo {
+  id: string;
+  nome: string;
+  descricao: string;
+  categorias: Categoria[];
 }
 
 export interface Foto {

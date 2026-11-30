@@ -1,44 +1,989 @@
 [
-  { "id": "hoteis", "nome": "Hotéis", "singular": "Hotel", "cor": "#ff3ea5", "icone": "hotel",
-    "descricao": "Hotéis, motéis e resorts de Leonida, do luxo de Vice Beach às pousadas de beira de estrada.",
-    "tags": ["hotel"], "palavras": ["hotel", "motel", "resort", " inn", "hostel", "lodge", "suites"] },
-  { "id": "comida", "nome": "Comida e bebida", "singular": "Comida e bebida", "cor": "#ff8a3d", "icone": "utensils",
-    "descricao": "Restaurantes, lanchonetes, cafés e bares para encontrar em Leonida.",
-    "tags": ["restaurant", "#food", "#fastfood", "#drinks", "#ice"], "palavras": ["restaurant", "cafe", "café", "grill", "pizza", "burger", "diner", "bistro", "taco", "bakery", "coffee", "kitchen", "steakhouse", "sushi", "cantina", "chicken", "donut"] },
-  { "id": "vida-noturna", "nome": "Vida noturna", "singular": "Vida noturna", "cor": "#b14bff", "icone": "martini",
-    "descricao": "Bares, boates e casas noturnas de Vice City e arredores.",
-    "tags": ["#bar", "#nightclub", "#stripclub"], "palavras": [" bar", "pub", "lounge", "nightclub", "club "] },
-  { "id": "lojas", "nome": "Lojas", "singular": "Loja", "cor": "#ffd23f", "icone": "shopping-bag",
-    "descricao": "Lojas, mercados, shoppings e comércio em geral.",
-    "tags": ["retail", "supermarket", "#supermarket", "#clothes", "#shoes", "#electronics", "#liquor", "#jewels", "#vendor"], "palavras": ["store", "shop", "mall", "market", "outlet", "boutique", "pharmacy", "walgreens", "cvs", "publix", "walmart", "target", "liquor", "jewel"] },
-  { "id": "servicos", "nome": "Serviços do jogo", "singular": "Serviço", "cor": "#2ef2ff", "icone": "wrench",
-    "descricao": "Postos, oficinas, lojas de armas, barbearias, estúdios de tatuagem, academias e esconderijos.",
-    "tags": ["#gas", "#guns", "#modshop", "#pay'n'spray", "#hair", "#tattoos", "#gym", "#safehouse", "service"], "palavras": ["gas station", "auto repair", "body shop", "barber", "salon", "tattoo", "gun", "gym", "fitness", "car wash", "mobil", "chevron", "exxon", "citgo", "sunoco", "marathon", "texaco", "speedway", "wawa"] },
-  { "id": "transporte", "nome": "Transporte", "singular": "Transporte", "cor": "#3d8bff", "icone": "train-front",
-    "descricao": "Aeroportos, estações, terminais, marinas, pontes e estacionamentos.",
-    "tags": ["transportation", "#bus", "#train", "#metro", "#metromover", "#airport", "#marina"], "palavras": ["airport", "station", "terminal", "marina", "bridge", "parking", "garage", "causeway", "port of", "railroad", "railway", "dock", "harbor"] },
-  { "id": "lazer", "nome": "Lazer e eventos", "singular": "Lazer", "cor": "#3dff9e", "icone": "ferris-wheel",
-    "descricao": "Parques, praias, estádios, museus, teatros, quadras e pistas de corrida.",
-    "tags": ["leisure", "events", "#tennis", "#racetrack", "#curiosity", "#sculpture"], "palavras": ["park", "beach", "stadium", "arena", "museum", "theater", "theatre", "golf", "pool", "court", "zoo", "aquarium", "speedway", "racetrack", "playground", "lifeguard", "amphitheater", "cinema", "bowling"] },
-  { "id": "pontos-turisticos", "nome": "Pontos turísticos", "singular": "Ponto turístico", "cor": "#ff4d6d", "icone": "landmark",
-    "descricao": "Marcos e construções icônicas de Leonida.",
-    "tags": ["landmark", "#landmark", "point-of-interest"], "palavras": ["monument", "lighthouse", "memorial", "historic", "fort "] },
-  { "id": "servicos-publicos", "nome": "Serviços públicos", "singular": "Serviço público", "cor": "#7cf0d0", "icone": "building-2",
-    "descricao": "Prefeituras, polícia, bombeiros, hospitais, escolas, igrejas e prisões.",
-    "tags": ["government", "public", "#police", "#hospital", "#jail"], "palavras": ["church", "cathedral", "temple", "chapel", "school", "university", "college", "academy", "hospital", "medical", "clinic", "police", "police station", "police department", "sheriff", "fire station", "fire rescue", "courthouse", "city hall", "library", "post office", "prison", "correctional", "jail", "county", "federal", "cemetery"] },
-  { "id": "escritorios", "nome": "Escritórios e bancos", "singular": "Escritório", "cor": "#c3c8ff", "icone": "briefcase",
-    "descricao": "Prédios comerciais, sedes de empresas e bancos.",
-    "tags": ["office"], "palavras": ["bank", "office", "financial", "corporate", "headquarters", "plaza", "center"] },
-  { "id": "residencial", "nome": "Residências", "singular": "Residência", "cor": "#ffb3d9", "icone": "house",
-    "descricao": "Casas, condomínios, mansões e prédios residenciais.",
-    "tags": ["residential"], "palavras": ["condominium", "condo", "apartments", "residences", "residence", "villas", "estate", "mansion", "house", "home", "tower", "towers", "lofts"] },
-  { "id": "industria", "nome": "Indústria e infraestrutura", "singular": "Indústria", "cor": "#a0a7b8", "icone": "factory",
-    "descricao": "Fábricas, armazéns, usinas, obras e fazendas.",
-    "tags": ["industrial", "utilities", "construction", "agriculture"], "palavras": ["plant", "factory", "warehouse", "industrial", "mill", "power plant", "water treatment", "farm", "ranch", "quarry", "container", "storage", "substation", "refinery"] },
-  { "id": "natureza", "nome": "Natureza", "singular": "Natureza", "cor": "#7ddc3f", "icone": "trees",
-    "descricao": "Rios, lagos, ilhas, pântanos e paisagens naturais.",
-    "tags": ["natural"], "palavras": ["river", "lake", "island", "creek", "swamp", "spring", "key ", "hill", "forest", "everglades", "lagoon", "bay"] },
-  { "id": "edificios", "nome": "Outros edifícios", "singular": "Edifício", "cor": "#8a7dff", "icone": "building",
-    "descricao": "Construções já mapeadas que ainda não têm um tipo definido.",
-    "tags": [], "palavras": [] }
+ {
+  "id": "crime",
+  "nome": "Dinheiro e crime",
+  "descricao": "Lugares ligados a dinheiro: bancos, joalherias, casas de penhores e receptadores.",
+  "categorias": [
+   {
+    "id": "bancos",
+    "nome": "Bancos",
+    "singular": "Banco",
+    "icone": "landmark",
+    "tags": [
+     "#bank"
+    ],
+    "palavras": [
+     "bank",
+     "lombank",
+     "fleeca",
+     "sinfrontera national bank",
+     "credit union",
+     "savings"
+    ],
+    "oQueFazer": "Na história, Jason e Lucia abrem uma conta numa agência Fleeca (missão Buck Me): o dinheiro depositado no banco não se perde quando o personagem morre. Assalto a banco aparece na história; ainda não há confirmação de roubo livre a bancos.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Buck Me",
+     "url": "https://gta.fandom.com/wiki/Buck_Me"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "joalherias",
+    "nome": "Joalherias",
+    "singular": "Joalheria",
+    "icone": "gem",
+    "tags": [
+     "#jewels",
+     "#diamonds"
+    ],
+    "palavras": [
+     "jewelry",
+     "jewelers",
+     "jeweler",
+     "jewellery",
+     "diamond",
+     "diamonds"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "penhores",
+    "nome": "Casas de penhores",
+    "singular": "Casa de penhores",
+    "icone": "handshake",
+    "tags": [
+     "#fence"
+    ],
+    "palavras": [
+     "pawn",
+     "pawn shop"
+    ],
+    "oQueFazer": "Casas de penhores podem ser assaltadas: dá para achar a combinação do cofre ou explodi-lo, mas a explosão pode destruir parte do dinheiro.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Robberies",
+     "url": "https://gta.fandom.com/wiki/Robberies"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "agiotas",
+    "nome": "Agiotas e empréstimos",
+    "singular": "Agiota",
+    "icone": "banknote",
+    "tags": [],
+    "palavras": [
+     "payday",
+     "check cashing",
+     "cash advance",
+     "pawn & loan"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "veiculos",
+  "nome": "Armas e veículos",
+  "descricao": "Onde comprar armas, consertar, personalizar e abastecer.",
+  "categorias": [
+   {
+    "id": "armas",
+    "nome": "Lojas de armas",
+    "singular": "Loja de armas",
+    "icone": "crosshair",
+    "tags": [
+     "#guns"
+    ],
+    "palavras": [
+     "ammu-nation",
+     "ammu nation",
+     "gun shop",
+     "guns",
+     "gun & pawn",
+     "pawn & gun"
+    ],
+    "oQueFazer": "Compre armas e personalize-as com acessórios e acabamentos. No jogo, a rede se chama Phil's Ammu-Nation.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Weapons in GTA VI",
+     "url": "https://gta.fandom.com/wiki/Weapons_in_GTA_VI"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "oficinas",
+    "nome": "Oficinas e customização",
+    "singular": "Oficina",
+    "icone": "wrench",
+    "tags": [
+     "#modshop",
+     "#garage",
+     "#bikeshop"
+    ],
+    "palavras": [
+     "mod shop",
+     "customs",
+     "auto repair",
+     "auto body",
+     "body shop",
+     "repair",
+     "auto care",
+     "tire",
+     "tires",
+     "paradise garage",
+     "motorcycle",
+     "cycles"
+    ],
+    "oQueFazer": "Conserte o motor e repinte o carro (é o que se aprende na missão Just a Scratch). Rideout Customs e One-Eyed Willie's Mod Shop são exclusivas da Ultimate Edition.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Just a Scratch",
+     "url": "https://gta.fandom.com/wiki/Just_a_Scratch"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "pintura",
+    "nome": "Pay 'n' Spray",
+    "singular": "Pay 'n' Spray",
+    "icone": "spray-can",
+    "tags": [
+     "#pay'n'spray"
+    ],
+    "palavras": [
+     "pay 'n' spray",
+     "pay'n'spray",
+     "pay n spray"
+    ],
+    "oQueFazer": "Destino para carros roubados. O app Waink mostra quanto o carro vale no Pay 'n' Spray e quanto custa registrá-lo para uso pessoal.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Pay 'n' Spray",
+     "url": "https://gta.fandom.com/wiki/Pay_'n'_Spray"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "lava-jato",
+    "nome": "Lava-jatos",
+    "singular": "Lava-jato",
+    "icone": "droplets",
+    "tags": [
+     "#carwash"
+    ],
+    "palavras": [
+     "car wash"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "postos",
+    "nome": "Postos de combustível",
+    "singular": "Posto",
+    "icone": "fuel",
+    "tags": [
+     "#gas"
+    ],
+    "palavras": [
+     "gas station",
+     "gasoline",
+     "gas stop",
+     "globe oil",
+     "arrow gas",
+     "limited gas",
+     "fuel",
+     "gas"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "estilo",
+  "nome": "Visual e estilo",
+  "descricao": "Cabelo, tatuagem, roupas e calçados.",
+  "categorias": [
+   {
+    "id": "barbearias",
+    "nome": "Barbearias e salões",
+    "singular": "Barbearia ou salão",
+    "icone": "scissors",
+    "tags": [
+     "#hair"
+    ],
+    "palavras": [
+     "barber",
+     "barbershop",
+     "salon",
+     "hair",
+     "beauty"
+    ],
+    "oQueFazer": "Cortes e penteados novos só em barbearias e salões. No esconderijo dá apenas para cortar mais curto ou raspar.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Safehouses in GTA VI",
+     "url": "https://gta.fandom.com/wiki/Safehouses_in_GTA_VI"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "tatuagem",
+    "nome": "Estúdios de tatuagem",
+    "singular": "Estúdio de tatuagem",
+    "icone": "pen-tool",
+    "tags": [
+     "#tattoos"
+    ],
+    "palavras": [
+     "tattoo",
+     "tattoos"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "roupas",
+    "nome": "Roupas e calçados",
+    "singular": "Loja de roupas",
+    "icone": "shirt",
+    "tags": [
+     "#clothes",
+     "#clothing",
+     "#shoes"
+    ],
+    "palavras": [
+     "clothing",
+     "clothes",
+     "apparel",
+     "boutique",
+     "binco",
+     "suburban",
+     "shoes",
+     "sportswear",
+     "fashion",
+     "we have shoes"
+    ],
+    "oQueFazer": "Cada loja tem peças comuns e outras exclusivas. Trocar de roupa apaga a descrição que a polícia tem de você.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Wanted Level in Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Wanted_Level_in_Grand_Theft_Auto_VI"
+    },
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "compras",
+  "nome": "Compras",
+  "descricao": "Mercados, lojas de conveniência, eletrônicos e comércio em geral.",
+  "categorias": [
+   {
+    "id": "mercados",
+    "nome": "Mercados e conveniência",
+    "singular": "Mercado",
+    "icone": "shopping-basket",
+    "tags": [
+     "#supermarket",
+     "supermarket",
+     "#liquor",
+     "#pharmacy"
+    ],
+    "palavras": [
+     "24/7",
+     "quickshop",
+     "liquor",
+     "supermarket",
+     "grocery",
+     "market",
+     "mart",
+     "food mart",
+     "convenience",
+     "pharmacy",
+     "drugs",
+     "bodega"
+    ],
+    "oQueFazer": "Lojas de conveniência podem ser assaltadas: o vídeo oficial mostra Jason roubando uma 24/7.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: 24/7 (HD Universe)",
+     "url": "https://gta.fandom.com/wiki/24/7_(HD_Universe)"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "eletronicos",
+    "nome": "Eletrônicos",
+    "singular": "Loja de eletrônicos",
+    "icone": "smartphone",
+    "tags": [
+     "#electronics"
+    ],
+    "palavras": [
+     "electronics",
+     "phone",
+     "computer"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "ambulantes",
+    "nome": "Ambulantes e quiosques",
+    "singular": "Ambulante",
+    "icone": "store",
+    "tags": [
+     "#vendor"
+    ],
+    "palavras": [
+     "vendor",
+     "stand",
+     "kiosk",
+     "food truck"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "lojas",
+    "nome": "Outras lojas",
+    "singular": "Loja",
+    "icone": "shopping-bag",
+    "tags": [
+     "retail"
+    ],
+    "palavras": [
+     "store",
+     "shop",
+     "mall",
+     "outlet",
+     "gift shop",
+     "souvenir",
+     "variety",
+     "florist",
+     "antiques"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "comida",
+  "nome": "Comida e vida noturna",
+  "descricao": "Restaurantes, lanchonetes, bares e boates.",
+  "categorias": [
+   {
+    "id": "restaurantes",
+    "nome": "Restaurantes e cafés",
+    "singular": "Restaurante",
+    "icone": "utensils",
+    "tags": [
+     "restaurant",
+     "#food"
+    ],
+    "palavras": [
+     "restaurant",
+     "grill",
+     "diner",
+     "bistro",
+     "kitchen",
+     "steakhouse",
+     "seafood",
+     "cantina",
+     "bakery",
+     "cafe",
+     "café",
+     "coffee",
+     "eatery",
+     "sushi",
+     "juice bar",
+     "brasserie",
+     "acai"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "lanchonetes",
+    "nome": "Lanchonetes",
+    "singular": "Lanchonete",
+    "icone": "sandwich",
+    "tags": [
+     "#fastfood"
+    ],
+    "palavras": [
+     "burger shot",
+     "lucky plucker",
+     "horny's",
+     "burger",
+     "burgers",
+     "pizza",
+     "taco",
+     "chicken",
+     "donut",
+     "donuts",
+     "hot dog",
+     "fast food"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "bares",
+    "nome": "Bares",
+    "singular": "Bar",
+    "icone": "beer",
+    "tags": [
+     "#bar",
+     "#drinks"
+    ],
+    "palavras": [
+     "bar",
+     "pub",
+     "tavern",
+     "saloon",
+     "lounge",
+     "brewery",
+     "rusty anchor"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "boates",
+    "nome": "Boates e clubes",
+    "singular": "Boate",
+    "icone": "music",
+    "tags": [
+     "#nightclub",
+     "#stripclub"
+    ],
+    "palavras": [
+     "nightclub",
+     "night club",
+     "strip club",
+     "gentlemen's club",
+     "malibu club",
+     "the vault"
+    ],
+    "oQueFazer": "Nas casas de strip, como Jack of Hearts e Delights, os protagonistas podem receber lap dance, sozinhos ou juntos.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Relationship System",
+     "url": "https://gta.fandom.com/wiki/Relationship_System"
+    },
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "hospedagem",
+  "nome": "Hospedagem e esconderijos",
+  "descricao": "Hotéis, motéis e os esconderijos dos protagonistas.",
+  "categorias": [
+   {
+    "id": "hoteis",
+    "nome": "Hotéis e motéis",
+    "singular": "Hotel",
+    "icone": "hotel",
+    "tags": [
+     "hotel"
+    ],
+    "palavras": [
+     "hotel",
+     "motel",
+     "resort",
+     "inn",
+     "hostel",
+     "lodge",
+     "suites"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "esconderijos",
+    "nome": "Esconderijos",
+    "singular": "Esconderijo",
+    "icone": "house",
+    "tags": [
+     "#safehouse"
+    ],
+    "palavras": [
+     "safehouse"
+    ],
+    "oQueFazer": "Funcionam como casas: troque de personagem, interaja com os cômodos, faça pequenas mudanças de visual e guarde armas no armário.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Safehouses in GTA VI",
+     "url": "https://gta.fandom.com/wiki/Safehouses_in_GTA_VI"
+    },
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "diversao",
+  "nome": "Diversão",
+  "descricao": "Esportes, atrações, praias e parques.",
+  "categorias": [
+   {
+    "id": "esportes",
+    "nome": "Esportes e corridas",
+    "singular": "Esporte",
+    "icone": "trophy",
+    "tags": [
+     "#tennis",
+     "#golf",
+     "#volleyball",
+     "#gym",
+     "#racetrack"
+    ],
+    "palavras": [
+     "golf",
+     "tennis",
+     "court",
+     "courts",
+     "stadium",
+     "arena",
+     "fleeca field",
+     "speedway",
+     "raceway",
+     "racetrack",
+     "gym",
+     "fitness",
+     "bowling",
+     "skate",
+     "skatepark",
+     "golf club",
+     "country club"
+    ],
+    "oQueFazer": "Nas academias, Jason e Lucia (juntos ou separados) treinam para ganhar força e massa muscular.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Weightlifting",
+     "url": "https://gta.fandom.com/wiki/Weightlifting"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "atracoes",
+    "nome": "Atrações e eventos",
+    "singular": "Atração",
+    "icone": "ferris-wheel",
+    "tags": [
+     "#ferriswheel",
+     "#curiosity",
+     "#sculpture",
+     "#blimp",
+     "#ice",
+     "events",
+     "leisure"
+    ],
+    "palavras": [
+     "museum",
+     "theater",
+     "theatre",
+     "cinema",
+     "zoo",
+     "aquarium",
+     "amusement",
+     "pier",
+     "ferris wheel",
+     "amphitheater",
+     "gallery"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "parques",
+    "nome": "Praias e parques",
+    "singular": "Praia ou parque",
+    "icone": "palmtree",
+    "tags": [],
+    "palavras": [
+     "park",
+     "beach",
+     "playground",
+     "lifeguard",
+     "pool",
+     "garden",
+     "gardens"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "transporte",
+  "nome": "Transporte",
+  "descricao": "Aeroportos, marinas, estações, pontes e estacionamentos.",
+  "categorias": [
+   {
+    "id": "aeroportos",
+    "nome": "Aeroportos",
+    "singular": "Aeroporto",
+    "icone": "plane",
+    "tags": [
+     "#airport",
+     "#airbase"
+    ],
+    "palavras": [
+     "airport",
+     "airfield",
+     "air station",
+     "airstrip",
+     "air base",
+     "heliport",
+     "hangar"
+    ],
+    "oQueFazer": "No Aeroporto Internacional de Vice City, o check-in e a área de bagagens são abertos, com segurança patrulhando. Dá para chegar pelos terminais ou pela estação de metrô.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Vice City International Airport (HD Universe)",
+     "url": "https://gta.fandom.com/wiki/Vice_City_International_Airport_(HD_Universe)"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "marinas",
+    "nome": "Marinas e portos",
+    "singular": "Marina",
+    "icone": "anchor",
+    "tags": [
+     "#marina"
+    ],
+    "palavras": [
+     "marina",
+     "dock",
+     "docks",
+     "harbor",
+     "boat ramp",
+     "yacht club",
+     "port of",
+     "ferry"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "estacoes",
+    "nome": "Estações e terminais",
+    "singular": "Estação",
+    "icone": "train-front",
+    "tags": [
+     "#train",
+     "#metro",
+     "#metromover",
+     "#bus",
+     "transportation"
+    ],
+    "palavras": [
+     "station",
+     "metro station",
+     "terminal",
+     "metro",
+     "metromover",
+     "railroad",
+     "railway",
+     "bus",
+     "train"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "vias",
+    "nome": "Pontes e estacionamentos",
+    "singular": "Via ou estacionamento",
+    "icone": "car",
+    "tags": [],
+    "palavras": [
+     "bridge",
+     "causeway",
+     "parking",
+     "parking garage",
+     "parking lot",
+     "garage",
+     "tunnel",
+     "highway",
+     "toll",
+     "footbridge",
+     "car park"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "publico",
+  "nome": "Serviços públicos",
+  "descricao": "Polícia, saúde, prisões, escolas, igrejas e governo.",
+  "categorias": [
+   {
+    "id": "policia",
+    "nome": "Polícia",
+    "singular": "Delegacia",
+    "icone": "shield",
+    "tags": [
+     "#police"
+    ],
+    "palavras": [
+     "police",
+     "police station",
+     "police department",
+     "sheriff",
+     "impound"
+    ],
+    "oQueFazer": "Se for preso, você reaparece perto do local da prisão, não na delegacia, e perde armas, colete e dinheiro.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Busted",
+     "url": "https://gta.fandom.com/wiki/Busted"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "saude",
+    "nome": "Hospitais e clínicas",
+    "singular": "Hospital",
+    "icone": "cross",
+    "tags": [
+     "#hospital"
+    ],
+    "palavras": [
+     "hospital",
+     "medical",
+     "clinic",
+     "medical center"
+    ],
+    "oQueFazer": "Ao morrer, você reaparece perto de onde estava, não no hospital, e perde o dinheiro e as armas que carregava.",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Wasted",
+     "url": "https://gta.fandom.com/wiki/Wasted"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "prisoes",
+    "nome": "Prisões",
+    "singular": "Prisão",
+    "icone": "lock",
+    "tags": [
+     "#jail"
+    ],
+    "palavras": [
+     "prison",
+     "correctional",
+     "penitentiary",
+     "jail",
+     "detention"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "governo",
+    "nome": "Governo, escolas e igrejas",
+    "singular": "Serviço público",
+    "icone": "building-2",
+    "tags": [
+     "government",
+     "public",
+     "utilities"
+    ],
+    "palavras": [
+     "church",
+     "cathedral",
+     "temple",
+     "chapel",
+     "school",
+     "university",
+     "college",
+     "academy",
+     "fire station",
+     "fire rescue",
+     "courthouse",
+     "city hall",
+     "library",
+     "post office",
+     "county",
+     "federal",
+     "cemetery",
+     "water treatment",
+     "substation"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
+  "id": "lugares",
+  "nome": "Lugares de Leonida",
+  "descricao": "Marcos, natureza, casas, escritórios e outras construções mapeadas.",
+  "categorias": [
+   {
+    "id": "pontos-turisticos",
+    "nome": "Pontos turísticos",
+    "singular": "Ponto turístico",
+    "icone": "camera",
+    "tags": [
+     "landmark",
+     "#landmark",
+     "point-of-interest"
+    ],
+    "palavras": [
+     "monument",
+     "lighthouse",
+     "memorial",
+     "historic",
+     "fort",
+     "landmark"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "natureza",
+    "nome": "Natureza",
+    "singular": "Natureza",
+    "icone": "trees",
+    "tags": [
+     "natural"
+    ],
+    "palavras": [
+     "river",
+     "lake",
+     "island",
+     "creek",
+     "swamp",
+     "spring",
+     "springs",
+     "hill",
+     "forest",
+     "lagoon",
+     "everglades",
+     "canyon",
+     "mount",
+     "mountain",
+     "grassrivers"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "residencial",
+    "nome": "Residências",
+    "singular": "Residência",
+    "icone": "home",
+    "tags": [
+     "residential"
+    ],
+    "palavras": [
+     "condominium",
+     "condo",
+     "apartments",
+     "apartment",
+     "residences",
+     "residence",
+     "villas",
+     "estate",
+     "mansion",
+     "house",
+     "home",
+     "tower",
+     "towers",
+     "lofts",
+     "trailer park"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "escritorios",
+    "nome": "Escritórios",
+    "singular": "Escritório",
+    "icone": "briefcase",
+    "tags": [
+     "office"
+    ],
+    "palavras": [
+     "office",
+     "offices",
+     "financial",
+     "corporate",
+     "headquarters",
+     "plaza",
+     "center",
+     "building"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "industria",
+    "nome": "Indústria e obras",
+    "singular": "Indústria",
+    "icone": "factory",
+    "tags": [
+     "industrial",
+     "construction",
+     "agriculture"
+    ],
+    "palavras": [
+     "plant",
+     "factory",
+     "warehouse",
+     "industrial",
+     "mill",
+     "power plant",
+     "farm",
+     "ranch",
+     "quarry",
+     "container",
+     "storage",
+     "refinery",
+     "sawmill",
+     "salvage",
+     "landfill",
+     "construction"
+    ],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "edificios",
+    "nome": "Outros edifícios",
+    "singular": "Edifício",
+    "icone": "building",
+    "tags": [],
+    "palavras": [],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": true
+   }
+  ]
+ }
 ]
