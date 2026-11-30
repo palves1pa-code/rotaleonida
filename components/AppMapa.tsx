@@ -9,9 +9,9 @@ import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/p
 import { progresso, useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
-import { AVISO_FA } from "@/lib/site";
+import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import type { MapaHandle } from "./mapa/MapaLeonida";
-import { Logo } from "./marca/Logo";
+import { LogoCabecalho } from "./marca/LogoCabecalho";
 import { CartaoPonto } from "./CartaoPonto";
 import { IconeCategoria } from "./IconeCategoria";
 
@@ -142,7 +142,7 @@ export function AppMapa() {
     <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado ? "com-cartao" : ""}`}>
       <header className="topo">
         <Link href="/" className="topo-logo" aria-label="Rota Leonida, início">
-          <Logo compacto />
+          <LogoCabecalho />
         </Link>
         <div className="busca">
           <Search size={18} aria-hidden />
@@ -206,9 +206,10 @@ export function AppMapa() {
             </small>
           </div>
 
-          <div className="segmentado" role="radiogroup" aria-label="Mostrar">
+          <div className="filtros" role="radiogroup" aria-label="Mostrar">
             {MODOS.map((m) => (
-              <button key={m.id} role="radio" aria-checked={modo === m.id} className={modo === m.id ? "ativo" : ""} onClick={() => setModo(m.id)}>
+              <button key={m.id} role="radio" aria-checked={modo === m.id} className="chip" onClick={() => setModo(m.id)}>
+                {m.id === "achados" && <span className="ponto-manga" aria-hidden />}
                 {m.nome}
               </button>
             ))}
@@ -255,7 +256,6 @@ export function AppMapa() {
                         className={`cat ${ativas.has(c.id) ? "ativa" : ""}`}
                         onClick={() => alternarCategoria(c.id)}
                         aria-pressed={ativas.has(c.id)}
-                        style={{ "--cor": c.cor } as React.CSSProperties}
                       >
                         <IconeCategoria id={c.id} />
                         <span className="cat-nome">{c.nome}</span>
@@ -283,7 +283,8 @@ export function AppMapa() {
             <p>
               <Link href="/sobre">Sobre, créditos e licenças</Link> · <Link href="/categorias">Todas as categorias</Link>
             </p>
-            <p className="aviso-fa">{AVISO_FA}</p>
+            <p>{CREDITO_MAPA}</p>
+            <p className="aviso-legal">{AVISO_LEGAL}</p>
           </footer>
         </div>
       </aside>

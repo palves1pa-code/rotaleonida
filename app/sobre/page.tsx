@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import fontes from "@/data/fontes.json";
+import { HeroPorDoSol } from "@/components/marca/HeroPorDoSol";
 import { Pagina } from "@/components/Pagina";
+import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import { PONTOS } from "@/lib/dados";
 import { formatarNumero } from "@/lib/texto";
 
@@ -14,6 +16,8 @@ export const metadata: Metadata = {
 export default function Sobre() {
   return (
     <Pagina>
+      <HeroPorDoSol prioridade />
+      <span className="rotulo-placa">Saída 6 · Vice City</span>
       <h1>Sobre a Rota Leonida</h1>
       <p>
         A Rota Leonida é um mapa interativo de Leonida feito por fãs, em português, pensado para usar no celular ao lado do
@@ -26,14 +30,12 @@ export default function Sobre() {
         modo sem spoiler de verdade e rotas prontas.
       </p>
 
-      <h2>Aviso</h2>
-      <p>
-        A Rota Leonida é um <strong>projeto de fã</strong>, sem fins oficiais, <strong>sem qualquer vínculo</strong> com a
-        Rockstar Games, a Take-Two Interactive ou empresas relacionadas, e não é endossado por elas. Grand Theft Auto e
-        todas as marcas citadas pertencem aos seus respectivos donos. Não usamos logos nem artes oficiais.
-      </p>
+      <h2>Aviso legal</h2>
+      <p>{AVISO_LEGAL}</p>
+      <p>Não usamos logos, tipografia, artes, capturas nem personagens oficiais da Rockstar.</p>
 
       <h2>Créditos e licenças</h2>
+      <p>{CREDITO_MAPA}</p>
       <ul>
         {fontes.map((f) => (
           <li key={f.id}>
@@ -60,7 +62,7 @@ export default function Sobre() {
         <li>
           Ícones <a href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide</a> (ISC)
         </li>
-        <li>Fontes Inter, Audiowide, Mr Dafoe e Open Sans (SIL Open Font License)</li>
+        <li>Fontes Barlow e Barlow Condensed: SIL Open Font License (uso comercial liberado)</li>
       </ul>
 
       <h2>Seus dados</h2>

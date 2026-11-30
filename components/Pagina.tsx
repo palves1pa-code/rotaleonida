@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Map } from "lucide-react";
-import { AVISO_FA, CREDITO_MAPA } from "@/lib/site";
-import { Logo } from "./marca/Logo";
+import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
+import { LogoCabecalho } from "./marca/LogoCabecalho";
 
 export function Pagina({ children }: { children: React.ReactNode }) {
   return (
     <div className="pagina">
       <header className="pagina-topo">
-        <Link href="/" aria-label="Rota Leonida, ir para o mapa" style={{ textDecoration: "none" }}>
-          <Logo compacto />
+        <Link href="/" aria-label="Rota Leonida, ir para o mapa" className="topo-logo">
+          <LogoCabecalho />
         </Link>
         <nav>
           <Link href="/categorias">Categorias</Link>
@@ -18,12 +18,12 @@ export function Pagina({ children }: { children: React.ReactNode }) {
       <main className="conteudo">{children}</main>
       <footer className="rodape-site">
         <p>
-          <Link href="/" className="btn-mapa">
-            <Map size={16} aria-hidden /> Abrir o mapa
+          <Link href="/" className="btn btn-principal">
+            <Map size={18} aria-hidden /> Abrir o mapa
           </Link>
         </p>
-        <p style={{ marginTop: 16 }}>{CREDITO_MAPA}</p>
-        <p>{AVISO_FA}</p>
+        <p style={{ marginTop: "var(--rl-space-5)" }}>{CREDITO_MAPA}</p>
+        <p className="aviso-legal">{AVISO_LEGAL}</p>
       </footer>
     </div>
   );
