@@ -1,0 +1,301 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronUp, Info, Search, SlidersHorizontal, X } from "lucide-react";
+import { CATEGORIAS } from "@/lib/categorias";
+import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
+import { progresso, useAchados } from "@/lib/progresso";
+import { formatarNumero, normalizar } from "@/lib/texto";
+import type { CategoriaId } from "@/lib/tipos";
+import { AVISO_FA } from "@/lib/site";
+import type { MapaHandle } from "./mapa/MapaLeonida";
+import { Logo } from "./marca/Logo";
+import { CartaoPonto } from "./CartaoPonto";
+import { IconeCategoria } from "./IconeCategoria";
+
+const MapaLeonida = dynamic(() => import("./mapa/MapaLeonida").then((m) => m.MapaLeonida), {
+  ssr: false,
+  loading: () => <div className="mapa mapa-carregando">Carregando Leonida…</div>,
+});
+
+type Modo = "todos" | "achados" | "faltam";
+const MODOS: { id: Modo; nome: string }[] = [
+  { id: "todos", nome: "Todos" },
+  { id: "achados", nome: "Achados" },
+  { id: "faltam", nome: "Faltam" },
+];
+const TODAS = new Set(CATEGORIAS.map((c) => c.id));
+const CHAVE_FILTROS = "rotaleonida:filtros:v1";
+
+export function AppMapa() {
+  const [pontos, setPontos] = useState<PontoCliente[] | null>(null);
+  const [erro, setErro] = useState(false);
+  const [ativas, setAtivas] = useState<Set<CategoriaId>>(TODAS);
+  const [modo, setModo] = useState<Modo>("todos");
+  const [busca, setBusca] = useState("");
+  const [selId, setSelId] = useState<string | null>(null);
+  const [painelAberto, setPainelAberto] = useState(false);
+  const achados = useAchados();
+  const mapa = useRef<MapaHandle>(null);
+  const buscaAdiada = useDeferredValue(busca);
+
+  // Carrega os pontos e lê ?p=slug / ?categoria=id da URL
+  useEffect(() => {
+    fetch("/data/pontos.min.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((json) => setPontos(decodificar(json)))
+      .catch(() => setErro(true));
+    try {
+      const salvo = JSON.parse(localStorage.getItem(CHAVE_FILTROS) ?? "null");
+      if (salvo?.modo) setModo(salvo.modo);
+      if (Array.isArray(salvo?.ativas)) setAtivas(new Set(salvo.ativas.filter((c: CategoriaId) => TODAS.has(c))));
+    } catch {}
+    const q = new URLSearchParams(window.location.search);
+    const cat = q.get("categoria") as CategoriaId | null;
+    if (cat && TODAS.has(cat)) setAtivas(new Set([cat]));
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CHAVE_FILTROS, JSON.stringify({ modo, ativas: [...ativas] }));
+    } catch {}
+  }, [modo, ativas]);
+
+  const porId = useMemo(() => new Map((pontos ?? []).map((p) => [p.id, p])), [pontos]);
+  const selecionado = selId ? porId.get(selId) ?? null : null;
+
+  // Ponto vindo da URL (?p=slug) depois que os dados chegam
+  useEffect(() => {
+    if (!pontos) return;
+    const slug = new URLSearchParams(window.location.search).get("p");
+    const p = slug && pontos.find((x) => x.slug === slug);
+    if (p) {
+      setSelId(p.id);
+      setTimeout(() => mapa.current?.voarPara(p), 400);
+    }
+  }, [pontos]);
+
+  // Mantém ?p= na URL para compartilhar
+  useEffect(() => {
+    if (!pontos) return; // espera o ?p= inicial ser lido
+    const url = new URL(window.location.href);
+    if (selecionado) url.searchParams.set("p", selecionado.slug);
+    else url.searchParams.delete("p");
+    url.searchParams.delete("categoria");
+    window.history.replaceState(null, "", url);
+  }, [pontos, selecionado]);
+
+  const termo = normalizar(buscaAdiada);
+  const filtrados = useMemo(() => {
+    if (!pontos) return [];
+    const palavras = termo.split(/\s+/).filter(Boolean);
+    return pontos.filter(
+      (p) =>
+        ativas.has(p.categoria) &&
+        (modo === "todos" || (modo === "achados") === achados.has(p.id)) &&
+        palavras.every((w) => p.busca.includes(w)),
+    );
+  }, [pontos, ativas, modo, achados, termo]);
+
+  const resultados = useMemo(() => {
+    if (!termo) return [];
+    // Pontos com nome primeiro
+    return [...filtrados].sort((a, b) => Number(!!b.nome) - Number(!!a.nome)).slice(0, 60);
+  }, [filtrados, termo]);
+
+  const contagem = useMemo(() => {
+    const total: Record<string, number> = {};
+    const feitos: Record<string, number> = {};
+    for (const p of pontos ?? []) {
+      total[p.categoria] = (total[p.categoria] ?? 0) + 1;
+      if (achados.has(p.id)) feitos[p.categoria] = (feitos[p.categoria] ?? 0) + 1;
+    }
+    return { total, feitos };
+  }, [pontos, achados]);
+
+  const totalGeral = pontos?.length ?? 0;
+  const totalAchados = pontos ? pontos.filter((p) => achados.has(p.id)).length : 0;
+
+  const selecionar = useCallback(
+    (id: string | null, voar = false) => {
+      setSelId(id);
+      const p = id ? porId.get(id) : null;
+      if (p && voar) {
+        mapa.current?.voarPara(p);
+        setPainelAberto(false);
+      }
+    },
+    [porId],
+  );
+
+  const alternarCategoria = (id: CategoriaId) =>
+    setAtivas((a) => {
+      const n = new Set(a);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
+
+  return (
+    <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado ? "com-cartao" : ""}`}>
+      <header className="topo">
+        <Link href="/" className="topo-logo" aria-label="Rota Leonida, início">
+          <Logo compacto />
+        </Link>
+        <div className="busca">
+          <Search size={18} aria-hidden />
+          <input
+            type="search"
+            placeholder="Buscar local, bairro, lugar real…"
+            value={busca}
+            onChange={(e) => {
+              setBusca(e.target.value);
+              if (e.target.value) setPainelAberto(true);
+            }}
+            aria-label="Buscar no mapa"
+          />
+          {busca && (
+            <button className="icone-btn" onClick={() => setBusca("")} aria-label="Limpar busca">
+              <X size={18} />
+            </button>
+          )}
+        </div>
+        <Link href="/sobre" className="icone-btn topo-sobre" aria-label="Sobre o projeto">
+          <Info size={20} />
+        </Link>
+      </header>
+
+      <main className="area-mapa">
+        <MapaLeonida
+          ref={mapa}
+          pontos={filtrados}
+          achados={achados}
+          selecionado={selecionado}
+          onSelecionar={(id) => selecionar(id)}
+        />
+        {erro && <div className="aviso-erro">Não foi possível carregar os pontos. Recarregue a página.</div>}
+      </main>
+
+      <aside className="painel" aria-label="Filtros e progresso">
+        <button className="painel-alca" onClick={() => setPainelAberto((v) => !v)} aria-expanded={painelAberto}>
+          <span className="painel-alca-barra" />
+          <span className="painel-resumo">
+            <SlidersHorizontal size={16} aria-hidden />
+            {pontos ? (
+              <>
+                <b>{formatarNumero(filtrados.length)}</b>&nbsp;no mapa · {formatarNumero(totalAchados)} de{" "}
+                {formatarNumero(totalGeral)} achados
+              </>
+            ) : (
+              "Carregando pontos…"
+            )}
+          </span>
+          <ChevronUp size={18} className="painel-seta" aria-hidden />
+        </button>
+
+        <div className="painel-corpo">
+          <div className="progresso" aria-label="Progresso geral">
+            <div className="progresso-barra">
+              <span style={{ width: totalGeral ? `${(totalAchados / totalGeral) * 100}%` : 0 }} />
+            </div>
+            <small>
+              {totalGeral ? ((totalAchados / totalGeral) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : 0}% de
+              Leonida explorada
+            </small>
+          </div>
+
+          <div className="segmentado" role="radiogroup" aria-label="Mostrar">
+            {MODOS.map((m) => (
+              <button key={m.id} role="radio" aria-checked={modo === m.id} className={modo === m.id ? "ativo" : ""} onClick={() => setModo(m.id)}>
+                {m.nome}
+              </button>
+            ))}
+          </div>
+
+          {termo ? (
+            <section className="resultados">
+              <h2>
+                {formatarNumero(filtrados.length)} resultado{filtrados.length === 1 ? "" : "s"} para “{buscaAdiada}”
+              </h2>
+              <ul>
+                {resultados.map((p) => (
+                  <li key={p.id}>
+                    <button onClick={() => selecionar(p.id, true)} className={achados.has(p.id) ? "achado" : ""}>
+                      <IconeCategoria id={p.categoria} />
+                      <span>
+                        <b>{tituloPonto(p)}</b>
+                        <small>
+                          {localPonto(p)}
+                          {p.realNome ? ` · ${p.realNome}` : ""}
+                        </small>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {filtrados.length > resultados.length && <p className="dica">Refine a busca para ver mais.</p>}
+            </section>
+          ) : (
+            <section className="categorias">
+              <div className="categorias-topo">
+                <h2>Categorias</h2>
+                <button onClick={() => setAtivas(ativas.size === TODAS.size ? new Set() : new Set(TODAS))}>
+                  {ativas.size === TODAS.size ? "Limpar" : "Todas"}
+                </button>
+              </div>
+              <ul>
+                {CATEGORIAS.map((c) => {
+                  const total = contagem.total[c.id] ?? 0;
+                  const feitos = contagem.feitos[c.id] ?? 0;
+                  return (
+                    <li key={c.id}>
+                      <button
+                        className={`cat ${ativas.has(c.id) ? "ativa" : ""}`}
+                        onClick={() => alternarCategoria(c.id)}
+                        aria-pressed={ativas.has(c.id)}
+                        style={{ "--cor": c.cor } as React.CSSProperties}
+                      >
+                        <IconeCategoria id={c.id} />
+                        <span className="cat-nome">{c.nome}</span>
+                        <span className="cat-num">
+                          {feitos > 0 && <>{formatarNumero(feitos)}/</>}
+                          {formatarNumero(total)}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              {totalAchados > 0 && (
+                <button
+                  className="link-perigo"
+                  onClick={() => confirm("Apagar todo o progresso salvo neste aparelho?") && progresso.limpar()}
+                >
+                  Zerar meu progresso
+                </button>
+              )}
+            </section>
+          )}
+
+          <footer className="painel-rodape">
+            <p>
+              <Link href="/sobre">Sobre, créditos e licenças</Link> · <Link href="/categorias">Todas as categorias</Link>
+            </p>
+            <p className="aviso-fa">{AVISO_FA}</p>
+          </footer>
+        </div>
+      </aside>
+
+      {selecionado && (
+        <CartaoPonto
+          ponto={selecionado}
+          achado={achados.has(selecionado.id)}
+          onFechar={() => selecionar(null)}
+          onAlternarAchado={() => progresso.definir(selecionado.id, !achados.has(selecionado.id))}
+        />
+      )}
+    </div>
+  );
+}
