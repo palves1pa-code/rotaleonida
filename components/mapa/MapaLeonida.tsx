@@ -27,6 +27,13 @@ const ZOOM_DETALHE = 5.6;
 
 export interface MapaHandle {
   voarPara(p: PontoCliente): void;
+  voarParaCoord(lngLat: [number, number], zoom?: number): void;
+}
+
+export interface PinoMissao {
+  id: string;
+  lngLat: [number, number];
+  titulo: string;
 }
 
 interface Props {
@@ -34,6 +41,8 @@ interface Props {
   achados: ReadonlySet<string>;
   selecionado: PontoCliente | null;
   onSelecionar(id: string | null): void;
+  missoes?: PinoMissao[];
+  onSelecionarMissao?(id: string): void;
 }
 
 type Feicao = GeoJSON.Feature<GeoJSON.Point, { id: string; c: string; a: number; pr: number; n: string }>;
@@ -64,7 +73,7 @@ function folgaInicial() {
 }
 
 export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
-  { pontos, achados, selecionado, onSelecionar },
+  { pontos, achados, selecionado, onSelecionar, missoes = [], onSelecionarMissao },
   ref,
 ) {
   const container = useRef<HTMLDivElement>(null);
@@ -72,12 +81,17 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
   const [pronto, setPronto] = useState(false);
   const aoSelecionar = useRef(onSelecionar);
   aoSelecionar.current = onSelecionar;
+  const aoSelecionarMissao = useRef(onSelecionarMissao);
+  aoSelecionarMissao.current = onSelecionarMissao;
 
   useImperativeHandle(ref, () => ({
     voarPara(p) {
       const m = mapa.current;
       if (!m) return;
       m.flyTo({ center: p.lngLat, zoom: Math.max(m.getZoom(), ZOOM_DETALHE + 0.6), padding: folgaDaInterface(), speed: 1.6 });
+    },
+    voarParaCoord(lngLat, zoom = 4.6) {
+      mapa.current?.flyTo({ center: lngLat, zoom, padding: folgaDaInterface(), speed: 1.6 });
     },
   }));
 
@@ -108,6 +122,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             clusterRadius: 44,
           },
           selecao: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+          missoes: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           // Nomes de condados, cidades e áreas (polígonos do gtadb, ver scripts/build-rotulos.mjs)
           rotulos: { type: "geojson", data: `${origem}/data/rotulos.json` },
         },
@@ -232,6 +247,25 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             },
           },
           {
+            // Missões da história (só na aba História, respeitando o anti-spoiler)
+            id: "missoes",
+            type: "symbol",
+            source: "missoes",
+            layout: {
+              "icon-image": "missao",
+              "icon-anchor": "bottom",
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 7, 0.85],
+              "icon-allow-overlap": true,
+              "text-field": ["get", "titulo"],
+              "text-font": [FONTE_ROTULO],
+              "text-size": 14,
+              "text-anchor": "top",
+              "text-offset": [0, 0.2],
+              "text-optional": true,
+            },
+            paint: { "text-color": COR.manga, "text-halo-color": COR.asfalto, "text-halo-width": 1.8 },
+          },
+          {
             // Destaque: ponto selecionado com o marcador rosa da marca
             id: "selecao",
             type: "symbol",
@@ -271,8 +305,9 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
     });
 
     m.on("click", async (e) => {
-      const [f] = m.queryRenderedFeatures(e.point, { layers: ["clusters", "pontos"] });
+      const [f] = m.queryRenderedFeatures(e.point, { layers: ["missoes", "clusters", "pontos"] });
       if (!f) return aoSelecionar.current(null);
+      if (f.layer.id === "missoes") return aoSelecionarMissao.current?.(String(f.properties.id));
       if (f.layer.id === "clusters") {
         const zoom = await (m.getSource("pontos") as GeoJSONSource).getClusterExpansionZoom(f.properties.cluster_id);
         m.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom: zoom + 0.3 });
@@ -280,7 +315,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
         aoSelecionar.current(String(f.properties.id));
       }
     });
-    for (const camada of ["clusters", "pontos"]) {
+    for (const camada of ["missoes", "clusters", "pontos"]) {
       m.on("mouseenter", camada, () => (m.getCanvas().style.cursor = "pointer"));
       m.on("mouseleave", camada, () => (m.getCanvas().style.cursor = ""));
     }
@@ -296,6 +331,19 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
     if (!pronto) return;
     (mapa.current?.getSource("pontos") as GeoJSONSource | undefined)?.setData(paraGeoJSON(pontos, achados));
   }, [pronto, pontos, achados]);
+
+  // Pinos de missão
+  useEffect(() => {
+    if (!pronto) return;
+    (mapa.current?.getSource("missoes") as GeoJSONSource | undefined)?.setData({
+      type: "FeatureCollection",
+      features: missoes.map((p) => ({
+        type: "Feature",
+        geometry: { type: "Point", coordinates: p.lngLat },
+        properties: { id: p.id, titulo: p.titulo },
+      })),
+    });
+  }, [pronto, missoes]);
 
   // Destaque do ponto selecionado
   useEffect(() => {

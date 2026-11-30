@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Check, ExternalLink, Share2, X } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
+import type { Missao } from "@/lib/missoes-cliente";
 import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { urlFoto } from "@/lib/site";
 import { IconeCategoria } from "./IconeCategoria";
@@ -13,6 +14,9 @@ interface Props {
   achado: boolean;
   onFechar(): void;
   onAlternarAchado(): void;
+  /** Missões que acontecem aqui (já filtradas pelo anti-spoiler) */
+  missoes?: Missao[];
+  onAbrirMissao?(id: string): void;
 }
 
 export function linkMapsReal(p: { realNome: string | null; realEndereco: string | null }) {
@@ -20,7 +24,7 @@ export function linkMapsReal(p: { realNome: string | null; realEndereco: string 
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
-export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado }: Props) {
+export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao }: Props) {
   const cat = CATEGORIA_POR_ID[p.categoria];
   const [copiado, setCopiado] = useState(false);
   const fotos = [
@@ -66,6 +70,31 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado }: Pr
           {p.demolido && <li>Demolido na vida real</li>}
           {p.fechado && <li>Fechado na vida real</li>}
         </ul>
+      )}
+
+      {cat.oQueFazer && (
+        <div className="o-que-fazer-bloco">
+          <span className="rotulo-placa">O que fazer aqui</span>
+          <p>{cat.oQueFazer}</p>
+          {cat.fonteOQueFazer && (
+            <a href={cat.fonteOQueFazer.url} target="_blank" rel="noopener noreferrer" className="fonte-link">
+              Fonte: {cat.fonteOQueFazer.titulo} (CC BY-SA)
+            </a>
+          )}
+        </div>
+      )}
+
+      {missoes.length > 0 && (
+        <div className="o-que-fazer-bloco">
+          <span className="rotulo-placa">Missões aqui</span>
+          <ul className="missoes-aqui">
+            {missoes.map((m) => (
+              <li key={m.id}>
+                <button onClick={() => onAbrirMissao?.(m.id)}>{m.titulo}</button>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {fotos.length > 0 && (

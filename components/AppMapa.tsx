@@ -3,8 +3,9 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronUp, Info, Search, SlidersHorizontal, X } from "lucide-react";
+import { BookOpen, ChevronUp, Info, Map as IconeMapa, Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORIAS } from "@/lib/categorias";
+import { useCapitulo, visivel, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
 import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { progresso, useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
@@ -12,7 +13,10 @@ import type { CategoriaId } from "@/lib/tipos";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import type { MapaHandle } from "./mapa/MapaLeonida";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
+import { CartaoMissao } from "./CartaoMissao";
 import { CartaoPonto } from "./CartaoPonto";
+import { PainelCategorias } from "./painel/PainelCategorias";
+import { PainelHistoria } from "./painel/PainelHistoria";
 import { IconeCategoria } from "./IconeCategoria";
 
 const MapaLeonida = dynamic(() => import("./mapa/MapaLeonida").then((m) => m.MapaLeonida), {
@@ -27,12 +31,18 @@ const MODOS: { id: Modo; nome: string }[] = [
   { id: "faltam", nome: "Faltam" },
 ];
 const TODAS = new Set(CATEGORIAS.map((c) => c.id));
-const CHAVE_FILTROS = "rotaleonida:filtros:v1";
+const PADRAO = new Set(CATEGORIAS.filter((c) => !c.ocultaPorPadrao).map((c) => c.id));
+const CHAVE_FILTROS = "rotaleonida:filtros:v2";
+type Aba = "mapa" | "historia";
 
 export function AppMapa() {
   const [pontos, setPontos] = useState<PontoCliente[] | null>(null);
   const [erro, setErro] = useState(false);
-  const [ativas, setAtivas] = useState<Set<CategoriaId>>(TODAS);
+  const [ativas, setAtivas] = useState<Set<CategoriaId>>(PADRAO);
+  const [aba, setAba] = useState<Aba>("mapa");
+  const [dadosMissoes, setDadosMissoes] = useState<DadosMissoes | null>(null);
+  const [missaoId, setMissaoId] = useState<string | null>(null);
+  const capitulo = useCapitulo();
   const [modo, setModo] = useState<Modo>("todos");
   const [busca, setBusca] = useState("");
   const [selId, setSelId] = useState<string | null>(null);
@@ -47,10 +57,15 @@ export function AppMapa() {
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((json) => setPontos(decodificar(json)))
       .catch(() => setErro(true));
+    fetch("/data/missoes.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(setDadosMissoes)
+      .catch(() => setDadosMissoes(null));
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE_FILTROS) ?? "null");
       if (salvo?.modo) setModo(salvo.modo);
       if (Array.isArray(salvo?.ativas)) setAtivas(new Set(salvo.ativas.filter((c: CategoriaId) => TODAS.has(c))));
+      if (salvo?.aba === "historia") setAba("historia");
     } catch {}
     const q = new URLSearchParams(window.location.search);
     const cat = q.get("categoria") as CategoriaId | null;
@@ -59,9 +74,9 @@ export function AppMapa() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(CHAVE_FILTROS, JSON.stringify({ modo, ativas: [...ativas] }));
+      localStorage.setItem(CHAVE_FILTROS, JSON.stringify({ modo, ativas: [...ativas], aba }));
     } catch {}
-  }, [modo, ativas]);
+  }, [modo, ativas, aba]);
 
   const porId = useMemo(() => new Map((pontos ?? []).map((p) => [p.id, p])), [pontos]);
   const selecionado = selId ? porId.get(selId) ?? null : null;
@@ -130,16 +145,41 @@ export function AppMapa() {
     [porId],
   );
 
-  const alternarCategoria = (id: CategoriaId) =>
-    setAtivas((a) => {
-      const n = new Set(a);
-      if (n.has(id)) n.delete(id);
-      else n.add(id);
-      return n;
-    });
+  // Missões visíveis pelo anti-spoiler
+  const missoes = useMemo(
+    () => (dadosMissoes ? [...dadosMissoes.principais, ...dadosMissoes.secundarias].filter((m) => visivel(m, capitulo)) : []),
+    [dadosMissoes, capitulo],
+  );
+  const missaoAberta: Missao | null = missaoId ? missoes.find((m) => m.id === missaoId) ?? null : null;
+  const missoesDoPonto = useMemo(() => {
+    const mp = new Map<string, Missao[]>();
+    for (const m of missoes) for (const l of m.locais) if (l.id) mp.set(l.id, [...(mp.get(l.id) ?? []), m]);
+    return mp;
+  }, [missoes]);
+  // Pinos de missão no mapa: só na aba História
+  const pinosMissao = useMemo(
+    () => (aba === "historia" ? missoes.flatMap((m) => m.locais.map((l) => ({ id: m.id, lngLat: l.lngLat, titulo: m.titulo }))) : []),
+    [aba, missoes],
+  );
+
+  const abrirMissao = (id: string | null) => {
+    setMissaoId(id);
+    if (id) setSelId(null);
+  };
+  const verLocalDaMissao = (m: Missao, i: number) => {
+    const l = m.locais[i];
+    if (!l) return;
+    if (l.id && porId.get(l.id)) {
+      setMissaoId(null);
+      selecionar(l.id, true);
+    } else {
+      mapa.current?.voarParaCoord(l.lngLat, 4.6);
+      setPainelAberto(false);
+    }
+  };
 
   return (
-    <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado ? "com-cartao" : ""}`}>
+    <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado || missaoAberta ? "com-cartao" : ""}`}>
       <header className="topo">
         <Link href="/" className="topo-logo" aria-label="Rota Leonida, início">
           <LogoCabecalho />
@@ -173,7 +213,12 @@ export function AppMapa() {
           pontos={filtrados}
           achados={achados}
           selecionado={selecionado}
-          onSelecionar={(id) => selecionar(id)}
+          onSelecionar={(id) => {
+            setMissaoId(null);
+            selecionar(id);
+          }}
+          missoes={pinosMissao}
+          onSelecionarMissao={(id) => abrirMissao(id)}
         />
         {erro && <div className="aviso-erro">Não foi possível carregar os pontos. Recarregue a página.</div>}
       </main>
@@ -196,87 +241,90 @@ export function AppMapa() {
         </button>
 
         <div className="painel-corpo">
-          <div className="progresso" aria-label="Progresso geral">
-            <div className="progresso-barra">
-              <span style={{ width: totalGeral ? `${(totalAchados / totalGeral) * 100}%` : 0 }} />
-            </div>
-            <small>
-              {totalGeral ? ((totalAchados / totalGeral) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : 0}% de
-              Leonida explorada
-            </small>
+          <div className="abas" role="tablist">
+            <button role="tab" aria-selected={aba === "mapa"} className="aba" onClick={() => setAba("mapa")}>
+              <IconeMapa size={18} aria-hidden /> Lugares
+            </button>
+            <button role="tab" aria-selected={aba === "historia"} className="aba" onClick={() => setAba("historia")}>
+              <BookOpen size={18} aria-hidden /> História
+            </button>
           </div>
 
-          <div className="filtros" role="radiogroup" aria-label="Mostrar">
-            {MODOS.map((m) => (
-              <button key={m.id} role="radio" aria-checked={modo === m.id} className="chip" onClick={() => setModo(m.id)}>
-                {m.id === "achados" && <span className="ponto-manga" aria-hidden />}
-                {m.nome}
-              </button>
-            ))}
-          </div>
-
-          {termo ? (
-            <section className="resultados">
-              <h2>
-                {formatarNumero(filtrados.length)} resultado{filtrados.length === 1 ? "" : "s"} para “{buscaAdiada}”
-              </h2>
-              <ul>
-                {resultados.map((p) => (
-                  <li key={p.id}>
-                    <button onClick={() => selecionar(p.id, true)} className={achados.has(p.id) ? "achado" : ""}>
-                      <IconeCategoria id={p.categoria} />
-                      <span>
-                        <b>{tituloPonto(p)}</b>
-                        <small>
-                          {localPonto(p)}
-                          {p.realNome ? ` · ${p.realNome}` : ""}
-                        </small>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {filtrados.length > resultados.length && <p className="dica">Refine a busca para ver mais.</p>}
-            </section>
+          {aba === "historia" ? (
+            <PainelHistoria dados={dadosMissoes} concluidas={achados} onAbrirMissao={(id) => { abrirMissao(id); setPainelAberto(false); }} />
           ) : (
-            <section className="categorias">
-              <div className="categorias-topo">
-                <h2>Categorias</h2>
-                <button onClick={() => setAtivas(ativas.size === TODAS.size ? new Set() : new Set(TODAS))}>
-                  {ativas.size === TODAS.size ? "Limpar" : "Todas"}
-                </button>
+            <>
+              <div className="progresso" aria-label="Progresso geral">
+                <div className="progresso-barra">
+                  <span style={{ width: totalGeral ? `${(totalAchados / totalGeral) * 100}%` : 0 }} />
+                </div>
+                <small>
+                  {totalGeral ? ((totalAchados / totalGeral) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : 0}% de
+                  Leonida explorada
+                </small>
               </div>
-              <ul>
-                {CATEGORIAS.map((c) => {
-                  const total = contagem.total[c.id] ?? 0;
-                  const feitos = contagem.feitos[c.id] ?? 0;
-                  return (
-                    <li key={c.id}>
-                      <button
-                        className={`cat ${ativas.has(c.id) ? "ativa" : ""}`}
-                        onClick={() => alternarCategoria(c.id)}
-                        aria-pressed={ativas.has(c.id)}
-                      >
-                        <IconeCategoria id={c.id} />
-                        <span className="cat-nome">{c.nome}</span>
-                        <span className="cat-num">
-                          {feitos > 0 && <>{formatarNumero(feitos)}/</>}
-                          {formatarNumero(total)}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              {totalAchados > 0 && (
-                <button
-                  className="link-perigo"
-                  onClick={() => confirm("Apagar todo o progresso salvo neste aparelho?") && progresso.limpar()}
-                >
-                  Zerar meu progresso
-                </button>
+
+              <div className="filtros" role="radiogroup" aria-label="Mostrar">
+                {MODOS.map((m) => (
+                  <button key={m.id} role="radio" aria-checked={modo === m.id} className="chip" onClick={() => setModo(m.id)}>
+                    {m.id === "achados" && <span className="ponto-manga" aria-hidden />}
+                    {m.nome}
+                  </button>
+                ))}
+              </div>
+
+              {termo ? (
+                <section className="resultados">
+                  <h2>
+                    {formatarNumero(filtrados.length)} resultado{filtrados.length === 1 ? "" : "s"} para “{buscaAdiada}”
+                  </h2>
+                  <ul>
+                    {resultados.map((p) => (
+                      <li key={p.id}>
+                        <button onClick={() => selecionar(p.id, true)} className={achados.has(p.id) ? "achado" : ""}>
+                          <IconeCategoria id={p.categoria} />
+                          <span>
+                            <b>{tituloPonto(p)}</b>
+                            <small>
+                              {localPonto(p)}
+                              {p.realNome ? ` · ${p.realNome}` : ""}
+                            </small>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  {filtrados.length > resultados.length && <p className="dica">Refine a busca para ver mais.</p>}
+                </section>
+              ) : (
+                <section className="categorias">
+                  <div className="categorias-topo">
+                    <h2>O que mostrar</h2>
+                    <button onClick={() => setAtivas(ativas.size === TODAS.size ? new Set() : new Set(TODAS))}>
+                      {ativas.size === TODAS.size ? "Limpar" : "Todas"}
+                    </button>
+                  </div>
+                  <PainelCategorias
+                    pontos={pontos ?? []}
+                    ativas={ativas}
+                    setAtivas={setAtivas}
+                    achados={achados}
+                    onSelecionarPonto={(id) => {
+                      setMissaoId(null);
+                      selecionar(id, true);
+                    }}
+                  />
+                  {totalAchados > 0 && (
+                    <button
+                      className="link-perigo"
+                      onClick={() => confirm("Apagar todo o progresso salvo neste aparelho?") && progresso.limpar()}
+                    >
+                      Zerar meu progresso
+                    </button>
+                  )}
+                </section>
               )}
-            </section>
+            </>
           )}
 
           <footer className="painel-rodape">
@@ -289,13 +337,25 @@ export function AppMapa() {
         </div>
       </aside>
 
-      {selecionado && (
-        <CartaoPonto
-          ponto={selecionado}
-          achado={achados.has(selecionado.id)}
-          onFechar={() => selecionar(null)}
-          onAlternarAchado={() => progresso.definir(selecionado.id, !achados.has(selecionado.id))}
+      {missaoAberta ? (
+        <CartaoMissao
+          missao={missaoAberta}
+          concluida={achados.has(missaoAberta.id)}
+          onFechar={() => abrirMissao(null)}
+          onAlternar={() => progresso.definir(missaoAberta.id, !achados.has(missaoAberta.id))}
+          onVerLocal={(i) => verLocalDaMissao(missaoAberta, i)}
         />
+      ) : (
+        selecionado && (
+          <CartaoPonto
+            ponto={selecionado}
+            achado={achados.has(selecionado.id)}
+            onFechar={() => selecionar(null)}
+            onAlternarAchado={() => progresso.definir(selecionado.id, !achados.has(selecionado.id))}
+            missoes={missoesDoPonto.get(selecionado.id) ?? []}
+            onAbrirMissao={(id) => abrirMissao(id)}
+          />
+        )
       )}
     </div>
   );

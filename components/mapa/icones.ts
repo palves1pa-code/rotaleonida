@@ -5,18 +5,51 @@
 // - "marcador-achado" / "marcador-destaque" / "marcador-premium": arquivos da marca sem alteração.
 // - "cluster-36|44|52": o mesmo marcador padrão sem a ponta (quadrado verde com moldura branca),
 //   nos tamanhos 36 / 44 / 52 px descritos no BRAND.md.
-import {
-  Building, Building2, Briefcase, Factory, FerrisWheel, Hotel, House, Landmark, Martini,
-  ShoppingBag, TrainFront, Trees, Utensils, Wrench,
-  type IconNode,
-} from "lucide";
+import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Package, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, TrainFront, Trees, Trophy, Utensils, Wrench, Flag, type IconNode } from "lucide";
 import { CATEGORIAS } from "@/lib/categorias";
 import { COR, MARCA } from "@/lib/marca";
 
 const ICONES: Record<string, IconNode> = {
-  hotel: Hotel, utensils: Utensils, martini: Martini, "shopping-bag": ShoppingBag, wrench: Wrench,
-  "train-front": TrainFront, "ferris-wheel": FerrisWheel, landmark: Landmark, "building-2": Building2,
-  briefcase: Briefcase, house: House, factory: Factory, trees: Trees, building: Building,
+  "anchor": Anchor,
+  "banknote": Banknote,
+  "beer": Beer,
+  "briefcase": Briefcase,
+  "building": Building,
+  "building-2": Building2,
+  "camera": Camera,
+  "car": Car,
+  "cross": Cross,
+  "crosshair": Crosshair,
+  "droplets": Droplets,
+  "factory": Factory,
+  "ferris-wheel": FerrisWheel,
+  "fuel": Fuel,
+  "gem": Gem,
+  "handshake": Handshake,
+  "home": Home,
+  "hotel": Hotel,
+  "house": House,
+  "landmark": Landmark,
+  "lock": Lock,
+  "music": Music,
+  "package": Package,
+  "palmtree": Palmtree,
+  "pen-tool": PenTool,
+  "plane": Plane,
+  "sandwich": Sandwich,
+  "scissors": Scissors,
+  "shield": Shield,
+  "shirt": Shirt,
+  "shopping-bag": ShoppingBag,
+  "shopping-basket": ShoppingBasket,
+  "smartphone": Smartphone,
+  "spray-can": SprayCan,
+  "store": Store,
+  "train-front": TrainFront,
+  "trees": Trees,
+  "trophy": Trophy,
+  "utensils": Utensils,
+  "wrench": Wrench,
 };
 
 export const ESCALA = 2; // imagens rasterizadas em 2x (pixelRatio 2)
@@ -60,6 +93,11 @@ export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
     const icone = svgDoIcone(ICONES[c.icone] ?? Building);
     const svg = padrao.replace("</svg>", `<g transform="translate(12 12)">${icone}</g></svg>`);
     tarefas.push([`cat-${c.id}`, carregar(redimensionar(svg, W, H), W, H)]);
+  }
+  // Missão: marcador padrão da marca com uma bandeira
+  {
+    const svg = padrao.replace("</svg>", `<g transform="translate(12 12)">${svgDoIcone(Flag)}</g></svg>`);
+    tarefas.push(["missao", carregar(redimensionar(svg, W, H), W, H)]);
   }
   tarefas.push(["marcador-achado", carregar(redimensionar(achado, W, H), W, H)]);
   tarefas.push(["marcador-destaque", carregar(redimensionar(destaque, W, H), W, H)]);
