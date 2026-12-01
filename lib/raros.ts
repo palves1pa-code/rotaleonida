@@ -10,7 +10,7 @@ export interface FichaRaro {
 
 type Tabela = Record<string, FichaRaro>;
 let cache: Promise<Tabela> | null = null;
-const carregar = (): Promise<Tabela> =>
+export const carregarFichas = (): Promise<Tabela> =>
   (cache ??= fetch("/data/raros.json")
     .then((r): Promise<Tabela> => (r.ok ? r.json() : Promise.resolve({})))
     .catch((): Tabela => ({})));
@@ -20,7 +20,7 @@ export function useFichaRaro(id: string) {
   useEffect(() => {
     if (!id.startsWith("rv-")) return setFicha(null);
     let vivo = true;
-    carregar().then((t) => vivo && setFicha(t[id] ?? null));
+    carregarFichas().then((t) => vivo && setFicha(t[id] ?? null));
     return () => {
       vivo = false;
     };

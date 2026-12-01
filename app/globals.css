@@ -622,3 +622,29 @@ h2 {
 
 @media (min-width: 900px) { .arsenal-variantes { grid-column: 1 / -1; } }
 .arsenal-variantes .catalogo { max-height: 520px; overflow-y: auto; }
+
+/* ---------- Melhores carros para vender ---------- */
+.melhores-carros .filtros { margin: var(--rl-space-2) 0; }
+.btn-rota { width: 100%; margin: var(--rl-space-2) 0; font-size: var(--rl-text-md); }
+.lista-carros { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; }
+.lista-carros button {
+  width: 100%; display: flex; align-items: center; gap: var(--rl-space-2); text-align: left;
+  padding: var(--rl-space-2); border: 0; border-top: 1px solid var(--rl-border); background: transparent;
+}
+.lista-carros button:hover { background: var(--rl-surface); }
+.carro-nome { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.carro-nome b { font-weight: var(--rl-weight-label); }
+.carro-nome svg { color: var(--rl-found); vertical-align: middle; }
+.carro-nome small, .carro-valores small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
+.carro-valores { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+.carro-valores b { font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); font-size: var(--rl-text-lg); color: var(--rl-manga); }
+.lista-carros .achado { opacity: 0.6; }
+
+/* ---------- Perguntas frequentes ---------- */
+.faq-item { border-top: 1px solid var(--rl-border); padding: var(--rl-space-3) 0; }
+.faq-item summary {
+  cursor: pointer; font-family: var(--rl-font-display); font-weight: var(--rl-weight-display);
+  font-size: var(--rl-text-lg); line-height: 1.2;
+}
+.faq-item p { margin: var(--rl-space-2) 0 0; }
+.faq-item .fonte-dados { margin-top: var(--rl-space-2); }

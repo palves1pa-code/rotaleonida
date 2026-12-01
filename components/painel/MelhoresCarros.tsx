@@ -1,0 +1,140 @@
+"use client";
+// "Melhores carros para vender": ordena e filtra os veículos raros (fichas do Map Genie, uso autorizado).
+import { useEffect, useMemo, useState } from "react";
+import { Car, Check, Route } from "lucide-react";
+import { carregarFichas, type FichaRaro } from "@/lib/raros";
+import { tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
+import { formatarNumero } from "@/lib/texto";
+
+const CATS = new Set(["veiculos-raros", "veiculos-randy", "veiculos-moses"]);
+type Ordem = "venda" | "registro" | "nome";
+const dinheiro = (v?: string) => (v ? Number(v.replace(/[^\d]/g, "")) || null : null);
+const campo = (f: FichaRaro | undefined, k: string) => f?.ficha.find(([n]) => n === k)?.[1];
+
+interface Props {
+  pontos: PontoCliente[];
+  achados: ReadonlySet<string>;
+  onSelecionar(id: string): void;
+  onRota(titulo: string, lista: PontoCliente[]): void;
+}
+
+export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props) {
+  const [aberto, setAberto] = useState(false);
+  const [fichas, setFichas] = useState<Record<string, FichaRaro> | null>(null);
+  const [ordem, setOrdem] = useState<Ordem>("venda");
+  const [filtros, setFiltros] = useState<string[]>(["faltam"]);
+  useEffect(() => {
+    if (aberto && !fichas) carregarFichas().then(setFichas);
+  }, [aberto, fichas]);
+
+  const tem = (f: string) => filtros.includes(f);
+  const carros = useMemo(() => {
+    if (!fichas) return [];
+    return pontos
+      .filter((p) => CATS.has(p.categoria))
+      .map((p) => {
+        const f = fichas[p.id];
+        return {
+          p,
+          venda: dinheiro(campo(f, "Valor de venda")),
+          registro: dinheiro(campo(f, "Custo de registro")),
+          acesso: campo(f, "Acesso"),
+          alarme: campo(f, "Alarme"),
+          rastreador: campo(f, "Rastreador"),
+        };
+      })
+      .filter(
+        (c) =>
+          (!filtros.includes("faltam") || !achados.has(c.p.id)) &&
+          (!filtros.includes("rastreador") || c.rastreador === "Nenhum") &&
+          (!filtros.includes("alarme") || c.alarme !== "Com alarme") &&
+          (!filtros.includes("destrancado") || c.acesso === "Destrancado"),
+      )
+      .sort((a, b) =>
+        ordem === "venda"
+          ? (b.venda ?? -1) - (a.venda ?? -1)
+          : ordem === "registro"
+            ? (a.registro ?? Infinity) - (b.registro ?? Infinity)
+            : (a.p.nome ?? "").localeCompare(b.p.nome ?? ""),
+      );
+  }, [fichas, pontos, achados, filtros, ordem]);
+
+  const alternar = (f: string) => setFiltros((s) => (s.includes(f) ? s.filter((x) => x !== f) : [...s, f]));
+  const top = carros.filter((c) => c.venda !== null && !achados.has(c.p.id)).slice(0, 10);
+
+  return (
+    <details className="rotas-prontas melhores-carros" onToggle={(e) => setAberto((e.target as HTMLDetailsElement).open)}>
+      <summary>
+        <Car size={18} aria-hidden /> Melhores carros para vender
+      </summary>
+      {!fichas ? (
+        <p className="dica">Carregando…</p>
+      ) : (
+        <>
+          <div className="filtros">
+            {(
+              [
+                ["venda", "Maior valor"],
+                ["registro", "Registro mais barato"],
+                ["nome", "A–Z"],
+              ] as [Ordem, string][]
+            ).map(([id, nome]) => (
+              <button key={id} className="chip chip-mini" aria-pressed={ordem === id} onClick={() => setOrdem(id)}>
+                {nome}
+              </button>
+            ))}
+          </div>
+          <div className="filtros">
+            {[
+              ["faltam", "Só os que faltam"],
+              ["rastreador", "Sem rastreador"],
+              ["alarme", "Sem alarme"],
+              ["destrancado", "Destrancado"],
+            ].map(([id, nome]) => (
+              <button key={id} className="chip chip-mini" aria-pressed={tem(id)} onClick={() => alternar(id)}>
+                {nome}
+              </button>
+            ))}
+          </div>
+          {top.length >= 2 && (
+            <button
+              className="btn btn-principal btn-rota"
+              onClick={() => onRota("Carros mais valiosos que faltam", top.map((c) => c.p))}
+            >
+              <Route size={18} aria-hidden /> Rota pelos {top.length} mais valiosos
+            </button>
+          )}
+          <p className="dica">
+            {formatarNumero(carros.length)} veículos. Valores e ficha: Map Genie (mapgenie.io), usado com autorização.
+          </p>
+          <ul className="lista-carros">
+            {carros.slice(0, 60).map((c) => (
+              <li key={c.p.id}>
+                <button onClick={() => onSelecionar(c.p.id)} className={achados.has(c.p.id) ? "achado" : ""}>
+                  <span className="carro-nome">
+                    <b>
+                      {tituloPonto(c.p)} {achados.has(c.p.id) && <Check size={14} aria-label="achado" />}
+                    </b>
+                    <small>
+                      {[
+                        c.acesso,
+                        c.alarme === "Com alarme" ? "com alarme" : null,
+                        c.rastreador && c.rastreador !== "Nenhum" ? `rastreador ${c.rastreador.toLowerCase()}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </small>
+                  </span>
+                  <span className="carro-valores">
+                    <b>{c.venda !== null ? `$${formatarNumero(c.venda)}` : "—"}</b>
+                    <small>{c.registro !== null ? `registro $${formatarNumero(c.registro)}` : ""}</small>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </details>
+  );
+}

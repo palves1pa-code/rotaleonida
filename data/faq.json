@@ -1,0 +1,246 @@
+{
+  "_sobre": "Perguntas mais frequentes da comunidade (levantamento de dez/2026). Só tem 'resposta' o que uma fonte confirma; o resto fica como 'ainda sem resposta confirmada'.",
+  "temas": [
+    {
+      "id": "dinheiro",
+      "nome": "Dinheiro e banco",
+      "perguntas": [
+        {
+          "id": "abrir-conta",
+          "pergunta": "Como abro uma conta no banco no GTA 6?",
+          "resposta": "Na missão Buck Me (Capítulo I), Lucia pede os dados bancários de Jason e descobre que ele não tem conta. Numa agência Fleeca, o crédito ruim de Jason impede a abertura, e o casal passa a usar o aplicativo BuckMe.",
+          "fontes": [{ "nome": "GTA Wiki: Buck Me", "url": "https://gta.fandom.com/wiki/Buck_Me" }],
+          "links": [{ "texto": "Ver a agência Fleeca de Key Lento no mapa", "href": "/?p=fleeca-bank-key-lento" }]
+        },
+        {
+          "id": "perder-dinheiro",
+          "pergunta": "Perco o dinheiro quando morro?",
+          "resposta": "Ao morrer, você perde o dinheiro e as armas que estava carregando. O dinheiro depositado no banco não se perde e pode ser usado em compras legítimas.",
+          "fontes": [
+            { "nome": "GTA Wiki: Wasted", "url": "https://gta.fandom.com/wiki/Wasted" },
+            { "nome": "GTA Wiki: Buck Me", "url": "https://gta.fandom.com/wiki/Buck_Me" }
+          ]
+        },
+        {
+          "id": "limite-conta",
+          "pergunta": "Como aumento o limite da conta (a minha travou em $100 mil)?",
+          "resposta": null
+        },
+        {
+          "id": "ganhar-dinheiro",
+          "pergunta": "Qual o melhor jeito de ganhar dinheiro?",
+          "resposta": "Uma das formas confirmadas é vender veículos: cada veículo raro tem valor de venda e custo de registro na ficha. A lista \"Melhores carros para vender\", no painel do mapa, ordena os carros pelo valor. Também dá para assaltar lojas de conveniência e casas de penhores.",
+          "fontes": [
+            { "nome": "Map Genie (mapgenie.io), usado com autorização", "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida" },
+            { "nome": "GTA Wiki: Robberies", "url": "https://gta.fandom.com/wiki/Robberies" }
+          ],
+          "links": [{ "texto": "Abrir os veículos raros no mapa", "href": "/?categoria=veiculos-raros" }]
+        }
+      ]
+    },
+    {
+      "id": "carros",
+      "nome": "Carros",
+      "perguntas": [
+        {
+          "id": "registrar-carro",
+          "pergunta": "Como registro um carro para ficar com ele?",
+          "resposta": "O Pay 'n' Spray é o destino para veículos roubados. O aplicativo Waink mostra quanto o carro vale no Pay 'n' Spray e quanto custa registrá-lo para uso pessoal.",
+          "fontes": [{ "nome": "GTA Wiki: Pay 'n' Spray", "url": "https://gta.fandom.com/wiki/Pay_%27n%27_Spray" }],
+          "links": [{ "texto": "Ver os Pay 'n' Spray no mapa", "href": "/?categoria=pintura" }]
+        },
+        {
+          "id": "carros-moses",
+          "pergunta": "Quais os melhores carros para vender ao Moses e onde acho?",
+          "resposta": "Os veículos do Moses estão no mapa, no grupo Veículos e armas raras, com local, acesso, alarme, rastreador e valor de venda de cada um. A lista \"Melhores carros para vender\" ordena por valor e monta uma rota pelos mais valiosos que faltam.",
+          "fontes": [{ "nome": "Map Genie (mapgenie.io), usado com autorização", "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida" }],
+          "links": [{ "texto": "Ver os veículos do Moses", "href": "/?categoria=veiculos-moses" }]
+        },
+        {
+          "id": "carros-randy",
+          "pergunta": "Onde acho os carros que o Randy pede?",
+          "resposta": "Os veículos do Randy estão no mapa, com a ficha de cada um (local, acesso, alarme e rastreador).",
+          "fontes": [{ "nome": "Map Genie (mapgenie.io), usado com autorização", "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida" }],
+          "links": [{ "texto": "Ver os veículos do Randy", "href": "/?categoria=veiculos-randy" }]
+        },
+        {
+          "id": "randy-capitulo",
+          "pergunta": "Em que capítulo o Randy libera?",
+          "resposta": null
+        },
+        {
+          "id": "conserto",
+          "pergunta": "Onde conserto ou pinto o carro?",
+          "resposta": "Nas oficinas dá para consertar o motor e repintar o carro; é o que a missão Just a Scratch ensina. Rideout Customs e One-Eyed Willie's Mod Shop são exclusivas da Ultimate Edition.",
+          "fontes": [{ "nome": "GTA Wiki: Just a Scratch", "url": "https://gta.fandom.com/wiki/Just_a_Scratch" }],
+          "links": [{ "texto": "Ver as oficinas no mapa", "href": "/?categoria=oficinas" }]
+        },
+        {
+          "id": "garagem-cheia",
+          "pergunta": "Minha garagem lotou. Dá para ter mais vagas?",
+          "resposta": null
+        },
+        {
+          "id": "carros-wyman",
+          "pergunta": "O que são os carros abandonados do Wyman?",
+          "resposta": "São carros clássicos abandonados para restaurar na encomenda do colecionador Wyman, a missão Coleção de Carros Clássicos, exclusiva da Ultimate Edition. Os 15 locais estão no mapa.",
+          "fontes": [
+            { "nome": "GTA Wiki: Missions in Grand Theft Auto VI", "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI" },
+            { "nome": "Map Genie (mapgenie.io), usado com autorização", "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida" }
+          ],
+          "links": [{ "texto": "Ver os carros do Wyman", "href": "/?categoria=carros-wyman" }]
+        }
+      ]
+    },
+    {
+      "id": "armas",
+      "nome": "Armas",
+      "perguntas": [
+        {
+          "id": "silenciador",
+          "pergunta": "Como coloco silenciador na arma?",
+          "resposta": "As armas são compradas e personalizadas em lojas licenciadas e estandes de tiro, como a Ammu-Nation (Phil's Ammu-Nation no jogo). Lá dá para pôr acessórios como miras, silenciadores, carregadores estendidos e empunhaduras, além de acabamentos.",
+          "fontes": [{ "nome": "GTA Wiki: Weapons in GTA VI", "url": "https://gta.fandom.com/wiki/Weapons_in_GTA_VI" }],
+          "links": [{ "texto": "Ver as lojas de armas no mapa", "href": "/?categoria=armas" }]
+        },
+        {
+          "id": "quantas-armas",
+          "pergunta": "Por que não consigo carregar todas as armas?",
+          "resposta": "O GTA 6 limita as armas que Jason e Lucia levam no corpo. As outras ficam no porta-malas de um veículo pessoal ou no armário de armas do esconderijo.",
+          "fontes": [{ "nome": "GTA Wiki: Weapons in GTA VI", "url": "https://gta.fandom.com/wiki/Weapons_in_GTA_VI" }],
+          "links": [{ "texto": "Montar meu arsenal", "href": "/arsenal" }]
+        },
+        {
+          "id": "armas-especiais",
+          "pergunta": "Onde acho as armas especiais (variantes únicas)?",
+          "resposta": "As 98 variantes únicas estão no Arsenal e no mapa, com o local de cada uma e o preço, quando vendida em loja.",
+          "fontes": [{ "nome": "Map Genie (mapgenie.io), usado com autorização", "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida" }],
+          "links": [{ "texto": "Ver as variantes no Arsenal", "href": "/arsenal" }]
+        },
+        {
+          "id": "armas-capitulo",
+          "pergunta": "Tem armas que só são vendidas em um capítulo?",
+          "resposta": null
+        }
+      ]
+    },
+    {
+      "id": "policia",
+      "nome": "Polícia, morte e prisão",
+      "perguntas": [
+        {
+          "id": "despistar",
+          "pergunta": "Como faço a polícia parar de me reconhecer?",
+          "resposta": "Troque de roupa numa loja de roupas: isso apaga a descrição de roupa que a polícia tem de você. Mudar só o cabelo não basta.",
+          "fontes": [{ "nome": "GTA Wiki: Wanted Level in Grand Theft Auto VI", "url": "https://gta.fandom.com/wiki/Wanted_Level_in_Grand_Theft_Auto_VI" }],
+          "links": [{ "texto": "Ver as lojas de roupas no mapa", "href": "/?categoria=roupas" }]
+        },
+        {
+          "id": "preso",
+          "pergunta": "O que acontece se eu for preso?",
+          "resposta": "Você reaparece perto do local da prisão, e não numa delegacia. Armas, colete e dinheiro são confiscados.",
+          "fontes": [{ "nome": "GTA Wiki: Busted", "url": "https://gta.fandom.com/wiki/Busted" }]
+        },
+        {
+          "id": "morrer",
+          "pergunta": "Para onde vou quando morro?",
+          "resposta": "Você reaparece perto de onde estava, e não no hospital, e perde o dinheiro e as armas que carregava.",
+          "fontes": [{ "nome": "GTA Wiki: Wasted", "url": "https://gta.fandom.com/wiki/Wasted" }]
+        },
+        {
+          "id": "areas-policia",
+          "pergunta": "Quando a polícia para de me procurar nas áreas onde já tive problema?",
+          "resposta": null
+        }
+      ]
+    },
+    {
+      "id": "visual",
+      "nome": "Visual",
+      "perguntas": [
+        {
+          "id": "cabelo",
+          "pergunta": "Onde corto o cabelo?",
+          "resposta": "Cortes e penteados novos só em barbearias e salões. No esconderijo dá apenas para cortar mais curto ou raspar.",
+          "fontes": [{ "nome": "GTA Wiki: Safehouses in GTA VI", "url": "https://gta.fandom.com/wiki/Safehouses_in_GTA_VI" }],
+          "links": [{ "texto": "Ver as barbearias no mapa", "href": "/?categoria=barbearias" }]
+        },
+        {
+          "id": "roupas",
+          "pergunta": "Onde compro roupas?",
+          "resposta": "As lojas de roupas ficam espalhadas por Leonida. Cada uma tem peças comuns e outras que só ela vende.",
+          "fontes": [{ "nome": "GTA Wiki: Safehouses in GTA VI", "url": "https://gta.fandom.com/wiki/Safehouses_in_GTA_VI" }],
+          "links": [{ "texto": "Ver as lojas de roupas no mapa", "href": "/?categoria=roupas" }]
+        },
+        {
+          "id": "revistas",
+          "pergunta": "Como escaneio as revistas de cortes de cabelo e tatuagens?",
+          "resposta": null
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "nome": "História e progresso",
+      "perguntas": [
+        {
+          "id": "missoes-capitulo",
+          "pergunta": "Quais são as missões de cada capítulo?",
+          "resposta": "A aba História do mapa lista as missões por capítulo, com resumo do Prólogo e do Capítulo I e onde cada uma acontece. Os capítulos seguintes ficam ocultos até você dizer em qual está, para não dar spoiler.",
+          "fontes": [{ "nome": "GTA Wiki: Missions in Grand Theft Auto VI", "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI" }],
+          "links": [{ "texto": "Abrir a aba História", "href": "/" }]
+        },
+        {
+          "id": "perdiveis",
+          "pergunta": "Se eu avançar de capítulo, perco o que não peguei?",
+          "resposta": null
+        },
+        {
+          "id": "missao-nao-aparece",
+          "pergunta": "A próxima missão não aparece. O que faço?",
+          "resposta": null
+        },
+        {
+          "id": "comprar-imoveis",
+          "pergunta": "Dá para comprar casa, avião ou helicóptero?",
+          "resposta": null
+        }
+      ]
+    },
+    {
+      "id": "atividades",
+      "nome": "Atividades e lugares",
+      "perguntas": [
+        {
+          "id": "academia",
+          "pergunta": "Para que serve a academia?",
+          "resposta": "Jason e Lucia (juntos ou separados) treinam para ganhar força e massa muscular.",
+          "fontes": [{ "nome": "GTA Wiki: Weightlifting", "url": "https://gta.fandom.com/wiki/Weightlifting" }],
+          "links": [{ "texto": "Ver esportes e academias", "href": "/?categoria=esportes" }]
+        },
+        {
+          "id": "roubar-lojas",
+          "pergunta": "Dá para assaltar lojas?",
+          "resposta": "Sim. Lojas de conveniência podem ser assaltadas (o vídeo oficial mostra Jason roubando uma 24/7), e casas de penhores também, com cofre: dá para achar a combinação ou explodi-lo, mas a explosão pode destruir parte do dinheiro.",
+          "fontes": [
+            { "nome": "GTA Wiki: 24/7 (HD Universe)", "url": "https://gta.fandom.com/wiki/24/7_(HD_Universe)" },
+            { "nome": "GTA Wiki: Robberies", "url": "https://gta.fandom.com/wiki/Robberies" }
+          ],
+          "links": [{ "texto": "Ver as casas de penhores no mapa", "href": "/?categoria=penhores" }]
+        },
+        {
+          "id": "aeroporto",
+          "pergunta": "Dá para entrar no aeroporto?",
+          "resposta": "Sim. No Aeroporto Internacional de Vice City, o check-in e a área de bagagens são abertos, com segurança patrulhando. Dá para chegar pelos terminais ou pela estação de metrô.",
+          "fontes": [{ "nome": "GTA Wiki: Vice City International Airport (HD Universe)", "url": "https://gta.fandom.com/wiki/Vice_City_International_Airport_(HD_Universe)" }],
+          "links": [{ "texto": "Ver aeroportos no mapa", "href": "/?categoria=aeroportos" }]
+        },
+        {
+          "id": "golpes",
+          "pergunta": "Como libero o planejamento de golpes?",
+          "resposta": null
+        }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/inspirado-em"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/regioes"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/arsenal"), changeFrequency: "weekly", priority: 0.7 },
+    { url: u("/perguntas-frequentes"), changeFrequency: "weekly", priority: 0.8 },
     ...REGIOES.map((r) => ({ url: u(`/regiao/${r.slug}`), changeFrequency: "weekly" as const, priority: r.tipo === "area" ? 0.5 : 0.7 })),
     ...cidadesReais().map((c) => ({ url: u(`/inspirado-em/${c.slug}`), changeFrequency: "weekly" as const, priority: 0.6 })),
     ...CATEGORIAS.filter((c) => pontosDaCategoria(c.id).length > 0).map((c) => ({ url: u(`/categoria/${c.id}`), changeFrequency: "weekly" as const, priority: 0.7 })),

@@ -24,6 +24,7 @@ import { CartaoGangue, type Gangue } from "./CartaoGangue";
 import { CartaoPonto } from "./CartaoPonto";
 import { PainelCategorias } from "./painel/PainelCategorias";
 import { PainelHistoria } from "./painel/PainelHistoria";
+import { MelhoresCarros } from "./painel/MelhoresCarros";
 import { IconeCategoria } from "./IconeCategoria";
 
 const MapaLeonida = dynamic(() => import("./mapa/MapaLeonida").then((m) => m.MapaLeonida), {
@@ -434,6 +435,18 @@ export function AppMapa() {
               </div>
 
               {!termo && (
+                <MelhoresCarros
+                  pontos={pontos ?? []}
+                  achados={achados}
+                  onSelecionar={(id) => {
+                    setMissaoId(null);
+                    selecionar(id, true);
+                  }}
+                  onRota={tracarRota}
+                />
+              )}
+
+              {!termo && (
                 <details className="rotas-prontas">
                   <summary>
                     <Route size={18} aria-hidden /> Rotas prontas
@@ -569,7 +582,8 @@ export function AppMapa() {
 
           <footer className="painel-rodape">
             <p>
-              <Link href="/arsenal">Arsenal (beta)</Link> · <Link href="/regioes">Regiões</Link> ·{" "}
+              <Link href="/perguntas-frequentes">Perguntas frequentes</Link> · <Link href="/arsenal">Arsenal (beta)</Link> ·{" "}
+              <Link href="/regioes">Regiões</Link> ·{" "}
               <Link href="/inspirado-em">Jogo × Real</Link> · <Link href="/categorias">Categorias</Link> ·{" "}
               <Link href="/sobre">Sobre, créditos e licenças</Link>
             </p>
