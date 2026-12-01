@@ -7,6 +7,7 @@
 // Formato de origem (gtadb, CC BY 4.0):
 //   "L1": ["Nome no jogo, [rua,] [bairro,] região", [x, y], [w, h] foto do jogo,
 //          "Lugar real, endereço", [lat, lng], [w, h] foto real, [tags], hash, [timestamps]]
+import { existsSync } from "node:fs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { jogoParaLngLat } from "./coords.mjs";
 import { area, dentro } from "./geo.mjs";
@@ -237,10 +238,14 @@ for (const it of itensMG) {
     // "$2,475" -> "$2.475" (milhar com ponto, como no Brasil)
     return [ROTULOS[k], valor.replace(/\$([\d,]+)/g, (_, n) => "$" + n.replace(/,/g, "."))];
   });
+  // fotos baixadas por scripts/baixar-fotos-raros.py (public/midia/r/{id}-{n}.webp)
+  let nFotos = 0;
+  while (existsSync(new URL(`public/midia/r/${it.id}-${nFotos + 1}.webp`, raiz))) nFotos++;
   raros[it.id] = {
     onde: traducoesMG[it.id] || null,
     ficha,
     link: it.link,
+    ...(nFotos ? { fotos: nFotos } : {}),
   };
 }
 if (itensMG.length) {
@@ -256,6 +261,7 @@ if (itensMG.length) {
       preco: raros[p.id].ficha.find(([k]) => k === "Preço")?.[1] ?? null,
       onde: raros[p.id].onde,
       traduzido: Boolean(raros[p.id].onde),
+      fotos: raros[p.id].fotos ?? 0,
     }))
     .sort((a, b) => a.nome.localeCompare(b.nome));
   await writeFile(new URL("public/data/variantes.json", raiz), JSON.stringify(variantes));

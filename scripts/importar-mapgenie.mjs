@@ -64,6 +64,12 @@ const itens = dados.locations
     campos: campos(l.description),
     coords: paraJogo(Number(l.longitude), Number(l.latitude)),
     link: `${MAPA}?locationIds=${l.id}`,
+    // até 3 fotos de como chegar (baixadas para o nosso site por scripts/baixar-fotos-raros.py)
+    fotosOrigem: (l.media ?? [])
+      .filter((m) => m.type === "image" && m.url)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      .slice(0, 3)
+      .map((m) => m.url),
   }))
   .sort((a, b) => a.mgId - b.mgId);
 

@@ -6,7 +6,11 @@ export interface FichaRaro {
   onde: string | null;
   ficha: [string, string][];
   link: string;
+  /** quantas fotos existem em /midia/r/{id}-{n}.webp */
+  fotos?: number;
 }
+
+export const urlFotoRaro = (id: string, n = 1) => `/midia/r/${id}-${n}.webp`;
 
 type Tabela = Record<string, FichaRaro>;
 let cache: Promise<Tabela> | null = null;

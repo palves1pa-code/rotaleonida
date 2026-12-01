@@ -2,7 +2,7 @@
 // "Melhores carros para vender": ordena e filtra os veículos raros (fichas do Map Genie, uso autorizado).
 import { useEffect, useMemo, useState } from "react";
 import { Car, Check, Route } from "lucide-react";
-import { carregarFichas, type FichaRaro } from "@/lib/raros";
+import { carregarFichas, urlFotoRaro, type FichaRaro } from "@/lib/raros";
 import { tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { formatarNumero } from "@/lib/texto";
 
@@ -41,6 +41,7 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
           acesso: campo(f, "Acesso"),
           alarme: campo(f, "Alarme"),
           rastreador: campo(f, "Rastreador"),
+          foto: f?.fotos ? urlFotoRaro(p.id) : null,
         };
       })
       .filter(
@@ -111,6 +112,12 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
             {carros.slice(0, 60).map((c) => (
               <li key={c.p.id}>
                 <button onClick={() => onSelecionar(c.p.id)} className={achados.has(c.p.id) ? "achado" : ""}>
+                  {c.foto ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="carro-foto" src={c.foto} alt="" loading="lazy" width={72} height={41} />
+                  ) : (
+                    <span className="carro-foto" aria-hidden />
+                  )}
                   <span className="carro-nome">
                     <b>
                       {tituloPonto(c.p)} {achados.has(c.p.id) && <Check size={14} aria-label="achado" />}

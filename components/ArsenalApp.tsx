@@ -6,6 +6,7 @@ import { MapPin, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import dados from "@/data/armas.json";
 import { usePinos } from "@/lib/pinos";
 import { SilhuetaArma } from "./arsenal/SilhuetaArma";
+import { urlFotoRaro } from "@/lib/raros";
 import { normalizar } from "@/lib/texto";
 
 type Local = "comigo" | "carro" | "esconderijo";
@@ -48,7 +49,7 @@ export function ArsenalApp() {
   const [copiado, setCopiado] = useState(false);
   const [importado, setImportado] = useState(false);
   const pinos = usePinos();
-  const [variantes, setVariantes] = useState<{ id: string; nome: string; slug: string; preco: string | null; onde: string | null; traduzido: boolean }[]>([]);
+  const [variantes, setVariantes] = useState<{ id: string; nome: string; slug: string; preco: string | null; onde: string | null; traduzido: boolean; fotos?: number }[]>([]);
   useEffect(() => {
     fetch("/data/variantes.json")
       .then((r) => (r.ok ? r.json() : []))
@@ -270,6 +271,14 @@ export function ArsenalApp() {
           <ul className="catalogo">
             {variantes.map((v) => (
               <li key={v.id} className="catalogo-item">
+                {v.fotos ? (
+                  <Link href={`/?p=${v.slug}`} className="variante-foto" aria-label={`Ver ${v.nome} no mapa`}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={urlFotoRaro(v.id)} alt="" loading="lazy" width={96} height={54} />
+                  </Link>
+                ) : (
+                  <SilhuetaArma tipo="pistola" />
+                )}
                 <span className="catalogo-nome">
                   <b>{v.nome}</b>
                   <small>

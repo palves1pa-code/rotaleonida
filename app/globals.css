@@ -627,8 +627,8 @@ h2 {
 .melhores-carros .filtros { margin: var(--rl-space-2) 0; }
 .btn-rota { width: 100%; margin: var(--rl-space-2) 0; font-size: var(--rl-text-md); }
 .lista-carros { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; }
-.lista-carros button {
-  width: 100%; display: flex; align-items: center; gap: var(--rl-space-2); text-align: left;
+.melhores-carros .lista-carros li button {
+  width: 100%; display: flex; flex-direction: row; align-items: center; gap: var(--rl-space-2); text-align: left;
   padding: var(--rl-space-2); border: 0; border-top: 1px solid var(--rl-border); background: transparent;
 }
 .lista-carros button:hover { background: var(--rl-surface); }
@@ -639,6 +639,16 @@ h2 {
 .carro-valores { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
 .carro-valores b { font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); font-size: var(--rl-text-lg); color: var(--rl-manga); }
 .lista-carros .achado { opacity: 0.6; }
+.carro-foto {
+  flex: none; width: 72px; aspect-ratio: 16 / 9; height: auto; object-fit: cover;
+  border-radius: var(--rl-radius-sm); background: var(--rl-surface);
+}
+.arsenal-variantes .catalogo-item { align-items: flex-start; }
+.variante-foto { flex: none; display: block; width: 96px; border-radius: var(--rl-radius-sm); overflow: hidden; background: var(--rl-surface); }
+.variante-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 600px) {
+  .arsenal-variantes .catalogo-acoes { padding-left: calc(96px + var(--rl-space-3)); }
+}
 
 /* ---------- Perguntas frequentes ---------- */
 .faq-item { border-top: 1px solid var(--rl-border); padding: var(--rl-space-3) 0; }

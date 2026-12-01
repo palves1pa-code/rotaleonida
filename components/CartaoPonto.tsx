@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Check, ExternalLink, Share2, Star, X } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Missao } from "@/lib/missoes-cliente";
-import { useFichaRaro } from "@/lib/raros";
+import { urlFotoRaro, useFichaRaro } from "@/lib/raros";
 import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { urlFoto } from "@/lib/site";
 import { IconeCategoria } from "./IconeCategoria";
@@ -35,6 +35,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
   const fotos = [
     p.fotoJogo && { tipo: "No jogo", src: urlFoto(`${p.id.replace(/^gtadb-/, "")},ig`) },
     p.fotoReal && { tipo: "Na vida real", src: urlFoto(`${p.id.replace(/^gtadb-/, "")},rl`) },
+    ...Array.from({ length: raro?.fotos ?? 0 }, (_, i) => ({ tipo: `Foto ${i + 1}`, src: urlFotoRaro(p.id, i + 1) })),
   ].filter((f): f is { tipo: string; src: string } => !!f && !!f.src);
 
   async function compartilhar() {
