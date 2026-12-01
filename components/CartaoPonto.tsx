@@ -155,6 +155,13 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
         </button>
       </div>
       {copiado && <p className="dica">Link copiado!</p>}
+      {p.categoria === "armas" && (
+        <p>
+          <Link href="/arsenal" className="chip chip-mini">
+            Monte seu arsenal (beta)
+          </Link>
+        </p>
+      )}
       <p className="cartao-rodape">
         {p.temPagina && (
           <>

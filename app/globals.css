@@ -588,3 +588,10 @@ h2 {
 .catalogo-nome small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
 .catalogo-acoes { display: flex; flex-wrap: wrap; gap: var(--rl-space-1); justify-content: flex-end; }
 .catalogo-acoes a.chip { text-decoration: none; }
+
+/* topo do mapa no celular estreito: ícones mais compactos para caber tudo */
+@media (max-width: 420px) {
+  .topo { gap: var(--rl-space-1); }
+  .topo .icone-btn { width: 36px; height: 36px; }
+  .logo-cabecalho { height: 24px; }
+}

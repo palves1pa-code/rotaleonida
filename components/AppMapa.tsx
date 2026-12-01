@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Star, X } from "lucide-react";
+import { Bookmark, BookOpen, Crosshair, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -296,6 +296,9 @@ export function AppMapa() {
             {tela.ativo ? <Lightbulb size={20} /> : <LightbulbOff size={20} />}
           </button>
         )}
+        <Link href="/arsenal" className="icone-btn topo-sobre" aria-label="Arsenal (beta)" title="Arsenal (beta)">
+          <Crosshair size={20} />
+        </Link>
         <Link href="/sobre" className="icone-btn topo-sobre" aria-label="Sobre o projeto">
           <Info size={20} />
         </Link>
@@ -566,7 +569,9 @@ export function AppMapa() {
 
           <footer className="painel-rodape">
             <p>
-              <Link href="/sobre">Sobre, créditos e licenças</Link> · <Link href="/categorias">Todas as categorias</Link>
+              <Link href="/arsenal">Arsenal (beta)</Link> · <Link href="/regioes">Regiões</Link> ·{" "}
+              <Link href="/inspirado-em">Jogo × Real</Link> · <Link href="/categorias">Categorias</Link> ·{" "}
+              <Link href="/sobre">Sobre, créditos e licenças</Link>
             </p>
             <p>{CREDITO_MAPA}</p>
             <p className="aviso-legal">{AVISO_LEGAL}</p>
