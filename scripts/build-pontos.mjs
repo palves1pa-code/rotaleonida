@@ -202,6 +202,7 @@ try {
   traducoesMG = JSON.parse(await readFile(new URL("data/mapgenie/traducoes.json", raiz), "utf8"));
 } catch {}
 for (const it of itensMG) {
+  if (it.categoria === "lojas-armas") continue; // tratadas abaixo
   const { x, y } = it.coords;
   const poligono = areaDoPonto(x, y);
   const base = slugify(`${it.titulo}-${poligono?.name ?? poligono?.municipality ?? "leonida"}`);
@@ -248,7 +249,100 @@ for (const it of itensMG) {
     ...(nFotos ? { fotos: nFotos } : {}),
   };
 }
+
+// ---- Lojas de armas: estoque, serviços e armas exclusivas vendidas em cada uma ----
+// A loja do Map Genie é ligada ao nosso ponto de loja de armas/penhores mais próximo
+// (até 90 unidades); sem ponto por perto, vira um ponto novo na categoria "armas".
+const ESTOQUE = {
+  "Everyday - Standard": "Comum (padrão)",
+  "Everyday - Limited": "Comum (limitado)",
+  "Premium - Expanded": "Premium (ampliado)",
+  Hunting: "Caça",
+  "Pawn - Standard": "Penhor (padrão)",
+};
+const SERVICOS = {
+  "Changing Room": "Provador",
+  "Weapon Locker": "Armário de armas",
+  "Fishing License": "Licença de pesca",
+  ATM: "Caixa eletrônico",
+};
+const lojas = {};
+const normal = (t) => (t ?? "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, " ").replace(/\b(the|and|e|na|a venda)\b/g, " ").trim();
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const lojasMG = itensMG.filter((it) => it.categoria === "lojas-armas");
+const pontosLoja = pontos.filter((p) => p.categoria === "armas" || p.categoria === "penhores");
+const lojaPorMG = new Map();
+for (const it of lojasMG) {
+  let alvo = null;
+  let melhor = 90;
+  for (const p of pontosLoja) {
+    const d = dist(p.coords, it.coords);
+    if (d < melhor && !Object.values(lojas).some((l) => l.ponto === p.id)) {
+      melhor = d;
+      alvo = p;
+    }
+  }
+  if (!alvo) {
+    const { x, y } = it.coords;
+    const poligono = areaDoPonto(x, y);
+    const base = slugify(`${it.titulo}-${poligono?.name ?? poligono?.municipality ?? "leonida"}`);
+    const n = (slugsUsados.get(base) ?? 0) + 1;
+    slugsUsados.set(base, n);
+    alvo = {
+      id: it.id, origemId: it.id, slug: n === 1 ? base : `${base}-${n}`, nome: it.titulo, rua: null,
+      bairro: poligono && poligono.name !== poligono.municipality ? poligono.name : null,
+      regiao: poligono?.municipality ?? poligono?.name ?? null, condado: poligono?.county ?? null,
+      area: poligono?.name ?? null, categoria: "armas", camada: "veiculos",
+      coords: { x, y }, lngLat: jogoParaLngLat(x, y), lugarReal: null,
+      status: { interior: true, demolido: false, fechado: false, naoConfirmado: false },
+      descricao: null, fotos: [], capitulo: null, spoiler: 0, premium: false, temPagina: false,
+      fonte: "mapgenie", atualizadoEm: null,
+    };
+    pontos.push(alvo);
+  }
+  const servicos = (it.campos.Features ?? "").split(/\s*-\s+/).map((x) => x.trim()).filter(Boolean);
+  lojas[alvo.id] = {
+    ponto: alvo.id,
+    nome: it.titulo.replace(/\s+-\s+.*$/, ""),
+    estoque: ESTOQUE[it.campos.Inventory] ?? it.campos.Inventory ?? null,
+    servicos: servicos.map((x) => SERVICOS[x] ?? x),
+    exclusivas: [],
+    link: it.link,
+  };
+  lojaPorMG.set(it.id, { it, alvo });
+}
+// armas exclusivas com preço = vendidas numa loja; liga pelo nome da loja, senão pela distância
+for (const it of itensMG.filter((x) => x.categoria === "armas-unicas" && x.campos.Price)) {
+  const onde = normal(it.campos.Location);
+  let escolhida = null;
+  let melhor = Infinity;
+  for (const { it: loja, alvo } of lojaPorMG.values()) {
+    const nomeLoja = normal(loja.titulo.replace(/\s+-\s+.*$/, ""));
+    const casaNome = onde && (onde.includes(nomeLoja) || nomeLoja.includes(onde) || nomeLoja.split(" ")[0] === onde.split(" ")[0]);
+    const d = dist(loja.coords, it.coords) - (casaNome ? 10000 : 0);
+    if (d < melhor) {
+      melhor = d;
+      escolhida = alvo;
+    }
+  }
+  if (!escolhida || melhor > 300) continue; // longe demais e sem nome parecido: não liga
+  const p = pontos.find((x) => x.id === it.id);
+  lojas[escolhida.id].exclusivas.push({
+    id: it.id,
+    nome: it.titulo,
+    slug: p?.slug ?? null,
+    preco: (it.campos.Price ?? "").replace(/\$([\d,]+)/g, (_, n) => "$" + n.replace(/,/g, ".")),
+  });
+}
+for (const l of Object.values(lojas)) l.exclusivas.sort((a, b) => a.nome.localeCompare(b.nome));
+
 if (itensMG.length) {
+  // chave = id usado no navegador (origemId, o mesmo de pontos.min.json)
+  const origem = Object.fromEntries(pontos.map((p) => [p.id, p.origemId]));
+  await writeFile(
+    new URL("public/data/lojas.json", raiz),
+    JSON.stringify(Object.fromEntries(Object.entries(lojas).map(([k, v]) => [origem[k] ?? k, { ...v, ponto: undefined }]))),
+  );
   await mkdir(new URL("public/data/", raiz), { recursive: true });
   await writeFile(new URL("public/data/raros.json", raiz), JSON.stringify(raros));
   // Variantes únicas para o Arsenal

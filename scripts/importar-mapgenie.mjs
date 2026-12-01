@@ -18,6 +18,7 @@ export const CATEGORIAS_MG = {
   29097: "veiculos-moses",
   29186: "carros-wyman",
   29166: "armas-unicas",
+  29041: "lojas-armas", // estoque e serviços das lojas de armas
 };
 
 const T = JSON.parse(await readFile(new URL("data/mapgenie/transform.json", raiz), "utf8"));

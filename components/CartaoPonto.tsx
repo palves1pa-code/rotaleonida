@@ -6,6 +6,7 @@ import { Check, ExternalLink, Share2, Star, X } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Missao } from "@/lib/missoes-cliente";
 import { urlFotoRaro, useFichaRaro } from "@/lib/raros";
+import { LojaArmas } from "./LojaArmas";
 import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { urlFoto } from "@/lib/site";
 import { IconeCategoria } from "./IconeCategoria";
@@ -90,6 +91,8 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
           )}
         </div>
       )}
+
+      {(p.categoria === "armas" || p.categoria === "penhores") && <LojaArmas id={p.id} nomePonto={p.nome} />}
 
       {raro && (
         <div className="cartao-real ficha-raro">

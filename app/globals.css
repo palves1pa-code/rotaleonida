@@ -683,3 +683,15 @@ h2 {
   background: none; border: 0; padding: 0; color: var(--rl-text); font-weight: var(--rl-weight-label);
   text-decoration: underline; text-decoration-color: var(--rl-manga); text-underline-offset: 3px;
 }
+
+/* ---------- Loja de armas: estoque e exclusivas ---------- */
+.loja-armas .dica { margin: var(--rl-space-1) 0; }
+.btn-loja { width: 100%; margin: var(--rl-space-2) 0; display: flex; align-items: center; justify-content: center; gap: var(--rl-space-2); }
+.lista-loja { list-style: none; margin: 0 0 var(--rl-space-2); padding: 0; }
+.lista-loja a {
+  display: flex; align-items: center; gap: var(--rl-space-2); padding: var(--rl-space-2) 0;
+  border-top: 1px solid var(--rl-border); color: var(--rl-text); text-decoration: none;
+}
+.lista-loja img { flex: none; width: 72px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rl-radius-sm); background: var(--rl-surface); }
+.lista-loja b { flex: 1; min-width: 0; font-weight: var(--rl-weight-label); }
+.lista-loja span { flex: none; font-family: var(--rl-font-display); color: var(--rl-manga); }
