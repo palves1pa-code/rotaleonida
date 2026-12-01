@@ -1,21 +1,21 @@
 {
- "_fonte": "GTA Wiki (Fandom), CC BY-SA 3.0. Resumos traduzidos e adaptados. Capítulos II–V: só títulos, ordem não confirmada.",
+ "_fonte": "GTA Wiki (Fandom), CC BY-SA 3.0. Resumos traduzidos e adaptados. Capítulos II–V: só títulos, ordem não confirmada. Títulos traduzidos por nós; o original em inglês fica no campo 'original' (o nome oficial em português pode ser diferente).",
  "capitulos": [
   {
    "numero": 0,
    "titulo": "Prólogo",
-   "original": "Prologue",
+   "original": null,
    "resumo": "Cerca de dois anos antes da história principal: como Jason e Lucia se conheceram e o que levou Lucia à prisão."
   },
   {
    "numero": 1,
-   "titulo": "Capítulo I: Just Like Paradise",
+   "titulo": "Capítulo I: Como no Paraíso",
    "original": "Just Like Paradise",
    "resumo": "Nas Leonida Keys, Jason trabalha para o traficante Brian Heder enquanto se prepara para a saída de Lucia da prisão."
   },
   {
    "numero": 2,
-   "titulo": "Capítulo II: Paradise Lost",
+   "titulo": "Capítulo II: Paraíso Perdido",
    "original": "Paradise Lost",
    "resumo": null
   },
@@ -33,7 +33,7 @@
   },
   {
    "numero": 5,
-   "titulo": "Capítulo V: Top of the World, Ma",
+   "titulo": "Capítulo V: No Topo do Mundo, Mãe",
    "original": "Top of the World, Ma",
    "resumo": null
   }
@@ -41,7 +41,7 @@
  "principais": [
   {
    "id": "m-prologue",
-   "titulo": "Prologue",
+   "titulo": "Prólogo",
    "capitulo": 0,
    "ordem": 1,
    "protagonistas": [
@@ -56,11 +56,12 @@
     "url": "https://gta.fandom.com/wiki/Prologue_(Grand_Theft_Auto_VI)"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Prologue"
   },
   {
    "id": "m-gone-fishing",
-   "titulo": "Gone Fishing",
+   "titulo": "Saiu para Pescar",
    "capitulo": 1,
    "ordem": 1,
    "protagonistas": [
@@ -81,11 +82,12 @@
     "url": "https://gta.fandom.com/wiki/Gone_Fishing_(Grand_Theft_Auto_VI)"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Gone Fishing"
   },
   {
    "id": "m-gear-up",
-   "titulo": "Gear Up",
+   "titulo": "Hora de se Armar",
    "capitulo": 1,
    "ordem": 2,
    "protagonistas": [
@@ -106,11 +108,12 @@
     "url": "https://gta.fandom.com/wiki/Gear_Up"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Gear Up"
   },
   {
    "id": "m-just-a-scratch",
-   "titulo": "Just a Scratch",
+   "titulo": "Só um Arranhão",
    "capitulo": 1,
    "ordem": 3,
    "protagonistas": [
@@ -131,11 +134,12 @@
     "url": "https://gta.fandom.com/wiki/Just_a_Scratch"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Just a Scratch"
   },
   {
    "id": "m-lab-fees",
-   "titulo": "Lab Fees",
+   "titulo": "Taxa do Laboratório",
    "capitulo": 1,
    "ordem": 4,
    "protagonistas": [
@@ -156,11 +160,12 @@
     "url": "https://gta.fandom.com/wiki/Lab_Fees"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Lab Fees"
   },
   {
    "id": "m-unwanted-attention",
-   "titulo": "Unwanted Attention",
+   "titulo": "Atenção Indesejada",
    "capitulo": 1,
    "ordem": 5,
    "protagonistas": [
@@ -181,11 +186,12 @@
     "url": "https://gta.fandom.com/wiki/Unwanted_Attention"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Unwanted Attention"
   },
   {
    "id": "m-pipework",
-   "titulo": "Pipework",
+   "titulo": "Encanamento",
    "capitulo": 1,
    "ordem": 6,
    "protagonistas": [
@@ -205,11 +211,12 @@
     "url": "https://gta.fandom.com/wiki/Pipework"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Pipework"
   },
   {
    "id": "m-hey-arnold",
-   "titulo": "Hey Arnold!",
+   "titulo": "Ei, Arnold!",
    "capitulo": 1,
    "ordem": 7,
    "protagonistas": [
@@ -224,7 +231,8 @@
     "url": "https://gta.fandom.com/wiki/Hey_Arnold!"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Hey Arnold!"
   },
   {
    "id": "m-island-dreams",
@@ -248,7 +256,8 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Island Dreams"
   },
   {
    "id": "m-feng-shui",
@@ -270,11 +279,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Feng Shui"
   },
   {
    "id": "m-coming-home",
-   "titulo": "Coming Home",
+   "titulo": "De Volta para Casa",
    "capitulo": 1,
    "ordem": 10,
    "protagonistas": [
@@ -294,11 +304,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Coming Home"
   },
   {
    "id": "m-clean-up-after-donnie",
-   "titulo": "Clean Up After Donnie",
+   "titulo": "Limpando a Bagunça do Donnie",
    "capitulo": 1,
    "ordem": 11,
    "protagonistas": [
@@ -319,7 +330,8 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Clean Up After Donnie"
   },
   {
    "id": "m-buck-me",
@@ -347,11 +359,12 @@
     "url": "https://gta.fandom.com/wiki/Buck_Me"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Buck Me"
   },
   {
    "id": "m-down-to-earth",
-   "titulo": "Down to Earth",
+   "titulo": "Pé no Chão",
    "capitulo": 1,
    "ordem": 13,
    "protagonistas": null,
@@ -369,11 +382,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Down to Earth"
   },
   {
    "id": "m-clear-skies",
-   "titulo": "Clear Skies",
+   "titulo": "Céu Limpo",
    "capitulo": 1,
    "ordem": 14,
    "protagonistas": null,
@@ -391,11 +405,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Clear Skies"
   },
   {
    "id": "m-building-a-life",
-   "titulo": "Building a Life",
+   "titulo": "Construindo uma Vida",
    "capitulo": 1,
    "ordem": 15,
    "protagonistas": null,
@@ -413,11 +428,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Building a Life"
   },
   {
    "id": "m-day-release",
-   "titulo": "Day Release",
+   "titulo": "Saidinha",
    "capitulo": 1,
    "ordem": 16,
    "protagonistas": null,
@@ -439,11 +455,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Day Release"
   },
   {
    "id": "m-swamped",
-   "titulo": "Swamped",
+   "titulo": "Atolados",
    "capitulo": 1,
    "ordem": 17,
    "protagonistas": null,
@@ -456,11 +473,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Swamped"
   },
   {
    "id": "m-don-gone",
-   "titulo": "Don Gone",
+   "titulo": "O Sumiço do Donnie",
    "capitulo": 1,
    "ordem": 18,
    "protagonistas": null,
@@ -473,11 +491,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Don Gone"
   },
   {
    "id": "m-recalibration",
-   "titulo": "Recalibration",
+   "titulo": "Recalibrando",
    "capitulo": 1,
    "ordem": 19,
    "protagonistas": null,
@@ -495,11 +514,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Recalibration"
   },
   {
    "id": "m-tourist-trap",
-   "titulo": "Tourist Trap",
+   "titulo": "Armadilha para Turista",
    "capitulo": 1,
    "ordem": 20,
    "protagonistas": null,
@@ -512,11 +532,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Tourist Trap"
   },
   {
    "id": "m-home-sweet-home",
-   "titulo": "Home Sweet Home",
+   "titulo": "Lar, Doce Lar",
    "capitulo": 1,
    "ordem": 21,
    "protagonistas": null,
@@ -534,11 +555,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Home Sweet Home"
   },
   {
    "id": "m-discharge-time",
-   "titulo": "Discharge Time",
+   "titulo": "Hora da Alta",
    "capitulo": 1,
    "ordem": 22,
    "protagonistas": null,
@@ -557,11 +579,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Discharge Time"
   },
   {
    "id": "m-whats-in-the-bag",
-   "titulo": "What's in the Bag?",
+   "titulo": "O que Tem na Bolsa?",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -574,11 +597,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "What's in the Bag?"
   },
   {
    "id": "m-ambulance-chaser",
-   "titulo": "Ambulance Chaser",
+   "titulo": "Advogado de Porta de Hospital",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -591,11 +615,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Ambulance Chaser"
   },
   {
    "id": "m-just-moved-in",
-   "titulo": "Just Moved In",
+   "titulo": "Recém-Chegados",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -608,11 +633,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Just Moved In"
   },
   {
    "id": "m-girls-trip",
-   "titulo": "Girls' Trip",
+   "titulo": "Viagem das Garotas",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -625,7 +651,8 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Girls' Trip"
   },
   {
    "id": "m-moses",
@@ -642,11 +669,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Moses"
   },
   {
    "id": "m-daily-driver",
-   "titulo": "Daily Driver",
+   "titulo": "Carro do Dia a Dia",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -659,11 +687,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Daily Driver"
   },
   {
    "id": "m-slam-dunk",
-   "titulo": "Slam Dunk",
+   "titulo": "Enterrada",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -676,11 +705,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Slam Dunk"
   },
   {
    "id": "m-breakfast-run",
-   "titulo": "Breakfast Run",
+   "titulo": "Café da Manhã",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -693,11 +723,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Breakfast Run"
   },
   {
    "id": "m-coffee-break",
-   "titulo": "Coffee Break",
+   "titulo": "Pausa para o Café",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -710,11 +741,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Coffee Break"
   },
   {
    "id": "m-afternoon-delight",
-   "titulo": "Afternoon Delight",
+   "titulo": "Delícia da Tarde",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -727,11 +759,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Afternoon Delight"
   },
   {
    "id": "m-checking-out",
-   "titulo": "Checking Out",
+   "titulo": "Fechando a Conta",
    "capitulo": 2,
    "ordem": null,
    "protagonistas": null,
@@ -744,11 +777,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Checking Out"
   },
   {
    "id": "m-welcome-to-vice-city",
-   "titulo": "Welcome to Vice City",
+   "titulo": "Bem-vindos a Vice City",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -761,11 +795,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Welcome to Vice City"
   },
   {
    "id": "m-dealers-choice",
-   "titulo": "Dealer's Choice",
+   "titulo": "Quem Dá as Cartas",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -778,11 +813,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Dealer's Choice"
   },
   {
    "id": "m-top-billing",
-   "titulo": "Top Billing",
+   "titulo": "Nome no Topo",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -795,11 +831,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Top Billing"
   },
   {
    "id": "m-ride-or-die",
-   "titulo": "Ride or Die",
+   "titulo": "Até o Fim",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -812,11 +849,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Ride or Die"
   },
   {
    "id": "m-cooties",
-   "titulo": "Cooties",
+   "titulo": "Nojinho",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -829,11 +867,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Cooties"
   },
   {
    "id": "m-dubious-provenance",
-   "titulo": "Dubious Provenance",
+   "titulo": "Procedência Duvidosa",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -846,11 +885,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Dubious Provenance"
   },
   {
    "id": "m-caught-slipping",
-   "titulo": "Caught Slipping",
+   "titulo": "Pego Desprevenido",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -863,7 +903,8 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Caught Slipping"
   },
   {
    "id": "m-tyrone",
@@ -880,11 +921,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Tyrone"
   },
   {
    "id": "m-here,-kitty-kitty",
-   "titulo": "Here, Kitty Kitty",
+   "titulo": "Vem, Gatinho",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -897,11 +939,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Here, Kitty Kitty"
   },
   {
    "id": "m-boobie-time",
-   "titulo": "Boobie Time",
+   "titulo": "Hora do Boobie",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -914,11 +957,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Boobie Time"
   },
   {
    "id": "m-bricked-up",
-   "titulo": "Bricked Up",
+   "titulo": "Carregamento Pesado",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -931,11 +975,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Bricked Up"
   },
   {
    "id": "m-mami-knows-best",
-   "titulo": "Mami Knows Best",
+   "titulo": "Mãe Sabe Tudo",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -948,11 +993,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Mami Knows Best"
   },
   {
    "id": "m-meet-the-heders",
-   "titulo": "Meet the Heders",
+   "titulo": "Conheça os Heder",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -965,11 +1011,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Meet the Heders"
   },
   {
    "id": "m-company-property",
-   "titulo": "Company Property",
+   "titulo": "Propriedade da Empresa",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -982,11 +1029,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Company Property"
   },
   {
    "id": "m-car-service",
-   "titulo": "Car Service",
+   "titulo": "Motorista Particular",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -999,11 +1047,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Car Service"
   },
   {
    "id": "m-first-impressions",
-   "titulo": "First Impressions",
+   "titulo": "Primeiras Impressões",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1016,11 +1065,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "First Impressions"
   },
   {
    "id": "m-crosstown-traffic",
-   "titulo": "Crosstown Traffic",
+   "titulo": "Trânsito em Crosstown",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1033,11 +1083,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Crosstown Traffic"
   },
   {
    "id": "m-credit-check",
-   "titulo": "Credit Check",
+   "titulo": "Consulta de Crédito",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1050,7 +1101,8 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Credit Check"
   },
   {
    "id": "m-sinfrontera-national-bank",
@@ -1067,11 +1119,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Sinfrontera National Bank"
   },
   {
    "id": "m-security-expert",
-   "titulo": "Security Expert",
+   "titulo": "Especialista em Segurança",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1084,11 +1137,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Security Expert"
   },
   {
    "id": "m-the-cartel-heist",
-   "titulo": "The Cartel Heist",
+   "titulo": "O Golpe no Cartel",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1101,11 +1155,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "The Cartel Heist"
   },
   {
    "id": "m-clonin-keys,-makin-gs",
-   "titulo": "Clonin' Keys, Makin' Gs",
+   "titulo": "Clonando Chaves, Fazendo Grana",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1118,11 +1173,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Clonin' Keys, Makin' Gs"
   },
   {
    "id": "m-safe-word",
-   "titulo": "Safe Word",
+   "titulo": "Palavra de Segurança",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1135,11 +1191,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Safe Word"
   },
   {
    "id": "m-the-missing-link",
-   "titulo": "The Missing Link",
+   "titulo": "O Elo Perdido",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1152,11 +1209,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "The Missing Link"
   },
   {
    "id": "m-hidden-charges",
-   "titulo": "Hidden Charges",
+   "titulo": "Taxas Escondidas",
    "capitulo": 3,
    "ordem": null,
    "protagonistas": null,
@@ -1169,7 +1227,8 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Hidden Charges"
   },
   {
    "id": "m-ocean-beach",
@@ -1186,11 +1245,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Ocean Beach"
   },
   {
    "id": "m-another-life",
-   "titulo": "Another Life",
+   "titulo": "Outra Vida",
    "capitulo": 4,
    "ordem": null,
    "protagonistas": null,
@@ -1203,11 +1263,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Another Life"
   },
   {
    "id": "m-bird-in-the-hand",
-   "titulo": "Bird in the Hand",
+   "titulo": "Um Pássaro na Mão",
    "capitulo": 5,
    "ordem": null,
    "protagonistas": null,
@@ -1220,11 +1281,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Bird in the Hand"
   },
   {
    "id": "m-taking-liberties",
-   "titulo": "Taking Liberties",
+   "titulo": "Tomando Liberdades",
    "capitulo": 5,
    "ordem": null,
    "protagonistas": null,
@@ -1237,11 +1299,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Taking Liberties"
   },
   {
    "id": "m-doggie-bag",
-   "titulo": "Doggie Bag",
+   "titulo": "Quentinha",
    "capitulo": 5,
    "ordem": null,
    "protagonistas": null,
@@ -1254,11 +1317,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Doggie Bag"
   },
   {
    "id": "m-operation-savage-glory",
-   "titulo": "Operation Savage Glory",
+   "titulo": "Operação Glória Selvagem",
    "capitulo": 5,
    "ordem": null,
    "protagonistas": null,
@@ -1271,11 +1335,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Operation Savage Glory"
   },
   {
    "id": "m-vc-baby",
-   "titulo": "VC Baby",
+   "titulo": "VC, Baby",
    "capitulo": 5,
    "ordem": null,
    "protagonistas": null,
@@ -1288,11 +1353,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "VC Baby"
   },
   {
    "id": "m-protective-custody",
-   "titulo": "Protective Custody",
+   "titulo": "Proteção Policial",
    "capitulo": 5,
    "ordem": null,
    "protagonistas": null,
@@ -1305,11 +1371,12 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "Protective Custody"
   },
   {
    "id": "m-the-end-of-the-road",
-   "titulo": "The End of the Road",
+   "titulo": "Fim da Linha",
    "capitulo": 5,
    "ordem": null,
    "protagonistas": null,
@@ -1322,13 +1389,14 @@
     "url": "https://gta.fandom.com/wiki/Template:Gtavi_missions"
    },
    "premium": false,
-   "edicao": null
+   "edicao": null,
+   "original": "The End of the Road"
   }
  ],
  "secundarias": [
   {
    "id": "s-ptt-youngins-illegal-goods-store",
-   "titulo": "PTT Youngin$ Illegal Goods Store",
+   "titulo": "Loja de Contrabando dos PTT Youngin$",
    "capitulo": null,
    "ordem": 1,
    "protagonistas": null,
@@ -1347,11 +1415,12 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": "Ultimate Edition"
+   "edicao": "Ultimate Edition",
+   "original": "PTT Youngin$ Illegal Goods Store"
   },
   {
    "id": "s-classic-car-collection",
-   "titulo": "Classic Car Collection",
+   "titulo": "Coleção de Carros Clássicos",
    "capitulo": null,
    "ordem": 2,
    "protagonistas": null,
@@ -1364,7 +1433,8 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
    },
    "premium": false,
-   "edicao": "Ultimate Edition"
+   "edicao": "Ultimate Edition",
+   "original": "Classic Car Collection"
   }
  ]
 }

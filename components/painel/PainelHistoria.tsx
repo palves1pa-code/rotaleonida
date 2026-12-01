@@ -36,6 +36,7 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
           <button className="missao-titulo" onClick={() => onAbrirMissao(m.id)}>
             {m.titulo}
           </button>
+          {m.original !== m.titulo && <span className="titulo-original">{m.original}</span>}
           {m.edicao && <span className="selo-edicao">{m.edicao}</span>}
           {m.resumo &&
             (escondido ? (
@@ -89,6 +90,7 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
         return (
           <section key={c.numero} className="capitulo">
             <h3>{c.titulo}</h3>
+            {c.original && !c.titulo.endsWith(c.original) && <span className="titulo-original">{c.original}</span>}
             {c.resumo && <p className="dica">{c.resumo}</p>}
             {semDetalhes && (
               <p className="aviso-dados">
@@ -108,6 +110,10 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
         </section>
       )}
 
+      <p className="fonte-dados">
+        Títulos traduzidos pela Rota Leonida; o nome oficial no jogo em português pode ser diferente. O original em
+        inglês aparece abaixo de cada título.
+      </p>
       <p className="fonte-dados">
         Missões e resumos: <a href={dados.fonte.url} target="_blank" rel="noopener noreferrer">{dados.fonte.nome}</a> ({dados.fonte.licenca}),
         traduzidos e adaptados.

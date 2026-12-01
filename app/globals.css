@@ -446,3 +446,6 @@ h2 {
   font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); font-size: var(--rl-text-lg);
   text-decoration: underline; text-decoration-color: var(--rl-manga); text-underline-offset: 3px;
 }
+
+.titulo-original { display: block; margin: 0; font-size: var(--rl-text-xs); color: var(--rl-text-muted); font-style: italic; }
+.cartao .titulo-original { margin: 2px 0 var(--rl-space-2); font-size: var(--rl-text-sm); }

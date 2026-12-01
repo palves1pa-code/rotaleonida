@@ -11,7 +11,10 @@ export interface LocalMissao {
 }
 export interface Missao {
   id: string;
+  /** Título em português (tradução nossa) */
   titulo: string;
+  /** Título original em inglês, como na fonte */
+  original: string;
   capitulo: number | null;
   ordem: number | null;
   protagonistas: string[] | null;
@@ -27,7 +30,7 @@ export interface Missao {
 export interface Capitulo {
   numero: number;
   titulo: string;
-  original: string;
+  original: string | null;
   resumo: string | null;
 }
 export interface DadosMissoes {

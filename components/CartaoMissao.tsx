@@ -24,6 +24,7 @@ export function CartaoMissao({ missao: m, concluida, onFechar, onAlternar, onVer
         {m.edicao ? ` · ${m.edicao}` : ""}
       </span>
       <h2>{m.titulo}</h2>
+      {m.original !== m.titulo && <p className="titulo-original">Título original: {m.original}</p>}
       {(m.protagonistas || m.contato) && (
         <p className="cartao-local rotulo-placa">
           {[m.protagonistas?.join(" e "), m.contato && `Contato: ${m.contato}`].filter(Boolean).join(" · ")}
