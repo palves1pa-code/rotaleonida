@@ -595,3 +595,17 @@ h2 {
   .topo .icone-btn { width: 36px; height: 36px; }
   .logo-cabecalho { height: 24px; }
 }
+
+.silhueta-arma {
+  flex: none; display: inline-block; aspect-ratio: 120 / 48; padding: 4px 6px;
+  border-radius: var(--rl-radius-sm); background: var(--rl-brand); color: var(--rl-branco);
+  box-shadow: inset 0 0 0 2px var(--rl-branco);
+}
+.silhueta-arma svg { display: block; }
+
+@media (max-width: 600px) {
+  .catalogo-item { flex-wrap: wrap; }
+  .catalogo-acoes { width: 100%; justify-content: flex-start; padding-left: calc(72px + var(--rl-space-3)); }
+  .arsenal-item-topo { flex-wrap: wrap; }
+  .arsenal-item-topo b { flex: 1 1 120px; }
+}

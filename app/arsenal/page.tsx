@@ -30,7 +30,8 @@ export default function PaginaArsenal() {
         <a href={dados.fonteUrl} target="_blank" rel="noopener noreferrer">
           GTA Wiki
         </a>{" "}
-        (CC BY-SA), nomes de tipos e de armas genéricas traduzidos.
+        (CC BY-SA), nomes de tipos e de armas genéricas traduzidos. Silhuetas: arte própria da Rota Leonida, genéricas por
+        tipo (não representam o modelo exato do jogo).
       </p>
     </Pagina>
   );

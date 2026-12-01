@@ -63,91 +63,106 @@
    "id": "baseball-bat",
    "nome": "Taco de beisebol",
    "original": "Baseball Bat",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente"
   },
   {
    "id": "baton",
    "nome": "Cassetete",
    "original": "Baton",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente"
   },
   {
    "id": "brass-knuckles",
    "nome": "Soqueira",
    "original": "Brass Knuckles",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente"
   },
   {
    "id": "bushcraft-knife",
    "nome": "Faca bushcraft",
    "original": "Bushcraft Knife",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo"
   },
   {
    "id": "combat-knife",
    "nome": "Faca de combate",
    "original": "Combat Knife",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo"
   },
   {
    "id": "crowbar",
    "nome": "Pé de cabra",
    "original": "Crowbar",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente"
   },
   {
    "id": "diving-knife",
    "nome": "Faca de mergulho",
    "original": "Diving Knife",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo"
   },
   {
    "id": "edc-knife",
    "nome": "Canivete EDC",
    "original": "EDC Knife",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo"
   },
   {
    "id": "hammer",
    "nome": "Martelo",
    "original": "Hammer",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente"
   },
   {
    "id": "golf-club",
    "nome": "Taco de golfe",
    "original": "Golf Club",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente"
   },
   {
    "id": "hunting-knife",
    "nome": "Faca de caça",
    "original": "Hunting Knife",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo"
   },
   {
    "id": "pipe-wrench",
    "nome": "Chave de cano",
    "original": "Pipe Wrench",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente"
   },
   {
    "id": "pool-cue",
    "nome": "Taco de sinuca",
    "original": "Pool Cue",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente"
   },
   {
    "id": "survival-knife",
    "nome": "Faca de sobrevivência",
    "original": "Survival Knife",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo"
   },
   {
    "id": "switchblade",
    "nome": "Canivete automático",
    "original": "Switchblade",
-   "tipo": "corpo-a-corpo"
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo"
   },
   {
    "id": "coil-shocker",

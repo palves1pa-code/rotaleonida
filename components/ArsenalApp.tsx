@@ -2,12 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import {
-  Bomb, Crosshair, Flame, Focus, Locate, MapPin, Plus, Rocket, Search, Share2, Sword, Target, Trash2, X, Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { MapPin, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import dados from "@/data/armas.json";
 import { usePinos } from "@/lib/pinos";
+import { SilhuetaArma } from "./arsenal/SilhuetaArma";
 import { normalizar } from "@/lib/texto";
 
 type Local = "comigo" | "carro" | "esconderijo";
@@ -22,10 +20,6 @@ const LOCAIS: { id: Local; nome: string; dica: string }[] = [
 const ACESSORIOS = ["Mira", "Silenciador", "Carregador estendido", "Empunhadura"];
 const ACABAMENTOS = ["Padrão", "Cor personalizada", "Gravado"];
 const SEM_ACESSORIO = new Set(["corpo-a-corpo", "arremessaveis"]);
-const ICONE: Record<string, LucideIcon> = {
-  "corpo-a-corpo": Sword, pistolas: Crosshair, revolveres: Crosshair, espingardas: Target, submetralhadoras: Zap,
-  "fuzis-assalto": Locate, "fuzis-taticos": Locate, "fuzis-precisao": Focus, metralhadoras: Flame, lancadores: Rocket, arremessaveis: Bomb,
-};
 const ARMA = Object.fromEntries(dados.armas.map((a) => [a.id, a]));
 const CHAVE = "rotaleonida:arsenal:v1";
 const novo = (n: number): Arsenal => ({ id: `ars-${Date.now().toString(36)}`, nome: `Meu arsenal ${n}`, itens: [] });
@@ -151,13 +145,10 @@ export function ArsenalApp() {
               <ul>
                 {itens.map((i) => {
                   const a = ARMA[i.armaId];
-                  const Icone = ICONE[a.tipo] ?? Crosshair;
                   return (
                     <li key={i.armaId} className="arsenal-item">
                       <div className="arsenal-item-topo">
-                        <span className="icone-cat" aria-hidden>
-                          <Icone size={18} />
-                        </span>
+                        <SilhuetaArma tipo={("silhueta" in a && a.silhueta) || a.tipo} largura={60} />
                         <b>{a.nome}</b>
                         <select
                           value={i.local}
@@ -264,14 +255,11 @@ export function ArsenalApp() {
         </div>
         <ul className="catalogo">
           {catalogo.map((a) => {
-            const Icone = ICONE[a.tipo] ?? Crosshair;
             const ja = noArsenal(a.id);
             const n = marcados.get(a.id) ?? 0;
             return (
               <li key={a.id} className="catalogo-item">
-                <span className="icone-cat" aria-hidden>
-                  <Icone size={18} />
-                </span>
+                <SilhuetaArma tipo={("silhueta" in a && a.silhueta) || a.tipo} />
                 <span className="catalogo-nome">
                   <b>{a.nome}</b>
                   <small>
