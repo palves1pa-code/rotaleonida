@@ -3,7 +3,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, ChevronUp, Info, Map as IconeMapa, Search, SlidersHorizontal, X } from "lucide-react";
+import { BookOpen, ChevronUp, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, Search, SlidersHorizontal, X } from "lucide-react";
+import { registrarServiceWorker, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS } from "@/lib/categorias";
 import { useCapitulo, visivel, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
 import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
@@ -43,6 +44,9 @@ export function AppMapa() {
   const [dadosMissoes, setDadosMissoes] = useState<DadosMissoes | null>(null);
   const [missaoId, setMissaoId] = useState<string | null>(null);
   const capitulo = useCapitulo();
+  const tela = useTelaLigada();
+  const offline = useMapaOffline();
+  useEffect(() => registrarServiceWorker(), []);
   const [modo, setModo] = useState<Modo>("todos");
   const [busca, setBusca] = useState("");
   const [selId, setSelId] = useState<string | null>(null);
@@ -207,6 +211,17 @@ export function AppMapa() {
             </button>
           )}
         </div>
+        {tela.suportado && (
+          <button
+            className={`icone-btn topo-sobre ${tela.ativo ? "ligado" : ""}`}
+            onClick={tela.alternar}
+            aria-pressed={tela.ativo}
+            aria-label={tela.ativo ? "Tela sempre ligada: ativado" : "Manter a tela ligada"}
+            title={tela.ativo ? "Tela sempre ligada (toque para desligar)" : "Manter a tela ligada enquanto joga"}
+          >
+            {tela.ativo ? <Lightbulb size={20} /> : <LightbulbOff size={20} />}
+          </button>
+        )}
         <Link href="/sobre" className="icone-btn topo-sobre" aria-label="Sobre o projeto">
           <Info size={20} />
         </Link>
@@ -330,6 +345,30 @@ export function AppMapa() {
                 </section>
               )}
             </>
+          )}
+
+          {offline.estado !== "indisponivel" && (
+            <section className="bloco-offline">
+              <h2>Usar sem internet</h2>
+              {offline.estado === "sim" ? (
+                <p>
+                  Mapa salvo neste aparelho.{" "}
+                  <button className="link-perigo" onClick={offline.remover}>
+                    Apagar (libera 25 MB)
+                  </button>
+                </p>
+              ) : offline.estado === "baixando" ? (
+                <p>Baixando o mapa… {Math.round(offline.progresso * 100)}%</p>
+              ) : (
+                <>
+                  <p className="dica">Para usar no celular ao lado do console mesmo sem sinal. Ocupa 25 MB.</p>
+                  <button className="chip" onClick={offline.baixar}>
+                    <Download size={16} aria-hidden /> Baixar mapa para usar sem internet
+                  </button>
+                  {offline.estado === "erro" && <p className="dica">Não deu certo. Tente de novo com uma conexão melhor.</p>}
+                </>
+              )}
+            </section>
           )}
 
           <footer className="painel-rodape">

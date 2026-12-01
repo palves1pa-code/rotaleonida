@@ -1,0 +1,103 @@
+"use client";
+// Uso como segunda tela: service worker, mapa salvo no aparelho e tela sempre ligada.
+import { useEffect, useRef, useState } from "react";
+import { TILES_URL } from "./site";
+
+export const CACHE_MAPA = "rl-mapa-v1"; // mesmo nome de public/sw.js
+
+export function registrarServiceWorker() {
+  if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+  if (location.hostname === "localhost" && !location.search.includes("sw=1")) return;
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+
+/** Mapa salvo para uso offline (só quando o arquivo é servido pelo próprio site) */
+export function useMapaOffline() {
+  const [estado, setEstado] = useState<"indisponivel" | "nao" | "baixando" | "sim" | "erro">("indisponivel");
+  const [progresso, setProgresso] = useState(0);
+  const local = TILES_URL.startsWith("/");
+
+  useEffect(() => {
+    if (!local || typeof caches === "undefined" || !("serviceWorker" in navigator)) return;
+    caches
+      .open(CACHE_MAPA)
+      .then((c) => c.match(TILES_URL))
+      .then((r) => setEstado(r ? "sim" : "nao"))
+      .catch(() => setEstado("indisponivel"));
+  }, [local]);
+
+  async function baixar() {
+    try {
+      setEstado("baixando");
+      const r = await fetch(TILES_URL);
+      const total = Number(r.headers.get("content-length")) || 0;
+      const leitor = r.body!.getReader();
+      const partes: Uint8Array[] = [];
+      let recebido = 0;
+      for (;;) {
+        const { done, value } = await leitor.read();
+        if (done) break;
+        partes.push(value);
+        recebido += value.length;
+        if (total) setProgresso(recebido / total);
+      }
+      const blob = new Blob(partes as BlobPart[]);
+      await (await caches.open(CACHE_MAPA)).put(
+        TILES_URL,
+        new Response(blob, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(blob.size) } }),
+      );
+      setEstado("sim");
+    } catch {
+      setEstado("erro");
+    }
+  }
+
+  async function remover() {
+    await caches.delete(CACHE_MAPA);
+    setEstado("nao");
+  }
+
+  return { estado, progresso, baixar, remover };
+}
+
+/** Mantém a tela ligada enquanto ativo (Wake Lock API) */
+export function useTelaLigada() {
+  const [ativo, setAtivo] = useState(false);
+  // decidido só no navegador (evita diferença entre o HTML do servidor e o do cliente)
+  const [suportado, setSuportado] = useState(false);
+  const trava = useRef<WakeLockSentinel | null>(null);
+
+  useEffect(() => {
+    setSuportado("wakeLock" in navigator);
+    try {
+      setAtivo(localStorage.getItem("rotaleonida:tela-ligada") === "1");
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (!suportado) return;
+    let cancelado = false;
+    const pedir = async () => {
+      if (!ativo || document.visibilityState !== "visible") return;
+      try {
+        trava.current = await navigator.wakeLock.request("screen");
+      } catch {
+        /* bateria fraca ou sem permissão */
+      }
+    };
+    const aoVoltar = () => !cancelado && pedir();
+    pedir();
+    document.addEventListener("visibilitychange", aoVoltar);
+    try {
+      localStorage.setItem("rotaleonida:tela-ligada", ativo ? "1" : "0");
+    } catch {}
+    return () => {
+      cancelado = true;
+      document.removeEventListener("visibilitychange", aoVoltar);
+      trava.current?.release().catch(() => {});
+      trava.current = null;
+    };
+  }, [ativo, suportado]);
+
+  return { suportado, ativo, alternar: () => setAtivo((v) => !v) };
+}

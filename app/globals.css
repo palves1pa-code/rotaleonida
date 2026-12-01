@@ -473,3 +473,28 @@ h2 {
   padding: var(--rl-space-4); background: color-mix(in srgb, var(--rl-bg) 94%, transparent); cursor: zoom-out;
 }
 .foto-ampliada img { max-width: 100%; max-height: 80vh; border-radius: var(--rl-radius-md); }
+
+/* ---------- Segunda tela ---------- */
+.topo-sobre.ligado { color: var(--rl-found); }
+.bloco-offline { margin-top: var(--rl-space-5); }
+.bloco-offline p { margin: 0 0 var(--rl-space-2); font-size: var(--rl-text-sm); }
+
+/* Celular deitado: painel e cartão viram colunas laterais, o mapa fica no meio */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
+  html:root { --rl-app-alca: 0px; --rl-app-lateral: 300px; --rl-app-topo: 56px; }
+  .topo { height: var(--rl-app-topo); }
+  .logo-cabecalho { height: 26px; }
+  .painel {
+    top: var(--rl-app-topo); right: auto; width: var(--rl-app-lateral); max-height: none;
+    border-top: 0; border-right: 1px solid var(--rl-border); border-radius: 0;
+    transform: none !important; box-shadow: none;
+  }
+  .painel-alca { pointer-events: none; height: 44px; padding-top: 0; }
+  .painel-alca-barra, .painel-seta { display: none; }
+  .area-mapa { left: var(--rl-app-lateral); }
+  .cartao {
+    left: auto; right: var(--rl-space-2); top: calc(var(--rl-app-topo) + var(--rl-space-2)); bottom: var(--rl-space-2);
+    width: min(340px, 45vw); max-height: none; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-md);
+  }
+  .app .maplibregl-ctrl-bottom-right { bottom: 0; }
+}
