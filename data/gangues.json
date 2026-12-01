@@ -1,0 +1,11 @@
+{
+  "_fonte": "GTA Wiki (Fandom), página 'Gangs in GTA VI', CC BY-SA 3.0. Só entram gangues com área explícita. Descrições traduzidas e resumidas.",
+  "gangues": [
+    { "id": "ptt-youngins", "nome": "PTT Youngin$", "area": "Southside", "descricao": "Gangue de rua de Southside, em Vice City. A Rockstar a descreve como uma das gangues mais barulhentas e ativas da região.", "fonteOficial": true },
+    { "id": "guardia-brothers", "nome": "Guardia Brothers", "area": "Little Cuba", "descricao": "Mafiosos cubanos envolvidos em roubos, extorsão e tráfico, com base principal em Little Cuba.", "fonteOficial": false },
+    { "id": "kingfishers", "nome": "Kingfishers", "area": "Grassrivers", "descricao": "Gangue do interior, com base nas áreas de pântano de Grassrivers, no sul de Leonida.", "fonteOficial": false },
+    { "id": "final-chapter-mc", "nome": "Final Chapter MC", "area": "Ambrosia", "descricao": "Clube de motociclistas que atua em Ambrosia, ligado à criminalidade local.", "fonteOficial": false },
+    { "id": "kolt-associates", "nome": "Kolt & Associates", "area": "Port Gellhorn", "descricao": "Grupo organizado por Barbara Kolt que opera a partir de imóveis comerciais em Port Gellhorn.", "fonteOficial": false },
+    { "id": "la-polilla-negra", "nome": "La Polilla Negra", "area": "Watson Bay", "descricao": "Cartel colombiano; em Leonida, tem base principalmente em Watson Bay.", "fonteOficial": false }
+  ]
+}

@@ -6,7 +6,7 @@
     "licencaUrl": "https://creativecommons.org/licenses/by/4.0/deed.pt_BR",
     "url": "https://map.gtadb.org",
     "repositorio": "https://github.com/rolux/gtadb.org",
-    "usado": "Imagens do mapa (tiles), pontos de referência, nomes, lugares reais e fotos"
+    "usado": "Imagens do mapa (tiles), pontos de referência, nomes, lugares reais, fotos e limites de bairros e condados"
   },
   {
     "id": "gtawiki",
@@ -15,6 +15,6 @@
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR",
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI",
     "repositorio": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI",
-    "usado": "Lista e resumos das missões da história (traduzidos e adaptados) e os textos \"o que fazer aqui\". Esses textos derivados ficam disponíveis sob a mesma licença CC BY-SA"
+    "usado": "Lista e resumos das missões da história, textos \"o que fazer aqui\" e territórios de gangues (traduzidos e adaptados). Esses textos derivados ficam disponíveis sob a mesma licença CC BY-SA"
   }
 ]

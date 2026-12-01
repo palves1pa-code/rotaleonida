@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, BookOpen, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Star, X } from "lucide-react";
+import { Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -19,6 +19,7 @@ import type { MapaHandle } from "./mapa/MapaLeonida";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
 import { CartaoMissao } from "./CartaoMissao";
 import { CartaoPino } from "./CartaoPino";
+import { CartaoGangue, type Gangue } from "./CartaoGangue";
 import { CartaoPonto } from "./CartaoPonto";
 import { PainelCategorias } from "./painel/PainelCategorias";
 import { PainelHistoria } from "./painel/PainelHistoria";
@@ -63,6 +64,25 @@ export function AppMapa() {
   const [modoPino, setModoPino] = useState(false);
   const pinoAberto = pinoId ? listaPinos.find((p) => p.id === pinoId) ?? null : null;
   const [rota, setRota] = useState<{ titulo: string; ids: string[] } | null>(null);
+  const [mostrarGangues, setMostrarGangues] = useState(false);
+  const [gangues, setGangues] = useState<Gangue[]>([]);
+  const [gangueId, setGangueId] = useState<string | null>(null);
+  const gangueAberta = gangueId ? gangues.find((g) => g.id === gangueId) ?? null : null;
+  // abrir qualquer outro cartão fecha o da gangue
+  useEffect(() => {
+    if (selId || missaoId || pinoId) setGangueId(null);
+  }, [selId, missaoId, pinoId]);
+  useEffect(() => {
+    if (!mostrarGangues || gangues.length) return;
+    fetch("/data/gangues.json")
+      .then((r) => r.json())
+      .then((fc: { features: { properties: Gangue }[] }) => {
+        const vistos = new Map<string, Gangue>();
+        fc.features.forEach((f) => vistos.set(f.properties.id, f.properties));
+        setGangues([...vistos.values()]);
+      })
+      .catch(() => {});
+  }, [mostrarGangues, gangues.length]);
   const mapa = useRef<MapaHandle>(null);
   const buscaAdiada = useDeferredValue(busca);
 
@@ -227,7 +247,7 @@ export function AppMapa() {
   };
 
   return (
-    <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado || missaoAberta || pinoAberto ? "com-cartao" : ""}`}>
+    <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado || missaoAberta || pinoAberto || gangueAberta ? "com-cartao" : ""}`}>
       <header className="topo">
         <Link href="/" className="topo-logo" aria-label="Rota Leonida, início">
           <LogoCabecalho />
@@ -282,6 +302,13 @@ export function AppMapa() {
           onSelecionarPino={(id) => abrirPino(id)}
           modoPino={modoPino}
           rota={paradas.map((p) => ({ lngLat: p.lngLat, feito: achados.has(p.id) }))}
+          mostrarGangues={mostrarGangues}
+          onSelecionarGangue={(id) => {
+            setSelId(null);
+            setMissaoId(null);
+            setPinoId(null);
+            setGangueId(id);
+          }}
           onCliqueMapa={(lngLat) => {
             const novo = pinosStore.criar(lngLat);
             setModoPino(false);
@@ -371,6 +398,11 @@ export function AppMapa() {
                     {m.nome}
                   </button>
                 ))}
+              </div>
+              <div className="filtros">
+                <button className="chip" aria-pressed={mostrarGangues} onClick={() => setMostrarGangues((v) => !v)}>
+                  <Skull size={14} aria-hidden /> Territórios de gangues
+                </button>
               </div>
 
               {!termo && (
@@ -517,7 +549,9 @@ export function AppMapa() {
         </div>
       </aside>
 
-      {pinoAberto ? (
+      {gangueAberta ? (
+        <CartaoGangue gangue={gangueAberta} onFechar={() => setGangueId(null)} />
+      ) : pinoAberto ? (
         <CartaoPino pino={pinoAberto} onFechar={() => abrirPino(null)} />
       ) : missaoAberta ? (
         <CartaoMissao

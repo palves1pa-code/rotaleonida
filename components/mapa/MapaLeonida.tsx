@@ -59,6 +59,8 @@ interface Props {
   onCliqueMapa?(lngLat: [number, number]): void;
   /** Paradas da rota em ordem (linha manga tracejada) */
   rota?: { lngLat: [number, number]; feito: boolean }[];
+  mostrarGangues?: boolean;
+  onSelecionarGangue?(id: string): void;
 }
 
 type Feicao = GeoJSON.Feature<GeoJSON.Point, { id: string; c: string; a: number; f: number; pr: number; n: string }>;
@@ -93,7 +95,7 @@ function folgaInicial() {
 }
 
 export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
-  { pontos, achados, selecionado, onSelecionar, missoes = [], onSelecionarMissao, favoritos, pinos = [], onSelecionarPino, modoPino = false, onCliqueMapa, rota = [] },
+  { pontos, achados, selecionado, onSelecionar, missoes = [], onSelecionarMissao, favoritos, pinos = [], onSelecionarPino, modoPino = false, onCliqueMapa, rota = [], mostrarGangues = false, onSelecionarGangue },
   ref,
 ) {
   const container = useRef<HTMLDivElement>(null);
@@ -107,6 +109,8 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
   aoSelecionarPino.current = onSelecionarPino;
   const aoClicarMapa = useRef(onCliqueMapa);
   aoClicarMapa.current = onCliqueMapa;
+  const aoSelecionarGangue = useRef(onSelecionarGangue);
+  aoSelecionarGangue.current = onSelecionarGangue;
   const emModoPino = useRef(modoPino);
   emModoPino.current = modoPino;
 
@@ -165,12 +169,30 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
           missoes: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           pinos: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           rota: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+          gangues: { type: "geojson", data: `${origem}/data/gangues.json` },
           // Nomes de condados, cidades e áreas (polígonos do gtadb, ver scripts/build-rotulos.mjs)
           rotulos: { type: "geojson", data: `${origem}/data/rotulos.json` },
         },
         layers: [
           { id: "fundo", type: "background", paint: { "background-color": OCEANO_DOS_TILES } },
           { id: "leonida", type: "raster", source: "leonida", paint: { "raster-fade-duration": 150 } },
+          {
+            // Territórios de gangues (camada opcional, desligada por padrão)
+            id: "gangues-area",
+            type: "fill",
+            source: "gangues",
+            filter: ["!=", ["geometry-type"], "Point"],
+            layout: { visibility: "none" },
+            paint: { "fill-color": COR.laranja, "fill-opacity": 0.18 },
+          },
+          {
+            id: "gangues-borda",
+            type: "line",
+            source: "gangues",
+            filter: ["!=", ["geometry-type"], "Point"],
+            layout: { visibility: "none" },
+            paint: { "line-color": COR.laranja, "line-width": 2, "line-dasharray": [3, 2] },
+          },
           {
             // Cluster: quadrado verde com moldura branca (marcador sem ponta), 36 / 44 / 52 px
             id: "clusters",
@@ -290,6 +312,21 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             },
           },
           {
+            id: "gangues-rotulo",
+            type: "symbol",
+            source: "gangues",
+            filter: ["==", ["geometry-type"], "Point"],
+            layout: {
+              visibility: "none",
+              "text-field": ["format", "TERRITÓRIO\n", { "font-scale": 0.6, "text-font": ["literal", [FONTE_ROTULO]] }, ["get", "nome"], {}],
+              "text-font": [FONTE_DISPLAY],
+              "text-size": ["interpolate", ["linear"], ["zoom"], 2, 14, 6, 20],
+              "text-letter-spacing": 0.04,
+              "text-allow-overlap": true,
+            },
+            paint: { "text-color": COR.laranja, "text-halo-color": COR.asfalto, "text-halo-width": 2 },
+          },
+          {
             // Rota: linha manga tracejada, como faixa de pista (BRAND.md)
             id: "rota-linha",
             type: "line",
@@ -405,7 +442,13 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
     m.on("click", async (e) => {
       if (emModoPino.current) return aoClicarMapa.current?.([e.lngLat.lng, e.lngLat.lat]);
       const [f] = m.queryRenderedFeatures(e.point, { layers: ["pinos", "missoes", "clusters", "pontos"] });
-      if (!f) return aoSelecionar.current(null);
+      if (!f) {
+        const [g] = m.getLayoutProperty("gangues-area", "visibility") === "visible"
+          ? m.queryRenderedFeatures(e.point, { layers: ["gangues-rotulo", "gangues-area"] })
+          : [];
+        if (g) return aoSelecionarGangue.current?.(String(g.properties.id));
+        return aoSelecionar.current(null);
+      }
       if (f.layer.id === "missoes") return aoSelecionarMissao.current?.(String(f.properties.id));
       if (f.layer.id === "pinos") return aoSelecionarPino.current?.(String(f.properties.id));
       if (f.layer.id === "clusters") {
@@ -451,6 +494,13 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
     );
     (mapa.current?.getSource("rota") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: feats });
   }, [pronto, rota]);
+
+  // Camada de gangues
+  useEffect(() => {
+    if (!pronto) return;
+    for (const id of ["gangues-area", "gangues-borda", "gangues-rotulo"])
+      mapa.current?.setLayoutProperty(id, "visibility", mostrarGangues ? "visible" : "none");
+  }, [pronto, mostrarGangues]);
 
   // Cursor de mira no modo "novo pino"
   useEffect(() => {
