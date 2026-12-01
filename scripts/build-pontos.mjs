@@ -239,7 +239,6 @@ for (const it of itensMG) {
   });
   raros[it.id] = {
     onde: traducoesMG[it.id] || null,
-    ondeOriginal: it.campos.Location || null,
     ficha,
     link: it.link,
   };
@@ -255,7 +254,7 @@ if (itensMG.length) {
       nome: p.nome,
       slug: p.slug,
       preco: raros[p.id].ficha.find(([k]) => k === "Preço")?.[1] ?? null,
-      onde: raros[p.id].onde ?? raros[p.id].ondeOriginal,
+      onde: raros[p.id].onde,
       traduzido: Boolean(raros[p.id].onde),
     }))
     .sort((a, b) => a.nome.localeCompare(b.nome));

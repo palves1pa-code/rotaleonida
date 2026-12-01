@@ -7,6 +7,7 @@
 // Coordenadas: transformação afim Map Genie -> jogo ajustada com 95 estabelecimentos de
 // mesmo nome nos dois mapas (erro mediano ~7 unidades). Ver data/mapgenie/transform.json.
 import { readFile, writeFile } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
 
 const raiz = new URL("../", import.meta.url);
 const MAPA = "https://mapgenie.io/grand-theft-auto-6/maps/leonida";
@@ -44,10 +45,19 @@ if (!arquivo) {
 }
 const dados = JSON.parse(await readFile(arquivo, "utf8"));
 
+// IDs próprios e aleatórios (não derivados do Map Genie), guardados para ficarem estáveis
+// entre importações e não apagarem o progresso dos jogadores.
+const arqIds = new URL("data/mapgenie/ids.json", raiz);
+let ids = {};
+try {
+  ids = JSON.parse(await readFile(arqIds, "utf8"));
+} catch {}
+const idProprio = (mgId) => (ids[mgId] ??= `rv-${randomBytes(5).toString("hex")}`);
+
 const itens = dados.locations
   .filter((l) => CATEGORIAS_MG[l.category_id])
   .map((l) => ({
-    id: `mg-${l.id}`,
+    id: idProprio(l.id),
     mgId: l.id,
     categoria: CATEGORIAS_MG[l.category_id],
     titulo: l.title.trim(),
@@ -58,6 +68,7 @@ const itens = dados.locations
   .sort((a, b) => a.mgId - b.mgId);
 
 await writeFile(new URL("data/mapgenie/itens.json", raiz), JSON.stringify(itens, null, 1));
+await writeFile(arqIds, JSON.stringify(ids, null, 1));
 const n = {};
 for (const i of itens) n[i.categoria] = (n[i.categoria] ?? 0) + 1;
 console.log("itens do Map Genie:", n);

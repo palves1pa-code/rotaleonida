@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 
 export interface FichaRaro {
   onde: string | null;
-  ondeOriginal: string | null;
   ficha: [string, string][];
   link: string;
 }
@@ -19,7 +18,7 @@ const carregar = (): Promise<Tabela> =>
 export function useFichaRaro(id: string) {
   const [ficha, setFicha] = useState<FichaRaro | null>(null);
   useEffect(() => {
-    if (!id.startsWith("mg-")) return setFicha(null);
+    if (!id.startsWith("rv-")) return setFicha(null);
     let vivo = true;
     carregar().then((t) => vivo && setFicha(t[id] ?? null));
     return () => {

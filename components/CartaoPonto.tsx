@@ -93,15 +93,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
       {raro && (
         <div className="cartao-real ficha-raro">
           <span className="rotulo-placa">Onde encontrar</span>
-          {raro.onde ? (
-            <span className="onde-raro">{raro.onde}</span>
-          ) : (
-            raro.ondeOriginal && (
-              <span className="onde-raro">
-                {raro.ondeOriginal} <small>(em inglês, tradução a caminho)</small>
-              </span>
-            )
-          )}
+          {raro.onde && <span className="onde-raro">{raro.onde}</span>}
           {raro.ficha.length > 0 && (
             <dl className="ficha-campos">
               {raro.ficha.map(([k, v]) => (
@@ -199,7 +191,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
             <Link href={`/local/${p.slug}`}>Página do local</Link> ·{" "}
           </>
         )}
-        {p.id.startsWith("mg-") ? (
+        {p.id.startsWith("rv-") ? (
           <>
             Fonte:{" "}
             <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">
