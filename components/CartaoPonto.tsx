@@ -27,6 +27,7 @@ export function linkMapsReal(p: { realNome: string | null; realEndereco: string 
 export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao }: Props) {
   const cat = CATEGORIA_POR_ID[p.categoria];
   const [copiado, setCopiado] = useState(false);
+  const [ampliada, setAmpliada] = useState<{ src: string; tipo: string } | null>(null);
   const fotos = [
     p.fotoJogo && { tipo: "No jogo", src: urlFoto(`${p.id.replace(/^gtadb-/, "")},ig`) },
     p.fotoReal && { tipo: "Na vida real", src: urlFoto(`${p.id.replace(/^gtadb-/, "")},rl`) },
@@ -102,10 +103,20 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
           {fotos.map((f) => (
             <figure key={f.tipo}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={f.src} alt={`${tituloPonto(p)}: ${f.tipo.toLowerCase()}`} loading="lazy" />
+              <button className="foto-btn" onClick={() => setAmpliada(f)} aria-label={`Ampliar foto: ${f.tipo.toLowerCase()}`}>
+                <img src={f.src} alt={`${tituloPonto(p)}: ${f.tipo.toLowerCase()}`} loading="lazy" />
+              </button>
               <figcaption>{f.tipo}</figcaption>
             </figure>
           ))}
+        </div>
+      )}
+
+      {ampliada && (
+        <div className="foto-ampliada" role="dialog" aria-label={`Foto ${ampliada.tipo.toLowerCase()}`} onClick={() => setAmpliada(null)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={ampliada.src} alt={`${tituloPonto(p)}: ${ampliada.tipo.toLowerCase()}`} />
+          <span className="rotulo-placa">{ampliada.tipo} · toque para fechar</span>
         </div>
       )}
 

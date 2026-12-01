@@ -5,8 +5,12 @@ import { ExternalLink, Map } from "lucide-react";
 import { IconeCategoria } from "@/components/IconeCategoria";
 import { Pagina } from "@/components/Pagina";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
-import { PONTOS, pontoPorSlug, pontosComPagina } from "@/lib/dados";
-import { SITE, urlFoto } from "@/lib/site";
+import { PONTOS, cidadeReal, cidadesReais, pontoPorSlug, pontosComPagina } from "@/lib/dados";
+import { Comparativo } from "@/components/Comparativo";
+
+const slugCidade = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+import { SITE } from "@/lib/site";
 import type { Ponto } from "@/lib/tipos";
 
 // Uma página estática por ponto com nome. Pontos sem nome existem só no mapa.
@@ -33,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = pontoPorSlug(slug);
   if (!p || !p.temPagina) return {};
   return {
-    title: `${p.nome}: onde fica em ${p.bairro ?? p.regiao ?? "Leonida"}`,
+    title: p.lugarReal?.nome
+      ? `${p.nome} no GTA 6: inspirado em ${p.lugarReal.nome}`
+      : `${p.nome}: onde fica em ${p.bairro ?? p.regiao ?? "Leonida"}`,
     description: p.descricao ?? descricaoPadrao(p),
     alternates: { canonical: `/local/${p.slug}` },
   };
@@ -45,7 +51,9 @@ export default async function PaginaLocal({ params }: Props) {
   if (!p || !p.temPagina) notFound();
   const cat = CATEGORIA_POR_ID[p.categoria];
   const vizinhos = PONTOS.filter((o) => o.temPagina && o.id !== p.id && o.bairro && o.bairro === p.bairro).slice(0, 12);
-  const fotos = p.fotos.map((f) => ({ ...f, src: urlFoto(f.arquivo) })).filter((f) => f.src);
+  const cidadeNome = cidadeReal(p);
+  // só cidades com página própria (as que têm 3+ lugares)
+  const cidade = cidadeNome && cidadesReais().some((c) => c.nome === cidadeNome) ? cidadeNome : null;
   const real = p.lugarReal;
 
   const jsonLd = {
@@ -85,16 +93,31 @@ export default async function PaginaLocal({ params }: Props) {
         </Link>
       </p>
 
-      {fotos.length > 0 && (
-        <div className="cartao-fotos" style={{ maxWidth: 640 }}>
-          {fotos.map((f) => (
-            <figure key={f.arquivo}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={f.src!} alt={`${p.nome}: ${f.tipo === "jogo" ? "no jogo" : "na vida real"}`} loading="lazy" />
-              <figcaption>{f.tipo === "jogo" ? "No jogo" : "Na vida real"} · gtadb.org (CC BY 4.0)</figcaption>
+      {(p.fotos.length > 0 || (real?.lat && real?.lng)) && (
+        <section>
+          <h2>Jogo × vida real</h2>
+          <Comparativo ponto={p} grande />
+          {real?.lat && real?.lng && (
+            <figure className="mapa-real">
+              <iframe
+                title={`Localização real: ${[real.nome, real.endereco].filter(Boolean).join(", ")}`}
+                src={`https://www.openstreetmap.org/export/embed.html?bbox=${real.lng - 0.004},${real.lat - 0.0025},${real.lng + 0.004},${real.lat + 0.0025}&layer=mapnik&marker=${real.lat},${real.lng}`}
+                loading="lazy"
+              />
+              <figcaption>
+                {real.nome ?? "Local real"}, Flórida. Mapa ©{" "}
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+                  colaboradores do OpenStreetMap
+                </a>
+              </figcaption>
             </figure>
-          ))}
-        </div>
+          )}
+          {cidade && (
+            <p>
+              <Link href={`/inspirado-em/${slugCidade(cidade)}`}>Mais lugares de {cidade} no GTA 6 →</Link>
+            </p>
+          )}
+        </section>
       )}
 
       <h2>Detalhes</h2>
