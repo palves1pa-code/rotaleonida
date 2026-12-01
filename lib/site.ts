@@ -14,8 +14,13 @@ export { AVISO_LEGAL, CREDITO_MAPA } from "./marca";
 /** Arquivo PMTiles do mapa (no próprio site). NEXT_PUBLIC_TILES_URL permite mover para um CDN/R2. */
 export const TILES_URL = process.env.NEXT_PUBLIC_TILES_URL || "/tiles/leonida.pmtiles";
 
-/** Base pública das fotos (R2). Sem ela, as fotos simplesmente não aparecem. */
-export const MIDIA_URL = (process.env.NEXT_PUBLIC_MIDIA_URL || "").replace(/\/$/, "");
+/**
+ * Base pública das fotos: bucket "rotaleonida-midia" no Cloudflare R2 (endereço r2.dev).
+ * Para usar um domínio próprio (ex.: midia.rotaleonida.com), defina NEXT_PUBLIC_MIDIA_URL.
+ */
+export const MIDIA_URL = (
+  process.env.NEXT_PUBLIC_MIDIA_URL || "https://pub-3108e24174234f2b936016822232203a.r2.dev"
+).replace(/\/$/, "");
 
 export function urlFoto(arquivo: string) {
   return MIDIA_URL ? `${MIDIA_URL}/fotos/6/${encodeURIComponent(arquivo)}.webp` : null;
