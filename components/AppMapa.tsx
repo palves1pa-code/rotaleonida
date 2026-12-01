@@ -9,6 +9,7 @@ import { registrarServiceWorker, useMapaOffline, useTelaLigada } from "@/lib/off
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
 import { ordenarRota } from "@/lib/rotas";
 import roteiros from "@/data/roteiros.json";
+import dadosArmas from "@/data/armas.json";
 import { useCapitulo, visivel, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
 import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { favoritos as favoritosStore, progresso, useAchados, useFavoritos } from "@/lib/progresso";
@@ -62,6 +63,20 @@ export function AppMapa() {
   const listaPinos = usePinos();
   const [pinoId, setPinoId] = useState<string | null>(null);
   const [modoPino, setModoPino] = useState(false);
+  // Pino de arma vindo do Arsenal (/arsenal -> /?marcar=arma:<id>)
+  const [armaParaMarcar, setArmaParaMarcar] = useState<{ id: string; nome: string } | null>(null);
+  useEffect(() => {
+    const m = new URLSearchParams(window.location.search).get("marcar");
+    const id = m?.startsWith("arma:") ? m.slice(5) : null;
+    const arma = id ? dadosArmas.armas.find((a) => a.id === id) : null;
+    if (arma) {
+      setArmaParaMarcar({ id: arma.id, nome: arma.nome });
+      setModoPino(true);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("marcar");
+      window.history.replaceState(null, "", url);
+    }
+  }, []);
   const pinoAberto = pinoId ? listaPinos.find((p) => p.id === pinoId) ?? null : null;
   const [rota, setRota] = useState<{ titulo: string; ids: string[] } | null>(null);
   const [mostrarGangues, setMostrarGangues] = useState(false);
@@ -310,8 +325,11 @@ export function AppMapa() {
             setGangueId(id);
           }}
           onCliqueMapa={(lngLat) => {
-            const novo = pinosStore.criar(lngLat);
+            const novo = armaParaMarcar
+              ? pinosStore.criar(lngLat, { nome: armaParaMarcar.nome, armaId: armaParaMarcar.id })
+              : pinosStore.criar(lngLat);
             setModoPino(false);
+            setArmaParaMarcar(null);
             abrirPino(novo.id);
           }}
           missoes={pinosMissao}
@@ -319,14 +337,21 @@ export function AppMapa() {
         />
         <button
           className={`botao-pino ${modoPino ? "ativo" : ""}`}
-          onClick={() => setModoPino((v) => !v)}
+          onClick={() => {
+            setModoPino((v) => !v);
+            setArmaParaMarcar(null);
+          }}
           aria-pressed={modoPino}
           aria-label={modoPino ? "Cancelar novo pino" : "Adicionar um pino meu"}
           title={modoPino ? "Toque no mapa para colocar o pino" : "Adicionar um pino meu"}
         >
           {modoPino ? <X size={20} /> : <MapPinPlus size={20} />}
         </button>
-        {modoPino && <div className="aviso-modo">Toque no mapa onde quer o pino</div>}
+        {modoPino && (
+          <div className="aviso-modo">
+            {armaParaMarcar ? `Toque onde está: ${armaParaMarcar.nome}` : "Toque no mapa onde quer o pino"}
+          </div>
+        )}
         {rota && (
           <div className="barra-rota" role="region" aria-label="Rota">
             <Route size={18} aria-hidden />

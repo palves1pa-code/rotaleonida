@@ -11,7 +11,7 @@ export function CartaoPino({ pino, onFechar }: { pino: Pino; onFechar(): void })
       <button className="icone-btn cartao-fechar" onClick={onFechar} aria-label="Fechar">
         <X size={20} />
       </button>
-      <span className="rotulo-placa">Meu pino</span>
+      <span className="rotulo-placa">{pino.armaId ? "Arma marcada por mim · beta" : "Meu pino"}</span>
       <label className="campo">
         <span className="rotulo-placa">Nome</span>
         <input value={pino.nome} maxLength={60} onChange={(e) => pinos.atualizar(pino.id, { nome: e.target.value })} />

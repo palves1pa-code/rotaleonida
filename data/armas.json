@@ -1,0 +1,519 @@
+{
+ "_fonte": "GTA Wiki (Fandom), 'Weapons in GTA VI/table', CC BY-SA 3.0. Lista anterior ao lançamento; pode conter imprecisões (por isso a página é beta).",
+ "fonteUrl": "https://gta.fandom.com/wiki/Weapons_in_GTA_VI",
+ "tipos": [
+  {
+   "id": "corpo-a-corpo",
+   "nome": "Corpo a corpo",
+   "original": "Melee weapons"
+  },
+  {
+   "id": "pistolas",
+   "nome": "Pistolas",
+   "original": "Pistols"
+  },
+  {
+   "id": "revolveres",
+   "nome": "Revólveres",
+   "original": "Revolvers"
+  },
+  {
+   "id": "espingardas",
+   "nome": "Espingardas",
+   "original": "Shotguns"
+  },
+  {
+   "id": "submetralhadoras",
+   "nome": "Submetralhadoras",
+   "original": "Submachine guns"
+  },
+  {
+   "id": "fuzis-assalto",
+   "nome": "Fuzis de assalto",
+   "original": "Assault rifles"
+  },
+  {
+   "id": "fuzis-taticos",
+   "nome": "Fuzis táticos",
+   "original": "Tactical rifles"
+  },
+  {
+   "id": "fuzis-precisao",
+   "nome": "Fuzis de precisão",
+   "original": "Sniper rifles"
+  },
+  {
+   "id": "metralhadoras",
+   "nome": "Metralhadoras",
+   "original": "Machine guns"
+  },
+  {
+   "id": "lancadores",
+   "nome": "Lançadores",
+   "original": "Launchers"
+  },
+  {
+   "id": "arremessaveis",
+   "nome": "Arremessáveis",
+   "original": "Thrown"
+  }
+ ],
+ "armas": [
+  {
+   "id": "baseball-bat",
+   "nome": "Taco de beisebol",
+   "original": "Baseball Bat",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "baton",
+   "nome": "Cassetete",
+   "original": "Baton",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "brass-knuckles",
+   "nome": "Soqueira",
+   "original": "Brass Knuckles",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "bushcraft-knife",
+   "nome": "Faca bushcraft",
+   "original": "Bushcraft Knife",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "combat-knife",
+   "nome": "Faca de combate",
+   "original": "Combat Knife",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "crowbar",
+   "nome": "Pé de cabra",
+   "original": "Crowbar",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "diving-knife",
+   "nome": "Faca de mergulho",
+   "original": "Diving Knife",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "edc-knife",
+   "nome": "Canivete EDC",
+   "original": "EDC Knife",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "hammer",
+   "nome": "Martelo",
+   "original": "Hammer",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "golf-club",
+   "nome": "Taco de golfe",
+   "original": "Golf Club",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "hunting-knife",
+   "nome": "Faca de caça",
+   "original": "Hunting Knife",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "pipe-wrench",
+   "nome": "Chave de cano",
+   "original": "Pipe Wrench",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "pool-cue",
+   "nome": "Taco de sinuca",
+   "original": "Pool Cue",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "survival-knife",
+   "nome": "Faca de sobrevivência",
+   "original": "Survival Knife",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "switchblade",
+   "nome": "Canivete automático",
+   "original": "Switchblade",
+   "tipo": "corpo-a-corpo"
+  },
+  {
+   "id": "coil-shocker",
+   "nome": "Coil Shocker",
+   "original": "Coil Shocker",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "duke-1922",
+   "nome": "Duke 1922",
+   "original": "Duke 1922",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "fairview-kalinga-50",
+   "nome": "Fairview Kalinga .50",
+   "original": "Fairview Kalinga .50",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "flare-gun",
+   "nome": "Pistola sinalizadora",
+   "original": "Flare Gun",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "girardi-es9",
+   "nome": "Girardi ES9",
+   "original": "Girardi ES9",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "girardi-es18",
+   "nome": "Girardi ES18",
+   "original": "Girardi ES18",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "klose-k17",
+   "nome": "Klose K17",
+   "original": "Klose K17",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "klose-k17-mcd",
+   "nome": "Klose K17 MCD",
+   "original": "Klose K17 MCD",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "schlamm-drx",
+   "nome": "Schlamm DRX",
+   "original": "Schlamm DRX",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "scorpio-nipper-38",
+   "nome": "Scorpio Nipper .38",
+   "original": "Scorpio Nipper .38",
+   "tipo": "pistolas"
+  },
+  {
+   "id": "duke-mustang-357",
+   "nome": "Duke Mustang .357",
+   "original": "Duke Mustang .357",
+   "tipo": "revolveres"
+  },
+  {
+   "id": "hawk-little-38",
+   "nome": "Hawk & Little .38",
+   "original": "Hawk & Little .38",
+   "tipo": "revolveres"
+  },
+  {
+   "id": "hawk-little-morgan",
+   "nome": "Hawk & Little Morgan",
+   "original": "Hawk & Little Morgan",
+   "tipo": "revolveres"
+  },
+  {
+   "id": "scorpio-akulus",
+   "nome": "Scorpio Akulus",
+   "original": "Scorpio Akulus",
+   "tipo": "revolveres"
+  },
+  {
+   "id": "wortham-wcr1",
+   "nome": "Wortham WCR1",
+   "original": "Wortham WCR1",
+   "tipo": "revolveres"
+  },
+  {
+   "id": "fortune-son-gorse-425",
+   "nome": "Fortune & Son Gorse 425",
+   "original": "Fortune & Son Gorse 425",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "fortune-son-moreland-850",
+   "nome": "Fortune & Son Moreland 850",
+   "original": "Fortune & Son Moreland 850",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "girardi-az1200",
+   "nome": "Girardi AZ1200",
+   "original": "Girardi AZ1200",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "girardi-super400",
+   "nome": "Girardi Super400",
+   "original": "Girardi Super400",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "girardi-verro",
+   "nome": "Girardi Verro",
+   "original": "Girardi Verro",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "goodwin-comshot-12",
+   "nome": "Goodwin Comshot 12",
+   "original": "Goodwin Comshot 12",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "kozlov-kvga-12",
+   "nome": "Kozlov KVGA-12",
+   "original": "Kozlov KVGA-12",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "mason-keen-longshot",
+   "nome": "Mason & Keen Longshot",
+   "original": "Mason & Keen Longshot",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "mason-keen-shortstraw",
+   "nome": "Mason & Keen Shortstraw",
+   "original": "Mason & Keen Shortstraw",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "shrewsbury-drifter",
+   "nome": "Shrewsbury Drifter",
+   "original": "Shrewsbury Drifter",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "shrewsbury-hobo",
+   "nome": "Shrewsbury Hobo",
+   "original": "Shrewsbury Hobo",
+   "tipo": "espingardas"
+  },
+  {
+   "id": "adb-pd-90",
+   "nome": "ADB PD-90",
+   "original": "ADB PD-90",
+   "tipo": "submetralhadoras"
+  },
+  {
+   "id": "bzi-vatra",
+   "nome": "BZI Vatra",
+   "original": "BZI Vatra",
+   "tipo": "submetralhadoras"
+  },
+  {
+   "id": "deever-tech-dsg",
+   "nome": "Deever Tech DSG",
+   "original": "Deever Tech DSG",
+   "tipo": "submetralhadoras"
+  },
+  {
+   "id": "schlamm-dw-9",
+   "nome": "Schlamm DW-9",
+   "original": "Schlamm DW-9",
+   "tipo": "submetralhadoras"
+  },
+  {
+   "id": "vom-feuer-vf5",
+   "nome": "Vom Feuer VF5",
+   "original": "Vom Feuer VF5",
+   "tipo": "submetralhadoras"
+  },
+  {
+   "id": "vom-feuer-vf5c",
+   "nome": "Vom Feuer VF5C",
+   "original": "Vom Feuer VF5C",
+   "tipo": "submetralhadoras"
+  },
+  {
+   "id": "wortham-w-10",
+   "nome": "Wortham W-10",
+   "original": "Wortham W-10",
+   "tipo": "submetralhadoras"
+  },
+  {
+   "id": "zhang-wu-type-9",
+   "nome": "Zhang Wu Type 9",
+   "original": "Zhang Wu Type 9",
+   "tipo": "submetralhadoras"
+  },
+  {
+   "id": "adb-fra",
+   "nome": "ADB FRA",
+   "original": "ADB FRA",
+   "tipo": "fuzis-assalto"
+  },
+  {
+   "id": "duke-556",
+   "nome": "Duke 556",
+   "original": "Duke 556",
+   "tipo": "fuzis-assalto"
+  },
+  {
+   "id": "hillinger-heathen",
+   "nome": "Hillinger Heathen",
+   "original": "Hillinger Heathen",
+   "tipo": "fuzis-assalto"
+  },
+  {
+   "id": "kozlov-hind",
+   "nome": "Kozlov Hind",
+   "original": "Kozlov Hind",
+   "tipo": "fuzis-assalto"
+  },
+  {
+   "id": "kozlov-kz-59",
+   "nome": "Kozlov KZ-59",
+   "original": "Kozlov KZ-59",
+   "tipo": "fuzis-assalto"
+  },
+  {
+   "id": "vom-feuer-vf-g1",
+   "nome": "Vom Feuer VF-G1",
+   "original": "Vom Feuer VF-G1",
+   "tipo": "fuzis-assalto"
+  },
+  {
+   "id": "hawk-little-mediator",
+   "nome": "Hawk & Little Mediator",
+   "original": "Hawk & Little Mediator",
+   "tipo": "fuzis-taticos"
+  },
+  {
+   "id": "hillinger-m306",
+   "nome": "Hillinger M306",
+   "original": "Hillinger M306",
+   "tipo": "fuzis-taticos"
+  },
+  {
+   "id": "hillinger-m306-tmr",
+   "nome": "Hillinger M306 TMR",
+   "original": "Hillinger M306 TMR",
+   "tipo": "fuzis-taticos"
+  },
+  {
+   "id": "wortham-w-14",
+   "nome": "Wortham W-14",
+   "original": "Wortham W-14",
+   "tipo": "fuzis-taticos"
+  },
+  {
+   "id": "wortham-w-22",
+   "nome": "Wortham W-22",
+   "original": "Wortham W-22",
+   "tipo": "fuzis-taticos"
+  },
+  {
+   "id": "fairview-ff-50",
+   "nome": "Fairview FF-50",
+   "original": "Fairview FF-50",
+   "tipo": "fuzis-precisao"
+  },
+  {
+   "id": "fairview-ff-sr",
+   "nome": "Fairview FF-SR",
+   "original": "Fairview FF-SR",
+   "tipo": "fuzis-precisao"
+  },
+  {
+   "id": "fortune-son-laird-350",
+   "nome": "Fortune & Son Laird 350",
+   "original": "Fortune & Son Laird 350",
+   "tipo": "fuzis-precisao"
+  },
+  {
+   "id": "shrewsbury-sm-69",
+   "nome": "Shrewsbury SM-69",
+   "original": "Shrewsbury SM-69",
+   "tipo": "fuzis-precisao"
+  },
+  {
+   "id": "shrewsbury-sms-01",
+   "nome": "Shrewsbury SMS-01",
+   "original": "Shrewsbury SMS-01",
+   "tipo": "fuzis-precisao"
+  },
+  {
+   "id": "adb-m350",
+   "nome": "ADB M350",
+   "original": "ADB M350",
+   "tipo": "metralhadoras"
+  },
+  {
+   "id": "goodwin-lmg-6",
+   "nome": "Goodwin LMG 6",
+   "original": "Goodwin LMG 6",
+   "tipo": "metralhadoras"
+  },
+  {
+   "id": "deever-tech-glr40",
+   "nome": "Deever Tech GLR40",
+   "original": "Deever Tech GLR40",
+   "tipo": "lancadores"
+  },
+  {
+   "id": "hauners-h-at",
+   "nome": "Hauners H-AT",
+   "original": "Hauners H-AT",
+   "tipo": "lancadores"
+  },
+  {
+   "id": "hillinger-boomer",
+   "nome": "Hillinger Boomer",
+   "original": "Hillinger Boomer",
+   "tipo": "lancadores"
+  },
+  {
+   "id": "speargun",
+   "nome": "Arpão",
+   "original": "Speargun",
+   "tipo": "lancadores"
+  },
+  {
+   "id": "flash-grenade",
+   "nome": "Granada de luz",
+   "original": "Flash Grenade",
+   "tipo": "arremessaveis"
+  },
+  {
+   "id": "frag-grenade",
+   "nome": "Granada",
+   "original": "Frag Grenade",
+   "tipo": "arremessaveis"
+  },
+  {
+   "id": "molotov",
+   "nome": "Coquetel molotov",
+   "original": "Molotov",
+   "tipo": "arremessaveis"
+  },
+  {
+   "id": "sticky-bomb",
+   "nome": "Bomba adesiva",
+   "original": "Sticky Bomb",
+   "tipo": "arremessaveis"
+  },
+  {
+   "id": "jerry-can",
+   "nome": "Galão de gasolina",
+   "original": "Jerry Can",
+   "tipo": "arremessaveis"
+  }
+ ]
+}

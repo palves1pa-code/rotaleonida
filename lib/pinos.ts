@@ -9,6 +9,8 @@ export interface Pino {
   nome: string;
   nota: string;
   criadoEm: string;
+  /** Pino de arma marcado pelo Arsenal (beta): id em data/armas.json */
+  armaId?: string;
 }
 
 const CHAVE = "rotaleonida:pinos:v1";
@@ -35,14 +37,15 @@ function gravar(novo: Pino[]) {
 }
 
 export const pinos = {
-  criar(lngLat: [number, number]): Pino {
+  criar(lngLat: [number, number], extra: { nome?: string; armaId?: string } = {}): Pino {
     const lista = ler();
     const p: Pino = {
       id: `pino-${Date.now().toString(36)}`,
       lngLat,
-      nome: `Meu pino ${lista.length + 1}`,
+      nome: extra.nome ?? `Meu pino ${lista.length + 1}`,
       nota: "",
       criadoEm: new Date().toISOString(),
+      ...(extra.armaId ? { armaId: extra.armaId } : {}),
     };
     gravar([...lista, p]);
     return p;
