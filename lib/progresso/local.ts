@@ -1,9 +1,9 @@
 import type { ProgressoStore } from "./tipos";
 
-const CHAVE = "rotaleonida:achados:v1";
 const VAZIO: ReadonlySet<string> = new Set();
 
 export class LocalStorageProgresso implements ProgressoStore {
+  constructor(private readonly CHAVE = "rotaleonida:achados:v1") {}
   private atual: ReadonlySet<string> = VAZIO;
   private carregado = false;
   private ouvintes = new Set<() => void>();
@@ -12,14 +12,14 @@ export class LocalStorageProgresso implements ProgressoStore {
     if (this.carregado || typeof window === "undefined") return;
     this.carregado = true;
     try {
-      const bruto = window.localStorage.getItem(CHAVE);
+      const bruto = window.localStorage.getItem(this.CHAVE);
       const lista = bruto ? (JSON.parse(bruto) as unknown) : [];
       this.atual = new Set(Array.isArray(lista) ? lista.filter((x) => typeof x === "string") : []);
     } catch {
       this.atual = new Set();
     }
     window.addEventListener("storage", (e) => {
-      if (e.key !== CHAVE) return;
+      if (e.key !== this.CHAVE) return;
       this.carregado = false;
       this.carregar();
       this.avisar();
@@ -28,7 +28,7 @@ export class LocalStorageProgresso implements ProgressoStore {
 
   private salvar() {
     try {
-      window.localStorage.setItem(CHAVE, JSON.stringify([...this.atual]));
+      window.localStorage.setItem(this.CHAVE, JSON.stringify([...this.atual]));
     } catch {
       /* modo privado ou armazenamento cheio: mantém só em memória */
     }

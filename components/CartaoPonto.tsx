@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Check, ExternalLink, Share2, X } from "lucide-react";
+import { Check, ExternalLink, Share2, Star, X } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Missao } from "@/lib/missoes-cliente";
 import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
@@ -17,6 +17,8 @@ interface Props {
   /** Missões que acontecem aqui (já filtradas pelo anti-spoiler) */
   missoes?: Missao[];
   onAbrirMissao?(id: string): void;
+  favorito?: boolean;
+  onAlternarFavorito?(): void;
 }
 
 export function linkMapsReal(p: { realNome: string | null; realEndereco: string | null }) {
@@ -24,7 +26,7 @@ export function linkMapsReal(p: { realNome: string | null; realEndereco: string 
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
-export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao }: Props) {
+export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao, favorito = false, onAlternarFavorito }: Props) {
   const cat = CATEGORIA_POR_ID[p.categoria];
   const [copiado, setCopiado] = useState(false);
   const [ampliada, setAmpliada] = useState<{ src: string; tipo: string } | null>(null);
@@ -138,6 +140,16 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
           <Check size={18} aria-hidden />
           {achado ? "Achado!" : "Marcar como achado"}
         </button>
+        {onAlternarFavorito && (
+          <button
+            className={`icone-btn btn-favorito ${favorito ? "ligado" : ""}`}
+            onClick={onAlternarFavorito}
+            aria-pressed={favorito}
+            aria-label={favorito ? "Remover dos favoritos" : "Favoritar"}
+          >
+            <Star size={18} fill={favorito ? "currentColor" : "none"} />
+          </button>
+        )}
         <button className="icone-btn" onClick={compartilhar} aria-label="Compartilhar">
           <Share2 size={18} />
         </button>

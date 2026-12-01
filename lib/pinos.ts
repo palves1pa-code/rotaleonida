@@ -1,0 +1,77 @@
+"use client";
+// Pinos próprios do jogador ("deixei o carro aqui"), salvos no aparelho.
+// Fase 2: sincronizar com o Supabase mantendo este formato.
+import { useSyncExternalStore } from "react";
+
+export interface Pino {
+  id: string;
+  lngLat: [number, number];
+  nome: string;
+  nota: string;
+  criadoEm: string;
+}
+
+const CHAVE = "rotaleonida:pinos:v1";
+const VAZIO: Pino[] = [];
+let atual: Pino[] | null = null;
+const ouvintes = new Set<() => void>();
+
+function ler(): Pino[] {
+  if (atual) return atual;
+  try {
+    const v = JSON.parse(localStorage.getItem(CHAVE) ?? "[]");
+    atual = Array.isArray(v) ? v : [];
+  } catch {
+    atual = [];
+  }
+  return atual!;
+}
+function gravar(novo: Pino[]) {
+  atual = novo;
+  try {
+    localStorage.setItem(CHAVE, JSON.stringify(novo));
+  } catch {}
+  ouvintes.forEach((f) => f());
+}
+
+export const pinos = {
+  criar(lngLat: [number, number]): Pino {
+    const lista = ler();
+    const p: Pino = {
+      id: `pino-${Date.now().toString(36)}`,
+      lngLat,
+      nome: `Meu pino ${lista.length + 1}`,
+      nota: "",
+      criadoEm: new Date().toISOString(),
+    };
+    gravar([...lista, p]);
+    return p;
+  },
+  atualizar(id: string, dados: Partial<Pick<Pino, "nome" | "nota">>) {
+    gravar(ler().map((p) => (p.id === id ? { ...p, ...dados } : p)));
+  },
+  remover(id: string) {
+    gravar(ler().filter((p) => p.id !== id));
+  },
+};
+
+export function usePinos() {
+  return useSyncExternalStore(
+    (f) => {
+      ouvintes.add(f);
+      const aoMudar = (e: StorageEvent) => {
+        if (e.key === CHAVE) {
+          atual = null;
+          f();
+        }
+      };
+      window.addEventListener("storage", aoMudar);
+      return () => {
+        ouvintes.delete(f);
+        window.removeEventListener("storage", aoMudar);
+      };
+    },
+    ler,
+    () => VAZIO,
+  );
+}

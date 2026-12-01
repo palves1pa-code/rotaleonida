@@ -5,7 +5,7 @@
 // - "marcador-achado" / "marcador-destaque" / "marcador-premium": arquivos da marca sem alteração.
 // - "cluster-36|44|52": o mesmo marcador padrão sem a ponta (quadrado verde com moldura branca),
 //   nos tamanhos 36 / 44 / 52 px descritos no BRAND.md.
-import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Package, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, TrainFront, Trees, Trophy, Utensils, Wrench, Flag, type IconNode } from "lucide";
+import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Package, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, TrainFront, Trees, Trophy, Utensils, Wrench, Flag, Bookmark, type IconNode } from "lucide";
 import { CATEGORIAS } from "@/lib/categorias";
 import { COR, MARCA } from "@/lib/marca";
 
@@ -98,6 +98,9 @@ export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
   {
     const svg = padrao.replace("</svg>", `<g transform="translate(12 12)">${svgDoIcone(Flag)}</g></svg>`);
     tarefas.push(["missao", carregar(redimensionar(svg, W, H), W, H)]);
+    // Pino próprio do jogador: marcador padrão com um marcador de página
+    const pino = padrao.replace("</svg>", `<g transform="translate(12 12)">${svgDoIcone(Bookmark)}</g></svg>`);
+    tarefas.push(["pino", carregar(redimensionar(pino, W, H), W, H)]);
   }
   tarefas.push(["marcador-achado", carregar(redimensionar(achado, W, H), W, H)]);
   tarefas.push(["marcador-destaque", carregar(redimensionar(destaque, W, H), W, H)]);

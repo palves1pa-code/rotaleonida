@@ -10,10 +10,15 @@ export const progresso: ProgressoStore = new LocalStorageProgresso();
 
 const VAZIO: ReadonlySet<string> = new Set();
 
-export function useAchados() {
+/** Locais favoritados (mesma interface; na Fase 2 também vão para a nuvem) */
+export const favoritos: ProgressoStore = new LocalStorageProgresso("rotaleonida:favoritos:v1");
+
+function useConjunto(store: ProgressoStore) {
   return useSyncExternalStore(
-    (fn) => progresso.assinar(fn),
-    () => progresso.ler(),
+    (fn) => store.assinar(fn),
+    () => store.ler(),
     () => VAZIO,
   );
 }
+export const useAchados = () => useConjunto(progresso);
+export const useFavoritos = () => useConjunto(favoritos);

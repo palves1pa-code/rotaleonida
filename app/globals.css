@@ -271,7 +271,7 @@ h2 {
 .cartao-real a { font-size: var(--rl-text-sm); display: inline-flex; align-items: center; gap: var(--rl-space-1); margin-top: var(--rl-space-1); }
 .cartao-acoes { display: flex; gap: var(--rl-space-2); align-items: center; }
 /* "Marcar como achado": verde -> manga com check quando marcado */
-.btn-achado { flex: 1; min-height: 52px; }
+.btn-achado { flex: 1; min-height: 52px; font-size: var(--rl-text-md); white-space: nowrap; padding-left: var(--rl-space-3); padding-right: var(--rl-space-3); }
 .btn-achado.feito { background: var(--rl-found); color: var(--rl-on-found); box-shadow: none; }
 .btn-achado.feito:hover { background: var(--rl-found); color: var(--rl-on-found); }
 .cartao-acoes .icone-btn { width: 52px; height: 52px; border: 1px solid var(--rl-border); }
@@ -498,3 +498,33 @@ h2 {
   }
   .app .maplibregl-ctrl-bottom-right { bottom: 0; }
 }
+
+/* ---------- Favoritos e pinos próprios ---------- */
+.btn-favorito { color: var(--rl-text-muted); }
+.btn-favorito.ligado { color: var(--rl-accent); border-color: var(--rl-accent) !important; }
+.botao-pino {
+  position: absolute; z-index: 6; right: 10px; top: calc(var(--rl-app-topo) + 80px);
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: var(--rl-radius-sm); border: 1px solid var(--rl-border);
+  background: var(--rl-surface); color: var(--rl-text); box-shadow: var(--rl-shadow);
+}
+.botao-pino.ativo { background: var(--rl-accent); border-color: var(--rl-accent); color: var(--rl-on-accent); }
+.aviso-modo {
+  position: absolute; z-index: 6; left: 50%; transform: translateX(-50%); top: calc(var(--rl-app-topo) + var(--rl-space-3));
+  padding: var(--rl-space-2) var(--rl-space-4); border-radius: var(--rl-radius-sm);
+  background: var(--rl-accent); color: var(--rl-on-accent); font-weight: var(--rl-weight-label); box-shadow: var(--rl-shadow);
+}
+.meus-pinos ul { list-style: none; margin: 0 0 var(--rl-space-4); padding: 0; }
+.meus-pinos button {
+  width: 100%; display: flex; align-items: center; gap: var(--rl-space-2); text-align: left;
+  min-height: 40px; padding: var(--rl-space-1) var(--rl-space-2); border: 0; border-radius: var(--rl-radius-sm); background: transparent;
+}
+.meus-pinos button:hover { background: var(--rl-surface); }
+.meus-pinos small { color: var(--rl-text-muted); }
+.campo { display: flex; flex-direction: column; gap: var(--rl-space-1); margin: var(--rl-space-3) 0; }
+.campo input, .campo textarea {
+  font: inherit; color: var(--rl-text); background: var(--rl-bg);
+  border: 1px solid var(--rl-border); border-radius: var(--rl-radius-sm); padding: var(--rl-space-2) var(--rl-space-3);
+}
+.campo input { font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); font-size: var(--rl-text-xl); }
+.campo input:focus, .campo textarea:focus { outline: 3px solid var(--rl-focus); outline-offset: 1px; }

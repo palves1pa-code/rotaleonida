@@ -30,6 +30,12 @@ export interface MapaHandle {
   voarParaCoord(lngLat: [number, number], zoom?: number): void;
 }
 
+export interface PinoProprio {
+  id: string;
+  lngLat: [number, number];
+  nome: string;
+}
+
 export interface PinoMissao {
   id: string;
   lngLat: [number, number];
@@ -43,18 +49,28 @@ interface Props {
   onSelecionar(id: string | null): void;
   missoes?: PinoMissao[];
   onSelecionarMissao?(id: string): void;
+  favoritos?: ReadonlySet<string>;
+  pinos?: PinoProprio[];
+  onSelecionarPino?(id: string): void;
+  /** Modo "novo pino": o próximo toque no mapa cria um pino */
+  modoPino?: boolean;
+  onCliqueMapa?(lngLat: [number, number]): void;
 }
 
-type Feicao = GeoJSON.Feature<GeoJSON.Point, { id: string; c: string; a: number; pr: number; n: string }>;
+type Feicao = GeoJSON.Feature<GeoJSON.Point, { id: string; c: string; a: number; f: number; pr: number; n: string }>;
 
-function paraGeoJSON(pontos: PontoCliente[], achados: ReadonlySet<string>): GeoJSON.FeatureCollection<GeoJSON.Point> {
+function paraGeoJSON(
+  pontos: PontoCliente[],
+  achados: ReadonlySet<string>,
+  favoritos: ReadonlySet<string> = new Set(),
+): GeoJSON.FeatureCollection<GeoJSON.Point> {
   return {
     type: "FeatureCollection",
     features: pontos.map(
       (p): Feicao => ({
         type: "Feature",
         geometry: { type: "Point", coordinates: p.lngLat },
-        properties: { id: p.id, c: p.categoria, a: achados.has(p.id) ? 1 : 0, pr: p.premium ? 1 : 0, n: p.nome ?? "" },
+        properties: { id: p.id, c: p.categoria, a: achados.has(p.id) ? 1 : 0, f: favoritos.has(p.id) ? 1 : 0, pr: p.premium ? 1 : 0, n: p.nome ?? "" },
       }),
     ),
   };
@@ -73,7 +89,7 @@ function folgaInicial() {
 }
 
 export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
-  { pontos, achados, selecionado, onSelecionar, missoes = [], onSelecionarMissao },
+  { pontos, achados, selecionado, onSelecionar, missoes = [], onSelecionarMissao, favoritos, pinos = [], onSelecionarPino, modoPino = false, onCliqueMapa },
   ref,
 ) {
   const container = useRef<HTMLDivElement>(null);
@@ -83,6 +99,12 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
   aoSelecionar.current = onSelecionar;
   const aoSelecionarMissao = useRef(onSelecionarMissao);
   aoSelecionarMissao.current = onSelecionarMissao;
+  const aoSelecionarPino = useRef(onSelecionarPino);
+  aoSelecionarPino.current = onSelecionarPino;
+  const aoClicarMapa = useRef(onCliqueMapa);
+  aoClicarMapa.current = onCliqueMapa;
+  const emModoPino = useRef(modoPino);
+  emModoPino.current = modoPino;
 
   useImperativeHandle(ref, () => ({
     voarPara(p) {
@@ -123,6 +145,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
           },
           selecao: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           missoes: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+          pinos: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           // Nomes de condados, cidades e áreas (polígonos do gtadb, ver scripts/build-rotulos.mjs)
           rotulos: { type: "geojson", data: `${origem}/data/rotulos.json` },
         },
@@ -154,6 +177,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
               "icon-image": [
                 "case",
                 ["==", ["get", "a"], 1], "marcador-achado",
+                ["==", ["get", "f"], 1], "marcador-destaque",
                 ["==", ["get", "pr"], 1], "marcador-premium",
                 ["concat", "cat-", ["get", "c"]],
               ],
@@ -247,6 +271,25 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             },
           },
           {
+            // Pinos próprios do jogador
+            id: "pinos",
+            type: "symbol",
+            source: "pinos",
+            layout: {
+              "icon-image": "pino",
+              "icon-anchor": "bottom",
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 7, 0.85],
+              "icon-allow-overlap": true,
+              "text-field": ["get", "nome"],
+              "text-font": [FONTE_ROTULO],
+              "text-size": 14,
+              "text-anchor": "top",
+              "text-offset": [0, 0.2],
+              "text-optional": true,
+            },
+            paint: { "text-color": COR.branco, "text-halo-color": COR.verde, "text-halo-width": 2 },
+          },
+          {
             // Missões da história (só na aba História, respeitando o anti-spoiler)
             id: "missoes",
             type: "symbol",
@@ -306,9 +349,11 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
     });
 
     m.on("click", async (e) => {
-      const [f] = m.queryRenderedFeatures(e.point, { layers: ["missoes", "clusters", "pontos"] });
+      if (emModoPino.current) return aoClicarMapa.current?.([e.lngLat.lng, e.lngLat.lat]);
+      const [f] = m.queryRenderedFeatures(e.point, { layers: ["pinos", "missoes", "clusters", "pontos"] });
       if (!f) return aoSelecionar.current(null);
       if (f.layer.id === "missoes") return aoSelecionarMissao.current?.(String(f.properties.id));
+      if (f.layer.id === "pinos") return aoSelecionarPino.current?.(String(f.properties.id));
       if (f.layer.id === "clusters") {
         const zoom = await (m.getSource("pontos") as GeoJSONSource).getClusterExpansionZoom(f.properties.cluster_id);
         m.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom: zoom + 0.3 });
@@ -316,7 +361,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
         aoSelecionar.current(String(f.properties.id));
       }
     });
-    for (const camada of ["missoes", "clusters", "pontos"]) {
+    for (const camada of ["pinos", "missoes", "clusters", "pontos"]) {
       m.on("mouseenter", camada, () => (m.getCanvas().style.cursor = "pointer"));
       m.on("mouseleave", camada, () => (m.getCanvas().style.cursor = ""));
     }
@@ -330,8 +375,23 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
   // Atualiza os pontos visíveis (filtros, busca, achados)
   useEffect(() => {
     if (!pronto) return;
-    (mapa.current?.getSource("pontos") as GeoJSONSource | undefined)?.setData(paraGeoJSON(pontos, achados));
-  }, [pronto, pontos, achados]);
+    (mapa.current?.getSource("pontos") as GeoJSONSource | undefined)?.setData(paraGeoJSON(pontos, achados, favoritos));
+  }, [pronto, pontos, achados, favoritos]);
+
+  // Pinos próprios
+  useEffect(() => {
+    if (!pronto) return;
+    (mapa.current?.getSource("pinos") as GeoJSONSource | undefined)?.setData({
+      type: "FeatureCollection",
+      features: pinos.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: p.lngLat }, properties: { id: p.id, nome: p.nome } })),
+    });
+  }, [pronto, pinos]);
+
+  // Cursor de mira no modo "novo pino"
+  useEffect(() => {
+    const c = mapa.current?.getCanvas();
+    if (c) c.style.cursor = modoPino ? "crosshair" : "";
+  }, [modoPino]);
 
   // Pinos de missão
   useEffect(() => {

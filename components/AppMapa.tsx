@@ -3,18 +3,20 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, ChevronUp, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, Search, SlidersHorizontal, X } from "lucide-react";
+import { Bookmark, BookOpen, ChevronUp, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Star, X } from "lucide-react";
+import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS } from "@/lib/categorias";
 import { useCapitulo, visivel, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
 import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
-import { progresso, useAchados } from "@/lib/progresso";
+import { favoritos as favoritosStore, progresso, useAchados, useFavoritos } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import type { MapaHandle } from "./mapa/MapaLeonida";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
 import { CartaoMissao } from "./CartaoMissao";
+import { CartaoPino } from "./CartaoPino";
 import { CartaoPonto } from "./CartaoPonto";
 import { PainelCategorias } from "./painel/PainelCategorias";
 import { PainelHistoria } from "./painel/PainelHistoria";
@@ -25,11 +27,12 @@ const MapaLeonida = dynamic(() => import("./mapa/MapaLeonida").then((m) => m.Map
   loading: () => <div className="mapa mapa-carregando">Carregando Leonida…</div>,
 });
 
-type Modo = "todos" | "achados" | "faltam";
+type Modo = "todos" | "achados" | "faltam" | "favoritos";
 const MODOS: { id: Modo; nome: string }[] = [
   { id: "todos", nome: "Todos" },
   { id: "achados", nome: "Achados" },
   { id: "faltam", nome: "Faltam" },
+  { id: "favoritos", nome: "Favoritos" },
 ];
 const TODAS = new Set(CATEGORIAS.map((c) => c.id));
 const PADRAO = new Set(CATEGORIAS.filter((c) => !c.ocultaPorPadrao).map((c) => c.id));
@@ -52,6 +55,11 @@ export function AppMapa() {
   const [selId, setSelId] = useState<string | null>(null);
   const [painelAberto, setPainelAberto] = useState(false);
   const achados = useAchados();
+  const favoritos = useFavoritos();
+  const listaPinos = usePinos();
+  const [pinoId, setPinoId] = useState<string | null>(null);
+  const [modoPino, setModoPino] = useState(false);
+  const pinoAberto = pinoId ? listaPinos.find((p) => p.id === pinoId) ?? null : null;
   const mapa = useRef<MapaHandle>(null);
   const buscaAdiada = useDeferredValue(busca);
 
@@ -118,10 +126,11 @@ export function AppMapa() {
     return pontos.filter(
       (p) =>
         ativas.has(p.categoria) &&
-        (modo === "todos" || (modo === "achados") === achados.has(p.id)) &&
+        (modo === "todos" ||
+          (modo === "favoritos" ? favoritos.has(p.id) : (modo === "achados") === achados.has(p.id))) &&
         palavras.every((w) => p.busca.includes(w)),
     );
-  }, [pontos, ativas, modo, achados, termo]);
+  }, [pontos, ativas, modo, achados, favoritos, termo]);
 
   const resultados = useMemo(() => {
     if (!termo) return [];
@@ -173,7 +182,17 @@ export function AppMapa() {
 
   const abrirMissao = (id: string | null) => {
     setMissaoId(id);
-    if (id) setSelId(null);
+    if (id) {
+      setSelId(null);
+      setPinoId(null);
+    }
+  };
+  const abrirPino = (id: string | null) => {
+    setPinoId(id);
+    if (id) {
+      setSelId(null);
+      setMissaoId(null);
+    }
   };
   const verLocalDaMissao = (m: Missao, i: number) => {
     const l = m.locais[i];
@@ -188,7 +207,7 @@ export function AppMapa() {
   };
 
   return (
-    <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado || missaoAberta ? "com-cartao" : ""}`}>
+    <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado || missaoAberta || pinoAberto ? "com-cartao" : ""}`}>
       <header className="topo">
         <Link href="/" className="topo-logo" aria-label="Rota Leonida, início">
           <LogoCabecalho />
@@ -235,11 +254,31 @@ export function AppMapa() {
           selecionado={selecionado}
           onSelecionar={(id) => {
             setMissaoId(null);
+            setPinoId(null);
             selecionar(id);
+          }}
+          favoritos={favoritos}
+          pinos={listaPinos}
+          onSelecionarPino={(id) => abrirPino(id)}
+          modoPino={modoPino}
+          onCliqueMapa={(lngLat) => {
+            const novo = pinosStore.criar(lngLat);
+            setModoPino(false);
+            abrirPino(novo.id);
           }}
           missoes={pinosMissao}
           onSelecionarMissao={(id) => abrirMissao(id)}
         />
+        <button
+          className={`botao-pino ${modoPino ? "ativo" : ""}`}
+          onClick={() => setModoPino((v) => !v)}
+          aria-pressed={modoPino}
+          aria-label={modoPino ? "Cancelar novo pino" : "Adicionar um pino meu"}
+          title={modoPino ? "Toque no mapa para colocar o pino" : "Adicionar um pino meu"}
+        >
+          {modoPino ? <X size={20} /> : <MapPinPlus size={20} />}
+        </button>
+        {modoPino && <div className="aviso-modo">Toque no mapa onde quer o pino</div>}
         {erro && <div className="aviso-erro">Não foi possível carregar os pontos. Recarregue a página.</div>}
       </main>
 
@@ -288,10 +327,33 @@ export function AppMapa() {
                 {MODOS.map((m) => (
                   <button key={m.id} role="radio" aria-checked={modo === m.id} className="chip" onClick={() => setModo(m.id)}>
                     {m.id === "achados" && <span className="ponto-manga" aria-hidden />}
+                    {m.id === "favoritos" && <Star size={14} aria-hidden />}
                     {m.nome}
                   </button>
                 ))}
               </div>
+
+              {listaPinos.length > 0 && !termo && (
+                <section className="meus-pinos">
+                  <h2>Meus pinos</h2>
+                  <ul>
+                    {listaPinos.map((p) => (
+                      <li key={p.id}>
+                        <button
+                          onClick={() => {
+                            abrirPino(p.id);
+                            mapa.current?.voarParaCoord(p.lngLat, 6);
+                            setPainelAberto(false);
+                          }}
+                        >
+                          <Bookmark size={16} aria-hidden /> <b>{p.nome}</b>
+                          {p.nota && <small> · {p.nota.slice(0, 50)}</small>}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
 
               {termo ? (
                 <section className="resultados">
@@ -381,7 +443,9 @@ export function AppMapa() {
         </div>
       </aside>
 
-      {missaoAberta ? (
+      {pinoAberto ? (
+        <CartaoPino pino={pinoAberto} onFechar={() => abrirPino(null)} />
+      ) : missaoAberta ? (
         <CartaoMissao
           missao={missaoAberta}
           concluida={achados.has(missaoAberta.id)}
@@ -397,6 +461,8 @@ export function AppMapa() {
             onFechar={() => selecionar(null)}
             onAlternarAchado={() => progresso.definir(selecionado.id, !achados.has(selecionado.id))}
             missoes={missoesDoPonto.get(selecionado.id) ?? []}
+            favorito={favoritos.has(selecionado.id)}
+            onAlternarFavorito={() => favoritosStore.definir(selecionado.id, !favoritos.has(selecionado.id))}
             onAbrirMissao={(id) => abrirMissao(id)}
           />
         )
