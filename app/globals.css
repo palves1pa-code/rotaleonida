@@ -528,3 +528,29 @@ h2 {
 }
 .campo input { font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); font-size: var(--rl-text-xl); }
 .campo input:focus, .campo textarea:focus { outline: 3px solid var(--rl-focus); outline-offset: 1px; }
+
+/* ---------- Rotas ---------- */
+.barra-rota {
+  position: absolute; z-index: 7; left: var(--rl-space-2); right: 60px; top: calc(var(--rl-app-topo) + var(--rl-space-2));
+  display: flex; align-items: center; gap: var(--rl-space-2);
+  padding: var(--rl-space-1) var(--rl-space-1) var(--rl-space-1) var(--rl-space-3);
+  background: var(--rl-surface); border: 2px solid var(--rl-manga); border-radius: var(--rl-radius-sm); box-shadow: var(--rl-shadow);
+  color: var(--rl-manga);
+}
+.barra-rota-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; color: var(--rl-text); }
+.barra-rota-texto b { font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-rota-texto small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
+@media (min-width: 900px) { .barra-rota { left: calc(var(--rl-app-lateral) + var(--rl-space-3)); right: auto; width: 420px; } }
+.rotas-prontas { margin-bottom: var(--rl-space-4); border: 1px solid var(--rl-border); border-radius: var(--rl-radius-sm); padding: var(--rl-space-2) var(--rl-space-3); }
+.rotas-prontas summary {
+  display: flex; align-items: center; gap: var(--rl-space-2); cursor: pointer; min-height: 36px;
+  font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); font-size: var(--rl-text-lg); text-transform: uppercase; color: var(--rl-manga);
+}
+.rotas-prontas ul { list-style: none; margin: 0; padding: 0; }
+.rotas-prontas li button {
+  width: 100%; display: flex; flex-direction: column; text-align: left; gap: 2px;
+  padding: var(--rl-space-2); border: 0; border-radius: var(--rl-radius-sm); background: transparent;
+}
+.rotas-prontas li button:hover:not(:disabled) { background: var(--rl-surface); }
+.rotas-prontas li button:disabled { opacity: 0.5; cursor: default; }
+.rotas-prontas small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }

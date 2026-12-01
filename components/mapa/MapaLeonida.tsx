@@ -28,6 +28,8 @@ const ZOOM_DETALHE = 5.6;
 export interface MapaHandle {
   voarPara(p: PontoCliente): void;
   voarParaCoord(lngLat: [number, number], zoom?: number): void;
+  centro(): [number, number] | null;
+  enquadrar(pontos: [number, number][]): void;
 }
 
 export interface PinoProprio {
@@ -55,6 +57,8 @@ interface Props {
   /** Modo "novo pino": o próximo toque no mapa cria um pino */
   modoPino?: boolean;
   onCliqueMapa?(lngLat: [number, number]): void;
+  /** Paradas da rota em ordem (linha manga tracejada) */
+  rota?: { lngLat: [number, number]; feito: boolean }[];
 }
 
 type Feicao = GeoJSON.Feature<GeoJSON.Point, { id: string; c: string; a: number; f: number; pr: number; n: string }>;
@@ -89,7 +93,7 @@ function folgaInicial() {
 }
 
 export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
-  { pontos, achados, selecionado, onSelecionar, missoes = [], onSelecionarMissao, favoritos, pinos = [], onSelecionarPino, modoPino = false, onCliqueMapa },
+  { pontos, achados, selecionado, onSelecionar, missoes = [], onSelecionarMissao, favoritos, pinos = [], onSelecionarPino, modoPino = false, onCliqueMapa, rota = [] },
   ref,
 ) {
   const container = useRef<HTMLDivElement>(null);
@@ -114,6 +118,20 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
     },
     voarParaCoord(lngLat, zoom = 4.6) {
       mapa.current?.flyTo({ center: lngLat, zoom, padding: folgaDaInterface(), speed: 1.6 });
+    },
+    centro() {
+      const c = mapa.current?.getCenter();
+      return c ? [c.lng, c.lat] : null;
+    },
+    enquadrar(pts) {
+      const m = mapa.current;
+      if (!m || !pts.length) return;
+      const lngs = pts.map((p) => p[0]), lats = pts.map((p) => p[1]);
+      const f = folgaDaInterface();
+      m.fitBounds(
+        [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
+        { padding: typeof f === "number" ? 40 : { top: f.top + 60, bottom: f.bottom + 40, left: f.left + 40, right: f.right + 40 }, maxZoom: 6.5 },
+      );
     },
   }));
 
@@ -146,6 +164,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
           selecao: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           missoes: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           pinos: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+          rota: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           // Nomes de condados, cidades e áreas (polígonos do gtadb, ver scripts/build-rotulos.mjs)
           rotulos: { type: "geojson", data: `${origem}/data/rotulos.json` },
         },
@@ -271,6 +290,41 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             },
           },
           {
+            // Rota: linha manga tracejada, como faixa de pista (BRAND.md)
+            id: "rota-linha",
+            type: "line",
+            source: "rota",
+            filter: ["==", ["geometry-type"], "LineString"],
+            layout: { "line-cap": "butt", "line-join": "round" },
+            paint: { "line-color": COR.manga, "line-width": 4, "line-dasharray": [2, 1.5] },
+          },
+          {
+            id: "rota-paradas",
+            type: "circle",
+            source: "rota",
+            filter: ["==", ["geometry-type"], "Point"],
+            paint: {
+              "circle-radius": 11,
+              "circle-color": ["case", ["==", ["get", "feito"], 1], COR.asfalto, COR.manga],
+              "circle-stroke-color": COR.asfalto,
+              "circle-stroke-width": 2,
+            },
+          },
+          {
+            id: "rota-numeros",
+            type: "symbol",
+            source: "rota",
+            filter: ["==", ["geometry-type"], "Point"],
+            layout: {
+              "text-field": ["to-string", ["get", "n"]],
+              "text-font": [FONTE_DISPLAY],
+              "text-size": 14,
+              "text-allow-overlap": true,
+              "text-ignore-placement": true,
+            },
+            paint: { "text-color": ["case", ["==", ["get", "feito"], 1], COR.manga, COR.asfalto] },
+          },
+          {
             // Pinos próprios do jogador
             id: "pinos",
             type: "symbol",
@@ -386,6 +440,17 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
       features: pinos.map((p) => ({ type: "Feature", geometry: { type: "Point", coordinates: p.lngLat }, properties: { id: p.id, nome: p.nome } })),
     });
   }, [pronto, pinos]);
+
+  // Rota
+  useEffect(() => {
+    if (!pronto) return;
+    const feats: GeoJSON.Feature[] = [];
+    if (rota.length > 1) feats.push({ type: "Feature", geometry: { type: "LineString", coordinates: rota.map((r) => r.lngLat) }, properties: {} });
+    rota.forEach((r, i) =>
+      feats.push({ type: "Feature", geometry: { type: "Point", coordinates: r.lngLat }, properties: { n: i + 1, feito: r.feito ? 1 : 0 } }),
+    );
+    (mapa.current?.getSource("rota") as GeoJSONSource | undefined)?.setData({ type: "FeatureCollection", features: feats });
+  }, [pronto, rota]);
 
   // Cursor de mira no modo "novo pino"
   useEffect(() => {

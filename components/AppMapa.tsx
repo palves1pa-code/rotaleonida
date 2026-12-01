@@ -3,10 +3,12 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, BookOpen, ChevronUp, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Star, X } from "lucide-react";
+import { Bookmark, BookOpen, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useMapaOffline, useTelaLigada } from "@/lib/offline";
-import { CATEGORIAS } from "@/lib/categorias";
+import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
+import { ordenarRota } from "@/lib/rotas";
+import roteiros from "@/data/roteiros.json";
 import { useCapitulo, visivel, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
 import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { favoritos as favoritosStore, progresso, useAchados, useFavoritos } from "@/lib/progresso";
@@ -60,6 +62,7 @@ export function AppMapa() {
   const [pinoId, setPinoId] = useState<string | null>(null);
   const [modoPino, setModoPino] = useState(false);
   const pinoAberto = pinoId ? listaPinos.find((p) => p.id === pinoId) ?? null : null;
+  const [rota, setRota] = useState<{ titulo: string; ids: string[] } | null>(null);
   const mapa = useRef<MapaHandle>(null);
   const buscaAdiada = useDeferredValue(busca);
 
@@ -187,6 +190,23 @@ export function AppMapa() {
       setPinoId(null);
     }
   };
+  // ---- Rotas ----
+  const tracarRota = (titulo: string, lista: PontoCliente[]) => {
+    const faltam = lista.filter((p) => !achados.has(p.id));
+    if (faltam.length < 2) return;
+    const ordem = ordenarRota(faltam, mapa.current?.centro() ?? undefined);
+    setRota({ titulo, ids: ordem.map((p) => p.id) });
+    setPainelAberto(false);
+    setTimeout(() => mapa.current?.enquadrar(ordem.map((p) => p.lngLat)), 50);
+  };
+  const paradas = useMemo(
+    () => (rota ? rota.ids.map((id) => porId.get(id)).filter((p): p is PontoCliente => !!p) : []),
+    [rota, porId],
+  );
+  const proxima = paradas.find((p) => !achados.has(p.id)) ?? null;
+  const roteiroPontos = (r: (typeof roteiros)[number]) =>
+    (pontos ?? []).filter((p) => r.categorias.includes(p.categoria) && (!r.regiao || p.regiao === r.regiao));
+
   const abrirPino = (id: string | null) => {
     setPinoId(id);
     if (id) {
@@ -261,6 +281,7 @@ export function AppMapa() {
           pinos={listaPinos}
           onSelecionarPino={(id) => abrirPino(id)}
           modoPino={modoPino}
+          rota={paradas.map((p) => ({ lngLat: p.lngLat, feito: achados.has(p.id) }))}
           onCliqueMapa={(lngLat) => {
             const novo = pinosStore.criar(lngLat);
             setModoPino(false);
@@ -279,6 +300,25 @@ export function AppMapa() {
           {modoPino ? <X size={20} /> : <MapPinPlus size={20} />}
         </button>
         {modoPino && <div className="aviso-modo">Toque no mapa onde quer o pino</div>}
+        {rota && (
+          <div className="barra-rota" role="region" aria-label="Rota">
+            <Route size={18} aria-hidden />
+            <span className="barra-rota-texto">
+              <b>{rota.titulo}</b>
+              <small>
+                {paradas.filter((p) => achados.has(p.id)).length} de {paradas.length} paradas
+              </small>
+            </span>
+            {proxima && (
+              <button className="chip chip-mini" onClick={() => selecionar(proxima.id, true)}>
+                Próxima <ChevronRight size={14} aria-hidden />
+              </button>
+            )}
+            <button className="icone-btn" onClick={() => setRota(null)} aria-label="Encerrar rota">
+              <X size={18} />
+            </button>
+          </div>
+        )}
         {erro && <div className="aviso-erro">Não foi possível carregar os pontos. Recarregue a página.</div>}
       </main>
 
@@ -332,6 +372,34 @@ export function AppMapa() {
                   </button>
                 ))}
               </div>
+
+              {!termo && (
+                <details className="rotas-prontas">
+                  <summary>
+                    <Route size={18} aria-hidden /> Rotas prontas
+                  </summary>
+                  <p className="dica">
+                    Ordem sugerida a partir do centro do mapa, ligando os pontos em linha reta (não segue as ruas). Só entram
+                    os que você ainda não achou.
+                  </p>
+                  <ul>
+                    {roteiros.map((r) => {
+                      const lista = roteiroPontos(r);
+                      const faltam = lista.filter((p) => !achados.has(p.id)).length;
+                      return (
+                        <li key={r.id}>
+                          <button disabled={faltam < 2} onClick={() => tracarRota(r.nome, lista)}>
+                            <b>{r.nome}</b>
+                            <small>
+                              {r.descricao} {faltam} paradas.
+                            </small>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              )}
 
               {listaPinos.length > 0 && !termo && (
                 <section className="meus-pinos">
@@ -395,6 +463,12 @@ export function AppMapa() {
                       setMissaoId(null);
                       selecionar(id, true);
                     }}
+                    onRota={(cat) =>
+                      tracarRota(
+                        CATEGORIA_POR_ID[cat].nome,
+                        (pontos ?? []).filter((p) => p.categoria === cat),
+                      )
+                    }
                   />
                   {totalAchados > 0 && (
                     <button

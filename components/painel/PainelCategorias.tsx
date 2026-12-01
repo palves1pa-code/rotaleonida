@@ -15,9 +15,11 @@ interface Props {
   setAtivas(a: Set<CategoriaId>): void;
   achados: ReadonlySet<string>;
   onSelecionarPonto(id: string): void;
+  /** Traça a rota pelos pontos que faltam desta categoria */
+  onRota?(categoriaId: string): void;
 }
 
-export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecionarPonto }: Props) {
+export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecionarPonto, onRota }: Props) {
   const [grupoAberto, setGrupoAberto] = useState<string | null>(null);
   const [listaAberta, setListaAberta] = useState<string | null>(null);
 
@@ -91,6 +93,11 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
                             <button className="chip chip-mini" onClick={() => setAtivas(new Set([c.id]))}>
                               Só esta no mapa
                             </button>
+                            {onRota && n(c.id) - feitos(c.id) >= 2 && n(c.id) - feitos(c.id) <= 300 && (
+                              <button className="chip chip-mini" onClick={() => onRota(c.id)}>
+                                Rota pelos que faltam
+                              </button>
+                            )}
                             <small>
                               {formatarNumero(feitos(c.id))} de {formatarNumero(n(c.id))}
                             </small>
