@@ -1,4 +1,4 @@
-import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Package, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, TrainFront, Trees, Trophy, Utensils, Wrench, type LucideIcon } from "lucide-react";
+import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, type LucideIcon } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { CategoriaId } from "@/lib/tipos";
 
@@ -12,6 +12,8 @@ const ICONES: Record<string, LucideIcon> = {
   "building-2": Building2,
   "camera": Camera,
   "car": Car,
+  "car-front": CarFront,
+  "caravan": Caravan,
   "cross": Cross,
   "crosshair": Crosshair,
   "droplets": Droplets,
@@ -26,7 +28,6 @@ const ICONES: Record<string, LucideIcon> = {
   "landmark": Landmark,
   "lock": Lock,
   "music": Music,
-  "package": Package,
   "palmtree": Palmtree,
   "pen-tool": PenTool,
   "plane": Plane,
@@ -39,9 +40,11 @@ const ICONES: Record<string, LucideIcon> = {
   "smartphone": Smartphone,
   "spray-can": SprayCan,
   "store": Store,
+  "target": Target,
   "train-front": TrainFront,
   "trees": Trees,
   "trophy": Trophy,
+  "truck": Truck,
   "utensils": Utensils,
   "wrench": Wrench,
 };

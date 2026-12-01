@@ -82,7 +82,8 @@ export default async function PaginaLocal({ params }: Props) {
           <p>{cat.oQueFazer}</p>
           {cat.fonteOQueFazer && (
             <a href={cat.fonteOQueFazer.url} target="_blank" rel="noopener noreferrer" className="fonte-link">
-              Fonte: {cat.fonteOQueFazer.titulo} (CC BY-SA)
+              Fonte: {cat.fonteOQueFazer.titulo}
+              {cat.fonteOQueFazer.url.includes("fandom.com") ? " (CC BY-SA)" : ""}
             </a>
           )}
         </div>

@@ -54,8 +54,8 @@ export default function Sobre() {
         arquivo PMTiles. Os dados derivados seguem sob a mesma licença CC BY 4.0.
       </p>
       <p>
-        Categorias e classificação dos lugares são nossas, feitas a partir das etiquetas e dos nomes do gtadb. Não
-        copiamos dados de outros mapas.
+        Categorias e classificação dos lugares são nossas, feitas a partir das etiquetas e dos nomes do gtadb. Veículos e
+        armas raras vêm do Map Genie, traduzidos com autorização deles; não usamos dados de outros mapas sem permissão.
       </p>
       <p>Componentes de software:</p>
       <ul>

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Check, ExternalLink, Share2, Star, X } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Missao } from "@/lib/missoes-cliente";
+import { useFichaRaro } from "@/lib/raros";
 import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { urlFoto } from "@/lib/site";
 import { IconeCategoria } from "./IconeCategoria";
@@ -29,6 +30,7 @@ export function linkMapsReal(p: { realNome: string | null; realEndereco: string 
 export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao, favorito = false, onAlternarFavorito }: Props) {
   const cat = CATEGORIA_POR_ID[p.categoria];
   const [copiado, setCopiado] = useState(false);
+  const raro = useFichaRaro(p.id);
   const [ampliada, setAmpliada] = useState<{ src: string; tipo: string } | null>(null);
   const fotos = [
     p.fotoJogo && { tipo: "No jogo", src: urlFoto(`${p.id.replace(/^gtadb-/, "")},ig`) },
@@ -81,9 +83,38 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
           <p>{cat.oQueFazer}</p>
           {cat.fonteOQueFazer && (
             <a href={cat.fonteOQueFazer.url} target="_blank" rel="noopener noreferrer" className="fonte-link">
-              Fonte: {cat.fonteOQueFazer.titulo} (CC BY-SA)
+              Fonte: {cat.fonteOQueFazer.titulo}
+              {cat.fonteOQueFazer.url.includes("fandom.com") ? " (CC BY-SA)" : ""}
             </a>
           )}
+        </div>
+      )}
+
+      {raro && (
+        <div className="cartao-real ficha-raro">
+          <span className="rotulo-placa">Onde encontrar</span>
+          {raro.onde ? (
+            <span className="onde-raro">{raro.onde}</span>
+          ) : (
+            raro.ondeOriginal && (
+              <span className="onde-raro">
+                {raro.ondeOriginal} <small>(em inglês, tradução a caminho)</small>
+              </span>
+            )
+          )}
+          {raro.ficha.length > 0 && (
+            <dl className="ficha-campos">
+              {raro.ficha.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <a href={raro.link} target="_blank" rel="noopener noreferrer">
+            Ver no Map Genie <ExternalLink size={12} aria-hidden />
+          </a>
         </div>
       )}
 
@@ -168,7 +199,19 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
             <Link href={`/local/${p.slug}`}>Página do local</Link> ·{" "}
           </>
         )}
-        Fonte: <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">gtadb.org</a> (CC BY 4.0)
+        {p.id.startsWith("mg-") ? (
+          <>
+            Fonte:{" "}
+            <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">
+              Map Genie
+            </a>{" "}
+            (mapgenie.io), traduzido e usado com autorização. Mapa base: gtadb.org (CC BY 4.0)
+          </>
+        ) : (
+          <>
+            Fonte: <a href="https://map.gtadb.org" target="_blank" rel="noopener noreferrer">gtadb.org</a> (CC BY 4.0)
+          </>
+        )}
       </p>
     </article>
   );

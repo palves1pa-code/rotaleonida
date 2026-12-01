@@ -166,6 +166,103 @@ for (const chave of ids) {
   });
 }
 
+// ---- Veículos e armas raras do Map Genie (com autorização) ----
+// Só entram se data/mapgenie/itens.json existir (gerado por scripts/importar-mapgenie.mjs).
+const ROTULOS = {
+  Access: "Acesso", Security: "Alarme", Tracker: "Rastreador", Type: "Tipo", Era: "Época",
+  "Body Condition": "Lataria", Seats: "Lugares", Specialist: "Especialista", Storage: "Espaço de carga",
+  "Sell Value": "Valor de venda", "Cost to Register": "Custo de registro", Price: "Preço",
+};
+const VALORES = {
+  Unlocked: "Destrancado", Locked: "Trancado", "Key Cloner": "Clonador de chave",
+  None: "Nenhum", Alarmed: "Com alarme", Deactivated: "Desativado",
+  Advanced: "Avançado", Standard: "Padrão", Tracker: "Sim",
+  Pickup: "Picape", Super: "Superesportivo", Sedan: "Sedã", Coupe: "Cupê", "Off-Road": "Off-road",
+  Riverboat: "Barco de rio", Motorcycle: "Moto", Boat: "Barco", Truck: "Caminhão", Sports: "Esportivo",
+  Top: "Excelente", Good: "Boa", Average: "Média", Poor: "Ruim", Scrap: "Sucata",
+  Luxury: "Luxo", "Dirt Bikes": "Motos de trilha", Lowriders: "Lowriders",
+};
+const traduzirEra = (v) =>
+  v.replace(/^(\d{4})s\s+/, "Anos $1 · ")
+    .replace(/Current$/, "atual").replace(/Modern$/, "moderno").replace(/Restored$/, "restaurado")
+    .replace(/Antique$/, "antigo").replace(/Classic$/, "clássico");
+const ORDEM = ["Access", "Security", "Tracker", "Sell Value", "Cost to Register", "Price", "Type", "Era", "Body Condition", "Seats", "Storage", "Specialist"];
+
+const raros = {};
+const arqMG = new URL("data/mapgenie/itens.json", raiz);
+let itensMG = [];
+try {
+  itensMG = JSON.parse(await readFile(arqMG, "utf8"));
+} catch {
+  /* sem dados do Map Genie: categorias ficam vazias */
+}
+let traducoesMG = {};
+try {
+  traducoesMG = JSON.parse(await readFile(new URL("data/mapgenie/traducoes.json", raiz), "utf8"));
+} catch {}
+for (const it of itensMG) {
+  const { x, y } = it.coords;
+  const poligono = areaDoPonto(x, y);
+  const base = slugify(`${it.titulo}-${poligono?.name ?? poligono?.municipality ?? "leonida"}`);
+  const n = (slugsUsados.get(base) ?? 0) + 1;
+  slugsUsados.set(base, n);
+  pontos.push({
+    id: it.id,
+    origemId: it.id,
+    slug: n === 1 ? base : `${base}-${n}`,
+    nome: it.titulo,
+    rua: null,
+    bairro: poligono && poligono.name !== poligono.municipality ? poligono.name : null,
+    regiao: poligono?.municipality ?? poligono?.name ?? null,
+    condado: poligono?.county ?? null,
+    area: poligono?.name ?? null,
+    categoria: it.categoria,
+    camada: it.categoria === "armas-unicas" ? "colecionaveis" : "veiculos",
+    coords: { x, y },
+    lngLat: jogoParaLngLat(x, y),
+    lugarReal: null,
+    status: { interior: false, demolido: false, fechado: false, naoConfirmado: false },
+    descricao: traducoesMG[it.id] || null,
+    fotos: [],
+    capitulo: null,
+    spoiler: 0,
+    premium: false,
+    temPagina: false,
+    fonte: "mapgenie",
+    atualizadoEm: null,
+  });
+  const ficha = ORDEM.filter((k) => it.campos[k]).map((k) => {
+    const v = it.campos[k];
+    const valor = k === "Era" ? traduzirEra(v) : VALORES[v] ?? v;
+    // "$2,475" -> "$2.475" (milhar com ponto, como no Brasil)
+    return [ROTULOS[k], valor.replace(/\$([\d,]+)/g, (_, n) => "$" + n.replace(/,/g, "."))];
+  });
+  raros[it.id] = {
+    onde: traducoesMG[it.id] || null,
+    ondeOriginal: it.campos.Location || null,
+    ficha,
+    link: it.link,
+  };
+}
+if (itensMG.length) {
+  await mkdir(new URL("public/data/", raiz), { recursive: true });
+  await writeFile(new URL("public/data/raros.json", raiz), JSON.stringify(raros));
+  // Variantes únicas para o Arsenal
+  const variantes = pontos
+    .filter((p) => p.categoria === "armas-unicas")
+    .map((p) => ({
+      id: p.id,
+      nome: p.nome,
+      slug: p.slug,
+      preco: raros[p.id].ficha.find(([k]) => k === "Preço")?.[1] ?? null,
+      onde: raros[p.id].onde ?? raros[p.id].ondeOriginal,
+      traduzido: Boolean(raros[p.id].onde),
+    }))
+    .sort((a, b) => a.nome.localeCompare(b.nome));
+  await writeFile(new URL("public/data/variantes.json", raiz), JSON.stringify(variantes));
+  console.log(`Map Genie: ${itensMG.length} itens (${Object.keys(traducoesMG).length} com tradução)`);
+}
+
 await writeFile(new URL("data/pontos.json", raiz), JSON.stringify(pontos));
 
 // Formato compacto para o navegador (posições fixas, ver lib/pontos-cliente.ts)

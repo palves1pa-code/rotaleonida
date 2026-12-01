@@ -1,5 +1,76 @@
 [
  {
+  "id": "raros",
+  "nome": "Veículos e armas raras",
+  "descricao": "Carros especiais e variantes únicas de armas, com onde encontrar cada um.",
+  "categorias": [
+   {
+    "id": "veiculos-raros",
+    "nome": "Veículos raros",
+    "singular": "Veículo raro",
+    "icone": "car",
+    "tags": [],
+    "palavras": [],
+    "oQueFazer": "Veículos especiais espalhados por Leonida. A ficha de cada um mostra acesso, alarme, rastreador e valores de venda e registro.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "veiculos-randy",
+    "nome": "Veículos do Randy",
+    "singular": "Veículo do Randy",
+    "icone": "car-front",
+    "tags": [],
+    "palavras": [],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "veiculos-moses",
+    "nome": "Veículos do Moses",
+    "singular": "Veículo do Moses",
+    "icone": "truck",
+    "tags": [],
+    "palavras": [],
+    "oQueFazer": null,
+    "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "carros-wyman",
+    "nome": "Carros abandonados do Wyman",
+    "singular": "Carro abandonado do Wyman",
+    "icone": "caravan",
+    "tags": [],
+    "palavras": [],
+    "oQueFazer": "Carros clássicos abandonados para restaurar na encomenda do colecionador Wyman (missão Coleção de Carros Clássicos, exclusiva da Ultimate Edition).",
+    "fonteOQueFazer": {
+     "titulo": "GTA Wiki: Missions in Grand Theft Auto VI",
+     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "armas-unicas",
+    "nome": "Variantes únicas de armas",
+    "singular": "Variante única de arma",
+    "icone": "target",
+    "tags": [],
+    "palavras": [],
+    "oQueFazer": "Versões especiais de armas, com visual exclusivo. A ficha mostra onde conseguir e o preço.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
   "id": "crime",
   "nome": "Dinheiro e crime",
   "descricao": "Lugares ligados a dinheiro: bancos, joalherias, casas de penhores e receptadores.",

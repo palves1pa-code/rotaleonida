@@ -609,3 +609,16 @@ h2 {
   .arsenal-item-topo { flex-wrap: wrap; }
   .arsenal-item-topo b { flex: 1 1 120px; }
 }
+
+/* ---------- Ficha de veículos e armas raras ---------- */
+.ficha-raro { border-left-color: var(--rl-manga); }
+.ficha-raro .rotulo-placa { color: var(--rl-manga); }
+.onde-raro { color: var(--rl-text) !important; font-size: var(--rl-text-md) !important; }
+.onde-raro small { color: var(--rl-text-muted); }
+.ficha-campos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--rl-space-2) var(--rl-space-3); margin: var(--rl-space-3) 0 var(--rl-space-1); }
+.ficha-campos div { display: flex; flex-direction: column; }
+.ficha-campos dt { font-size: var(--rl-text-xs); color: var(--rl-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.ficha-campos dd { margin: 0; font-weight: var(--rl-weight-label); }
+
+@media (min-width: 900px) { .arsenal-variantes { grid-column: 1 / -1; } }
+.arsenal-variantes .catalogo { max-height: 520px; overflow-y: auto; }

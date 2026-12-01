@@ -48,6 +48,13 @@ export function ArsenalApp() {
   const [copiado, setCopiado] = useState(false);
   const [importado, setImportado] = useState(false);
   const pinos = usePinos();
+  const [variantes, setVariantes] = useState<{ id: string; nome: string; slug: string; preco: string | null; onde: string | null; traduzido: boolean }[]>([]);
+  useEffect(() => {
+    fetch("/data/variantes.json")
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setVariantes)
+      .catch(() => {});
+  }, []);
 
   // carrega do aparelho e de um link compartilhado (#a=...)
   useEffect(() => {
@@ -235,6 +242,35 @@ export function ArsenalApp() {
         </div>
         {copiado && <p className="dica">Link copiado!</p>}
       </section>
+
+      {/* ---- Variantes únicas (Map Genie) ---- */}
+      {variantes.length > 0 && (
+        <section className="arsenal-variantes">
+          <h2>Variantes únicas · onde conseguir</h2>
+          <p className="dica">
+            {variantes.length} versões especiais de armas, com local e preço. Fonte: Map Genie (mapgenie.io), traduzido e
+            usado com autorização.
+          </p>
+          <ul className="catalogo">
+            {variantes.map((v) => (
+              <li key={v.id} className="catalogo-item">
+                <span className="catalogo-nome">
+                  <b>{v.nome}</b>
+                  <small>
+                    {v.preco ? `${v.preco} · ` : ""}
+                    {v.onde}
+                  </small>
+                </span>
+                <span className="catalogo-acoes">
+                  <Link className="chip chip-mini" href={`/?p=${v.slug}`}>
+                    <MapPin size={14} aria-hidden /> Ver no mapa
+                  </Link>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ---- Catálogo ---- */}
       <section className="arsenal-catalogo">

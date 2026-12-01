@@ -16,5 +16,14 @@
     "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI",
     "repositorio": "https://gta.fandom.com/wiki/Grand_Theft_Auto_VI",
     "usado": "Lista e resumos das missões da história, textos \"o que fazer aqui\" e territórios de gangues (traduzidos e adaptados). Esses textos derivados ficam disponíveis sob a mesma licença CC BY-SA"
+  },
+  {
+    "id": "mapgenie",
+    "nome": "Map Genie (mapgenie.io), da IGN",
+    "licenca": "uso autorizado",
+    "licencaUrl": "https://mapgenie.io/grand-theft-auto-6/maps/leonida",
+    "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida",
+    "repositorio": "https://mapgenie.io/grand-theft-auto-6/maps/leonida",
+    "usado": "Localização e fichas de veículos raros, veículos do Randy e do Moses, carros abandonados do Wyman e variantes únicas de armas, traduzidas para o português com autorização. Todos os direitos sobre esse conteúdo são do Map Genie"
   }
 ]
