@@ -1,0 +1,4040 @@
+[
+ {
+  "id": "mg-1091098",
+  "mgId": 1091098,
+  "categoria": "veiculos-raros",
+  "titulo": "LCC Midnight Sun Avarus",
+  "campos": {
+   "Location": "Inside a detached garage behind a white and brick house on Grisette Ave in central Hamlet",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$2,475",
+   "Cost to Register": "$7,000",
+   "Type": "Chopper",
+   "Era": "2000s Modern",
+   "Seats": "2",
+   "Body Condition": "Top",
+   "Specialist": "Chopper"
+  },
+  "coords": {
+   "x": -2819.13,
+   "y": -3331.62
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091098"
+ },
+ {
+  "id": "mg-1091099",
+  "mgId": 1091099,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Ghosts Exposed Parkland",
+  "campos": {
+   "Location": "In the driveway of the Halloween House on the corner of Fortuna St and Viola St in Capri",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$3,135",
+   "Cost to Register": "$10,500",
+   "Type": "Sedan",
+   "Era": "1970s Restored",
+   "Seats": "4",
+   "Storage": "4",
+   "Body Condition": "Top",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -6656.52,
+   "y": 42.54
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091099"
+ },
+ {
+  "id": "mg-1091100",
+  "mgId": 1091100,
+  "categoria": "veiculos-raros",
+  "titulo": "Airgator Dr Sheehan's Airboat",
+  "campos": {
+   "Location": "At the end of the dock outside the abandoned research outpost in Pelican Valley",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Riverboat",
+   "Era": "2010s Current",
+   "Seats": "3",
+   "Storage": "4",
+   "Body Condition": "Scrap"
+  },
+  "coords": {
+   "x": -3927.62,
+   "y": -4100.94
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091100"
+ },
+ {
+  "id": "mg-1091101",
+  "mgId": 1091101,
+  "categoria": "veiculos-raros",
+  "titulo": "Airgator Naughty Boy Airboat",
+  "campos": {
+   "Location": "At the end of a dock outside a small campsite in central Buckskin Swamp",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Riverboat",
+   "Era": "2010s Current",
+   "Seats": "3",
+   "Storage": "4",
+   "Body Condition": "Good"
+  },
+  "coords": {
+   "x": -3779.27,
+   "y": 1303.51
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091101"
+ },
+ {
+  "id": "mg-1091102",
+  "mgId": 1091102,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Cousin Carlo's Akane",
+  "campos": {
+   "Location": "In front of Cousin Carlo's Pizza on the Sunbelt Hwy in southern Key Lento",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$1,595",
+   "Type": "Coupe",
+   "Era": "2010s Modern",
+   "Seats": "4",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Tuner"
+  },
+  "coords": {
+   "x": -3029.85,
+   "y": -6554.37
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091102"
+ },
+ {
+  "id": "mg-1091103",
+  "mgId": 1091103,
+  "categoria": "veiculos-raros",
+  "titulo": "Seashark Westbound Azure",
+  "campos": {
+   "Location": "Sitting in the middle of the swamp near a dead body hoisted over a tree in western Pelican Valley",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Personal Watercraft",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Storage": "4",
+   "Body Condition": "Good"
+  },
+  "coords": {
+   "x": -3962.6,
+   "y": -3916.79
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091103"
+ },
+ {
+  "id": "mg-1091104",
+  "mgId": 1091104,
+  "categoria": "veiculos-raros",
+  "titulo": "BF Sludge Wraith Injection",
+  "campos": {
+   "Location": "On the coast of the river across from the Thrillbilly Mud Club between Frogswater and North Kelly County",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$1,650",
+   "Cost to Register": "$4,650",
+   "Type": "Off-Road",
+   "Era": "1970s Restored",
+   "Seats": "2",
+   "Body Condition": "Top",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -3739.36,
+   "y": 5101.56
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091104"
+ },
+ {
+  "id": "mg-1091105",
+  "mgId": 1091105,
+  "categoria": "veiculos-raros",
+  "titulo": "Tuff Immortal BMX",
+  "campos": {
+   "Location": "Laying on the ground next to the Hamlet - BMX Stunt Run in central Hamlet",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Bicycle",
+   "Era": "2010s Modern",
+   "Seats": "1",
+   "Body Condition": "Average"
+  },
+  "coords": {
+   "x": -2592.75,
+   "y": -3116.7
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091105"
+ },
+ {
+  "id": "mg-1091106",
+  "mgId": 1091106,
+  "categoria": "veiculos-raros",
+  "titulo": "BF Blood Moon Bandito",
+  "campos": {
+   "Location": "Underneath a tent with a variety of off-road vehicles outside of the Boone Speedway in southwestern Hamlet",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$1,650",
+   "Cost to Register": "$4,750",
+   "Type": "Off-Road",
+   "Era": "1970s Classic",
+   "Seats": "1",
+   "Body Condition": "Poor",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -3153.77,
+   "y": -3513.55
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091106"
+ },
+ {
+  "id": "mg-1091107",
+  "mgId": 1091107,
+  "categoria": "veiculos-raros",
+  "titulo": "Bravado Bison 1800",
+  "campos": {
+   "Location": "In front of the left garage door of the Leonida Highway Patrol building on US-628 in eastern Moreau",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "Standard",
+   "Type": "Pickup",
+   "Era": "2010s Current",
+   "Seats": "6",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -2504.68,
+   "y": 7925.59
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091107"
+ },
+ {
+  "id": "mg-1091108",
+  "mgId": 1091108,
+  "categoria": "veiculos-raros",
+  "titulo": "Mer-Can Blast",
+  "campos": {
+   "Location": "Under an awning in a corn maze in eastern Capri",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$1,430",
+   "Type": "Off-Road",
+   "Era": "2020s Modern",
+   "Seats": "2",
+   "Storage": "4",
+   "Body Condition": "Average",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -5973.7,
+   "y": -38.42
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091108"
+ },
+ {
+  "id": "mg-1091109",
+  "mgId": 1091109,
+  "categoria": "veiculos-raros",
+  "titulo": "Brute Cherry Popper Boxville",
+  "campos": {
+   "Location": "In a parking spot in front of the Cherry Popper Ice Cream Company building on th ecorner of Sweetbay Rd and Seabell Ave in Grassrivers",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Type": "Van",
+   "Era": "2000s Modern",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -4058.93,
+   "y": -2529.21
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091109"
+ },
+ {
+  "id": "mg-1091110",
+  "mgId": 1091110,
+  "categoria": "veiculos-raros",
+  "titulo": "Brute Boxville",
+  "campos": {
+   "Location": "In a parking spot outside of the Harper Crematorium & Funeral Homes building in central Vinewood Beach",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Type": "Van",
+   "Era": "2000s Modern",
+   "Seats": "4",
+   "Storage": "10",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": 331.96,
+   "y": 4599.7
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091110"
+ },
+ {
+  "id": "mg-1091111",
+  "mgId": 1091111,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Bugstars Burrito",
+  "campos": {
+   "Location": "In front of a tented house being actively exterminated by the Leonida Pest Control company in southeast Capri",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$2,260",
+   "Cost to Register": "$2,400",
+   "Type": "Van",
+   "Era": "1990s Restored",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Average",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -6564.03,
+   "y": -43.92
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091111"
+ },
+ {
+  "id": "mg-1091112",
+  "mgId": 1091112,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Truther Burrito",
+  "campos": {
+   "Location": "Covered in Sera Is Real propaganda in front of a green house off of Chestnut Dr in southern Millport",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$2,365",
+   "Cost to Register": "$2,400",
+   "Type": "Van",
+   "Era": "1990s Restored",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -950.91,
+   "y": 6225.5
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091112"
+ },
+ {
+  "id": "mg-1091113",
+  "mgId": 1091113,
+  "categoria": "veiculos-raros",
+  "titulo": "Invetero Enforcer Coquette",
+  "campos": {
+   "Location": "On top of a pedestal in front of the Capri Police Station in central Capri",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Type": "Sport",
+   "Era": "2020s Current",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -7042.42,
+   "y": 166.6
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091113"
+ },
+ {
+  "id": "mg-1091114",
+  "mgId": 1091114,
+  "categoria": "veiculos-raros",
+  "titulo": "Walter Ghost Cruiser",
+  "campos": {
+   "Location": "On the side of I-404 under a pole leaning against the memorial for Connie Hamilton in southern Port Gellhorn",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Bicycle",
+   "Era": "1970s Restored",
+   "Seats": "1",
+   "Body Condition": "Average"
+  },
+  "coords": {
+   "x": -6298.68,
+   "y": 3107.29
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091114"
+ },
+ {
+  "id": "mg-1091115",
+  "mgId": 1091115,
+  "categoria": "veiculos-raros",
+  "titulo": "Lapwing Stolen Valor 300-H",
+  "campos": {
+   "Location": "Sitting in the grass outside the hanger of the Henry J Edwards Airport in Bobcat Key",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Plane",
+   "Era": "1990s Classic",
+   "Seats": "1",
+   "Storage": "4",
+   "Body Condition": "Average"
+  },
+  "coords": {
+   "x": -5957.95,
+   "y": -2366.77
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091115"
+ },
+ {
+  "id": "mg-1091116",
+  "mgId": 1091116,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Smush! Ganado",
+  "campos": {
+   "Location": "Next to the juice sign in front of the abandoned Smush! Fresh Juice building in central South Kelly County",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$1,730",
+   "Type": "Muscle",
+   "Era": "1970s Antique",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -5613.54,
+   "y": 900.42
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091116"
+ },
+ {
+  "id": "mg-1091117",
+  "mgId": 1091117,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Brimstone Golfer",
+  "campos": {
+   "Location": "Inside the garage of a mansion located on Delamore Dr in southeastern Leaf Links",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Utility",
+   "Era": "2010s Modern",
+   "Seats": "1",
+   "Storage": "4",
+   "Body Condition": "Top"
+  },
+  "coords": {
+   "x": 878.54,
+   "y": 2389.97
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091117"
+ },
+ {
+  "id": "mg-1091118",
+  "mgId": 1091118,
+  "categoria": "veiculos-raros",
+  "titulo": "Annis '95 Hellion",
+  "campos": {
+   "Location": "In a parking spot right in front of the Bountiful Hunt restaurant on Lake Tallaloko in Tallaloko",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$1,215",
+   "Cost to Register": "$4,400",
+   "Type": "SUV",
+   "Era": "1990s Classic",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -2069.29,
+   "y": 7290.1
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091118"
+ },
+ {
+  "id": "mg-1091119",
+  "mgId": 1091119,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Beer Monster Marshall",
+  "campos": {
+   "Location": "On the roof of the Thrillbilly Mud Club Bar in northeastern Frogswater near the tracks",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "Standard",
+   "Type": "Off-Road",
+   "Era": "2020s Current",
+   "Seats": "4",
+   "Storage": "6",
+   "Body Condition": "Average",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -3850.78,
+   "y": 4972.48
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091119"
+ },
+ {
+  "id": "mg-1091120",
+  "mgId": 1091120,
+  "categoria": "veiculos-raros",
+  "titulo": "Maibatsu Speedy Boomazoom",
+  "campos": {
+   "Location": "Inside a small detached garage of a red house on the corner of NW 3rd Ave and NW 3rd St in Little Cuba",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Scooter",
+   "Era": "2000s Modern",
+   "Seats": "1",
+   "Storage": "4",
+   "Body Condition": "Average",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -1098.23,
+   "y": -41.35
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091120"
+ },
+ {
+  "id": "mg-1091121",
+  "mgId": 1091121,
+  "categoria": "veiculos-raros",
+  "titulo": "Taci Ragno",
+  "campos": {
+   "Location": "In the bushes on the side of the path to the beach from the Sands of Time Assisted Living & Memory Care facility in Vinewood Beach",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$660",
+   "Cost to Register": "$2,250",
+   "Type": "Scooter",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": 464.1,
+   "y": 4418.6
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091121"
+ },
+ {
+  "id": "mg-1091122",
+  "mgId": 1091122,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Red Apple Orchard Rancher",
+  "campos": {
+   "Location": "On the driveway up to Farmer Scrumpy's Red Apple Orchard on the side of SR-73 in Manifest Canyon",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$1,430",
+   "Type": "Pickup",
+   "Era": "1980s Classic",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Average",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -5815.74,
+   "y": 5341.69
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091122"
+ },
+ {
+  "id": "mg-1091123",
+  "mgId": 1091123,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Finns Reclaimer",
+  "campos": {
+   "Location": "In front of the Finns Diner and Bait sign on the side of Tallaloko Lake Rd in southeastern East Lummox County",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$2,165",
+   "Cost to Register": "$7,500",
+   "Type": "Pickup",
+   "Era": "1970s Antique",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -1213.9,
+   "y": 7006.95
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091123"
+ },
+ {
+  "id": "mg-1091124",
+  "mgId": 1091124,
+  "categoria": "veiculos-raros",
+  "titulo": "Hauners Ridgway",
+  "campos": {
+   "Location": "Inside the front of the secret bunker in the northwestern Grassrivers swamp",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Military",
+   "Era": "1940s Military",
+   "Seats": "3",
+   "Storage": "4",
+   "Body Condition": "Poor"
+  },
+  "coords": {
+   "x": -5703.2,
+   "y": -1628.45
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091124"
+ },
+ {
+  "id": "mg-1091125",
+  "mgId": 1091125,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Rumpo",
+  "campos": {
+   "Location": "Outside the garage and inside the Apollo Aggregates warehouse, filled with teddy bears and cocaine, in central South Vice-Dale County off of Emory Ave",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$770",
+   "Cost to Register": "$2,500",
+   "Type": "Van",
+   "Era": "2000s Modern",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -1840.5,
+   "y": -2898.15
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091125"
+ },
+ {
+  "id": "mg-1091126",
+  "mgId": 1091126,
+  "categoria": "veiculos-raros",
+  "titulo": "Seashark Hydroblast",
+  "campos": {
+   "Location": "Inside the boathouse floating in the swampy water of central Pelican Valley",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Personal Watercraft",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Storage": "4",
+   "Body Condition": "Good"
+  },
+  "coords": {
+   "x": -3999.21,
+   "y": -4131.14
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091126"
+ },
+ {
+  "id": "mg-1091127",
+  "mgId": 1091127,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Shrimp and Save Shifter",
+  "campos": {
+   "Location": "Parked in front of the Shrimp and Save restaurant on the Sunbelt Hwy in southern Key Lento",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "Tracker",
+   "Sell Value": "$2,145",
+   "Type": "Van",
+   "Era": "2020s Current",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -2807.24,
+   "y": -6321.47
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091127"
+ },
+ {
+  "id": "mg-1091128",
+  "mgId": 1091128,
+  "categoria": "veiculos-raros",
+  "titulo": "Lure Predator Rainbow Ripple L20S",
+  "campos": {
+   "Location": "On the coast of the northern-most chain of islands in the southwestern area of Gambit Bay",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Riverboat",
+   "Era": "2010s Current",
+   "Seats": "1",
+   "Storage": "4",
+   "Body Condition": "Poor"
+  },
+  "coords": {
+   "x": -3961.52,
+   "y": -5448.95
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091128"
+ },
+ {
+  "id": "mg-1091129",
+  "mgId": 1091129,
+  "categoria": "veiculos-raros",
+  "titulo": "Nagasaki Rudolph Tao",
+  "campos": {
+   "Location": "On a trailer in front of the Holiday House on the western coast of Key Lento on Sunset Dr",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Type": "Powerboat",
+   "Era": "2020s",
+   "Seats": "2",
+   "Storage": "4",
+   "Body Condition": "Good"
+  },
+  "coords": {
+   "x": -2760.19,
+   "y": -6148.4
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091129"
+ },
+ {
+  "id": "mg-1091130",
+  "mgId": 1091130,
+  "categoria": "veiculos-raros",
+  "titulo": "Pegassi Valiant Tempesta",
+  "campos": {
+   "Location": "Parked in the courtyard in front of the Vice Museum of Art in southern Washington Beach",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Type": "Super",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": 1827.46,
+   "y": 1478.63
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091130"
+ },
+ {
+  "id": "mg-1091131",
+  "mgId": 1091131,
+  "categoria": "veiculos-raros",
+  "titulo": "Dinka Verus",
+  "campos": {
+   "Location": "Inside the fenced area acting as a National Park Ranger outpost in the southwestern Mount Kalaga National Park",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$1,045",
+   "Cost to Register": "$3,500",
+   "Type": "Quad Bike",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Body Condition": "Average",
+   "Specialist": "Dirt Bikes"
+  },
+  "coords": {
+   "x": -4747.63,
+   "y": 5981.18
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091131"
+ },
+ {
+  "id": "mg-1091132",
+  "mgId": 1091132,
+  "categoria": "veiculos-raros",
+  "titulo": "Buckingham Volatus",
+  "campos": {
+   "Location": "On top of the helipad near the Tallaloko Clubhouse on Lake Tallaloko",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Helicopter",
+   "Era": "2010s Current",
+   "Seats": "6",
+   "Storage": "4",
+   "Body Condition": "Top"
+  },
+  "coords": {
+   "x": -1860.67,
+   "y": 7254.67
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091132"
+ },
+ {
+  "id": "mg-1091133",
+  "mgId": 1091133,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Fruit Outlet Walton",
+  "campos": {
+   "Location": "In the driveway into the Leonida Fruit Outlet next to the large Fruit sign off of US-9 in Port Gellhorn",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$970",
+   "Type": "Pickup",
+   "Era": "1980s Classic",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -6564.1,
+   "y": 3608.57
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091133"
+ },
+ {
+  "id": "mg-1091134",
+  "mgId": 1091134,
+  "categoria": "veiculos-raros",
+  "titulo": "Bravado Third Eye Youga",
+  "campos": {
+   "Location": "On the side of SR-45 in the middle of Grayson near a mobile home",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$1,595",
+   "Cost to Register": "$5,400",
+   "Type": "Van",
+   "Era": "1970s Antique",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Poor",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -5549.04,
+   "y": 6822.95
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091134"
+ },
+ {
+  "id": "mg-1091135",
+  "mgId": 1091135,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Beach Candy Bobcat",
+  "campos": {
+   "Location": "Parked in a parking lot on the side of Loggerhead Rd in northern Bobcat Key",
+   "Access": "Key Cloner",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$2,145",
+   "Cost to Register": "$2,150",
+   "Type": "Pickup",
+   "Era": "1980s Classic",
+   "Seats": "4",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -6554.72,
+   "y": -1215.43
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091135"
+ },
+ {
+  "id": "mg-1091136",
+  "mgId": 1091136,
+  "categoria": "veiculos-raros",
+  "titulo": "Nagasaki Hung Carbos RS",
+  "campos": {
+   "Location": "Hanging from a tree near the railroad tracks in northwestern Belville",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$2,640",
+   "Cost to Register": "$2,600",
+   "Type": "Superbike",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Body Condition": "Poor",
+   "Specialist": "Sports Bikes"
+  },
+  "coords": {
+   "x": -1860.97,
+   "y": 3784.91
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091136"
+ },
+ {
+  "id": "mg-1091137",
+  "mgId": 1091137,
+  "categoria": "veiculos-raros",
+  "titulo": "Western Magma Cliffhanger",
+  "campos": {
+   "Location": "Leaning against the southern of two abandoned cabins off of Sweetbay Rd near the water in Watson Bay",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$2,805",
+   "Cost to Register": "$9,400",
+   "Type": "Dirtbike",
+   "Era": "1970s Restored",
+   "Body Condition": "Good",
+   "Specialist": "Dirt Bikes"
+  },
+  "coords": {
+   "x": -5004.31,
+   "y": -2921.25
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091137"
+ },
+ {
+  "id": "mg-1091138",
+  "mgId": 1091138,
+  "categoria": "veiculos-raros",
+  "titulo": "Pfister Class Act Comet",
+  "campos": {
+   "Location": "In the corner of the driveway into a mansion in front of two garage doors in southwestern Starfish Island",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$11,050",
+   "Cost to Register": "$34,250",
+   "Type": "Sport",
+   "Era": "1980s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Tuner"
+  },
+  "coords": {
+   "x": 610.41,
+   "y": 334.18
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091138"
+ },
+ {
+  "id": "mg-1091139",
+  "mgId": 1091139,
+  "categoria": "veiculos-raros",
+  "titulo": "Canis Nancy's Crawler",
+  "campos": {
+   "Location": "Inside a detached garage outside a mobile home on the western coast of Moreau",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$2,365",
+   "Cost to Register": "$2,350",
+   "Type": "SUV",
+   "Era": "1980s Restored",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Top",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -4543.14,
+   "y": 7525.03
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091139"
+ },
+ {
+  "id": "mg-1091140",
+  "mgId": 1091140,
+  "categoria": "veiculos-raros",
+  "titulo": "Albany Driveshaft Devanity",
+  "campos": {
+   "Location": "Inside a small barn next to an excavator in front of a farm house in North Leonard County",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$6,490",
+   "Cost to Register": "$21,750",
+   "Type": "Muscle",
+   "Era": "1950s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Lowriders"
+  },
+  "coords": {
+   "x": -2464.96,
+   "y": 5862.52
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091140"
+ },
+ {
+  "id": "mg-1091141",
+  "mgId": 1091141,
+  "categoria": "veiculos-raros",
+  "titulo": "Del Perro Midsummer Erode",
+  "campos": {
+   "Location": "Hanging from the hand of the Bonanza Giant in the middle of the forest on a hill in southern Bonanza",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Bicycle",
+   "Era": "2010s Current",
+   "Seats": "1",
+   "Body Condition": "Average"
+  },
+  "coords": {
+   "x": -4128.51,
+   "y": 8140.27
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091141"
+ },
+ {
+  "id": "mg-1091142",
+  "mgId": 1091142,
+  "categoria": "veiculos-raros",
+  "titulo": "Bravado Copperheads Gauntlet",
+  "campos": {
+   "Location": "Inside the garage of a small house on the river in northeastern Ambrosia on Reservoir St",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "Standard",
+   "Sell Value": "$10,120",
+   "Cost to Register": "$28,400",
+   "Type": "Muscle",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -2575.38,
+   "y": 4232.6
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091142"
+ },
+ {
+  "id": "mg-1091143",
+  "mgId": 1091143,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Red Hot Hustler",
+  "campos": {
+   "Location": "In the corner of the parking lot of the La Costa Hotel parking lot on the coast of Capri",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$6,545",
+   "Cost to Register": "$6,550",
+   "Type": "Coupe",
+   "Era": "1930s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Hot Rods"
+  },
+  "coords": {
+   "x": -7136.16,
+   "y": 14.4
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091143"
+ },
+ {
+  "id": "mg-1091144",
+  "mgId": 1091144,
+  "categoria": "veiculos-raros",
+  "titulo": "Pegassi Gold Rope Infernus",
+  "campos": {
+   "Location": "Underneath the overhang over the porch of a small house on Reservoir St on the water in Ambrosia",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$17,160",
+   "Cost to Register": "$34,750",
+   "Type": "Super",
+   "Era": "1990s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -2740.6,
+   "y": 4551.59
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091144"
+ },
+ {
+  "id": "mg-1091145",
+  "mgId": 1091145,
+  "categoria": "veiculos-raros",
+  "titulo": "Ocelot Bloodless Jugular",
+  "campos": {
+   "Location": "Inside a detached garage next to a white villa on Chastity Ave in northern Belville",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Standard",
+   "Sell Value": "$10,615",
+   "Cost to Register": "$28,550",
+   "Type": "Sedan",
+   "Era": "2010s Modern",
+   "Seats": "4",
+   "Storage": "4",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -1397.89,
+   "y": 3044.67
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091145"
+ },
+ {
+  "id": "mg-1091146",
+  "mgId": 1091146,
+  "categoria": "veiculos-raros",
+  "titulo": "Maibatsu MyWays Manchez",
+  "campos": {
+   "Location": "On the edge of the bridge for the railroad over the water between Moreau and South West Lummox County",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$935",
+   "Cost to Register": "$2,700",
+   "Type": "Dirtbike",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Body Condition": "Top",
+   "Specialist": "Dirt Bikes"
+  },
+  "coords": {
+   "x": -4449.88,
+   "y": 7418.37
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091146"
+ },
+ {
+  "id": "mg-1091147",
+  "mgId": 1091147,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Caliente Picador",
+  "campos": {
+   "Location": "Inside a yellow shipping container surrounded by other shipping containers in a construction yard in the southern corner of the Breakwater Quarry in North mariana County",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$7,520",
+   "Cost to Register": "$2,950",
+   "Type": "Muscle",
+   "Era": "1970s Antique",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -3939.95,
+   "y": -2061.22
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091147"
+ },
+ {
+  "id": "mg-1091148",
+  "mgId": 1091148,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Flower Powered Rancher",
+  "campos": {
+   "Location": "Inside the Land of Plenty large barn at the end fo a side road coming off of Forest Mill Rd in eastern Mount Kalaga National Park",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$1,430",
+   "Cost to Register": "$1,400",
+   "Type": "Pickup",
+   "Era": "1980s Classic",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -2437.18,
+   "y": 6481.9
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091148"
+ },
+ {
+  "id": "mg-1091149",
+  "mgId": 1091149,
+  "categoria": "veiculos-raros",
+  "titulo": "Karin Busted Cheater Rebel",
+  "campos": {
+   "Location": "In the corner of the front yard in front of a mobile home off of Ignatius Rd in western Port Gellhorn after heading here a few times to learn the story of the man who cheated on his wife",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$2,035",
+   "Cost to Register": "$6,750",
+   "Type": "Pickup",
+   "Era": "1980s Classic",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Average",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -6948.97,
+   "y": 3694.87
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091149"
+ },
+ {
+  "id": "mg-1091150",
+  "mgId": 1091150,
+  "categoria": "veiculos-raros",
+  "titulo": "Del Perro Scorcher",
+  "campos": {
+   "Location": "On a dirt path down the mountain near a dead biker south of the US-628 bridge in East Lummox County",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Type": "Bicycle",
+   "Era": "2010s Current",
+   "Seats": "1",
+   "Body Condition": "Poor"
+  },
+  "coords": {
+   "x": -2036.61,
+   "y": 7604.8
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091150"
+ },
+ {
+  "id": "mg-1091151",
+  "mgId": 1091151,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Grady's Slamvan",
+  "campos": {
+   "Location": "Underneath an awning on the side of the abandoned Grady's Family Store on Rockledge Rd in Moreau",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$5,225",
+   "Cost to Register": "$17,500",
+   "Type": "Muscle",
+   "Era": "1950s Antique",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Hot Rods"
+  },
+  "coords": {
+   "x": -3606.02,
+   "y": 8031.55
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091151"
+ },
+ {
+  "id": "mg-1091152",
+  "mgId": 1091152,
+  "categoria": "veiculos-raros",
+  "titulo": "Classique Emancipator Stallion",
+  "campos": {
+   "Location": "Inside a detached garage behind a run down house just outside the west side of Ambrosia",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$3,190",
+   "Cost to Register": "$10,650",
+   "Type": "Muscle",
+   "Era": "1960s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -3588.14,
+   "y": 3989.1
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091152"
+ },
+ {
+  "id": "mg-1091153",
+  "mgId": 1091153,
+  "categoria": "veiculos-raros",
+  "titulo": "Sirius Holdout Sungrazer",
+  "campos": {
+   "Location": "Inside the detached garage outside the Anti Sugar residence just southwest outside of Ambrosia",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "Standard",
+   "Sell Value": "$4,620",
+   "Cost to Register": "$15,500",
+   "Type": "Sedan",
+   "Era": "1960s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Lowriders"
+  },
+  "coords": {
+   "x": -3181.04,
+   "y": 3750.84
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091153"
+ },
+ {
+  "id": "mg-1091154",
+  "mgId": 1091154,
+  "categoria": "veiculos-raros",
+  "titulo": "Sirius '61 Sungrazer",
+  "campos": {
+   "Location": "Inside a garage below a house on the north side of Watson Bay near the water",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "Standard",
+   "Sell Value": "$4,620",
+   "Cost to Register": "$15,500",
+   "Type": "Sedan",
+   "Era": "1960s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Lowriders"
+  },
+  "coords": {
+   "x": -4712.31,
+   "y": -3000.41
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091154"
+ },
+ {
+  "id": "mg-1091155",
+  "mgId": 1091155,
+  "categoria": "veiculos-raros",
+  "titulo": "Truffade Andrew Node's Thrax",
+  "campos": {
+   "Location": "Inside the garage of a large mansion off of Sabal Cir on the south side of Starfish Island",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$23,375",
+   "Cost to Register": "$70,000",
+   "Type": "Super",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": 819.74,
+   "y": 425.92
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091155"
+ },
+ {
+  "id": "mg-1091156",
+  "mgId": 1091156,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Martha's Vamos",
+  "campos": {
+   "Location": "Inside an abandoned shed at the end of the road off of Rockledge Rd in Bonanza next to an abandoned house on a ledge",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$1,510",
+   "Cost to Register": "$1,800",
+   "Type": "Muscle",
+   "Era": "1970s Antique",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Poor",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -4006.87,
+   "y": 8293.4
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091156"
+ },
+ {
+  "id": "mg-1091157",
+  "mgId": 1091157,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Mountain Yosemite",
+  "campos": {
+   "Location": "Outside a small shack on Pelican River under an outdoor covered driveway on the east side of Watson Bay",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "Standard",
+   "Sell Value": "$2,200",
+   "Cost to Register": "$6,250",
+   "Type": "Muscle",
+   "Era": "1960s Restored",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Top",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -3917.57,
+   "y": -3040.38
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091157"
+ },
+ {
+  "id": "mg-1091158",
+  "mgId": 1091158,
+  "categoria": "veiculos-raros",
+  "titulo": "Bravado Third Eye Youga",
+  "campos": {
+   "Location": "In the drive way of the Third Eye Psychic's house near SR-45 in downtown Grayson after meeting with the psychic multiple times",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$1,595",
+   "Cost to Register": "$5,400",
+   "Type": "Van",
+   "Era": "1970s Antique",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Poor",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -5608.57,
+   "y": 6788.43
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091158"
+ },
+ {
+  "id": "mg-1091159",
+  "mgId": 1091159,
+  "categoria": "veiculos-raros",
+  "titulo": "Bravado Tropic Dawn Youga",
+  "campos": {
+   "Location": "Inside the warehouse of New Wave Customs against the side of the wall on Dolphin Dr in northern Key Lento",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$3,190",
+   "Cost to Register": "$3,200",
+   "Type": "Van",
+   "Era": "1970s Restored",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Top",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -2084.33,
+   "y": -5676.19
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091159"
+ },
+ {
+  "id": "mg-1091160",
+  "mgId": 1091160,
+  "categoria": "veiculos-raros",
+  "titulo": "Bravado Circles of Hell Youga",
+  "campos": {
+   "Location": "In front of the Circles of Hell House on Gellhorn Ave in northern Port Gellhorn",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$3,190",
+   "Cost to Register": "$3,200",
+   "Type": "Van",
+   "Era": "1970s Classic",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Average",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -6346.39,
+   "y": 4375.47
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091160"
+ },
+ {
+  "id": "mg-1091161",
+  "mgId": 1091161,
+  "categoria": "veiculos-raros",
+  "titulo": "Bravado Elven Queen Youga",
+  "campos": {
+   "Location": "On the side of a fence on a side road in the western part of South Kelly County, just north of Capri, next to \"Fort Acid\"",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$3,190",
+   "Cost to Register": "$3,200",
+   "Type": "Van",
+   "Era": "1970s Classic",
+   "Seats": "2",
+   "Storage": "10",
+   "Body Condition": "Poor",
+   "Specialist": "None"
+  },
+  "coords": {
+   "x": -6775.45,
+   "y": 851.67
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091161"
+ },
+ {
+  "id": "mg-1091162",
+  "mgId": 1091162,
+  "categoria": "veiculos-raros",
+  "titulo": "Granforma Tsunami Zorrusso",
+  "campos": {
+   "Location": "Inside the garage of a mansion towards the southern side of Peacock Estates",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$23,375",
+   "Cost to Register": "$87,400",
+   "Type": "Super",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -1051.91,
+   "y": -2674.75
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091162"
+ },
+ {
+  "id": "mg-1091163",
+  "mgId": 1091163,
+  "categoria": "veiculos-randy",
+  "titulo": "Granforma Zorrusso",
+  "campos": {
+   "Location": "Inside the first floor parking garage of the Hathaway Apartments in the eastern corner",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$11,000",
+   "Cost to Register": "$87,400",
+   "Type": "Super",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": 2017.74,
+   "y": 113.44
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091163"
+ },
+ {
+  "id": "mg-1091164",
+  "mgId": 1091164,
+  "categoria": "veiculos-randy",
+  "titulo": "Pegassi '96 Infernus",
+  "campos": {
+   "Location": "In a parking spot on Level 7 of the Vice-Dale Police Department parking garage in Crosstown",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$17,160",
+   "Cost to Register": "$34,750",
+   "Type": "Super",
+   "Era": "1990s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -860.69,
+   "y": 778.55
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091164"
+ },
+ {
+  "id": "mg-1091165",
+  "mgId": 1091165,
+  "categoria": "veiculos-randy",
+  "titulo": "Invetero Coquette D10",
+  "campos": {
+   "Location": "On the side of a red shipping container inside a robbery opportunity on the western docks of Waxman Island",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$9,350",
+   "Cost to Register": "$28,150",
+   "Type": "Sport",
+   "Era": "2020s Current",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": 104.58,
+   "y": 330.29
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091165"
+ },
+ {
+  "id": "mg-1091166",
+  "mgId": 1091166,
+  "categoria": "veiculos-randy",
+  "titulo": "Pegassi Vitello",
+  "campos": {
+   "Location": "Inside the southern garage of one of the mansions along the southern side of Vinewood Beach",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$18,865",
+   "Cost to Register": "$43,750",
+   "Type": "Super",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": 651.54,
+   "y": 3767.96
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091166"
+ },
+ {
+  "id": "mg-1091167",
+  "mgId": 1091167,
+  "categoria": "veiculos-randy",
+  "titulo": "Bravado Banshee",
+  "campos": {
+   "Location": "Inside the showroom at the Sunrise Premium Autos dealership on El Joven Blvd in northern Southside",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$7,315",
+   "Cost to Register": "$24,500",
+   "Type": "Sport",
+   "Era": "2000s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Good",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -1637.73,
+   "y": -1800.62
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091167"
+ },
+ {
+  "id": "mg-1091168",
+  "mgId": 1091168,
+  "categoria": "veiculos-randy",
+  "titulo": "Ascot Paragon",
+  "campos": {
+   "Location": "Inside the garage of a mansion in the northern suburbs above Belville, accessible through an open window",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$16,555",
+   "Cost to Register": "$31,400",
+   "Type": "Coupe",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -1627.04,
+   "y": 3499.3
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091168"
+ },
+ {
+  "id": "mg-1091169",
+  "mgId": 1091169,
+  "categoria": "veiculos-randy",
+  "titulo": "Piccia Furia",
+  "campos": {
+   "Location": "On the right side of the detached garage of the last mansion on the southern island in the Peacock Estates",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$23,045",
+   "Cost to Register": "$66,250",
+   "Type": "Super",
+   "Era": "2020s Current",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -1098.94,
+   "y": -2779.29
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091169"
+ },
+ {
+  "id": "mg-1091170",
+  "mgId": 1091170,
+  "categoria": "veiculos-randy",
+  "titulo": "Bravado Gauntlet Hellfire",
+  "campos": {
+   "Location": "At the end of the road inside the All Grade Scrap yard next to a red shipping container",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$10,120",
+   "Cost to Register": "$28,400",
+   "Type": "Muscle",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Good",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -2502.46,
+   "y": -3422.33
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091170"
+ },
+ {
+  "id": "mg-1091171",
+  "mgId": 1091171,
+  "categoria": "veiculos-randy",
+  "titulo": "Pegassi Tempesta",
+  "campos": {
+   "Location": "In the corner of the driveway of a cabin near Lake Tallaloko in Tallaloko",
+   "Access": "Key Cloner",
+   "Security": "Alarmed",
+   "Tracker": "Advanced",
+   "Sell Value": "$17,930",
+   "Cost to Register": "$38,750",
+   "Type": "Super",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -1971.34,
+   "y": 7035.89
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091171"
+ },
+ {
+  "id": "mg-1091172",
+  "mgId": 1091172,
+  "categoria": "veiculos-moses",
+  "titulo": "Declasse Yosemite 1500",
+  "campos": {
+   "Location": "On the back of a tow truck in the driveway of a blue and white house on Bastion St in western Port Gellhorn",
+   "Access": "Locked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$2,035",
+   "Type": "Pickup",
+   "Era": "2000s Modern",
+   "Seats": "4",
+   "Storage": "6",
+   "Body Condition": "Average",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -6857,
+   "y": 3765
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091172"
+ },
+ {
+  "id": "mg-1091173",
+  "mgId": 1091173,
+  "categoria": "veiculos-moses",
+  "titulo": "Karin '85 Futo",
+  "campos": {
+   "Location": "Inside the garage at the docks in the Leonida Customs and Border Protection area in southern Draper Island",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$1,650",
+   "Type": "Coupe",
+   "Era": "1980s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Average",
+   "Specialist": "Tuner"
+  },
+  "coords": {
+   "x": -7667.29,
+   "y": 4677.38
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091173"
+ },
+ {
+  "id": "mg-1091175",
+  "mgId": 1091175,
+  "categoria": "veiculos-raros",
+  "titulo": "Albany Teniente Manana",
+  "campos": {
+   "Location": "In the large, indoor garage at the Nova Auto Junkyard in Hamlet. A Key Valuable of the M7 Illegal Operation at the Nova Auto Junkyard.",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "Standard",
+   "Sell Value": "$3,795",
+   "Cost to Register": "$1,450",
+   "Type": "Muscle",
+   "Era": "1970s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Average",
+   "Specialist": "Lowriders"
+  },
+  "coords": {
+   "x": -2488.47,
+   "y": -3414.17
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091175"
+ },
+ {
+  "id": "mg-1091176",
+  "mgId": 1091176,
+  "categoria": "veiculos-raros",
+  "titulo": "Camus Black Moth Kamacho",
+  "campos": {
+   "Location": "In the garage under the Watson Bay Safehouse in Watson Bay. The Camus Black Moth Kamacho is a Key Valuable of the La Polilla Negra Illegal Operation at the Watson Bay Safehouse.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$16,315",
+   "Cost to Register": "$6,700",
+   "Type": "SUV",
+   "Era": "2010s Modern",
+   "Seats": "6",
+   "Storage": "6",
+   "Body Condition": "Average",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -4586.22,
+   "y": -2939.89
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091176"
+ },
+ {
+  "id": "mg-1091177",
+  "mgId": 1091177,
+  "categoria": "veiculos-raros",
+  "titulo": "Maibatsu Tropical Manchez",
+  "campos": {
+   "Location": "In the back of the Illegal Goods Store (Krystal Inc. Electronics) off of SW 13th St in the north part of Southside. The door on the southeast loading side of the building is locked from the outside, but you can climb the shipping containers there to get to the roof. Drop down the southern opening right on top of the office, and find the dirtbike just beside it. The Maibatsu Tropical Manchez is a Key Valuable of the PTTYoungin$ Illegal Operation at the Illegal Goods Store.",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$2,090",
+   "Cost to Register": "$800",
+   "Type": "Dirtbike",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Body Condition": "Good",
+   "Specialist": "Dirt Bikes"
+  },
+  "coords": {
+   "x": -1700.43,
+   "y": -1831.29
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091177"
+ },
+ {
+  "id": "mg-1091178",
+  "mgId": 1091178,
+  "categoria": "veiculos-raros",
+  "titulo": "Imponte Bloodbath Phoenix",
+  "campos": {
+   "Location": "Under a metal awning at Slator Towing Inc, between SW 7th and SW 8th Ave in Salton. Enter by hopping the short wall to the left of the entrance on Sw 8th Ave. The Imponte Bloodbath Phoenix is a Key Valuable of the Illegal Operation at Slator Towing Inc.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$9,185",
+   "Cost to Register": "$3,550",
+   "Type": "Muscle",
+   "Era": "1970s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Good",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -1427.37,
+   "y": -1340.36
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091178"
+ },
+ {
+  "id": "mg-1091179",
+  "mgId": 1091179,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Cultivator Sandking",
+  "campos": {
+   "Location": "Just inside an open entrance on the northwest side of the Industrial Weed Grow warehouse in North Mariana County by Tola Bay. The Vapid Cultivator Sandking is a Key Valuable of the Illegal Operation at the Industrial Weed Grow.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$16,095",
+   "Cost to Register": "$6,300",
+   "Type": "Pickup",
+   "Era": "2020s Current",
+   "Seats": "4",
+   "Storage": "6",
+   "Body Condition": "Good",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -5365.83,
+   "y": -1140.98
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091179"
+ },
+ {
+  "id": "mg-1091180",
+  "mgId": 1091180,
+  "categoria": "veiculos-raros",
+  "titulo": "Dundreary Cherry Bomb Chino",
+  "campos": {
+   "Location": "Just inside the front gate of the Saber Shipping Yard off of Northbrook Drive in Little Cuba. The Dundreary Cherry Bomb Chino is a Key Valuable of the Guardia Brothers Illegal Operation at the Saber Shipping Yard.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$13,695",
+   "Cost to Register": "$5,300",
+   "Type": "Muscle",
+   "Era": "1960s Restored",
+   "Seats": "2",
+   "Storage": "4",
+   "Body Condition": "Top",
+   "Specialist": "Lowriders"
+  },
+  "coords": {
+   "x": -1391.32,
+   "y": 160.3
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091180"
+ },
+ {
+  "id": "mg-1091181",
+  "mgId": 1091181,
+  "categoria": "veiculos-raros",
+  "titulo": "Benefactor Nightlight Schafer",
+  "campos": {
+   "Location": "In the back corner of Casa Guardia's backyard, which you can approach from NW 3rd Ave in Little Cuba. Jump a fence into the overgrown side yard, then use the dumpster to hop the fence of the backyard. The Benefactor Nightlight Schafer is a Key Valuable of the Guardia Brothers Illegal Operation at Casa Guardia.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$9,350",
+   "Cost to Register": "$3,650",
+   "Type": "Sedan",
+   "Era": "2010s Modern",
+   "Seats": "4",
+   "Storage": "4",
+   "Body Condition": "Top",
+   "Specialist": "Tuner"
+  },
+  "coords": {
+   "x": -1124.3,
+   "y": 413.78
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091181"
+ },
+ {
+  "id": "mg-1091182",
+  "mgId": 1091182,
+  "categoria": "veiculos-raros",
+  "titulo": "Progen Purple Drank Emerus",
+  "campos": {
+   "Location": "In a shipping container (or sometimes, in front of the shipping containers) by the water at Chatfield Storage & Logistics on Waxman Island. The Progen Purple Drank Emerus is a Key Valuable of the Illegal Operation at the Chatfield Storage & Logistics.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$33,000",
+   "Cost to Register": "$$29,900",
+   "Type": "Super",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": 96.69,
+   "y": 363.57
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091182"
+ },
+ {
+  "id": "mg-1091183",
+  "mgId": 1091183,
+  "categoria": "veiculos-moses",
+  "titulo": "Canis '82 Crawler",
+  "campos": {
+   "Location": "In the middle of the dirt roundabout inside the Trader Union Industrial Supplies courtyard off of Gellhorn Ave in northern Port Gellhorn",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$845",
+   "Type": "SUV",
+   "Era": "1980s Restored",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Average",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -6341.93,
+   "y": 4496.66
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091183"
+ },
+ {
+  "id": "mg-1091184",
+  "mgId": 1091184,
+  "categoria": "veiculos-moses",
+  "titulo": "Declasse '74 Vamos",
+  "campos": {
+   "Location": "Inside the detached garage of a white and red house covered in signs on a side road off of Rockledge Rd on the eastern border of Grayson",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$4,620",
+   "Type": "Muscle",
+   "Era": "1970s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -5069.25,
+   "y": 7061.82
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091184"
+ },
+ {
+  "id": "mg-1091185",
+  "mgId": 1091185,
+  "categoria": "veiculos-moses",
+  "titulo": "Annis '95 Hellion",
+  "campos": {
+   "Location": "In the driveway of a blue house with a yellow stripe on Orchard Ave in sourthern Port Gellhorn",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$1,540",
+   "Type": "SUV",
+   "Era": "1990s Classic",
+   "Seats": "2",
+   "Storage": "6",
+   "Body Condition": "Poor",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -6500.72,
+   "y": 2851.32
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091185"
+ },
+ {
+  "id": "mg-1091186",
+  "mgId": 1091186,
+  "categoria": "veiculos-moses",
+  "titulo": "Western Nightblade",
+  "campos": {
+   "Location": "Inside the Irons Building Supply, working as a cover for the Final Chapter illegal operation, on the first floor under the catwalk against the back wall of the warehouse on Birch St in Ambrosia",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$7,150",
+   "Type": "Chopper",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Body Condition": "Good",
+   "Specialist": "Chopper"
+  },
+  "coords": {
+   "x": -3029.12,
+   "y": 3958.37
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091186"
+ },
+ {
+  "id": "mg-1091187",
+  "mgId": 1091187,
+  "categoria": "veiculos-moses",
+  "titulo": "BF '77 Bandito",
+  "campos": {
+   "Location": "Driving around on the dirt roads near Cottonmouth Rd in in northeastern Buckskin Swamp",
+   "Access": "Locked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$3,460",
+   "Type": "Off-Road",
+   "Era": "1970s Restored",
+   "Seats": "1",
+   "Body Condition": "Good",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -3514.23,
+   "y": 1784.68
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091187"
+ },
+ {
+  "id": "mg-1091188",
+  "mgId": 1091188,
+  "categoria": "veiculos-raros",
+  "titulo": "Progen Royal Ruby Emerus",
+  "campos": {
+   "Location": "In the small garage at the entrance of the Vespucci Mansion off of Neptune Circle on Vespucci Island, part of the Rialto Islands. The Progen Royal Ruby Emerus is a Key Valuable of the Illegal Operation at the Vespucci Mansion.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$33,000",
+   "Cost to Register": "$29,900",
+   "Type": "Super",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": 503.47,
+   "y": 1209.06
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091188"
+ },
+ {
+  "id": "mg-1091189",
+  "mgId": 1091189,
+  "categoria": "veiculos-raros",
+  "titulo": "Canis Gunrunner Kamacho",
+  "campos": {
+   "Location": "Inside in the garage in the southeastern part of the Leonida Carrier Warehouse in Balsero. Make your way to this room from the the west garage entrance. The Canis Gunrunner Kamacho is a Key Valuable of the Illegal Operation at the Leonida Carrier Warehouse.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$16,140",
+   "Cost to Register": "$6,700",
+   "Type": "SUV",
+   "Era": "2010s Modern",
+   "Seats": "4",
+   "Storage": "6",
+   "Body Condition": "Average",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -2314.2,
+   "y": 677.23
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091189"
+ },
+ {
+  "id": "mg-1091190",
+  "mgId": 1091190,
+  "categoria": "veiculos-raros",
+  "titulo": "Declasse Pink Gin Tulip",
+  "campos": {
+   "Location": "Just through the north garage entrance inside Janjak's Garage, just north of Del Rio Blvd in La Perle. To be a little more stealthy, enter by climbing the ladder outside on the west side of the building and dropping down right next to the car from the roof. The Declasse Pink Gin Tulip is a Key Valuable of the San4San Illegal Operation at Janjak's Garage.",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$6,325",
+   "Cost to Register": "$2,450",
+   "Type": "Muscle",
+   "Era": "1970s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Top",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -1269.28,
+   "y": 1204.87
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091190"
+ },
+ {
+  "id": "mg-1091191",
+  "mgId": 1091191,
+  "categoria": "veiculos-raros",
+  "titulo": "Pegassi Charred Toros",
+  "campos": {
+   "Location": "In the front yard of La Perle Trap House off of NW 10th Ave. The Pegassi Charred Toros is a Key Valuable of the San4San Illegal Operation at the La Perle Trap House.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$22,835",
+   "Cost to Register": "$8,950",
+   "Type": "SUV",
+   "Era": "2010s Current",
+   "Seats": "4",
+   "Storage": "6",
+   "Body Condition": "Top",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -763.51,
+   "y": 1706.11
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091191"
+ },
+ {
+  "id": "mg-1091192",
+  "mgId": 1091192,
+  "categoria": "veiculos-raros",
+  "titulo": "Buckingham Bourbon Windsor",
+  "campos": {
+   "Location": "In the photo studio on the northwestern part of the Sound4Sound Studio in Stockyard, north of Vice City. Try entering from the double doors on the west side of the building, to the left of the awning. Then, make a right to find the photo studio. The Buckingam Bourbon Windsor is a Key Valuable of the San4San Illegal Operation at the Sound4Sound Studio.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$24,000",
+   "Cost to Register": "$9,500",
+   "Type": "Coupe",
+   "Era": "2010s Current",
+   "Seats": "2",
+   "Storage": "4",
+   "Body Condition": "Average",
+   "Specialist": "Luxury"
+  },
+  "coords": {
+   "x": -406.8,
+   "y": 1927.02
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091192"
+ },
+ {
+  "id": "mg-1091193",
+  "mgId": 1091193,
+  "categoria": "veiculos-raros",
+  "titulo": "Bravado Devil's Rope Gauntlet",
+  "campos": {
+   "Location": "Just inside the Hog Stars Garage on Acacia St. in Ambrosia of Kelly County. You can see it from outside, but for a potentially stealthier approach, enter from an open skylight on the roof by climbing a ladder on the southwestern side of the building. Beware of dogs, though. Once inside, the Standout Vehicle is right in front of you. The Bravado Devil's Rope Gauntlet is a Key Valuable of the Final Chapter Illegal Operation at the Hog Stars Garage.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$21,890",
+   "Cost to Register": "$8,500",
+   "Type": "Muscle",
+   "Era": "2010s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Average",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -2773.74,
+   "y": 4074.16
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091193"
+ },
+ {
+  "id": "mg-1091194",
+  "mgId": 1091194,
+  "categoria": "veiculos-raros",
+  "titulo": "LCC Monarch Avarus",
+  "campos": {
+   "Location": "In an open shed outside in the back of the northwest part of The Thirsty Wolf, a Biker Hideout, on SR-27 in the north part of Belville. The LCC Monarch Avarus is a Key Valuable of the Final Chapter Illegal Operation at the Biker Hideout.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$5,390",
+   "Cost to Register": "$2,100",
+   "Type": "Chopper",
+   "Era": "2000s Modern",
+   "Seats": "2",
+   "Body Condition": "Top",
+   "Specialist": "Chopper"
+  },
+  "coords": {
+   "x": -2026.91,
+   "y": 3927.78
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091194"
+ },
+ {
+  "id": "mg-1091195",
+  "mgId": 1091195,
+  "categoria": "veiculos-raros",
+  "titulo": "Western Searing Zombie Bobber",
+  "campos": {
+   "Location": "On the first floor in the southeastern part of the the Farm Fix Meth Lab off of Chastity Ave in the rural, northern part of Belville. The Western Searing Zombie Bobber is a Key Valuable of the Final Chapter Illegal Operation at the Farm Fix Meth Lab.",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$9,625",
+   "Cost to Register": "$3,750",
+   "Type": "Chopper",
+   "Era": "2000s Modern",
+   "Seats": "2",
+   "Body Condition": "Top",
+   "Specialist": "Chopper"
+  },
+  "coords": {
+   "x": -1178.78,
+   "y": 3737.94
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091195"
+ },
+ {
+  "id": "mg-1091196",
+  "mgId": 1091196,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Truth & Justice Caracara",
+  "campos": {
+   "Location": "Parked outside on the east side of June Warehouse off of US-9 and Glenwood Ave in Port Gellhorn. The Vapid Truth & Justice Caracara is a Key Valuable of the Kolt & Associates Illegal Operation at June Warehouse.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$6,490",
+   "Cost to Register": "$5,550",
+   "Type": "Pickup",
+   "Era": "2010s Modern",
+   "Seats": "6",
+   "Storage": "6",
+   "Body Condition": "Top",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -6475.74,
+   "y": 3557.52
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091196"
+ },
+ {
+  "id": "mg-1091197",
+  "mgId": 1091197,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Firebug Dominator",
+  "campos": {
+   "Location": "Parked out front of off of Gellhorn Ave at the abandoned La Cascara Motel, on the beach in Port Gellhorn. The Vapid Firebug Dominator is a Key Valuable of the Kolt & Associates Illegal Operation at La Cascara Motel.",
+   "Access": "Locked",
+   "Security": "Alarmed",
+   "Tracker": "None",
+   "Sell Value": "$7,205",
+   "Cost to Register": "$2,950",
+   "Type": "Muscle",
+   "Era": "2000s Modern",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Average",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -6841.38,
+   "y": 3971.26
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091197"
+ },
+ {
+  "id": "mg-1091198",
+  "mgId": 1091198,
+  "categoria": "veiculos-raros",
+  "titulo": "Vapid Smuggler Caracara",
+  "campos": {
+   "Location": "Parked out front on the east side of the fishery building at the north end of Port Gellhorn. The Vapid Smuggler Caracara is a Key Valuable of the Kolt & Associates Illegal Operation at Brooks Boatworks.",
+   "Access": "Unlocked",
+   "Security": "Deactivated",
+   "Tracker": "None",
+   "Sell Value": "$5,855",
+   "Cost to Register": "$5,550",
+   "Type": "Pickup",
+   "Era": "2010s Modern",
+   "Seats": "4",
+   "Storage": "6",
+   "Body Condition": "Average",
+   "Specialist": "Off-Road"
+  },
+  "coords": {
+   "x": -6558.69,
+   "y": 4285.41
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091198"
+ },
+ {
+  "id": "mg-1091199",
+  "mgId": 1091199,
+  "categoria": "veiculos-raros",
+  "titulo": "Albany Verdant Buccaneer",
+  "campos": {
+   "Location": "Parked outside the largest warehouse at M7's Weed Grow in Tallaloko. The Albany Verdant Buccaneer is a Key Valuable of the M7 Illegal Operation at the Weed Grow.",
+   "Access": "Unlocked",
+   "Security": "None",
+   "Tracker": "None",
+   "Sell Value": "$7,085",
+   "Cost to Register": "$2,800",
+   "Type": "Muscle",
+   "Era": "1960s Restored",
+   "Seats": "2",
+   "Storage": "2",
+   "Body Condition": "Average",
+   "Specialist": "Muscle"
+  },
+  "coords": {
+   "x": -1379.83,
+   "y": 7115.93
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1091199"
+ },
+ {
+  "id": "mg-1097614",
+  "mgId": 1097614,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '67 Transgressor 1",
+  "campos": {
+   "Location": "In the middle of Port Gellhorn, look for the circular drive-in for McCarthy’s Fresh Fruit & Veg off the US-9 highway. Run past the right side of the building towards the trailer park behind it. After passing the trailer on your right (and a nearby pet pig), you should see the beat-up Transgressor on a concrete slab, in the shade of some nearby trees."
+  },
+  "coords": {
+   "x": -6509.63,
+   "y": 3759.87
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097614"
+ },
+ {
+  "id": "mg-1097615",
+  "mgId": 1097615,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '67 Transgressor 2",
+  "campos": {
+   "Location": "In northern Port Gellhorn, to the east of Brooks Boatworks (run by Kolt & Associates) is Gellhorn Avenue. Travel north-east along Gellhorn Avenue, past the tennis courts, until you find the blue house with the green and white sunflower yard ornament. Down the driveway, beyond the custom-detailed pickup, you’ll find a rusty Transgressor in an open shed."
+  },
+  "coords": {
+   "x": -6425.43,
+   "y": 4352.44
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097615"
+ },
+ {
+  "id": "mg-1097616",
+  "mgId": 1097616,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '67 Transgressor 3",
+  "campos": {
+   "Location": "In the southern-most point of Port Gellhorn, you’ll find a Dirt Merchants bike store. Beside the store is a dirt road that leads to a small trailer park. Follow the same long road all the way down until you pass a small building with an RV parked out the front. Behind that building, against the back fence, is the final rusty Transgressor."
+  },
+  "coords": {
+   "x": -6429.66,
+   "y": 2705.06
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097616"
+ },
+ {
+  "id": "mg-1097617",
+  "mgId": 1097617,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '70 Riata 1",
+  "campos": {
+   "Location": "Behind the police station in Key Lento on the side of the Sunbelt Highway, you’ll find the police stations impound. Across the road from the impound, towards the coast, is a house that sits above a driveway. You’ll find a jetski on a trailer in the driveway, and beside the jet ski is the first beat-up Riata."
+  },
+  "coords": {
+   "x": -2797.42,
+   "y": -6198.95
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097617"
+ },
+ {
+  "id": "mg-1097618",
+  "mgId": 1097618,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '70 Riata 2",
+  "campos": {
+   "Location": "Across the bridge from Key Lento is Southwind, to the east of Mile Zero Air Station. Along the main road is a Xero gas station – take a right and follow the road until it ends at the water’s edge. In the carport, underneath a different house, is another rusty Riata."
+  },
+  "coords": {
+   "x": -6276.63,
+   "y": -6406.99
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097618"
+ },
+ {
+  "id": "mg-1097619",
+  "mgId": 1097619,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '70 Riata 3",
+  "campos": {
+   "Location": "South of Hamlet is a small strip of land inside of Shoeless Keys. On Old Fort Road, there’s an abandoned gas station. Behind the gas station, underneath the gas station's car port, is the final rusty Riata."
+  },
+  "coords": {
+   "x": -2588.99,
+   "y": -4517.97
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097619"
+ },
+ {
+  "id": "mg-1097620",
+  "mgId": 1097620,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '64 Mamba GT 1",
+  "campos": {
+   "Location": "When driving north of Leonida State Prison down the highway, you’ll pass a Gruppe Sechs facility on the right. Take a left at this intersection and approach the house that’s up the hill. Beside the house is a detached garage, and if you open either door of the garage, you’ll find a Mamba GT."
+  },
+  "coords": {
+   "x": -4976.63,
+   "y": 2400.4
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097620"
+ },
+ {
+  "id": "mg-1097621",
+  "mgId": 1097621,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '64 Mamba GT 2",
+  "campos": {
+   "Location": "When driving through Ambrosia down the main freeway, you’ll pass a Xero gas station underneath a rainbow Tiny Frank billboard. Walk beside the gas station and the nearby tractor yard, and then travel south behind the strip of shops. Halfway down this alley, you’ll see a small garage door next to green trailer. Open up the garage to find the next Mamba GT."
+  },
+  "coords": {
+   "x": -2626.97,
+   "y": 4091.85
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097621"
+ },
+ {
+  "id": "mg-1097622",
+  "mgId": 1097622,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '64 Mamba GT 3",
+  "campos": {
+   "Location": "In north Moreau, near the eastern boundary of Bonanza, is a road with an old broken bridge. Down below, in the wreckage of the bridge in the swampy water, you can find the last Mamba GT wasting away."
+  },
+  "coords": {
+   "x": -3413.29,
+   "y": 8342.49
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097622"
+ },
+ {
+  "id": "mg-1097623",
+  "mgId": 1097623,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable '64 Mamba GT 4",
+  "campos": {
+   "Location": "From the “Thrillbilly Mud Club – Dirt Track Races” waypoint on the map, enter the park via the big overhead sign, and then take a left, followed by another left onto the dirt track. Not too far from here is a pond to the left of the track. In this pond is a waterlogged Mamba GT"
+  },
+  "coords": {
+   "x": -3875.76,
+   "y": 4659.06
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097623"
+ },
+ {
+  "id": "mg-1097624",
+  "mgId": 1097624,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable Reynolds Kit Car 1",
+  "campos": {
+   "Location": "In Vice City, in the south of the Salton district, is a tall, green parking lot building, north of the 7th Avenue Garage. To the west of the green parking lot, towards the highway, is an orange and blue repair shop called “Willie’s Service Center”. The garage doors are locked, but you can smash open the side doorway into the garage. Inside the garage is the first Kit Car for you to scan."
+  },
+  "coords": {
+   "x": -1426.73,
+   "y": -552.51
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097624"
+ },
+ {
+  "id": "mg-1097625",
+  "mgId": 1097625,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable Reynolds Kit Car 2",
+  "campos": {
+   "Location": "In the Rialto Islands, on Casanova Island, travel along the northern road until you come to an abandoned lot. From the street, walk over to the building beside the vacant lot on the left. Push open the driveway doors and the second Kit Car will be sitting in right in front of you in the driveway."
+  },
+  "coords": {
+   "x": 834.19,
+   "y": 1380.24
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097625"
+ },
+ {
+  "id": "mg-1097626",
+  "mgId": 1097626,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable Reynolds Kit Car 3",
+  "campos": {
+   "Location": "West of Port Gellhorn is Wild Hog Point. Drive down to the end of the airstrip here and then turn right onto the sand road. Once the beach is directly west of you, travel left off the road towards the beach, and you’ll find a bunch of discarded shipping containers by the water’s edge. The orange container by itself on the beach can be broken into with an angle grinder. Inside it is the third Kit Car to scan."
+  },
+  "coords": {
+   "x": -7751.41,
+   "y": 3166.99
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097626"
+ },
+ {
+  "id": "mg-1097627",
+  "mgId": 1097627,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable Reynolds Kit Car 4",
+  "campos": {
+   "Location": "In Watson Bay in Mariana County, if you travel on Seabell Avenue along the south of the town (near the Ammu-nation and Pay-n-Spray), you’ll see a big motel leading south into the water. On the opposite side of the road from the motel is “Donnie’s Auto Repair”. Walk behind Donnie’s to find one of the Kit Cars just sitting there behind the shop."
+  },
+  "coords": {
+   "x": -4956.43,
+   "y": -3434.42
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097627"
+ },
+ {
+  "id": "mg-1097628",
+  "mgId": 1097628,
+  "categoria": "carros-wyman",
+  "titulo": "Untowable Reynolds Kit Car 5",
+  "campos": {
+   "Location": "On the western edge of the map is Capri. Travel along the road for the north-western outcropping. As you almost pass the construction sight on your right, across the road is a mansion with two knocked-over traffic cones and two bins out the front. Walk down the driveway, and the room with the wood trim in front of you is the garage. Break in either through the door or the garage door, and inside you’ll find the last Reynolds Kit Car."
+  },
+  "coords": {
+   "x": -7432.11,
+   "y": 598.85
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1097628"
+ },
+ {
+  "id": "mg-1099294",
+  "mgId": 1099294,
+  "categoria": "armas-unicas",
+  "titulo": "Star Spangled 556 Carbine Rifle",
+  "campos": {
+   "Location": "Sold by Phil's Ammunation.",
+   "Price": "$3,050"
+  },
+  "coords": {
+   "x": -1787.51,
+   "y": -2454.04
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099294"
+ },
+ {
+  "id": "mg-1099295",
+  "mgId": 1099295,
+  "categoria": "armas-unicas",
+  "titulo": "Honky Tonk Mustang .357 Magnum Revolver",
+  "campos": {
+   "Location": "Phil's Ammu-nation",
+   "Price": "$3,780"
+  },
+  "coords": {
+   "x": -1775.82,
+   "y": -2451.41
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099295"
+ },
+ {
+  "id": "mg-1099296",
+  "mgId": 1099296,
+  "categoria": "armas-unicas",
+  "titulo": "Mossy Mediator Tactical Rifle",
+  "campos": {
+   "Location": "Barrage Gun Supply",
+   "Price": "$1,890"
+  },
+  "coords": {
+   "x": -6408.52,
+   "y": -6338.05
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099296"
+ },
+ {
+  "id": "mg-1099297",
+  "mgId": 1099297,
+  "categoria": "armas-unicas",
+  "titulo": "Scorpio Nipper .38 Compact Pistol",
+  "campos": {
+   "Location": "Chuck's Tackle and Shot",
+   "Price": "$1,160"
+  },
+  "coords": {
+   "x": -2153.75,
+   "y": -5518.56
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099297"
+ },
+ {
+  "id": "mg-1099298",
+  "mgId": 1099298,
+  "categoria": "armas-unicas",
+  "titulo": "The Silver 1922 Heavy Pistol",
+  "campos": {
+   "Location": "Big Shots",
+   "Price": "$2,210"
+  },
+  "coords": {
+   "x": -2331.37,
+   "y": -3400.32
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099298"
+ },
+ {
+  "id": "mg-1099299",
+  "mgId": 1099299,
+  "categoria": "armas-unicas",
+  "titulo": "Sand Storm ES9 Military Pistol",
+  "campos": {
+   "Location": "Big Shots",
+   "Price": "$1,470"
+  },
+  "coords": {
+   "x": -2341.29,
+   "y": -3389.22
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099299"
+ },
+ {
+  "id": "mg-1099300",
+  "mgId": 1099300,
+  "categoria": "armas-unicas",
+  "titulo": "Fincredible Laird 350 Sporting Sniper Rifle",
+  "campos": {
+   "Location": "Guns Aplenty!",
+   "Price": "$2,000"
+  },
+  "coords": {
+   "x": -4838.79,
+   "y": -3392.09
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099300"
+ },
+ {
+  "id": "mg-1099301",
+  "mgId": 1099301,
+  "categoria": "armas-unicas",
+  "titulo": "Moneymaker W-10 Micro SMG",
+  "campos": {
+   "Location": "Tequesta Guns",
+   "Price": "$1,557"
+  },
+  "coords": {
+   "x": -1203.95,
+   "y": -1177.09
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099301"
+ },
+ {
+  "id": "mg-1099302",
+  "mgId": 1099302,
+  "categoria": "armas-unicas",
+  "titulo": "Neon Sunset Type 9 - Machine Pistol",
+  "campos": {
+   "Location": "Vice City Firearms",
+   "Price": "$2,310"
+  },
+  "coords": {
+   "x": -1382.75,
+   "y": -591.24
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099302"
+ },
+ {
+  "id": "mg-1099303",
+  "mgId": 1099303,
+  "categoria": "armas-unicas",
+  "titulo": "Little Cuba Hind Compact Assault Rifle",
+  "campos": {
+   "Location": "Martez Empeños",
+   "Price": "$3,570"
+  },
+  "coords": {
+   "x": -1244.89,
+   "y": 129.8
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099303"
+ },
+ {
+  "id": "mg-1099304",
+  "mgId": 1099304,
+  "categoria": "armas-unicas",
+  "titulo": "Rogue Alpha DRX Tactical Pistol",
+  "campos": {
+   "Location": "Quickscope",
+   "Price": "$4,410"
+  },
+  "coords": {
+   "x": -635.1,
+   "y": 221.37
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099304"
+ },
+ {
+  "id": "mg-1099305",
+  "mgId": 1099305,
+  "categoria": "armas-unicas",
+  "titulo": "Spangled Vatra Heavy SMG",
+  "campos": {
+   "Location": "Jackson Firearms",
+   "Price": "$2,520"
+  },
+  "coords": {
+   "x": -1768.95,
+   "y": 421.71
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099305"
+ },
+ {
+  "id": "mg-1099306",
+  "mgId": 1099306,
+  "categoria": "armas-unicas",
+  "titulo": "Bruiser Super400 Heavy Shotgun",
+  "campos": {
+   "Location": "Vice City Gun & Pawn",
+   "Price": "$5,930"
+  },
+  "coords": {
+   "x": -1255.12,
+   "y": 619.03
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099306"
+ },
+ {
+  "id": "mg-1099307",
+  "mgId": 1099307,
+  "categoria": "armas-unicas",
+  "titulo": "Vice City Heathen Bullpup Rifle",
+  "campos": {
+   "Location": "Prestige Firearms",
+   "Price": "$5,150"
+  },
+  "coords": {
+   "x": 1622.17,
+   "y": 1370.41
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099307"
+ },
+ {
+  "id": "mg-1099308",
+  "mgId": 1099308,
+  "categoria": "armas-unicas",
+  "titulo": "Iron & Oak WCR1 Compact Revolver",
+  "campos": {
+   "Location": "Iron & Oak",
+   "Price": "$1,260"
+  },
+  "coords": {
+   "x": -257.36,
+   "y": 1836.33
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099308"
+ },
+ {
+  "id": "mg-1099309",
+  "mgId": 1099309,
+  "categoria": "armas-unicas",
+  "titulo": "Dazzler DW-9 Combat SMG",
+  "campos": {
+   "Location": "Iron & Oak",
+   "Price": "$3,680"
+  },
+  "coords": {
+   "x": -263.41,
+   "y": 1827.96
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099309"
+ },
+ {
+  "id": "mg-1099310",
+  "mgId": 1099310,
+  "categoria": "armas-unicas",
+  "titulo": "Backdoor Hobo Double Barrel Sawed-Off",
+  "campos": {
+   "Location": "Zenon's Pawn Shop",
+   "Price": "$2,502"
+  },
+  "coords": {
+   "x": -1171.28,
+   "y": 1336.91
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099310"
+ },
+ {
+  "id": "mg-1099311",
+  "mgId": 1099311,
+  "categoria": "armas-unicas",
+  "titulo": "Nitepower AZ1200 - Semi-auto Shotgun",
+  "campos": {
+   "Location": "Black Eagle",
+   "Price": "$4,830"
+  },
+  "coords": {
+   "x": -2570.89,
+   "y": 1366.76
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099311"
+ },
+ {
+  "id": "mg-1099312",
+  "mgId": 1099312,
+  "categoria": "armas-unicas",
+  "titulo": "Nite Raptor K17 Service Pistol",
+  "campos": {
+   "Location": "Black Eagle",
+   "Price": "$2,050"
+  },
+  "coords": {
+   "x": -2598.96,
+   "y": 1341.56
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099312"
+ },
+ {
+  "id": "mg-1099313",
+  "mgId": 1099313,
+  "categoria": "armas-unicas",
+  "titulo": "Watcher Pro Moreland 850 Pump Action Shotgun",
+  "campos": {
+   "Location": "Tactical Outlet Guns",
+   "Price": "$1,470"
+  },
+  "coords": {
+   "x": -2040.18,
+   "y": 2853.05
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099313"
+ },
+ {
+  "id": "mg-1099314",
+  "mgId": 1099314,
+  "categoria": "armas-unicas",
+  "titulo": "Jack Sheepe H&L .38 Double Action Revolver",
+  "campos": {
+   "Location": "Biff's Gun Supply",
+   "Price": "$2,260"
+  },
+  "coords": {
+   "x": -3296.04,
+   "y": 4237.69
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099314"
+ },
+ {
+  "id": "mg-1099315",
+  "mgId": 1099315,
+  "categoria": "armas-unicas",
+  "titulo": "Firebreak SM-69 Hunting Sniper Rifle",
+  "campos": {
+   "Location": "R. Willis Jr. Supplies",
+   "Price": "$3,890"
+  },
+  "coords": {
+   "x": -3206.87,
+   "y": 6946.28
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099315"
+ },
+ {
+  "id": "mg-1099316",
+  "mgId": 1099316,
+  "categoria": "armas-unicas",
+  "titulo": "Darknite Drifter Double Barrel Shotgun",
+  "campos": {
+   "Location": "Shrewsbury Drifter",
+   "Price": "$2,420"
+  },
+  "coords": {
+   "x": -6778.08,
+   "y": 4037.67
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099316"
+ },
+ {
+  "id": "mg-1099317",
+  "mgId": 1099317,
+  "categoria": "armas-unicas",
+  "titulo": "Basher Gorse 425 Stubby Shotgun",
+  "campos": {
+   "Location": "Pawn & Gun",
+   "Price": "$1,790"
+  },
+  "coords": {
+   "x": -6395.22,
+   "y": 3381.77
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099317"
+ },
+ {
+  "id": "mg-1099318",
+  "mgId": 1099318,
+  "categoria": "armas-unicas",
+  "titulo": "Woodhatch Longshot - Sporting Shotgun",
+  "campos": {
+   "Location": "Woodhatch",
+   "Price": "$2,990"
+  },
+  "coords": {
+   "x": -6813.69,
+   "y": -87.98
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099318"
+ },
+ {
+  "id": "mg-1099319",
+  "mgId": 1099319,
+  "categoria": "armas-unicas",
+  "titulo": "Shack Attack W-14 Combat Rifle",
+  "campos": {
+   "Location": "Richardson Hunting",
+   "Price": "$2,940"
+  },
+  "coords": {
+   "x": -5514.57,
+   "y": -1432.17
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099319"
+ },
+ {
+  "id": "mg-1099320",
+  "mgId": 1099320,
+  "categoria": "armas-unicas",
+  "titulo": "Drug Mule KZ-59 Assault Rifle",
+  "campos": {
+   "Location": "On the bottom of the ocean floor in the northern edge of the Riquezas Keys. Look for suspicious packages floating on the surface, dive down, and look beneath a sunken speedboat to find the Drug Mule KZ-59."
+  },
+  "coords": {
+   "x": -7404.42,
+   "y": -5282.63
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099320"
+ },
+ {
+  "id": "mg-1099321",
+  "mgId": 1099321,
+  "categoria": "armas-unicas",
+  "titulo": "Assassin Nipper .38 Military Pistol",
+  "campos": {
+   "Location": "Hidden in a beached vessel on the southern tip of a small key in the Permit Keys. Board the derelict ship and open the secret compartment in the floor boards to find the Assassin Nipper .38."
+  },
+  "coords": {
+   "x": -5550.89,
+   "y": -6732.79
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099321"
+ },
+ {
+  "id": "mg-1099322",
+  "mgId": 1099322,
+  "categoria": "armas-unicas",
+  "titulo": "Brontasaurus Bat Melee",
+  "campos": {
+   "Location": "Inside the batting cages, part of Dino Golf off of SR-32 in Frogswater. Simply walk into the batting cages to find the Brontasaurus Bat in one of the individual cages to the right."
+  },
+  "coords": {
+   "x": -4458.74,
+   "y": 3903.66
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099322"
+ },
+ {
+  "id": "mg-1099323",
+  "mgId": 1099323,
+  "categoria": "armas-unicas",
+  "titulo": "Clunker 556 Carbine Rifle",
+  "campos": {
+   "Location": "The second floor of a shack, part of a larger gang compound part of Brooks Boatworks in Port Gellhorn. Find the Clunker 556 up the stairs on a table in the single room, but beware of enemies protecting the area. The Clunker 556 is a Key Valuable of the Kolt & Associates Illegal Operation at Brooks Boatworks."
+  },
+  "coords": {
+   "x": -6522.67,
+   "y": 4327.46
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099323"
+ },
+ {
+  "id": "mg-1099324",
+  "mgId": 1099324,
+  "categoria": "armas-unicas",
+  "titulo": "Cockroach Xtreme 556 Carbine Rifle",
+  "campos": {
+   "Location": "Inside a one car garage in the courtyard of the Sunrise Motel, located in Tequesta in Vice-Dale County. Enter the garage from the south and look behind the stack of toilet paper to find the Cockroach Xtreme 556."
+  },
+  "coords": {
+   "x": -949.14,
+   "y": -938.67
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099324"
+ },
+ {
+  "id": "mg-1099325",
+  "mgId": 1099325,
+  "categoria": "armas-unicas",
+  "titulo": "Deever Tech GLR40 - Grenade Launcher",
+  "campos": {
+   "Location": "Inside a one car garage in the courtyard of the Sunrise Motel, located in Tequesta in Vice-Dale County. Enter the garage from the south and look behind the stack of toilet paper to find the Deever Tech GLR40."
+  },
+  "coords": {
+   "x": -952.92,
+   "y": -937.88
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099325"
+ },
+ {
+  "id": "mg-1099326",
+  "mgId": 1099326,
+  "categoria": "armas-unicas",
+  "titulo": "Cold War 556 Carbine Rifle",
+  "campos": {
+   "Location": "Just inside a bunker in Big Pine of North Mariana County. Enter the structure from the southwest, and find the Cold War 556 leaning up against a wooden shipping crate in the back left of the entrance."
+  },
+  "coords": {
+   "x": -5697.35,
+   "y": -1634.24
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099326"
+ },
+ {
+  "id": "mg-1099327",
+  "mgId": 1099327,
+  "categoria": "armas-unicas",
+  "titulo": "Explorer's Knife Melee",
+  "campos": {
+   "Location": "In the underground portion of Emerald River, accessible through Selkie Hole. Go through Selkie Hole to pick up scuba equipment and a flashlight. Dive down into the water and head towards the opening north, tracked by yellow rope tacked to the floor and a \"STOP - Prevent Your Own Death\" sign. Follow the yellow line deeper into the underground waterway to find the Explorer's Knife."
+  },
+  "coords": {
+   "x": -4566.44,
+   "y": 2715.07
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099327"
+ },
+ {
+  "id": "mg-1099328",
+  "mgId": 1099328,
+  "categoria": "armas-unicas",
+  "titulo": "Shark Knife - Melee",
+  "campos": {
+   "Location": "Next to a shark cage with an unfortunate diver and shark stuck inside, at the bottom of the sea in an underwater ravine, north of the Saint Attaway Islands. Dive down and look for the Shark Knife stuck into the ground between an anemone and the shark cage."
+  },
+  "coords": {
+   "x": -3261.87,
+   "y": 9129.47
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099328"
+ },
+ {
+  "id": "mg-1099329",
+  "mgId": 1099329,
+  "categoria": "armas-unicas",
+  "titulo": "Soldier's Combat Knife - Melee",
+  "campos": {
+   "Location": "In a partially submerged tank on the central west shore between Bobcat Bight and Bobcat Key. Open the hatch of the tank to find the Soldier's Combat Knife."
+  },
+  "coords": {
+   "x": -6641.94,
+   "y": -1696.54
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099329"
+ },
+ {
+  "id": "mg-1099330",
+  "mgId": 1099330,
+  "categoria": "armas-unicas",
+  "titulo": "Tallaloko Knife Melee",
+  "campos": {
+   "Location": "The second floor of a cabin called Evergreen in a small complex of cabins on the west side of Lake Tallaloko in East Lummox County. Find a way into the Evergreen cabin, climb the stairs, and enter the locked door to find the Tallaloko Knife. You'll also find more than $7k worth of jewelry in the lockbox on the console table."
+  },
+  "coords": {
+   "x": -1877.51,
+   "y": 7015.97
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099330"
+ },
+ {
+  "id": "mg-1099331",
+  "mgId": 1099331,
+  "categoria": "armas-unicas",
+  "titulo": "Turnt Nipper .38 Pistol",
+  "campos": {
+   "Location": "On the northern part of Bobcat Bight. Look up for a crashed buggy with a parachute (a paratrike) stuck in a tree, dangling. Shoot the ropes to disconnect the buggy from the parachute, causing it to fall to the ground. The Turnt Nipper .38 is in the seat of the buggy."
+  },
+  "coords": {
+   "x": -7330.73,
+   "y": -709.85
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099331"
+ },
+ {
+  "id": "mg-1099332",
+  "mgId": 1099332,
+  "categoria": "armas-unicas",
+  "titulo": "Pistol Polymer",
+  "campos": {},
+  "coords": {
+   "x": -4777.55,
+   "y": 4908.34
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099332"
+ },
+ {
+  "id": "mg-1099333",
+  "mgId": 1099333,
+  "categoria": "armas-unicas",
+  "titulo": "Twin's Laird 350",
+  "campos": {
+   "Location": "Below a small hunting platform in the woods just east of Kalaga Reservoir in Lummox County. Look for the scene of an unfortunate accident involving a hunter to find the Twin's Laird 350 on the ground nearby."
+  },
+  "coords": {
+   "x": -2614.76,
+   "y": 6788.86
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099333"
+ },
+ {
+  "id": "mg-1099334",
+  "mgId": 1099334,
+  "categoria": "armas-unicas",
+  "titulo": "Unpacked Comshot 12 Combat Shotgun",
+  "campos": {
+   "Location": "In an ensuite upstairs bathroom behind the door in a house on the northwest coast of Key Lento. Head up the outdoor stairs and break into the second story. From either door, make a right down the hallway and turn left into a back bedroom, and look for an ensuite bathroom on the left. Enter the bathroom. The Unpacked Comshot 12 is behind the bathroom door, leaning against the wall. There's actually a note on the kitchen counter about the unpacked gun, too, alerting you to its existance in the first place."
+  },
+  "coords": {
+   "x": -2848.89,
+   "y": -6238.81
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099334"
+ },
+ {
+  "id": "mg-1099335",
+  "mgId": 1099335,
+  "categoria": "armas-unicas",
+  "titulo": "Melee Knife Fixed",
+  "campos": {},
+  "coords": {
+   "x": 902.94,
+   "y": 6334.68
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099335"
+ },
+ {
+  "id": "mg-1099336",
+  "mgId": 1099336,
+  "categoria": "armas-unicas",
+  "titulo": "Pistol Service",
+  "campos": {},
+  "coords": {
+   "x": -5667.24,
+   "y": -1623.97
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099336"
+ },
+ {
+  "id": "mg-1099337",
+  "mgId": 1099337,
+  "categoria": "armas-unicas",
+  "titulo": "Stoner K17 MCD Automatic Pistol",
+  "campos": {
+   "Location": "At the Big Day Motel off of US-35 just north of Ambrosia, inside room 115. Don't mind the people inside the room. Simply enter to find the Stoner K17 MCD on the nightstand to the right of the bed."
+  },
+  "coords": {
+   "x": -2803.68,
+   "y": 4505.88
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099337"
+ },
+ {
+  "id": "mg-1099338",
+  "mgId": 1099338,
+  "categoria": "armas-unicas",
+  "titulo": "Money Bag 1922 Heavy Pistol",
+  "campos": {
+   "Location": "Inside a mobile home on the south bank of the Moreau River in East Lummox County. Don't be alarmed by the man who may run at you. Head inside and look on the couch to the right to find the Money Bag 1922."
+  },
+  "coords": {
+   "x": -2197.83,
+   "y": 7963.05
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099338"
+ },
+ {
+  "id": "mg-1099339",
+  "mgId": 1099339,
+  "categoria": "armas-unicas",
+  "titulo": "Deadringer 1922 Heavy Pistol",
+  "campos": {
+   "Location": "Inside a mobile home on the south bank of the Moreau River in East Lummox County. Don't be alarmed by the man who may run at you. Head inside and look on the floor to the right to find, by an unfortunate man's feet, the Deadringer 1922."
+  },
+  "coords": {
+   "x": -2199.71,
+   "y": 7963.87
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099339"
+ },
+ {
+  "id": "mg-1099340",
+  "mgId": 1099340,
+  "categoria": "armas-unicas",
+  "titulo": "Dirty Drifter Double Barrel Shotgun",
+  "campos": {
+   "Location": "In the trunk of a blue car stuck in a mudslide, just off the coastal road in Bonanza. Climb the bank where the mudslide happened and open the trunk of the car to find the Dirty Drifter."
+  },
+  "coords": {
+   "x": -3897.72,
+   "y": 8377.96
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099340"
+ },
+ {
+  "id": "mg-1099341",
+  "mgId": 1099341,
+  "categoria": "armas-unicas",
+  "titulo": "Lyle's H&L .38 Double Action Revolver",
+  "campos": {
+   "Location": "In the trunk of a car inside an old barn at the deadend of a road in Bonanza. Enter from the side door, then open the trunk to find Lyle's H&L .38."
+  },
+  "coords": {
+   "x": -4003.48,
+   "y": 8289.67
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099341"
+ },
+ {
+  "id": "mg-1099342",
+  "mgId": 1099342,
+  "categoria": "armas-unicas",
+  "titulo": "Martha's 1922 Heavy Pistol",
+  "campos": {
+   "Location": "In the fireplace of an old, abandoned \"Outlaw's Cabin\" in Moreau. Enter the cellar of the structure by going down the stairs on its southeast side. Climb the stairs straight up into the main room, then search the fireplace to find Martha's 1922."
+  },
+  "coords": {
+   "x": -3554.08,
+   "y": 8146.5
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099342"
+ },
+ {
+  "id": "mg-1099343",
+  "mgId": 1099343,
+  "categoria": "armas-unicas",
+  "titulo": "The Patriarch DRX Tactical Pistol",
+  "campos": {
+   "Location": "In a submerged car in the southwestern part of the Kalaga Reservoir. Look for luggage and misc. items strewn about near the bank, then head into the water to find the sunken car just past the overgrown algae. Pick up the Patriarch DRX beside the car underwater."
+  },
+  "coords": {
+   "x": -2945.82,
+   "y": 6598.01
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099343"
+ },
+ {
+  "id": "mg-1099344",
+  "mgId": 1099344,
+  "categoria": "armas-unicas",
+  "titulo": "Convict Kalinga .50 Cal Pistol",
+  "campos": {
+   "Location": "In an underground tunnel just north of Leonida State Prison in Kelly County. Enter the tunnel from inside a barn just north of where the Convict Kalinga .50 is on the map, then follow the tunnel to the end. You'll have to crouch in the water in some parts."
+  },
+  "coords": {
+   "x": -4974.41,
+   "y": 2002.81
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099344"
+ },
+ {
+  "id": "mg-1099345",
+  "mgId": 1099345,
+  "categoria": "armas-unicas",
+  "titulo": "Mercenary LMG 6 Assault Machine Gun",
+  "campos": {
+   "Location": "In a yellow \"Scoop\" shipping container on the northern part of the cargo area in Port Vice City in Vice-Dale County. There is security to avoid, so we recommend approaching from the water, climbing the ladder, then jumping on top of the blue shipping container to reach the beige one. From there, break into the yellow shipping container to find the Mercenary LMG 6."
+  },
+  "coords": {
+   "x": 884.57,
+   "y": -196.17
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099345"
+ },
+ {
+  "id": "mg-1099346",
+  "mgId": 1099346,
+  "categoria": "armas-unicas",
+  "titulo": "Cargo H&L .38 Double Action Revolver",
+  "campos": {
+   "Location": "In a yellow \"Scoop\" shipping container in the cargo area of Port Vice City. Behind the stack of containers it's in, there's another stack, with one container short enough to climb. Use it to climb to the top of this stack, then jump to the rust container. Climb over the black container to reach the yellow shipping container on the other side. Break into the yellow shipping container to find the Cargo H&L .38. Be wary of security here."
+  },
+  "coords": {
+   "x": 883.41,
+   "y": -358.1
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099346"
+ },
+ {
+  "id": "mg-1099347",
+  "mgId": 1099347,
+  "categoria": "armas-unicas",
+  "titulo": "Swamp Bait Akulus Heavy Revolver",
+  "campos": {
+   "Location": "In the marsh southwest of Hamlet inside a waterfront structure. The Swamp Bait Akulus is on the floor inside the larger structure."
+  },
+  "coords": {
+   "x": -3570.33,
+   "y": -4084.76
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099347"
+ },
+ {
+  "id": "mg-1099348",
+  "mgId": 1099348,
+  "categoria": "armas-unicas",
+  "titulo": "IAA SMS-01 Advanced Sniper",
+  "campos": {
+   "Location": "On the very top of the roof of Aichi Condominiums on Northside Ave on Washington Beach."
+  },
+  "coords": {
+   "x": 1483.13,
+   "y": 2615.41
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099348"
+ },
+ {
+  "id": "mg-1099349",
+  "mgId": 1099349,
+  "categoria": "armas-unicas",
+  "titulo": "Sniper Hunter Advanced",
+  "campos": {
+   "Location": "On the edge of a skyscraper's roof looking towards the northeast This building is on Washington Beach, has a heliport, and mini-mansions on its beach side."
+  },
+  "coords": {
+   "x": 1681.13,
+   "y": 2314.26
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099349"
+ },
+ {
+  "id": "mg-1099350",
+  "mgId": 1099350,
+  "categoria": "armas-unicas",
+  "titulo": "Internal Affairs FF-SR Combat Sniper Rifle",
+  "campos": {
+   "Location": "At the top of a skyscraper on Washington Beach, where there's a helicopter pad. The northwest edge of the roof of the tallest building on this stretch of Northside Ave."
+  },
+  "coords": {
+   "x": 1607.48,
+   "y": 2536.94
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099350"
+ },
+ {
+  "id": "mg-1099351",
+  "mgId": 1099351,
+  "categoria": "armas-unicas",
+  "titulo": "Couch Potato Mustang .357 Magnum Revolver",
+  "campos": {
+   "Location": "Hidden inside a couch hanging from a tree in front of a mobile home off of Tanglewood Ln. in Port Gellhorn. Shoot the ropes attached to the couch to release it to the ground. Then, sit on the couch to find the Couch Potato Mustang .357"
+  },
+  "coords": {
+   "x": -6449.96,
+   "y": 3683.26
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099351"
+ },
+ {
+  "id": "mg-1099352",
+  "mgId": 1099352,
+  "categoria": "armas-unicas",
+  "titulo": "Redneck W-22 Small Game Rifle",
+  "campos": {
+   "Location": "Inside a yellow, abandoned train car on the north bank of a river in Moreau. Enter the train car from an opening on the southside to find the Redneck W-22 in the back."
+  },
+  "coords": {
+   "x": -3827.62,
+   "y": 7455.01
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099352"
+ },
+ {
+  "id": "mg-1099353",
+  "mgId": 1099353,
+  "categoria": "armas-unicas",
+  "titulo": "Little Friend W-10 Micro SMG",
+  "campos": {
+   "Location": "In a room on the second floor of the Sunlite Motel in Ocean Beach off of Shore Drive. Go up the stairs beneath the red awning to find a doorway splattered with blood on the right. The Little Friend W-10 is just inside on the floor amongst a crime scene."
+  },
+  "coords": {
+   "x": 1917.36,
+   "y": 413.14
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099353"
+ },
+ {
+  "id": "mg-1099354",
+  "mgId": 1099354,
+  "categoria": "armas-unicas",
+  "titulo": "Double Cross Vatra Heavy SMG",
+  "campos": {
+   "Location": "At the bottom of Gulf Leonida, west of Bobcat Key in Mariana County. The Double Cross Vatra is just sitting in the sand at the bottom of the sea, but there are three corpses floating near the surace of the water (and possibly a boat) to mark its location below."
+  },
+  "coords": {
+   "x": -7510.16,
+   "y": -2415.8
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099354"
+ },
+ {
+  "id": "mg-1099355",
+  "mgId": 1099355,
+  "categoria": "armas-unicas",
+  "titulo": "Smuggler Gorse 425 Stubby Shotgun",
+  "campos": {
+   "Location": "On the north part of Permit Keys next to a beached dinghy. The Smuggler Gorse 425 is simply on the sand."
+  },
+  "coords": {
+   "x": -6118.4,
+   "y": -5874.58
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099355"
+ },
+ {
+  "id": "mg-1099356",
+  "mgId": 1099356,
+  "categoria": "armas-unicas",
+  "titulo": "Cruel Huntsman's SM-69 Hunting Sniper Rifle",
+  "campos": {
+   "Location": "On the boardwalk of a hunter's cabin in the Pelican Valley marsh in Marion County. The Cruel Huntsman's SM-69 is on the floor between the two buildings, by some gator carcasses."
+  },
+  "coords": {
+   "x": -3575.69,
+   "y": -4082.9
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099356"
+ },
+ {
+  "id": "mg-1099357",
+  "mgId": 1099357,
+  "categoria": "armas-unicas",
+  "titulo": "Black Eagle Import M306 TMR Marksman Elite Rifle",
+  "campos": {
+   "Location": "Inside the Black Eagle warehouse beside the Black Eagle Ammu-Nation store in Balsero. You will need to be Lucia to get this weapon. Enter through the garage opening, then look for the barred door behind the cargo truck inside. Pass through the barred door and **immediately** turn left to squeeze between the stack of cardboard boxes and the chainlink wall - Jason won't fit. The Black Eagle Import M306 TMR is in a case just past here. Beware, employees will call the cops on you, so be quick or sneaky."
+  },
+  "coords": {
+   "x": -2608.83,
+   "y": 1369.69
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099357"
+ },
+ {
+  "id": "mg-1099358",
+  "mgId": 1099358,
+  "categoria": "armas-unicas",
+  "titulo": "Hellspawn Comshot 12 Combat Shotgun",
+  "campos": {
+   "Location": "Reward for completing a challenge located at a campsite off a side road in the mountains in the west of North Kelly County. The challenge is triggered by eating something on the carved wooden throne here. Survive and complete the challenge to find the Hellspawn Comshot 12 leaning against the throne. You'll get a new Circles of Hell shirt, too."
+  },
+  "coords": {
+   "x": -4834.73,
+   "y": 5090.54
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099358"
+ },
+ {
+  "id": "mg-1099359",
+  "mgId": 1099359,
+  "categoria": "armas-unicas",
+  "titulo": "Conspiracist Type 9 Machine Pistol",
+  "campos": {
+   "Location": "In an underground armory beneath a hatch in a mobile home in Balsero, just south west of the Griffin Shooting Range. Enter the mobile home through a side door, open the latch in the bag, and climb down the ladder to find the Conspiracist Type 9 on the table. There's also a free, super early Rocket Launcher / RPG here, the Hauners H-AT Rocket Launcher and a bunch of Grenades. And you can get here in Chapter 1!"
+  },
+  "coords": {
+   "x": -2391.32,
+   "y": 1168.05
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099359"
+ },
+ {
+  "id": "mg-1099360",
+  "mgId": 1099360,
+  "categoria": "armas-unicas",
+  "titulo": "Crabshack V5F Military SMG",
+  "campos": {
+   "Location": "In a boat shack, part of an abandoned research outpost in Pelican Valley. Use the code to open the door from the boardwalk. The Crabshack V5F is on the ground next to a researcher who met an unfortunate end."
+  },
+  "coords": {
+   "x": -4001.4,
+   "y": -4129.9
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099360"
+ },
+ {
+  "id": "mg-1099361",
+  "mgId": 1099361,
+  "categoria": "armas-unicas",
+  "titulo": "Black Eagle Import Kalinga .50 Cal Pistol",
+  "campos": {
+   "Location": "Inside the Black Eagle warehouse besides the Black Eagle store in Balsero. The Black Eagle Import Kalinga .50 is inside the safe in the office in the front corner. Find the code to the safe by looking at the log in screen of the desktop inside the office. The office is also protected by a keycode."
+  },
+  "coords": {
+   "x": -2611.4,
+   "y": 1388.92
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099361"
+ },
+ {
+  "id": "mg-1099362",
+  "mgId": 1099362,
+  "categoria": "armas-unicas",
+  "titulo": "Kingfishers Akulus Heavy Revolver",
+  "campos": {
+   "Location": "In an Osprey RV in the Sunrise RV Park in Pelican Valley marsh, during a Kingfishers Illegal Operation. Find the Kingfishers Akulus on the bed in the RV."
+  },
+  "coords": {
+   "x": -3493.43,
+   "y": -4514.24
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099362"
+ },
+ {
+  "id": "mg-1099363",
+  "mgId": 1099363,
+  "categoria": "armas-unicas",
+  "titulo": "Marabunta Grande KZ-59 Assault Rifle",
+  "campos": {
+   "Location": "Under the metal awning at the Nova Auto Junkyard. A Key Valuable of the M7 Illegal Operation at the Nova Auto Junkyard."
+  },
+  "coords": {
+   "x": -2493.74,
+   "y": -3354.58
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099363"
+ },
+ {
+  "id": "mg-1099364",
+  "mgId": 1099364,
+  "categoria": "armas-unicas",
+  "titulo": "Kingfishers W-22 Small Game Rifle",
+  "campos": {
+   "Location": "In the largest structure by the docks on a tiny island in Wetman Bay. Kingfihers W-22 is a Key Valuable of the Kingfisher Illegal Operation at the Fishing Docks."
+  },
+  "coords": {
+   "x": -4508.72,
+   "y": -4432.86
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099364"
+ },
+ {
+  "id": "mg-1099365",
+  "mgId": 1099365,
+  "categoria": "armas-unicas",
+  "titulo": "Kingfishers Laird 350 Sporting Sniper Rifle",
+  "campos": {
+   "Location": "In a motel room at the Manatee Motel just outside of Gullet Marsh, off of Aminita Rd. The Kingfishers Laird 350 is a Key Valuable of the Kingfisher Illegal Operation at the Manatee Motel."
+  },
+  "coords": {
+   "x": -3025.27,
+   "y": -4108.73
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099365"
+ },
+ {
+  "id": "mg-1099366",
+  "mgId": 1099366,
+  "categoria": "armas-unicas",
+  "titulo": "La Polilla Negra VF-G1 Special Carbine",
+  "campos": {
+   "Location": "On the second floor of the Watson Bay Safehouse near the front entrance, in a case. La Polilla Negra VF-G1 is a Key Valuable of the La Polilla Negra Illegal Operation at the Watson Bay Safehouse."
+  },
+  "coords": {
+   "x": -4573.88,
+   "y": -2939.06
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099366"
+ },
+ {
+  "id": "mg-1099367",
+  "mgId": 1099367,
+  "categoria": "armas-unicas",
+  "titulo": "La Polilla Negra KZ-59 Assault Rifle",
+  "campos": {
+   "Location": "In the upstairs office of the Palmer Fisheries building on the south end of Bobcat Key. La Polilla Negra KZ-59 is a Key Valuable of the La Polilla Negra Illegal Operation at the Palmer Fishing Warehouse."
+  },
+  "coords": {
+   "x": -5393.59,
+   "y": -3110.03
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099367"
+ },
+ {
+  "id": "mg-1099368",
+  "mgId": 1099368,
+  "categoria": "armas-unicas",
+  "titulo": "Hostile Super400 Heavy Shotgun",
+  "campos": {
+   "Location": "In a central room with roof access at the Mill Station Radar Base in Grassrivers. Go up the stairs at the southwestern side of the building to get to the roof. Climb down the opening to find this room. The Hostile Super400 is a Key Valuable at the Mill Station Radar Base Illegal Operation."
+  },
+  "coords": {
+   "x": -4963.71,
+   "y": -2557.62
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099368"
+ },
+ {
+  "id": "mg-1099369",
+  "mgId": 1099369,
+  "categoria": "armas-unicas",
+  "titulo": "PTT Youngin$ K17 Service Pistol",
+  "campos": {
+   "Location": "On the kitchen counter just inside the Kamar Devon Community center off of El Joven Blvd in Southside. The PTT Youngin$ K17 is a Key Valuable of the PTTYoungin$ Illegal Operation at the Kamar Devon Community Center."
+  },
+  "coords": {
+   "x": -1685.31,
+   "y": -1974.64
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099369"
+ },
+ {
+  "id": "mg-1099370",
+  "mgId": 1099370,
+  "categoria": "armas-unicas",
+  "titulo": "Eris Fresh DG Tactical SMG",
+  "campos": {
+   "Location": "In the back office of the Illegal Goods Store (Krystal Inc. Electronics) off of SW 13th St in the north part of Southside. The door to the office on the southeast side of the building is locked from the outside, but you can climb the shipping containers there to get to the roof. Drop down the southern opening right on top of the office. The Eris Fresh DG Tactical SMG is a Key Valuable of the PTTYoungin$ Illegal Operation at the Illegal Goods Store."
+  },
+  "coords": {
+   "x": -1692.7,
+   "y": -1824.2
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099370"
+ },
+ {
+  "id": "mg-1099371",
+  "mgId": 1099371,
+  "categoria": "armas-unicas",
+  "titulo": "Chronic Vatra Heavy SMG",
+  "campos": {
+   "Location": "Inside a fenced armory at the southeastern end of the Industrial Weed Grow warehouse in North Mariana County by Tola Bay. The Chronic Vatra is a Key Valuable of the Illegal Operation at the Industrial Weed Grow."
+  },
+  "coords": {
+   "x": -5284.79,
+   "y": -1220.01
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099371"
+ },
+ {
+  "id": "mg-1099372",
+  "mgId": 1099372,
+  "categoria": "armas-unicas",
+  "titulo": "The Guardian ES18 Burst Pistol",
+  "campos": {
+   "Location": "Inside the west side of the north building in Saber Shipping Yard off of Northbrook Drive in Little Cuba. You can climb up a ladder to the roof from the back of the building and drop down right to where it is on a table. The Guardian ES18 is a Key Valuable of the Guardia Brothers Illegal Operation at the Saber Shipping Yard."
+  },
+  "coords": {
+   "x": -1431.77,
+   "y": 178.66
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099372"
+ },
+ {
+  "id": "mg-1099373",
+  "mgId": 1099373,
+  "categoria": "armas-unicas",
+  "titulo": "Guardia Brothers FRA Battle Rifle",
+  "campos": {
+   "Location": "Just to the left inside front entrance of Casa Guardia, off of NW 3rd Ave in Little Cuba. The Guardia Brothers FRA is a Key Valuable of the Guardia Brothers Illegal Operation at Casa Guardia."
+  },
+  "coords": {
+   "x": -1137.15,
+   "y": 381.89
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099373"
+ },
+ {
+  "id": "mg-1099374",
+  "mgId": 1099374,
+  "categoria": "armas-unicas",
+  "titulo": "Guardia Brothers VF5 Military SMG",
+  "campos": {
+   "Location": "On a table in the upstairs landing lounge area of the Saber Shipping Facility off of Westbrook Drive in Balsero. The door at the top of the roof will lead you right to this area. The Guardia Brothers VF5 is a Key Valuable of the Guardia Brothers Illegal Operation at the Saber Shipping Facility."
+  },
+  "coords": {
+   "x": -1549.47,
+   "y": 593.56
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099374"
+ },
+ {
+  "id": "mg-1099375",
+  "mgId": 1099375,
+  "categoria": "armas-unicas",
+  "titulo": "San4San Gorse 425 Stubby Shotgun",
+  "campos": {
+   "Location": "On the kitchen counter of an apartment on the first floor inside the Parlor Apartments building off of Northbrook Drive in Rockridge. You can enter the apartment from the building's front entrance, or through an open garage on the west side of the of the building from Northbrook Drive. From the garage, jump up through the opening in the wall, make a left, and the apartment entrance will be on your left. The San4San Gorse 425 is a Key Valuable of the San4San Illegal Operation at the Parlor Apartments."
+  },
+  "coords": {
+   "x": -1333.42,
+   "y": 702.21
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099375"
+ },
+ {
+  "id": "mg-1099376",
+  "mgId": 1099376,
+  "categoria": "armas-unicas",
+  "titulo": "Quarter Mile ES9 Pistol",
+  "campos": {
+   "Location": "On the second floor of the site office at Chatfield Storage & Logistics on Waxman Island. The Quarter Mile ES9 is a Key Valuable of the Illegal Operation at the Chatfield Storage & Logistics."
+  },
+  "coords": {
+   "x": 120.71,
+   "y": 352.94
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099376"
+ },
+ {
+  "id": "mg-1099377",
+  "mgId": 1099377,
+  "categoria": "armas-unicas",
+  "titulo": "Zodiac Nipper .38 Compact Pistol",
+  "campos": {
+   "Location": "In the back of the Gabriel Wexler salon building (Ocean Beach Lab)off of Atlantic Ave in Ocean Beach. Enter from the double doors in the alley on the north side of the building to find the room. The Zodiac Nipper .38 is a Key Valuable of the Illegal Operation at Ocean Beach Lab."
+  },
+  "coords": {
+   "x": 1820.97,
+   "y": 600.66
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099377"
+ },
+ {
+  "id": "mg-1099378",
+  "mgId": 1099378,
+  "categoria": "armas-unicas",
+  "titulo": "Kingpin Heathen Bullpup Rifle",
+  "campos": {
+   "Location": "In a room on the second floor of Vespucci Mansion, overlooking the pool and canal through west-facing sliding glass doors. The room can be accessed from these sliding glass doors or the interior door. Find Vespucci Mansion off of Neptune Circle on Vespucci Island, part of the Rialto Islands. The Kingpin Heathen is a Key Valuable of the Illegal Operation at the Vespucci Mansion."
+  },
+  "coords": {
+   "x": 481.17,
+   "y": 1213.06
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099378"
+ },
+ {
+  "id": "mg-1099379",
+  "mgId": 1099379,
+  "categoria": "armas-unicas",
+  "titulo": "GRX 556 Carbine Rifle",
+  "campos": {
+   "Location": "Just inside the armory through the west garage entrance in the Leonida Carrier Warehouse in Balsero. The GRX 556 is a Key Valuable of the Illegal Operation at the Leonida Carrier Warehouse."
+  },
+  "coords": {
+   "x": -2325.93,
+   "y": 688.74
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099379"
+ },
+ {
+  "id": "mg-1099380",
+  "mgId": 1099380,
+  "categoria": "armas-unicas",
+  "titulo": "San4San KZ-59",
+  "campos": {
+   "Location": "In an office area through the north garage entrance inside Janjak's Garage, just north of Del Rio Blvd in La Perle. To be a little more stealthy, enter by climbing the ladder outside on the west side of the building and dropping down right on top of the office. The San4San KZ-59 is a Key Valuable of the San4San Illegal Operation at Janjak's Garage."
+  },
+  "coords": {
+   "x": -1262.73,
+   "y": 1205.21
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099380"
+ },
+ {
+  "id": "mg-1099381",
+  "mgId": 1099381,
+  "categoria": "armas-unicas",
+  "titulo": "Chromium W-10 Micro SMG",
+  "campos": {
+   "Location": "On the bed inside the front bedroom of the La Perle Trap House off of NW 10th Ave. Enter the building through the side door on the southwestern side of the house and sneak across from there into the bedroom beside the dining room table. The Chromium W-10 is a Key Valuable of the San4San Illegal Operation at the La Perle Trap House."
+  },
+  "coords": {
+   "x": -780.61,
+   "y": 1704.99
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099381"
+ },
+ {
+  "id": "mg-1099382",
+  "mgId": 1099382,
+  "categoria": "armas-unicas",
+  "titulo": "San4San K17 Service Pistol",
+  "campos": {
+   "Location": "Inside the storage room to the right of the \"Employees Only\" entrance at the Sound4Sound Studio in Stockyard, north of Vice City. The San4San K17 is a Key Valuable of the San4San Illegal Operation at the Sound4Sound Studio."
+  },
+  "coords": {
+   "x": -401.05,
+   "y": 1900.76
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099382"
+ },
+ {
+  "id": "mg-1099383",
+  "mgId": 1099383,
+  "categoria": "armas-unicas",
+  "titulo": "Final Chapter KVGA-12",
+  "campos": {
+   "Location": "On the wall of the armory beneath the stairs inside the Irons Building Supply in Ambrosia. The Final Chapter KVGA-12 is a Key Valuable of the Final Chapter Illegal Operation at the Irons Building Supply."
+  },
+  "coords": {
+   "x": -3024.38,
+   "y": 3967.34
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099383"
+ },
+ {
+  "id": "mg-1099384",
+  "mgId": 1099384,
+  "categoria": "armas-unicas",
+  "titulo": "Final Chapter Shortstraw Sporting Sawed-Off",
+  "campos": {
+   "Location": "On the wall in the back bar of the Hog Stars Garage, on Acacia St. in Ambrosia of Kelly County. You can enter from an open skylight on the roof by climbing a ladder on the southwestern side of the building. Beware of dogs, though. Once inside, go left through the opening beneatht the Live and Ride Another Day banner to find weapon on the wall to the left. The Final Chapter Shortstraw Sporting is a Key Valuable of the Final Chapter Illegal Operation at the Hog Stars Garage."
+  },
+  "coords": {
+   "x": -2779.08,
+   "y": 4059.96
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099384"
+ },
+ {
+  "id": "mg-1099385",
+  "mgId": 1099385,
+  "categoria": "armas-unicas",
+  "titulo": "Ride Free H&L .38 Double Action Revolver",
+  "campos": {
+   "Location": "In the restricted back room in the northwest part of The Thirsty Wolf, a Biker Hideout, on SR-27 in the north part of Belville. You can break directly into this room from out back--the weapon is on the counter to the left from this door. The Ride Free H&L .38 is a Key Valuable of the Final Chapter Illegal Operation at the Biker Hideout."
+  },
+  "coords": {
+   "x": -2019.63,
+   "y": 3915.58
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099385"
+ },
+ {
+  "id": "mg-1099386",
+  "mgId": 1099386,
+  "categoria": "armas-unicas",
+  "titulo": "Throttler Verro Semi-Auto Stubby Shotgun",
+  "campos": {
+   "Location": "On the second floor balcony by the southeastern office of the Farm Fix Meth Lab off of Chastity Ave in the rural, northern part of Belville. You can try climbing up the AC unit on the north side of the building, then dropping down the southeastern most skylight on top of the office. The Throttler Verro is a Key Valuable of the Final Chapter Illegal Operation at the Farm Fix Meth Lab."
+  },
+  "coords": {
+   "x": -1185.04,
+   "y": 3746.6
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099386"
+ },
+ {
+  "id": "mg-1099387",
+  "mgId": 1099387,
+  "categoria": "armas-unicas",
+  "titulo": "Gutterball Moreland 850 Pump Action Shotgun",
+  "campos": {
+   "Location": "On the pool table of the arcade area, in the northeastern part of the abandoned Kingpin Bowling alley, off US-9 in Port Gellhorn. You can climb a ladder on the east side of the building to the roof, then drop down into the storage area. Leave through the west side door and look right to find the pool table. The Gutterball Moreland 850 is a Key Valuable of the Kolt & Associates Illegal Operation at Kingpin Bowling."
+  },
+  "coords": {
+   "x": -6371.87,
+   "y": 3229.41
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099387"
+ },
+ {
+  "id": "mg-1099388",
+  "mgId": 1099388,
+  "categoria": "armas-unicas",
+  "titulo": "Kolt & Associates Vatra Heavy SMG",
+  "campos": {
+   "Location": "In a case inside the south part of June Warehouse off of US-9 and Glenwood Ave in Port Gellhorn. Enter from the side door on the south side of the building to find it immediately to your left. The Kolt & Associates Vatra is a Key Valuable of the Kolt & Associates Illegal Operation at June Warehouse."
+  },
+  "coords": {
+   "x": -6502.22,
+   "y": 3551.46
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099388"
+ },
+ {
+  "id": "mg-1099389",
+  "mgId": 1099389,
+  "categoria": "armas-unicas",
+  "titulo": "Scrapper VF5C Compact Military SMG",
+  "campos": {
+   "Location": "Just inside a room from the northwest door outside, on the top floor on the northwest side of the abandoned La Cascara Motel, on the beach in Port Gellhorn. Climb the staircase at the northern part of the building, and make sure to bring sticky bombs to open the way. The Scrapper VF5C is a Key Valuable of the Kolt & Associates Illegal Operation at La Cascara Motel."
+  },
+  "coords": {
+   "x": -6852.42,
+   "y": 3981.37
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099389"
+ },
+ {
+  "id": "mg-1099390",
+  "mgId": 1099390,
+  "categoria": "armas-unicas",
+  "titulo": "Kolt & Associates 556 Carbine Rifle",
+  "campos": {
+   "Location": "On the kitchen counter of the stash house on Gellhorn Ave in Port Gellhorn. While facing the front of the house from Gellhorn Ave, enter through the side door on the right (south side) of the house straight into the kitchen. The Kolt & Associates 556 is a Key Valuable of the Kolt & Associates Illegal Operation at the Stash House."
+  },
+  "coords": {
+   "x": -6360.37,
+   "y": 4314.79
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099390"
+ },
+ {
+  "id": "mg-1099391",
+  "mgId": 1099391,
+  "categoria": "armas-unicas",
+  "titulo": "Marabunta Grande Type 9 Machine Pistol",
+  "campos": {
+   "Location": "In an armory in the southeastern corner of the largest warehouse at M7's Weed Grow in Tallaloko. Enter through the emergency exit from the northwest side or climb objects on either long side of the building to enter from skylight on the roof. The Marabunta Grande Type 9 is a Key Valuable of the M7 Illegal Operation at the Weed Grow."
+  },
+  "coords": {
+   "x": -1350.14,
+   "y": 7113.82
+  },
+  "link": "https://mapgenie.io/grand-theft-auto-6/maps/leonida?locationIds=1099391"
+ }
+]

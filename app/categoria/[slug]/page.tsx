@@ -58,7 +58,7 @@ export default async function PaginaCategoria({ params }: Props) {
           <ul className="lista-locais">
             {lista.map((p) => (
               <li key={p.id}>
-                <Link href={`/local/${p.slug}`}>{p.nome}</Link>
+                <Link href={p.temPagina ? `/local/${p.slug}` : `/?p=${p.slug}`}>{p.nome}</Link>
                 {p.bairro && <small> · {p.bairro}</small>}
               </li>
             ))}

@@ -12,9 +12,3 @@ next-env.d.ts
 # cópia gerada de /brand (scripts/copiar-marca.mjs)
 public/marca/
 public/favicon.ico
-
-# dados do Map Genie: só entram no git após o OK final do acordo
-data/mapgenie/itens.json
-data/mapgenie/traducoes.json
-public/data/raros.json
-public/data/variantes.json
