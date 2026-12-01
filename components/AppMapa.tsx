@@ -84,7 +84,12 @@ export function AppMapa() {
   // Ponto vindo da URL (?p=slug) depois que os dados chegam
   useEffect(() => {
     if (!pontos) return;
-    const slug = new URLSearchParams(window.location.search).get("p");
+    const q = new URLSearchParams(window.location.search);
+    const centro = q.get("centro")?.split(",").map(Number);
+    if (centro && centro.length >= 2 && centro.every(Number.isFinite)) {
+      setTimeout(() => mapa.current?.voarParaCoord([centro[0], centro[1]], centro[2] ?? 4.5), 500);
+    }
+    const slug = q.get("p");
     const p = slug && pontos.find((x) => x.slug === slug);
     if (p) {
       setSelId(p.id);

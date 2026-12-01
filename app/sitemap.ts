@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIAS } from "@/lib/categorias";
-import { pontosComPagina, pontosDaCategoria } from "@/lib/dados";
+import { cidadesReais, pontosComPagina, pontosDaCategoria } from "@/lib/dados";
 import { SITE } from "@/lib/site";
+import { REGIOES } from "@/lib/regioes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`;
@@ -9,6 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/"), changeFrequency: "weekly", priority: 1 },
     { url: u("/categorias"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/sobre"), changeFrequency: "monthly", priority: 0.3 },
+    { url: u("/inspirado-em"), changeFrequency: "weekly", priority: 0.8 },
+    { url: u("/regioes"), changeFrequency: "weekly", priority: 0.8 },
+    ...REGIOES.map((r) => ({ url: u(`/regiao/${r.slug}`), changeFrequency: "weekly" as const, priority: r.tipo === "area" ? 0.5 : 0.7 })),
+    ...cidadesReais().map((c) => ({ url: u(`/inspirado-em/${c.slug}`), changeFrequency: "weekly" as const, priority: 0.6 })),
     ...CATEGORIAS.filter((c) => pontosDaCategoria(c.id).length > 0).map((c) => ({ url: u(`/categoria/${c.id}`), changeFrequency: "weekly" as const, priority: 0.7 })),
     ...pontosComPagina().map((p) => ({
       url: u(`/local/${p.slug}`),

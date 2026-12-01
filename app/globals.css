@@ -326,7 +326,12 @@ h2 {
   border-bottom: 1px solid var(--rl-border);
   position: sticky; top: 0; z-index: 5;
 }
-.pagina-topo nav { display: flex; gap: var(--rl-space-4); font-size: var(--rl-text-sm); font-weight: var(--rl-weight-label); }
+.pagina-topo nav {
+  display: flex; gap: var(--rl-space-3); min-width: 0; overflow-x: auto; white-space: nowrap;
+  font-size: var(--rl-text-sm); font-weight: var(--rl-weight-label); scrollbar-width: none;
+}
+.pagina-topo nav::-webkit-scrollbar { display: none; }
+.pagina-topo .topo-logo { flex: none; }
 .pagina-topo nav a { color: var(--rl-text-muted); text-decoration: none; }
 .pagina-topo nav a:hover { color: var(--rl-text); }
 .conteudo { width: 100%; max-width: 860px; margin: 0 auto; padding: var(--rl-space-5) var(--rl-space-4) var(--rl-space-7); flex: 1; }
@@ -449,3 +454,22 @@ h2 {
 
 .titulo-original { display: block; margin: 0; font-size: var(--rl-text-xs); color: var(--rl-text-muted); font-style: italic; }
 .cartao .titulo-original { margin: 2px 0 var(--rl-space-2); font-size: var(--rl-text-sm); }
+
+/* ---------- Jogo × vida real ---------- */
+.comparativo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--rl-space-2); margin: var(--rl-space-2) 0; }
+.comparativo figure { margin: 0; }
+.comparativo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--rl-radius-sm); display: block; background: var(--rl-surface); }
+.comparativo figcaption { margin-top: var(--rl-space-1); }
+.comparativo-grande img { aspect-ratio: auto; }
+@media (max-width: 600px) { .comparativo-grande { grid-template-columns: 1fr; } }
+.lista-comparativos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--rl-space-5); }
+.lista-comparativos p { margin: var(--rl-space-1) 0 0; font-size: var(--rl-text-sm); }
+.mapa-real { margin: var(--rl-space-4) 0; }
+.mapa-real iframe { width: 100%; height: 260px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-md); background: var(--rl-surface); }
+.mapa-real figcaption { font-size: var(--rl-text-xs); color: var(--rl-text-muted); margin-top: var(--rl-space-1); }
+.foto-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.foto-ampliada {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--rl-space-3);
+  padding: var(--rl-space-4); background: color-mix(in srgb, var(--rl-bg) 94%, transparent); cursor: zoom-out;
+}
+.foto-ampliada img { max-width: 100%; max-height: 80vh; border-radius: var(--rl-radius-md); }

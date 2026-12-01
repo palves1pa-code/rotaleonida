@@ -296,7 +296,8 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
 
     m.on("load", async () => {
       // Reenquadra com o tamanho final do contêiner (no construtor ele pode ainda não estar pronto)
-      if (!new URLSearchParams(window.location.search).get("p")) {
+      const q = new URLSearchParams(window.location.search);
+      if (!q.get("p") && !q.get("centro")) {
         m.fitBounds(ENQUADRAMENTO_INICIAL, { padding: folgaInicial(), animate: false });
       }
       const imagens = await imagensDoMapa();

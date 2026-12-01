@@ -11,6 +11,8 @@ export function Pagina({ children }: { children: React.ReactNode }) {
           <LogoCabecalho />
         </Link>
         <nav>
+          <Link href="/inspirado-em">Jogo × Real</Link>
+          <Link href="/regioes">Regiões</Link>
           <Link href="/categorias">Categorias</Link>
           <Link href="/sobre">Sobre</Link>
         </nav>
