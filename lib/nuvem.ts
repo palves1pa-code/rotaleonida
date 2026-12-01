@@ -1,0 +1,196 @@
+"use client";
+// Login (Google via Supabase Auth) e progresso na nuvem.
+//
+// Uma linha por usuário em public.dados_usuario (ver supabase/migrations). O aparelho
+// continua sendo a fonte para a tela (localStorage); a nuvem é o espelho:
+//  - 1º login num aparelho: soma o que havia no aparelho com o que está na nuvem
+//  - depois: ao abrir, baixa da nuvem; cada mudança local é enviada (com pequeno atraso)
+// Sem as variáveis NEXT_PUBLIC_SUPABASE_*, o login some e o site segue só local.
+import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
+import { useSyncExternalStore } from "react";
+import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
+import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
+import { favoritos, progresso } from "./progresso";
+
+const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const CHAVE_PUBLICA = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const CHAVE_ARSENAL = "rotaleonida:arsenal:v1";
+
+let cliente: SupabaseClient | null = null;
+function supabase() {
+  if (!URL_SUPABASE || !CHAVE_PUBLICA || typeof window === "undefined") return null;
+  cliente ??= createClient(URL_SUPABASE, CHAVE_PUBLICA, {
+    auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true, autoRefreshToken: true },
+  });
+  return cliente;
+}
+export const loginDisponivel = () => Boolean(URL_SUPABASE && CHAVE_PUBLICA);
+
+// ---- estado observável (para o botão de conta) ----
+type Estado = { usuario: User | null; status: "desligado" | "sincronizando" | "ok" | "erro" };
+let estado: Estado = { usuario: null, status: "desligado" };
+const ouvintes = new Set<() => void>();
+const mudar = (e: Partial<Estado>) => {
+  estado = { ...estado, ...e };
+  ouvintes.forEach((f) => f());
+};
+const INICIAL: Estado = { usuario: null, status: "desligado" };
+export function useConta() {
+  return useSyncExternalStore(
+    (f) => {
+      ouvintes.add(f);
+      return () => ouvintes.delete(f);
+    },
+    () => estado,
+    () => INICIAL,
+  );
+}
+
+// ---- leitura e escrita do estado local ----
+type Arsenal = { id: string; [k: string]: unknown };
+type Dados = { achados: string[]; favoritos: string[]; pinos: Pino[]; arsenais: Arsenal[]; capitulo: number | null };
+
+function lerArsenais(): Arsenal[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHAVE_ARSENAL) ?? "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+function coletarLocal(): Dados {
+  return {
+    achados: [...progresso.ler()],
+    favoritos: [...favoritos.ler()],
+    pinos: lerPinos(),
+    arsenais: lerArsenais(),
+    capitulo: capituloSalvo(),
+  };
+}
+
+let aplicando = false;
+function aplicarLocal(d: Dados) {
+  aplicando = true;
+  try {
+    progresso.substituir(d.achados ?? []);
+    favoritos.substituir(d.favoritos ?? []);
+    pinos.substituir(d.pinos ?? []);
+    if ((d.arsenais ?? []).length) {
+      localStorage.setItem(CHAVE_ARSENAL, JSON.stringify(d.arsenais));
+      window.dispatchEvent(new Event("rl:arsenal-da-nuvem"));
+    }
+    if (d.capitulo !== null && d.capitulo !== undefined) definirCapitulo(d.capitulo);
+  } finally {
+    aplicando = false;
+  }
+}
+
+const uniao = <T,>(a: T[], b: T[]) => [...new Set([...a, ...b])];
+const unirPorId = <T extends { id: string }>(a: T[], b: T[]) => {
+  const m = new Map(b.map((x) => [x.id, x]));
+  for (const x of a) m.set(x.id, x); // o do aparelho vence em caso de mesmo id
+  return [...m.values()];
+};
+function somar(local: Dados, nuvem: Dados): Dados {
+  return {
+    achados: uniao(local.achados, nuvem.achados),
+    favoritos: uniao(local.favoritos, nuvem.favoritos),
+    pinos: unirPorId(local.pinos, nuvem.pinos),
+    arsenais: unirPorId(local.arsenais, nuvem.arsenais),
+    capitulo: Math.max(local.capitulo ?? -1, nuvem.capitulo ?? -1) >= 0 ? Math.max(local.capitulo ?? -1, nuvem.capitulo ?? -1) : null,
+  };
+}
+
+// ---- nuvem ----
+async function baixar(sb: SupabaseClient, uid: string): Promise<Dados | null> {
+  const { data, error } = await sb.from("dados_usuario").select("*").eq("user_id", uid).maybeSingle();
+  if (error) throw error;
+  return data
+    ? { achados: data.achados, favoritos: data.favoritos, pinos: data.pinos, arsenais: data.arsenais, capitulo: data.capitulo }
+    : null;
+}
+async function enviar(sb: SupabaseClient, uid: string, d: Dados) {
+  const { error } = await sb
+    .from("dados_usuario")
+    .upsert({ user_id: uid, ...d, atualizado_em: new Date().toISOString() }, { onConflict: "user_id" });
+  if (error) throw error;
+}
+
+let timer: ReturnType<typeof setTimeout> | null = null;
+function agendarEnvio() {
+  const sb = supabase();
+  const uid = estado.usuario?.id;
+  if (!sb || !uid || aplicando) return;
+  if (timer) clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try {
+      mudar({ status: "sincronizando" });
+      await enviar(sb, uid, coletarLocal());
+      mudar({ status: "ok" });
+    } catch {
+      mudar({ status: "erro" });
+    }
+  }, 1500);
+}
+
+let iniciado = false;
+let desassinar: (() => void)[] = [];
+async function aoEntrar(sb: SupabaseClient, usuario: User) {
+  mudar({ usuario, status: "sincronizando" });
+  const chaveAparelho = `rotaleonida:sincronizado:${usuario.id}`;
+  try {
+    const nuvem = await baixar(sb, usuario.id);
+    if (!localStorage.getItem(chaveAparelho)) {
+      // 1º login neste aparelho: não perde nada do que já estava salvo aqui
+      const juntos = nuvem ? somar(coletarLocal(), nuvem) : coletarLocal();
+      aplicarLocal(juntos);
+      await enviar(sb, usuario.id, juntos);
+      localStorage.setItem(chaveAparelho, "1");
+    } else if (nuvem) {
+      aplicarLocal(nuvem);
+    }
+    mudar({ status: "ok" });
+  } catch {
+    mudar({ status: "erro" });
+  }
+  desassinar.forEach((f) => f());
+  const aoMudarJanela = () => agendarEnvio();
+  window.addEventListener("rl:dados-mudaram", aoMudarJanela);
+  desassinar = [
+    progresso.assinar(agendarEnvio),
+    favoritos.assinar(agendarEnvio),
+    assinarPinos(agendarEnvio),
+    () => window.removeEventListener("rl:dados-mudaram", aoMudarJanela),
+  ];
+}
+
+/** Chamar uma vez no app: restaura a sessão e acompanha login/logout */
+export function iniciarConta() {
+  const sb = supabase();
+  if (!sb || iniciado) return;
+  iniciado = true;
+  sb.auth.getSession().then(({ data }) => {
+    if (data.session?.user) aoEntrar(sb, data.session.user);
+  });
+  sb.auth.onAuthStateChange((evento, sessao) => {
+    if (evento === "SIGNED_IN" && sessao?.user && sessao.user.id !== estado.usuario?.id) aoEntrar(sb, sessao.user);
+    if (evento === "SIGNED_OUT") {
+      desassinar.forEach((f) => f());
+      desassinar = [];
+      mudar({ usuario: null, status: "desligado" });
+    }
+  });
+}
+
+export async function entrarComGoogle() {
+  const sb = supabase();
+  if (!sb) return;
+  await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${window.location.origin}${window.location.pathname}` },
+  });
+}
+
+export async function sair() {
+  await supabase()?.auth.signOut();
+}

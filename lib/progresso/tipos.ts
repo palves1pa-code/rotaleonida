@@ -8,6 +8,8 @@ export interface ProgressoStore {
   ler(): ReadonlySet<string>;
   definir(id: string, achado: boolean): void;
   limpar(): void;
+  /** Troca todo o conteúdo (usado pela sincronização com a nuvem) */
+  substituir(ids: Iterable<string>): void;
   /** Avisa quando o progresso muda (inclusive em outra aba) */
   assinar(fn: () => void): () => void;
 }

@@ -25,6 +25,7 @@ import { CartaoPonto } from "./CartaoPonto";
 import { PainelCategorias } from "./painel/PainelCategorias";
 import { PainelHistoria } from "./painel/PainelHistoria";
 import { MelhoresCarros } from "./painel/MelhoresCarros";
+import { BotaoConta, ConviteConta } from "./BotaoConta";
 import { IconeCategoria } from "./IconeCategoria";
 
 const MapaLeonida = dynamic(() => import("./mapa/MapaLeonida").then((m) => m.MapaLeonida), {
@@ -300,6 +301,7 @@ export function AppMapa() {
         <Link href="/arsenal" className="icone-btn topo-sobre" aria-label="Arsenal (beta)" title="Arsenal (beta)">
           <Crosshair size={20} />
         </Link>
+        <BotaoConta />
         <Link href="/sobre" className="icone-btn topo-sobre" aria-label="Sobre o projeto">
           <Info size={20} />
         </Link>
@@ -409,6 +411,7 @@ export function AppMapa() {
             <PainelHistoria dados={dadosMissoes} concluidas={achados} onAbrirMissao={(id) => { abrirMissao(id); setPainelAberto(false); }} />
           ) : (
             <>
+              <ConviteConta />
               <div className="progresso" aria-label="Progresso geral">
                 <div className="progresso-barra">
                   <span style={{ width: totalGeral ? `${(totalAchados / totalGeral) * 100}%` : 0 }} />

@@ -648,3 +648,28 @@ h2 {
 }
 .faq-item p { margin: var(--rl-space-2) 0 0; }
 .faq-item .fonte-dados { margin-top: var(--rl-space-2); }
+
+/* ---------- Conta (login) ---------- */
+.conta { position: relative; flex: none; }
+.conta-btn { padding: 0; overflow: hidden; position: relative; }
+.conta-btn img, .conta-btn span {
+  width: 30px; height: 30px; border-radius: var(--rl-radius-sm); display: grid; place-items: center;
+  background: var(--rl-brand); color: var(--rl-on-brand); font-family: var(--rl-font-display); font-weight: var(--rl-weight-display);
+  box-shadow: inset 0 0 0 2px var(--rl-branco); object-fit: cover;
+}
+.conta-status { position: absolute; right: 4px; bottom: 4px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--rl-bg); }
+.conta-status.sinc { background: var(--rl-manga); }
+.conta-status.erro { background: var(--rl-laranja); }
+.conta-menu {
+  position: absolute; right: 0; top: calc(100% + var(--rl-space-2)); z-index: 50; width: 260px;
+  display: flex; flex-direction: column; gap: var(--rl-space-1);
+  padding: var(--rl-space-3); border-radius: var(--rl-radius-md);
+  background: var(--rl-surface); border: 1px solid var(--rl-border); box-shadow: var(--rl-shadow);
+}
+.conta-menu small { color: var(--rl-text-muted); overflow: hidden; text-overflow: ellipsis; }
+.conta-menu .dica { display: flex; gap: var(--rl-space-1); align-items: flex-start; margin: var(--rl-space-2) 0; }
+.convite-conta { font-size: var(--rl-text-sm); color: var(--rl-text-muted); margin: 0 0 var(--rl-space-3); }
+.link-convite {
+  background: none; border: 0; padding: 0; color: var(--rl-text); font-weight: var(--rl-weight-label);
+  text-decoration: underline; text-decoration-color: var(--rl-manga); text-underline-offset: 3px;
+}

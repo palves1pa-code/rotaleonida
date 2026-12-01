@@ -58,6 +58,16 @@ export function definirCapitulo(n: number) {
     localStorage.setItem(CHAVE, String(n));
   } catch {}
   ouvintes.forEach((f) => f());
+  window.dispatchEvent(new Event("rl:dados-mudaram"));
+}
+/** Capítulo salvo, ou null se o jogador nunca escolheu */
+export function capituloSalvo(): number | null {
+  try {
+    const v = localStorage.getItem(CHAVE);
+    return v === null ? null : Number(v);
+  } catch {
+    return null;
+  }
 }
 export function useCapitulo() {
   return useSyncExternalStore(

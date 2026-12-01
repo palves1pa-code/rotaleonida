@@ -76,9 +76,25 @@ export function ArsenalApp() {
   useEffect(() => {
     if (!arsenais.length) return;
     try {
+      if (localStorage.getItem(CHAVE) === JSON.stringify(arsenais)) return;
       localStorage.setItem(CHAVE, JSON.stringify(arsenais));
+      window.dispatchEvent(new Event("rl:dados-mudaram"));
     } catch {}
   }, [arsenais]);
+  // Atualizado pela nuvem (login em outro aparelho): recarrega
+  useEffect(() => {
+    const recarregar = () => {
+      try {
+        const l = JSON.parse(localStorage.getItem(CHAVE) ?? "[]") as Arsenal[];
+        if (l.length) {
+          setArsenais(l);
+          setAtualId((id) => (l.some((a) => a.id === id) ? id : l[0].id));
+        }
+      } catch {}
+    };
+    window.addEventListener("rl:arsenal-da-nuvem", recarregar);
+    return () => window.removeEventListener("rl:arsenal-da-nuvem", recarregar);
+  }, []);
 
   const atual = arsenais.find((a) => a.id === atualId) ?? null;
   const alterar = (f: (a: Arsenal) => Arsenal) => setArsenais((l) => l.map((a) => (a.id === atualId ? f(a) : a)));

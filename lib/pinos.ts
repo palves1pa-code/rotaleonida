@@ -36,7 +36,19 @@ function gravar(novo: Pino[]) {
   ouvintes.forEach((f) => f());
 }
 
+export const lerPinos = () => ler();
+export function assinarPinos(f: () => void) {
+  ouvintes.add(f);
+  return () => {
+    ouvintes.delete(f);
+  };
+}
+
 export const pinos = {
+  /** Troca a lista inteira (sincronização com a nuvem) */
+  substituir(lista: Pino[]) {
+    gravar(lista);
+  },
   criar(lngLat: [number, number], extra: { nome?: string; armaId?: string } = {}): Pino {
     const lista = ler();
     const p: Pino = {

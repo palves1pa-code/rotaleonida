@@ -71,8 +71,14 @@ export default function Sobre() {
 
       <h2>Seus dados</h2>
       <p>
-        Nesta versão não há cadastro. O que você marca como achado fica só no armazenamento local do seu navegador. Se
-        limpar os dados do site, o progresso some.
+        Dá para usar tudo sem conta: o que você marca fica salvo no navegador deste aparelho. Se preferir, entre com sua
+        conta Google para salvar na nuvem e continuar em qualquer aparelho.
+      </p>
+      <p>
+        Com login, guardamos apenas seu nome, e-mail e foto da conta Google (para identificar você) e o seu progresso no
+        mapa: locais achados, missões concluídas, favoritos, pinos, arsenais e o capítulo do anti-spoiler. Ninguém além de
+        você tem acesso a esses dados, e eles não são vendidos nem compartilhados. Para apagar sua conta e seus dados, fale
+        com a gente.
       </p>
 
       <h2>Achou um erro?</h2>

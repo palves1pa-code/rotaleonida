@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Map } from "lucide-react";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
+import { BotaoConta } from "./BotaoConta";
 
 export function Pagina({ children }: { children: React.ReactNode }) {
   return (
@@ -18,6 +19,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
           <Link href="/categorias">Categorias</Link>
           <Link href="/sobre">Sobre</Link>
         </nav>
+        <BotaoConta />
       </header>
       <main className="conteudo">{children}</main>
       <footer className="rodape-site">

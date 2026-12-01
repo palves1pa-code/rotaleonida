@@ -54,6 +54,13 @@ export class LocalStorageProgresso implements ProgressoStore {
     this.avisar();
   }
 
+  substituir(ids: Iterable<string>) {
+    this.carregar();
+    this.atual = new Set(ids);
+    this.salvar();
+    this.avisar();
+  }
+
   limpar() {
     this.atual = new Set();
     this.salvar();

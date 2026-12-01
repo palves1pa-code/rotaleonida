@@ -59,6 +59,10 @@ A marca oficial fica em `brand/` (leia `brand/BRAND.md`). Não redesenhe o logo 
 | `NEXT_PUBLIC_SITE_URL` | URL canônica (ex.: `https://rotaleonida.com`). Padrão: domínio de produção da Vercel |
 | `NEXT_PUBLIC_MIDIA_URL` | Base pública das fotos no Cloudflare R2. Sem ela, as fotos não aparecem |
 | `NEXT_PUBLIC_TILES_URL` | Para servir o PMTiles de outro lugar (CDN/R2) |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL do projeto Supabase (login e progresso na nuvem). Sem ela, o login não aparece |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Chave pública (publishable/anon) do mesmo projeto |
+
+Banco: rode `supabase/migrations/0001_dados_usuario.sql` no SQL Editor do Supabase (tabela `dados_usuario` com RLS).
 
 ## Arquitetura para as próximas fases
 
