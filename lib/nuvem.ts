@@ -191,6 +191,20 @@ export async function entrarComGoogle() {
   });
 }
 
+/** Apaga o progresso salvo na nuvem (o que está no aparelho continua) e sai da conta */
+export async function apagarDadosDaNuvem() {
+  const sb = supabase();
+  const uid = estado.usuario?.id;
+  if (!sb || !uid) return;
+  if (timer) clearTimeout(timer);
+  desassinar.forEach((f) => f());
+  desassinar = [];
+  const { error } = await sb.from("dados_usuario").delete().eq("user_id", uid);
+  if (error) throw error;
+  localStorage.removeItem(`rotaleonida:sincronizado:${uid}`);
+  await sb.auth.signOut();
+}
+
 export async function sair() {
   await supabase()?.auth.signOut();
 }

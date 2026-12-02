@@ -22,17 +22,16 @@ export default function Sobre() {
       <p>
         A Rota Leonida é um mapa interativo de Leonida feito por fãs, em português, pensado para usar no celular ao lado do
         console. Hoje ele reúne {formatarNumero(PONTOS.length)} pontos de referência, com o tipo de cada lugar, a região e o
-        lugar real na Flórida que inspirou cada construção. Você pode marcar o que já encontrou, e o progresso fica salvo
-        neste aparelho.
-      </p>
-      <p>
-        Vêm aí: login para salvar o progresso na nuvem, favoritos, sugestão de locais, colecionáveis, missões por capítulo,
-        modo sem spoiler de verdade e rotas prontas.
+        lugar real na Flórida que inspirou cada construção. Você pode marcar o que já encontrou, salvar favoritos e pinos,
+        seguir as missões por capítulo sem spoiler e montar rotas.
       </p>
 
       <h2>Aviso legal</h2>
       <p>{AVISO_LEGAL}</p>
-      <p>Não usamos logos, tipografia, artes, capturas nem personagens oficiais da Rockstar.</p>
+      <p>
+        A identidade visual da Rota Leonida é própria: não usamos logos, tipografia, artes nem personagens oficiais da
+        Rockstar. As fotos de veículos e armas raras são capturas do jogo cedidas pelo Map Genie, com autorização.
+      </p>
 
       <h2>Créditos e licenças</h2>
       <p>{CREDITO_MAPA}</p>
@@ -78,7 +77,7 @@ export default function Sobre() {
         Com login, guardamos apenas seu nome, e-mail e foto da conta Google (para identificar você) e o seu progresso no
         mapa: locais achados, missões concluídas, favoritos, pinos, arsenais e o capítulo do anti-spoiler. Ninguém além de
         você tem acesso a esses dados, e eles não são vendidos nem compartilhados. Para apagar sua conta e seus dados, fale
-        com a gente.
+        com a gente. Detalhes na <Link href="/privacidade">Política de Privacidade</Link>.
       </p>
 
       <h2>Achou um erro?</h2>

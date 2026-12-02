@@ -626,7 +626,7 @@ export function AppMapa() {
               <Link href="/perguntas-frequentes">Perguntas frequentes</Link> · <Link href="/arsenal">Arsenal (beta)</Link> ·{" "}
               <Link href="/regioes">Regiões</Link> ·{" "}
               <Link href="/inspirado-em">Jogo × Real</Link> · <Link href="/categorias">Categorias</Link> ·{" "}
-              <Link href="/sobre">Sobre, créditos e licenças</Link>
+              <Link href="/sobre">Sobre, créditos e licenças</Link> · <Link href="/privacidade">Privacidade</Link>
             </p>
             <p>{CREDITO_MAPA}</p>
             <p className="aviso-legal">{AVISO_LEGAL}</p>

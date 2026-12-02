@@ -11,6 +11,9 @@ export const SITE = {
 
 export { AVISO_LEGAL, CREDITO_MAPA } from "./marca";
 
+/** E-mail de contato do projeto (privacidade, pedidos de exclusão) */
+export const CONTATO = "rotaleonidagta6@gmail.com";
+
 /** Arquivo PMTiles do mapa (no próprio site). NEXT_PUBLIC_TILES_URL permite mover para um CDN/R2. */
 export const TILES_URL = process.env.NEXT_PUBLIC_TILES_URL || "/tiles/leonida.pmtiles";
 

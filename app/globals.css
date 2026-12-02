@@ -719,3 +719,6 @@ h2 {
 .lista-perdiveis { list-style: none; margin: var(--rl-space-1) 0 0; padding: 0; display: grid; gap: var(--rl-space-1); }
 .lista-perdiveis li { display: flex; gap: 6px; align-items: baseline; }
 .lista-perdiveis svg { flex: none; color: var(--rl-manga); }
+
+.chip-perigo { color: var(--rl-text-muted); }
+.chip-perigo:hover { color: var(--rl-text); }

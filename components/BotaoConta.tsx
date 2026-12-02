@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CloudOff, LogOut, RefreshCw, UserRound } from "lucide-react";
-import { entrarComGoogle, iniciarConta, loginDisponivel, sair, useConta } from "@/lib/nuvem";
+import { CloudOff, LogOut, RefreshCw, Trash2, UserRound } from "lucide-react";
+import { apagarDadosDaNuvem, entrarComGoogle, iniciarConta, loginDisponivel, sair, useConta } from "@/lib/nuvem";
 
 /** Botão de conta (login com Google). Some se o login não estiver configurado. */
 export function BotaoConta() {
@@ -56,6 +56,21 @@ export function BotaoConta() {
           <button className="chip" role="menuitem" onClick={() => sair().then(() => setAberto(false))}>
             <LogOut size={16} aria-hidden /> Sair
           </button>
+          <button
+            className="chip chip-perigo"
+            role="menuitem"
+            onClick={() => {
+              if (!window.confirm("Apagar todo o progresso salvo na nuvem? O que está neste aparelho continua aqui.")) return;
+              apagarDadosDaNuvem()
+                .then(() => setAberto(false))
+                .catch(() => window.alert("Não deu para apagar agora. Tente de novo em instantes."));
+            }}
+          >
+            <Trash2 size={16} aria-hidden /> Apagar meus dados da nuvem
+          </button>
+          <a className="dica" href="/privacidade">
+            Política de Privacidade
+          </a>
         </div>
       )}
     </div>

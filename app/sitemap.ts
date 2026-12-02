@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/"), changeFrequency: "weekly", priority: 1 },
     { url: u("/categorias"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/sobre"), changeFrequency: "monthly", priority: 0.3 },
+    { url: u("/privacidade"), changeFrequency: "yearly", priority: 0.1 },
     { url: u("/inspirado-em"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/regioes"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/arsenal"), changeFrequency: "weekly", priority: 0.7 },

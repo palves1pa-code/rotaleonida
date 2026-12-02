@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Pagina } from "@/components/Pagina";
+import { CONTATO } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Política de Privacidade",
+  description: "Quais dados a Rota Leonida guarda, para quê, por quanto tempo e como apagar.",
+  alternates: { canonical: "/privacidade" },
+};
+
+export default function Privacidade() {
+  return (
+    <Pagina>
+      <span className="rotulo-placa">Atualizada em 2 de dezembro de 2026</span>
+      <h1>Política de Privacidade</h1>
+      <p>
+        A Rota Leonida é um mapa interativo de GTA VI feito por fãs, gratuito e sem fins comerciais. Esta página explica
+        quais dados guardamos e o que você pode fazer com eles.
+      </p>
+
+      <h2>Sem conta</h2>
+      <p>
+        Dá para usar tudo sem fazer login. Nesse caso, o que você marca (locais achados, missões, favoritos, pinos, arsenais e
+        o capítulo do anti-spoiler) fica salvo só no navegador do seu aparelho. Nada disso é enviado para nós.
+      </p>
+
+      <h2>Com login do Google</h2>
+      <p>Se você escolher entrar com sua conta Google, guardamos:</p>
+      <ul>
+        <li>nome, e-mail e foto da conta Google, para identificar você e mostrar sua conta no site;</li>
+        <li>
+          seu progresso no mapa: locais achados, missões concluídas, favoritos, pinos, arsenais e o capítulo do anti-spoiler.
+        </li>
+      </ul>
+      <p>
+        Usamos esses dados apenas para salvar seu progresso e deixá-lo disponível em qualquer aparelho em que você entrar.
+        Não acessamos seus contatos, e-mails, arquivos nem qualquer outro dado da sua conta Google.
+      </p>
+
+      <h2>Quem tem acesso</h2>
+      <p>
+        Só você vê o seu progresso. Os dados ficam armazenados no Supabase (banco de dados e login) e o site é hospedado
+        na Vercel, que funcionam como nossos fornecedores de infraestrutura. Não vendemos, alugamos nem compartilhamos seus
+        dados com mais ninguém, e não usamos seus dados para publicidade.
+      </p>
+
+      <h2>Cookies e armazenamento local</h2>
+      <p>
+        Usamos o armazenamento do navegador para guardar suas marcações e, se você entrar, a sessão de login. Não usamos
+        cookies de rastreamento nem de publicidade.
+      </p>
+
+      <h2>Por quanto tempo</h2>
+      <p>Guardamos seus dados enquanto sua conta existir na Rota Leonida, ou até você pedir para apagar.</p>
+
+      <h2>Como apagar seus dados</h2>
+      <p>
+        Com login, abra o menu da sua conta (sua foto, no topo do mapa) e toque em <b>Apagar meus dados da nuvem</b>: o
+        progresso salvo na nuvem é apagado na hora. Para apagar também o registro da sua conta (nome, e-mail e foto), escreva
+        para <a href={`mailto:${CONTATO}`}>{CONTATO}</a> com o e-mail da conta Google que você usou.
+      </p>
+      <p>
+        Você também pode remover o acesso da Rota Leonida à sua conta Google a qualquer momento em{" "}
+        <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">
+          myaccount.google.com/connections
+        </a>
+        .
+      </p>
+
+      <h2>Contato</h2>
+      <p>
+        Dúvidas sobre esta política: <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
+      </p>
+      <p>
+        <Link href="/sobre">Sobre, créditos e licenças →</Link>
+      </p>
+    </Pagina>
+  );
+}
