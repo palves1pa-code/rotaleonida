@@ -147,7 +147,7 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
         </>
       )}
       <a href="https://gtafits.com/pt-br/items" target="_blank" rel="noopener noreferrer">
-        Itens e fotos no GTAFits <ExternalLink size={12} aria-hidden />
+        Itens, fotos e preços: GTAFits <ExternalLink size={12} aria-hidden />
       </a>
     </div>
   );
