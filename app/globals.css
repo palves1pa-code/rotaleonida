@@ -807,7 +807,8 @@ h3 .capitulo-resumo { display: inline-flex; width: auto; padding: 0; text-transf
 .selo-personagem { flex: none; font-size: var(--rl-text-xs); font-weight: var(--rl-weight-label); padding: 2px 8px; border-radius: 999px; }
 .p-J { background: #2f6fe0; color: #fff; }
 .p-L { background: var(--rl-rosa); color: var(--rl-noite); }
-.peca-foto { flex: none; width: 56px; height: 56px; border-radius: var(--rl-radius-chip); background: #efe7da; object-fit: contain; }
+.peca-foto { flex: none; width: 48px; height: 48px; border-radius: var(--rl-radius-chip); background: var(--rl-noite-3, #2f2c37); object-fit: contain; }
+.peca-preco { flex: none; font-family: var(--rl-font-display, inherit); font-weight: 800; font-style: italic; color: var(--rl-manga, #ffc145); font-variant-numeric: tabular-nums; }
 
 /* ================= Menu lateral da identidade v2 (BRAND.md · "Como montar o menu") ================= */
 .rl-sidebar { overflow: hidden; }

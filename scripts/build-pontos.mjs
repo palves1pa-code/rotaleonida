@@ -8,7 +8,7 @@
 //   "L1": ["Nome no jogo, [rua,] [bairro,] região", [x, y], [w, h] foto do jogo,
 //          "Lugar real, endereço", [lat, lng], [w, h] foto real, [tags], hash, [timestamps]]
 import { existsSync } from "node:fs";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { jogoParaLngLat } from "./coords.mjs";
 import { area, dentro } from "./geo.mjs";
 
@@ -381,14 +381,32 @@ for (const l of lojasGF) {
   lojaGFParaPonto.push(alvo.origemId);
 }
 if (lojasGF.length) {
-  // pecas: [nome, tipo, personagem (J/L/null), slug]; lojas: id do ponto -> { nome, estilo, pecas: [índices] }
+  // pecas: [nome, tipo, personagem (J/L/null), slug, foto, preço]; lojas: id do ponto -> { nome, estilo, pecas: [índices] }
   const P = { J: "Jason", L: "Lucia" };
   const lojasSaida = {};
   lojasGF.forEach((l, i) => {
     lojasSaida[lojaGFParaPonto[i]] = { nome: l.nome, estilo: l.estilo, pecas: [] };
   });
   pecasGF.forEach((p, j) => p.lojas.forEach((i) => lojasSaida[lojaGFParaPonto[i]]?.pecas.push(j)));
-  const pecasSaida = pecasGF.map((p) => [p.nome, p.tipo, p.personagem ? p.personagem[0] : null, p.slug, p.img ?? null]);
+  // Preços e imagens (opcionais): data/gtafits/precos.json e public/pecas/*.webp, via importar-gtafits-extras.mjs
+  let precos = {};
+  try {
+    precos = JSON.parse(await readFile(new URL("data/gtafits/precos.json", raiz), "utf8"));
+  } catch {
+    /* ainda sem preços */
+  }
+  let fotos = new Set();
+  try {
+    fotos = new Set((await readdir(new URL("public/pecas/", raiz))).map((f) => f.replace(/\.webp$/, "")));
+  } catch {
+    /* ainda sem imagens */
+  }
+  // [nome, tipo, personagem, slug, imagem (nome do arquivo em /pecas, sem .webp) | null, preço | null]
+  const pecasSaida = pecasGF.map((p) => {
+    const foto = p.img ? p.img.replace(":", "-") : null;
+    const vals = (precos[p.slug] ?? []).filter((v) => typeof v === "number" && v > 0);
+    return [p.nome, p.tipo, p.personagem ? p.personagem[0] : null, p.slug, foto && fotos.has(foto) ? foto : null, vals.length ? Math.min(...vals) : null];
+  });
   await writeFile(new URL("public/data/pecas.json", raiz), JSON.stringify({ pecas: pecasSaida, lojas: lojasSaida, personagens: P }));
   const novos = pontos.filter((p) => p.fonte === "gtafits").length;
   console.log(`GTAFits: ${lojasGF.length} lojas (${lojasGF.length - novos} ligadas a pontos existentes, ${novos} novas), ${pecasGF.length} peças`);

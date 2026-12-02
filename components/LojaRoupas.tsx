@@ -6,10 +6,9 @@ import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { progresso, useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
 
-type Peca = [nome: string, tipo: string | null, personagem: "J" | "L" | null, slug: string, img: string | null];
+type Peca = [nome: string, tipo: string | null, personagem: "J" | "L" | null, slug: string, foto: string | null, preco: number | null];
 
-// p[4] guarda a imagem da peça no GTAFits ("i:<id>" ou "r:<id>"); só será exibida quando as imagens
-// estiverem hospedadas no nosso site (o CDN deles bloqueia exibição a partir de outros sites).
+// p[4]: arquivo da imagem em /pecas (hospedada aqui, sem hotlink); p[5]: preço no jogo. Ambos do GTAFits.
 interface Dados {
   pecas: Peca[];
   lojas: Record<string, { nome: string; estilo: string; pecas: number[] }>;
@@ -29,6 +28,7 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
   const [quem, setQuem] = useState<"" | "J" | "L">("");
   const [busca, setBusca] = useState("");
   const [limite, setLimite] = useState(POR_VEZ);
+  const [ordem, setOrdem] = useState<"tipo" | "barato" | "caro">("tipo");
   const achados = useAchados();
   useEffect(() => {
     let vivo = true;
@@ -47,8 +47,15 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
     return loja.pecas
       .map((i) => dados.pecas[i])
       .filter((p) => (!quem || p[2] === quem || p[2] === null) && (!t || normalizar(`${p[0]} ${p[1] ?? ""}`).includes(t)))
-      .sort((a, b) => (a[1] ?? "").localeCompare(b[1] ?? "") || a[0].localeCompare(b[0]));
-  }, [dados, loja, quem, busca]);
+      .sort((a, b) =>
+        ordem === "tipo"
+          ? (a[1] ?? "").localeCompare(b[1] ?? "") || a[0].localeCompare(b[0])
+          : (a[5] == null ? 1 : 0) - (b[5] == null ? 1 : 0) || // sem preço sempre no fim
+            (ordem === "barato" ? 1 : -1) * ((a[5] ?? 0) - (b[5] ?? 0)) ||
+            a[0].localeCompare(b[0])
+      );
+  }, [dados, loja, quem, busca, ordem]);
+  const temPreco = useMemo(() => !!dados && !!loja && loja.pecas.some((i) => dados.pecas[i][5] != null), [dados, loja]);
   if (!loja || !loja.pecas.length) return null;
   const tenho = loja.pecas.filter((i) => achados.has(CHAVE(dados!.pecas[i][3]))).length;
 
@@ -87,6 +94,21 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
               </button>
             ))}
           </div>
+          {temPreco && (
+            <div className="filtros">
+              {(
+                [
+                  ["tipo", "Por tipo"],
+                  ["barato", "Mais baratas"],
+                  ["caro", "Mais caras"],
+                ] as const
+              ).map(([v, nome]) => (
+                <button key={v} className="chip chip-mini" aria-pressed={ordem === v} onClick={() => setOrdem(v)}>
+                  {nome}
+                </button>
+              ))}
+            </div>
+          )}
           <label className="busca busca-loja">
             <Search size={16} aria-hidden />
             <input type="search" placeholder="Buscar peça ou tipo…" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar nesta loja" />
@@ -105,11 +127,13 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
                   >
                     {tem && <Check size={14} strokeWidth={3} />}
                   </button>
+                  {p[4] && <img className="peca-foto" src={`/pecas/${p[4]}.webp`} alt="" width={48} height={48} loading="lazy" decoding="async" />}
                   <span className="peca-nome">
                     <b>{p[0]}</b>
                     <small>{p[1] ?? "Item"}</small>
                   </span>
                   {p[2] && <span className={`selo-personagem p-${p[2]}`}>{p[2] === "J" ? "Jason" : "Lucia"}</span>}
+                  {p[5] != null && <span className="peca-preco">${formatarNumero(p[5])}</span>}
                 </li>
               );
             })}
