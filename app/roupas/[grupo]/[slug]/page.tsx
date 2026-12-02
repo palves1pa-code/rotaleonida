@@ -10,8 +10,9 @@ import { PECAS, grupoListaTudo, grupoPorSlug, pecaPorSlug, urlPeca, urlTipo, typ
 import { SITE } from "@/lib/site";
 import { formatarNumero } from "@/lib/texto";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => PECAS.map((p) => ({ grupo: p.grupo.slug, slug: p.slug }));
+// Geradas na primeira visita e guardadas em cache (ISR), em vez de no build:
+// pré-gerar milhares de páginas enchia o armazenamento de deploys da Vercel.
+export const generateStaticParams = () => [];
 
 type Props = { params: Promise<{ grupo: string; slug: string }> };
 

@@ -5,7 +5,7 @@ import { ExternalLink, Map } from "lucide-react";
 import { IconeCategoria } from "@/components/IconeCategoria";
 import { Pagina } from "@/components/Pagina";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
-import { PONTOS, cidadeReal, cidadesReais, pontoPorSlug, pontosComPagina } from "@/lib/dados";
+import { PONTOS, cidadeReal, cidadesReais, pontoPorSlug } from "@/lib/dados";
 import { Comparativo } from "@/components/Comparativo";
 
 const slugCidade = (s: string) =>
@@ -14,8 +14,9 @@ import { SITE } from "@/lib/site";
 import type { Ponto } from "@/lib/tipos";
 
 // Uma página estática por ponto com nome. Pontos sem nome existem só no mapa.
-export const dynamicParams = false;
-export const generateStaticParams = () => pontosComPagina().map((p) => ({ slug: p.slug }));
+// Geradas na primeira visita e guardadas em cache (ISR), em vez de no build:
+// pré-gerar milhares de páginas enchia o armazenamento de deploys da Vercel.
+export const generateStaticParams = () => [];
 
 type Props = { params: Promise<{ slug: string }> };
 
