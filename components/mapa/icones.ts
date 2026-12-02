@@ -6,7 +6,7 @@
 // - "cluster-36|44|52": o mesmo marcador padrão sem a ponta (quadrado verde com moldura branca),
 //   nos tamanhos 36 / 44 / 52 px descritos no BRAND.md.
 import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Flag, Bookmark, type IconNode } from "lucide";
-import { CATEGORIAS } from "@/lib/categorias";
+import { CATEGORIAS, GRUPO_POR_ID } from "@/lib/categorias";
 import { COR, MARCA } from "@/lib/marca";
 
 const ICONES: Record<string, IconNode> = {
@@ -58,11 +58,11 @@ const ICONES: Record<string, IconNode> = {
 export const ESCALA = 2; // imagens rasterizadas em 2x (pixelRatio 2)
 export const TAMANHOS_CLUSTER = [36, 44, 52] as const;
 
-function svgDoIcone(no: IconNode) {
+function svgDoIcone(no: IconNode, cor: string = COR.branco) {
   const filhos = no
     .map(([tag, a]) => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}/>`)
     .join("");
-  return `<g fill="none" stroke="${COR.branco}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${filhos}</g>`;
+  return `<g fill="none" stroke="${cor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${filhos}</g>`;
 }
 
 /** Ajusta width/height do SVG (mantendo o viewBox) para rasterizar no tamanho certo */
@@ -92,9 +92,12 @@ export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
   const tarefas: [string, Promise<HTMLImageElement>][] = [];
 
   // Área interna do marcador: quadrado de 36 px a partir de (6,6); ícone Lucide de 24 px centralizado
+  // Cada grupo tem sua cor (a mesma do painel): fundo do marcador na cor do grupo e ícone escuro
   for (const c of CATEGORIAS) {
-    const icone = svgDoIcone(ICONES[c.icone] ?? Building);
-    const svg = padrao.replace("</svg>", `<g transform="translate(12 12)">${icone}</g></svg>`);
+    const cor = GRUPO_POR_ID[c.grupo]?.cor;
+    const icone = svgDoIcone(ICONES[c.icone] ?? Building, cor ? COR.asfalto : COR.branco);
+    const base = cor ? padrao.replace(/(<rect x="6" y="6"[^>]*fill=")[^"]*"/, `$1${cor}"`) : padrao;
+    const svg = base.replace("</svg>", `<g transform="translate(12 12)">${icone}</g></svg>`);
     tarefas.push([`cat-${c.id}`, carregar(redimensionar(svg, W, H), W, H)]);
   }
   // Missão: marcador padrão da marca com uma bandeira

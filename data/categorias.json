@@ -2,6 +2,8 @@
  {
   "id": "raros",
   "nome": "Veículos e armas raras",
+  "cor": "#FFC145",
+  "icone": "star",
   "descricao": "Carros especiais e variantes únicas de armas, com onde encontrar cada um.",
   "categorias": [
    {
@@ -73,6 +75,8 @@
  {
   "id": "crime",
   "nome": "Dinheiro e crime",
+  "cor": "#FF4F8B",
+  "icone": "dollar-sign",
   "descricao": "Lugares ligados a dinheiro: bancos, joalherias, casas de penhores e receptadores.",
   "categorias": [
    {
@@ -159,6 +163,8 @@
  {
   "id": "veiculos",
   "nome": "Armas e veículos",
+  "cor": "#FF8A3D",
+  "icone": "crosshair",
   "descricao": "Onde comprar armas, consertar, personalizar e abastecer.",
   "categorias": [
    {
@@ -277,6 +283,8 @@
  {
   "id": "estilo",
   "nome": "Visual e estilo",
+  "cor": "#C59BFF",
+  "icone": "shirt",
   "descricao": "Cabelo, tatuagem, roupas e calçados.",
   "categorias": [
    {
@@ -351,6 +359,8 @@
  {
   "id": "compras",
   "nome": "Compras",
+  "cor": "#5CC8FF",
+  "icone": "shopping-bag",
   "descricao": "Mercados, lojas de conveniência, eletrônicos e comércio em geral.",
   "categorias": [
    {
@@ -448,6 +458,8 @@
  {
   "id": "comida",
   "nome": "Comida e vida noturna",
+  "cor": "#FF7A66",
+  "icone": "utensils",
   "descricao": "Restaurantes, lanchonetes, bares e boates.",
   "categorias": [
    {
@@ -559,6 +571,8 @@
  {
   "id": "hospedagem",
   "nome": "Hospedagem e esconderijos",
+  "cor": "#3DD6B0",
+  "icone": "bed-double",
   "descricao": "Hotéis, motéis e os esconderijos dos protagonistas.",
   "categorias": [
    {
@@ -605,6 +619,8 @@
  {
   "id": "diversao",
   "nome": "Diversão",
+  "cor": "#9BE15D",
+  "icone": "ferris-wheel",
   "descricao": "Esportes, atrações, praias e parques.",
   "categorias": [
    {
@@ -700,6 +716,8 @@
  {
   "id": "transporte",
   "nome": "Transporte",
+  "cor": "#7C9CFF",
+  "icone": "plane",
   "descricao": "Aeroportos, marinas, estações, pontes e estacionamentos.",
   "categorias": [
    {
@@ -804,6 +822,8 @@
  {
   "id": "publico",
   "nome": "Serviços públicos",
+  "cor": "#AEB7C4",
+  "icone": "shield",
   "descricao": "Polícia, saúde, prisões, escolas, igrejas e governo.",
   "categorias": [
    {
@@ -908,6 +928,8 @@
  {
   "id": "lugares",
   "nome": "Lugares de Leonida",
+  "cor": "#4CC38A",
+  "icone": "map-pin",
   "descricao": "Marcos, natureza, casas, escritórios e outras construções mapeadas.",
   "categorias": [
    {

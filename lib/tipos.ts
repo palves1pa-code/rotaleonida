@@ -22,6 +22,10 @@ export interface Categoria {
 export interface Grupo {
   id: string;
   nome: string;
+  /** cor do grupo: título no painel, fundo do ícone e do pino no mapa */
+  cor: string;
+  /** ícone Lucide do grupo (trilho do painel) */
+  icone: string;
   descricao: string;
   categorias: Categoria[];
 }

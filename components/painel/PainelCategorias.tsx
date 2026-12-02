@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { Check, ChevronDown, ChevronRight } from "lucide-react";
+import { useRef, useState } from "react";
+import type React from "react";
+import { BedDouble, Check, ChevronDown, ChevronRight, DollarSign, Eye, EyeOff, MapPin, Star } from "lucide-react";
 import { GRUPOS } from "@/lib/categorias";
 import { tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { progresso } from "@/lib/progresso";
 import { formatarNumero } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
-import { IconeCategoria } from "../IconeCategoria";
+import { IconeCategoria, ICONES } from "../IconeCategoria";
+
+// ícones do trilho que não são de categoria
+const EXTRA = { star: Star, "dollar-sign": DollarSign, "bed-double": BedDouble, "map-pin": MapPin } as const;
+const iconeGrupo = (nome: string) => EXTRA[nome as keyof typeof EXTRA] ?? ICONES[nome] ?? MapPin;
 
 interface Props {
   pontos: PontoCliente[];
@@ -20,7 +25,10 @@ interface Props {
 }
 
 export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecionarPonto, onRota }: Props) {
-  const [grupoAberto, setGrupoAberto] = useState<string | null>(null);
+  // todos os grupos abertos por padrão; o jogador recolhe os que quiser
+  const [fechados, setFechados] = useState<Set<string>>(new Set());
+  const [atual, setAtual] = useState<string | null>(null);
+  const refs = useRef<Record<string, HTMLElement | null>>({});
   const [listaAberta, setListaAberta] = useState<string | null>(null);
 
   const porCat = new Map<string, PontoCliente[]>();
@@ -37,28 +45,77 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
     setAtivas(novo);
   };
 
+  const visiveis = GRUPOS.filter((g) => g.categorias.some((c) => n(c.id) > 0));
+  const irPara = (id: string) => {
+    setAtual(id);
+    setFechados((f) => {
+      const novo = new Set(f);
+      novo.delete(id);
+      return novo;
+    });
+    requestAnimationFrame(() => refs.current[id]?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+
   return (
+    <div className="painel-grupos">
+      <nav className="trilho-grupos" aria-label="Ir para o grupo">
+        {visiveis.map((g) => {
+          const Icone = iconeGrupo(g.icone);
+          return (
+            <button
+              key={g.id}
+              className={atual === g.id ? "on" : ""}
+              style={{ "--c": g.cor } as React.CSSProperties}
+              onClick={() => irPara(g.id)}
+              title={g.nome}
+              aria-label={g.nome}
+            >
+              <Icone size={20} aria-hidden />
+            </button>
+          );
+        })}
+      </nav>
     <div className="grupos">
-      {GRUPOS.map((g) => {
+      {visiveis.map((g) => {
         const cats = g.categorias.filter((c) => n(c.id) > 0);
-        if (!cats.length) return null;
         const ids = cats.map((c) => c.id);
         const total = ids.reduce((s, id) => s + n(id), 0);
         const ligadas = ids.filter((id) => ativas.has(id)).length;
-        const aberto = grupoAberto === g.id;
+        const aberto = !fechados.has(g.id);
         return (
-          <section key={g.id} className={`grupo ${aberto ? "aberto" : ""}`}>
+          <section
+            key={g.id}
+            ref={(el) => {
+              refs.current[g.id] = el;
+            }}
+            className={`grupo ${aberto ? "aberto" : ""}`}
+            style={{ "--c": g.cor } as React.CSSProperties}
+          >
             <div className="grupo-topo">
-              <button className="grupo-titulo" onClick={() => setGrupoAberto(aberto ? null : g.id)} aria-expanded={aberto}>
+              <button
+                className="grupo-titulo"
+                onClick={() =>
+                  setFechados((f) => {
+                    const novo = new Set(f);
+                    if (novo.has(g.id)) novo.delete(g.id);
+                    else novo.add(g.id);
+                    return novo;
+                  })
+                }
+                aria-expanded={aberto}
+              >
                 {aberto ? <ChevronDown size={18} aria-hidden /> : <ChevronRight size={18} aria-hidden />}
                 <span>{g.nome}</span>
-                <small>
-                  {ligadas < ids.length ? `${ligadas}/${ids.length} · ` : ""}
-                  {formatarNumero(total)}
-                </small>
+                <small>{formatarNumero(total)}</small>
               </button>
-              <button className="chip chip-mini" onClick={() => setAtivas(new Set(ids))} title={`Mostrar só ${g.nome}`}>
-                só este
+              <button
+                className="icone-btn grupo-olho"
+                onClick={() => alternar(ids, ligadas === 0)}
+                aria-pressed={ligadas > 0}
+                aria-label={ligadas > 0 ? `Esconder ${g.nome} do mapa` : `Mostrar ${g.nome} no mapa`}
+                title={ligadas > 0 ? "Esconder o grupo" : "Mostrar o grupo"}
+              >
+                {ligadas > 0 ? <Eye size={18} /> : <EyeOff size={18} />}
               </button>
             </div>
             {aberto && (
@@ -73,8 +130,7 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
                           <IconeCategoria id={c.id} />
                           <span className="cat-nome">{c.nome}</span>
                           <span className="cat-num">
-                            {feitos(c.id) > 0 && <>{formatarNumero(feitos(c.id))}/</>}
-                            {formatarNumero(n(c.id))}
+                            {formatarNumero(feitos(c.id))}/{formatarNumero(n(c.id))}
                           </span>
                         </button>
                         <button
@@ -130,6 +186,7 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
           </section>
         );
       })}
+    </div>
     </div>
   );
 }
