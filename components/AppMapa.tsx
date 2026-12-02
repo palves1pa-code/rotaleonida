@@ -16,6 +16,7 @@ import { favoritos as favoritosStore, progresso, useAchados, useFavoritos } from
 import { formatarNumero, normalizar } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
+import { MARCA } from "@/lib/marca";
 import type { MapaHandle } from "./mapa/MapaLeonida";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
 import { CartaoMissao } from "./CartaoMissao";
@@ -420,7 +421,9 @@ export function AppMapa() {
         {erro && <div className="aviso-erro">Não foi possível carregar os pontos. Recarregue a página.</div>}
       </main>
 
-      <aside className="painel" aria-label="Filtros e progresso">
+      <aside className="painel rl-sidebar" aria-label="Filtros e progresso">
+        <span className="rl-sidebar__glow" aria-hidden />
+        <span className="rl-sidebar__palm menu-palm" aria-hidden />
         <button className="painel-alca" onClick={() => setPainelAberto((v) => !v)} aria-expanded={painelAberto}>
           <span className="painel-alca-barra" />
           <span className="painel-resumo">
@@ -438,15 +441,47 @@ export function AppMapa() {
         </button>
 
         <div className="painel-corpo">
+          <div className="rl-sidebar__header menu-cabecalho">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="rl-logo" src={MARCA.logoEscuro} alt="Rota Leonida" width={230} height={48} />
+          </div>
+          <div className="menu-conteudo">
+          <div className="busca rl-search busca-menu">
+            <Search size={18} aria-hidden />
+            <input
+              type="search"
+              placeholder="Buscar local, bairro, carro…"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              aria-label="Buscar no mapa"
+            />
+            {busca && (
+              <button className="icone-btn" onClick={() => setBusca("")} aria-label="Limpar busca">
+                <X size={18} />
+              </button>
+            )}
+          </div>
+
+          <div className="menu-contador" aria-label="Progresso geral">
+            <p>
+              <span className="menu-num">{pontos ? formatarNumero(filtrados.length) : "…"}</span> no mapa ·{" "}
+              {formatarNumero(totalAchados)} de {formatarNumero(totalGeral)} achados
+            </p>
+            <b>{(totalGeral ? Math.round((totalAchados / totalGeral) * 1000) / 10 : 0).toLocaleString("pt-BR")}%</b>
+          </div>
+          <div className="rl-progress">
+            <div className="rl-progress__bar" style={{ width: `${Math.max(totalGeral ? Math.round((totalAchados / totalGeral) * 1000) / 10 : 0, totalAchados ? 1 : 0)}%` }} />
+          </div>
+
           <div className="abas" role="tablist">
-            <button role="tab" aria-selected={aba === "mapa"} className="aba" onClick={() => setAba("mapa")}>
-              <IconeMapa size={18} aria-hidden /> Lugares
+            <button role="tab" aria-selected={aba === "mapa"} className="rl-tab" onClick={() => setAba("mapa")}>
+              <IconeMapa size={17} aria-hidden /> Lugares
             </button>
-            <button role="tab" aria-selected={aba === "real"} className="aba" onClick={() => setAba("real")}>
-              <Globe2 size={18} aria-hidden /> Vida real
+            <button role="tab" aria-selected={aba === "real"} className="rl-tab" onClick={() => setAba("real")}>
+              <Globe2 size={17} aria-hidden /> Vida real
             </button>
-            <button role="tab" aria-selected={aba === "historia"} className="aba" onClick={() => setAba("historia")}>
-              <BookOpen size={18} aria-hidden /> História
+            <button role="tab" aria-selected={aba === "historia"} className="rl-tab" onClick={() => setAba("historia")}>
+              <BookOpen size={17} aria-hidden /> História
             </button>
           </div>
 
@@ -457,9 +492,11 @@ export function AppMapa() {
                 O mapa mostra só os {formatarNumero(filtrados.length)} lugares do jogo que têm um lugar real equivalente na
                 Flórida. Toque em um para ver a foto do jogo ao lado da foto real e abrir o endereço no Google Maps.
               </p>
-              <div className="filtros" role="radiogroup" aria-label="Mostrar">
+              <div className="filtros" role="group" aria-label="Mostrar">
                 {MODOS.map((m) => (
-                  <button key={m.id} role="radio" aria-checked={modo === m.id} className="chip" onClick={() => setModo(m.id)}>
+                  <button key={m.id} aria-pressed={modo === m.id} className="rl-chip" onClick={() => setModo(m.id)}>
+                    {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
+                    {m.id === "favoritos" && <Star size={16} aria-hidden />}
                     {m.nome}
                   </button>
                 ))}
@@ -474,32 +511,18 @@ export function AppMapa() {
             <PainelHistoria dados={dadosMissoes} concluidas={achados} onAbrirMissao={(id) => { abrirMissao(id); setPainelAberto(false); }} />
           ) : (
             <>
-              <ConviteConta />
-              <div className="progresso" aria-label="Progresso geral">
-                <div className="progresso-barra">
-                  <span style={{ width: totalGeral ? `${(totalAchados / totalGeral) * 100}%` : 0 }} />
-                </div>
-                <small>
-                  {totalGeral ? ((totalAchados / totalGeral) * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : 0}% de
-                  Leonida explorada
-                </small>
-              </div>
-
-              <div className="filtros" role="radiogroup" aria-label="Mostrar">
+              <div className="filtros" role="group" aria-label="Mostrar">
                 {MODOS.map((m) => (
-                  <button key={m.id} role="radio" aria-checked={modo === m.id} className="chip" onClick={() => setModo(m.id)}>
-                    {m.id === "achados" && <span className="ponto-manga" aria-hidden />}
-                    {m.id === "favoritos" && <Star size={14} aria-hidden />}
+                  <button key={m.id} aria-pressed={modo === m.id} className="rl-chip" onClick={() => setModo(m.id)}>
+                    {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
+                    {m.id === "favoritos" && <Star size={16} aria-hidden />}
                     {m.nome}
                   </button>
                 ))}
               </div>
-              <div className="filtros">
-                <button className="chip" aria-pressed={mostrarGangues} onClick={() => setMostrarGangues((v) => !v)}>
-                  <Skull size={14} aria-hidden /> Territórios de gangues
-                </button>
-              </div>
+              <ConviteConta />
 
+              {!termo && <h2 className="rl-section-title">Atalhos</h2>}
               {!termo && (
                 <GanharDinheiro
                   pontos={pontos ?? []}
@@ -522,9 +545,16 @@ export function AppMapa() {
               )}
 
               {!termo && (
-                <details className="rotas-prontas">
-                  <summary>
-                    <Route size={18} aria-hidden /> Rotas prontas
+                <details className="rotas-prontas atalho">
+                  <summary className="rl-feature">
+                    <span className="rl-feature__icon">
+                      <Route size={22} strokeWidth={2.4} aria-hidden />
+                    </span>
+                    <span className="rl-feature__txt">
+                      <span className="rl-feature__title">Rotas prontas</span>
+                      <span className="rl-feature__sub">Pegue tudo numa ordem sugerida</span>
+                    </span>
+                    <span className="rl-feature__palm menu-palm" aria-hidden />
                   </summary>
                   <p className="dica">
                     Ordem sugerida a partir do centro do mapa, ligando os pontos em linha reta (não segue as ruas). Só entram
@@ -614,15 +644,16 @@ export function AppMapa() {
                 </section>
               ) : (
                 <section className="categorias">
-                  <div className="categorias-topo">
-                    <h2>O que mostrar</h2>
-                  </div>
+                  <h2 className="rl-section-title">O que mostrar</h2>
                   <div className="filtros acoes-mapa">
-                    <button className="chip" onClick={() => setAtivas(new Set())} disabled={ativas.size === 0}>
-                      <EyeOff size={14} aria-hidden /> Limpar mapa
+                    <button className="rl-chip" onClick={() => setAtivas(new Set())} disabled={ativas.size === 0}>
+                      <EyeOff size={18} aria-hidden /> Limpar mapa
                     </button>
-                    <button className="chip" onClick={() => setAtivas(new Set(TODAS))} disabled={ativas.size === TODAS.size}>
-                      <Eye size={14} aria-hidden /> Mostrar tudo
+                    <button className="rl-chip" onClick={() => setAtivas(new Set(TODAS))} disabled={ativas.size === TODAS.size}>
+                      <Eye size={18} aria-hidden /> Mostrar tudo
+                    </button>
+                    <button className="rl-chip" aria-pressed={mostrarGangues} onClick={() => setMostrarGangues((v) => !v)}>
+                      <Skull size={18} aria-hidden /> Territórios de gangues
                     </button>
                   </div>
                   {ativas.size === 0 && <p className="dica">Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.</p>}
@@ -714,6 +745,7 @@ export function AppMapa() {
             <p>{CREDITO_MAPA}</p>
             <p className="aviso-legal">{AVISO_LEGAL}</p>
           </footer>
+          </div>
         </div>
       </aside>
 

@@ -64,9 +64,16 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
   const top = carros.filter((c) => c.venda !== null && !achados.has(c.p.id)).slice(0, 10);
 
   return (
-    <details className="rotas-prontas melhores-carros" onToggle={(e) => setAberto((e.target as HTMLDetailsElement).open)}>
-      <summary>
-        <Car size={18} aria-hidden /> Melhores carros para vender
+    <details className="rotas-prontas atalho melhores-carros" onToggle={(e) => setAberto((e.target as HTMLDetailsElement).open)}>
+      <summary className="rl-feature">
+        <span className="rl-feature__icon">
+          <Car size={22} strokeWidth={2.4} aria-hidden />
+        </span>
+        <span className="rl-feature__txt">
+          <span className="rl-feature__title">Carros para vender</span>
+          <span className="rl-feature__sub">Onde achar os que valem mais</span>
+        </span>
+        <span className="rl-feature__palm menu-palm" aria-hidden />
       </summary>
       {!fichas ? (
         <p className="dica">Carregando…</p>

@@ -40,9 +40,16 @@ export function GanharDinheiro({ pontos, achados, onRota, onMostrar }: Props) {
   const conta = (cats: string[]) => pontos.filter((p) => cats.includes(p.categoria)).length;
 
   return (
-    <details className="rotas-prontas ganhar-dinheiro" onToggle={(e) => setAberto((e.target as HTMLDetailsElement).open)}>
-      <summary>
-        <DollarSign size={18} aria-hidden /> Rota do dinheiro
+    <details className="rotas-prontas atalho ganhar-dinheiro" onToggle={(e) => setAberto((e.target as HTMLDetailsElement).open)}>
+      <summary className="rl-feature">
+        <span className="rl-feature__icon">
+          <DollarSign size={22} strokeWidth={2.4} aria-hidden />
+        </span>
+        <span className="rl-feature__txt">
+          <span className="rl-feature__title">Rota do dinheiro</span>
+          <span className="rl-feature__sub">Carros que valem mais e assaltos, em ordem</span>
+        </span>
+        <span className="rl-feature__palm menu-palm" aria-hidden />
       </summary>
       <p className="dica">{respostaFaq("ganhar-dinheiro")}</p>
 
