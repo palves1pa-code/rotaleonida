@@ -50,10 +50,6 @@ export default function Privacidade() {
         Usamos o armazenamento do navegador para guardar suas marcações e, se você entrar, a sessão de login. Não usamos
         cookies de rastreamento nem de publicidade.
       </p>
-      <p>
-        As fotos das peças de roupa são carregadas direto do GTAFits (gtafits.com) quando você abre a lista de uma loja.
-        Como em qualquer imagem carregada de outro site, o servidor deles recebe o endereço de internet do seu aparelho.
-      </p>
 
       <h2>Por quanto tempo</h2>
       <p>Guardamos seus dados enquanto sua conta existir na Rota Leonida, ou até você pedir para apagar.</p>
