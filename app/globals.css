@@ -327,21 +327,58 @@ h2 {
 
 /* ---------- Páginas de conteúdo ---------- */
 .pagina { min-height: 100vh; display: flex; flex-direction: column; }
+/* Cabeçalho das páginas internas (identidade v2): noite + brilho rosa + coqueiro, menu em abas */
 .pagina-topo {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-3);
-  padding: calc(10px + var(--rl-space-2)) var(--rl-space-4) var(--rl-space-2);
-  background: var(--rl-ceu-faixa) top / 100% 10px no-repeat, var(--rl-bg);
+  position: sticky; top: 0; z-index: 5; overflow: hidden;
+  display: flex; align-items: center; gap: var(--rl-space-4);
+  padding: calc(6px + var(--rl-space-2)) var(--rl-space-4) var(--rl-space-2);
+  background: var(--rl-ceu-faixa) top / 100% 6px no-repeat, var(--rl-noite);
   border-bottom: 1px solid var(--rl-border);
-  position: sticky; top: 0; z-index: 5;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.35);
 }
-.pagina-topo nav {
-  display: flex; gap: var(--rl-space-3); min-width: 0; overflow-x: auto; white-space: nowrap;
-  font-size: var(--rl-text-sm); font-weight: var(--rl-weight-label); scrollbar-width: none;
+.pagina-topo__brilho {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(420px 120px at 18% 120%, rgb(255 79 139 / 0.22), transparent 70%),
+    radial-gradient(360px 110px at 85% -30%, rgb(255 138 61 / 0.14), transparent 70%);
 }
-.pagina-topo nav::-webkit-scrollbar { display: none; }
+.pagina-topo__brilho::after {
+  content: ""; position: absolute; right: 4%; top: -18px; width: 150px; height: 150px; opacity: 0.07;
+  background: url("/brand/elements/coqueiro-a.svg") center / contain no-repeat;
+  filter: invert(1);
+}
+.pagina-topo > :not(.pagina-topo__brilho) { position: relative; z-index: 1; }
 .pagina-topo .topo-logo { flex: none; }
-.pagina-topo nav a { color: var(--rl-text-muted); text-decoration: none; }
-.pagina-topo nav a:hover { color: var(--rl-text); }
+.pagina-topo .logo-cabecalho { height: 36px; filter: drop-shadow(0 3px 8px rgb(0 0 0 / 0.5)); }
+.nav-topo {
+  flex: 1; min-width: 0; display: flex; justify-content: center; gap: 6px;
+  overflow-x: auto; scrollbar-width: none; padding: 2px;
+}
+.nav-topo::-webkit-scrollbar { display: none; }
+.nav-topo__item {
+  flex: none; display: inline-flex; align-items: center; height: 36px; padding: 0 14px;
+  border-radius: var(--rl-radius-tab); text-decoration: none; white-space: nowrap;
+  font-family: var(--rl-font-display); font-weight: 800; font-style: italic; text-transform: uppercase;
+  font-size: 15px; letter-spacing: 0.02em; color: var(--rl-text-muted);
+  border: 1.5px solid transparent; transition: color 0.15s, background-color 0.15s;
+}
+.nav-topo__item:hover { color: var(--rl-text); background: var(--rl-surface); }
+.nav-topo__item[aria-current="page"] {
+  color: var(--rl-branco);
+  background: var(--rl-grad-placa) padding-box, var(--rl-grad-neon) border-box;
+  box-shadow: var(--rl-borda-placa);
+}
+.nav-topo__item:focus-visible { outline: 2px solid var(--rl-focus); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .pagina-topo { flex-wrap: wrap; row-gap: var(--rl-space-2); }
+  .pagina-topo .topo-logo { margin-right: auto; }
+  .nav-topo {
+    order: 3; flex: 1 1 100%; justify-content: flex-start; margin: 0 calc(-1 * var(--rl-space-4)); padding: 2px var(--rl-space-4);
+    mask-image: linear-gradient(to right, transparent, #000 var(--rl-space-4), #000 88%, transparent);
+  }
+  .nav-topo__item { height: 32px; padding: 0 12px; font-size: 14px; }
+  .pagina-topo .logo-cabecalho { height: 30px; }
+}
 .conteudo { width: 100%; max-width: 860px; margin: 0 auto; padding: var(--rl-space-5) var(--rl-space-4) var(--rl-space-7); flex: 1; }
 .conteudo h1 {
   font-family: var(--rl-font-display); font-weight: var(--rl-weight-display);
@@ -966,3 +1003,9 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .outfit-barra b { font-family: var(--rl-font-display); font-style: italic; font-weight: 800; font-size: 1.3rem; color: var(--rl-manga); }
 .outfit-barra__ver { font-size: var(--rl-text-xs); text-transform: uppercase; letter-spacing: 0.15em; color: var(--rl-text-muted); }
 @media (min-width: 900px) { .outfit-barra { display: none; } }
+.filtro-tipos {
+  display: flex; gap: var(--rl-space-1); overflow-x: auto; padding: 2px 0 var(--rl-space-2); margin-bottom: var(--rl-space-1);
+  scrollbar-width: thin; mask-image: linear-gradient(to right, #000 92%, transparent);
+}
+.filtro-tipos .chip { flex: none; white-space: nowrap; }
+.chip-conta { opacity: 0.6; font-size: 0.85em; margin-left: 2px; }

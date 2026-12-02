@@ -32,7 +32,7 @@ export default function PaginaRoupas() {
                 .filter((p) => p.foto)
                 .slice(0, 3)
                 .map((p) => (
-                  <img key={p.slug} src={`/pecas/${p.foto}.webp`} alt="" width={48} height={48} loading="lazy" />
+                  <img key={p.slug} src={`/pecas/g/${p.foto}.webp`} alt="" width={48} height={48} loading="lazy" />
                 ))}
             </span>
             <b>{g.nome}</b>

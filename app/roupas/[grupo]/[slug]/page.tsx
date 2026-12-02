@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${p.nome}: ${p.tipo.toLowerCase()} do GTA 6${p.preco != null ? ` ($${formatarNumero(p.preco)})` : ""}`,
     description: descricao(p),
     alternates: { canonical: urlPeca(p) },
-    openGraph: p.foto ? { images: [{ url: `/pecas/${p.foto}.webp`, width: 96, height: 96 }] } : undefined,
+    openGraph: p.foto ? { images: [{ url: `/pecas/g/${p.foto}.webp`, width: 256, height: 256 }] } : undefined,
   };
 }
 
@@ -72,7 +72,7 @@ export default async function PaginaPeca({ params }: Props) {
       </p>
       <div className="peca-topo">
         {p.foto ? (
-          <img className="peca-topo__foto" src={`/pecas/${p.foto}.webp`} alt={p.nome} width={96} height={96} />
+          <img className="peca-topo__foto" src={`/pecas/g/${p.foto}.webp`} alt={p.nome} width={256} height={256} />
         ) : (
           <span className="peca-topo__foto peca-card__foto--vazia" aria-hidden>
             <Shirt size={40} />

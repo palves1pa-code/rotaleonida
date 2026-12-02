@@ -6,6 +6,7 @@ import { Check, Copy, Map as IconeMapa, Plus, Route, Search, Shirt, Trash2, X } 
 import { linkOutfit, lerLink, outfit, substituidas, useOutfit } from "@/lib/outfit";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import { urlDados } from "@/lib/versao";
+import { FiltroTipos, contarTipos } from "./FiltroTipos";
 
 type Bruta = [string, string | null, "J" | "L" | null, string, string | null, number | null, string | null];
 type LojaBruta = { nome: string; estilo: string; pecas: number[]; slug: string; onde: string | null };
@@ -28,7 +29,12 @@ const POR_VEZ = 48;
 
 export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
   const [dados, setDados] = useState<{ itens: Item[]; lojas: Record<string, LojaBruta> } | null>(null);
-  const [grupo, setGrupo] = useState(grupos[0]?.tag ?? "");
+  const [grupo, setGrupoBruto] = useState(grupos[0]?.tag ?? "");
+  const [tipo, setTipo] = useState("");
+  const setGrupo = (g: string) => {
+    setGrupoBruto(g);
+    setTipo("");
+  };
   const [quem, setQuem] = useState<"J" | "L">("J");
   const [busca, setBusca] = useState("");
   const [limite, setLimite] = useState(POR_VEZ);
@@ -54,7 +60,7 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
       history.replaceState(null, "", window.location.pathname);
     }
   }, []);
-  useEffect(() => setLimite(POR_VEZ), [grupo, quem, busca]);
+  useEffect(() => setLimite(POR_VEZ), [grupo, tipo, quem, busca]);
 
   const porSlug = useMemo(() => new Map((dados?.itens ?? []).map((i) => [i.slug, i])), [dados]);
   const escolhidos = atual.pecas.map((s) => porSlug.get(s)).filter((i): i is Item => !!i);
@@ -71,9 +77,13 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
     if (!dados) return [];
     const t = normalizar(busca);
     return dados.itens
-      .filter((i) => (t ? true : i.grupo === grupo) && (!i.quem || i.quem === quem) && (!t || normalizar(`${i.nome} ${i.tipo}`).includes(t)))
-      .sort((a, b) => a.tipo.localeCompare(b.tipo, "pt-BR") || a.nome.localeCompare(b.nome, "pt-BR"));
-  }, [dados, grupo, quem, busca]);
+      .filter((i) => (t ? true : i.grupo === grupo && (!tipo || i.tipo === tipo)) && (!i.quem || i.quem === quem) && (!t || normalizar(`${i.nome} ${i.tipo}`).includes(t)))
+      .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+  }, [dados, grupo, tipo, quem, busca]);
+  const tipos = useMemo(
+    () => (dados ? contarTipos(dados.itens.filter((i) => i.grupo === grupo && (!i.quem || i.quem === quem)).map((i) => i.tipo)) : []),
+    [dados, grupo, quem],
+  );
 
   const alternar = (i: Item) => {
     if (selecionado.has(i.slug)) return outfit.tirar(i.slug);
@@ -199,6 +209,7 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
             ))}
           </div>
         )}
+        {!busca && <FiltroTipos tipos={tipos} atual={tipo} onChange={setTipo} />}
         {!dados ? (
           <p className="dica">Carregando…</p>
         ) : (
@@ -209,7 +220,7 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
                 return (
                   <button key={i.slug} className={`peca-card ${tem ? "peca-card--escolhida" : ""}`} aria-pressed={tem} onClick={() => alternar(i)}>
                     {i.foto ? (
-                      <img className="peca-card__foto" src={`/pecas/${i.foto}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" />
+                      <img className="peca-card__foto" src={`/pecas/g/${i.foto}.webp`} alt="" width={256} height={256} loading="lazy" decoding="async" />
                     ) : (
                       <span className="peca-card__foto peca-card__foto--vazia" aria-hidden>
                         <Shirt size={28} />

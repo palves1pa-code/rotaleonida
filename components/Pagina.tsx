@@ -3,25 +3,17 @@ import { Map } from "lucide-react";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
 import { BotaoConta } from "./BotaoConta";
+import { NavTopo } from "./NavTopo";
 
 export function Pagina({ children }: { children: React.ReactNode }) {
   return (
     <div className="pagina">
       <header className="pagina-topo">
+        <span className="pagina-topo__brilho" aria-hidden />
         <Link href="/" aria-label="Rota Leonida, ir para o mapa" className="topo-logo">
           <LogoCabecalho />
         </Link>
-        <nav>
-          <Link href="/perguntas-frequentes">Dúvidas</Link>
-          <Link href="/conquistas">Conquistas</Link>
-          <Link href="/arsenal">Arsenal</Link>
-          <Link href="/roupas">Roupas</Link>
-          <Link href="/outfit">Outfit</Link>
-          <Link href="/inspirado-em">Jogo × Real</Link>
-          <Link href="/regioes">Regiões</Link>
-          <Link href="/categorias">Categorias</Link>
-          <Link href="/sobre">Sobre</Link>
-        </nav>
+        <NavTopo />
         <BotaoConta />
       </header>
       <main className="conteudo">{children}</main>

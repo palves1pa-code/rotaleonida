@@ -6,6 +6,7 @@ import { useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import { urlDados } from "@/lib/versao";
 import { CartaoPeca } from "./CartaoPeca";
+import { FiltroTipos, contarTipos } from "./FiltroTipos";
 
 type Bruta = [string, string | null, "J" | "L" | null, string, string | null, number | null, string | null];
 interface GrupoMin {
@@ -19,7 +20,12 @@ const PERSONAGEM = { J: "Jason", L: "Lucia" } as const;
 export function CatalogoRoupas({ grupos }: { grupos: GrupoMin[] }) {
   const [pecas, setPecas] = useState<Bruta[] | null>(null);
   const [busca, setBusca] = useState("");
-  const [grupo, setGrupo] = useState("");
+  const [grupo, setGrupoBruto] = useState("");
+  const [tipo, setTipo] = useState("");
+  const setGrupo = (g: string) => {
+    setGrupoBruto(g);
+    setTipo("");
+  };
   const [quem, setQuem] = useState<"" | "J" | "L">("");
   const [ordem, setOrdem] = useState<"nome" | "barato" | "caro">("nome");
   const [so, setSo] = useState<"" | "tenho" | "falta">("");
@@ -33,7 +39,7 @@ export function CatalogoRoupas({ grupos }: { grupos: GrupoMin[] }) {
       .then((d) => setPecas(d.pecas))
       .catch(() => setPecas([]));
   }, []);
-  useEffect(() => setLimite(POR_VEZ), [busca, grupo, quem, ordem, so]);
+  useEffect(() => setLimite(POR_VEZ), [busca, grupo, tipo, quem, ordem, so]);
 
   const lista = useMemo(() => {
     if (!pecas) return [];
@@ -41,6 +47,7 @@ export function CatalogoRoupas({ grupos }: { grupos: GrupoMin[] }) {
     return pecas
       .filter((p) => {
         if (grupo && porTag.get(p[6] ?? "Other")?.slug !== grupo) return false;
+        if (tipo && (p[1] ?? "Item") !== tipo) return false;
         if (quem && p[2] && p[2] !== quem) return false;
         if (so) {
           const tem = achados.has(`peca:${p[3]}`);
@@ -53,7 +60,14 @@ export function CatalogoRoupas({ grupos }: { grupos: GrupoMin[] }) {
           ? a[0].localeCompare(b[0], "pt-BR")
           : (a[5] == null ? 1 : 0) - (b[5] == null ? 1 : 0) || (ordem === "barato" ? 1 : -1) * ((a[5] ?? 0) - (b[5] ?? 0)) || a[0].localeCompare(b[0], "pt-BR"),
       );
-  }, [pecas, busca, grupo, quem, ordem, so, achados, porTag]);
+  }, [pecas, busca, grupo, tipo, quem, ordem, so, achados, porTag]);
+  const tipos = useMemo(
+    () =>
+      pecas && grupo
+        ? contarTipos(pecas.filter((p) => porTag.get(p[6] ?? "Other")?.slug === grupo && (!quem || !p[2] || p[2] === quem)).map((p) => p[1] ?? "Item"))
+        : [],
+    [pecas, grupo, quem, porTag],
+  );
 
   const chip = <T extends string>(atual: T, set: (v: T) => void, opcoes: readonly (readonly [T, string])[]) =>
     opcoes.map(([v, nome]) => (
@@ -69,6 +83,7 @@ export function CatalogoRoupas({ grupos }: { grupos: GrupoMin[] }) {
         <input type="search" placeholder="Buscar peça, tipo ou cor…" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar peça" />
       </label>
       <div className="filtros">{chip(grupo, setGrupo, [["", "Tudo"], ...grupos.map((g) => [g.slug, g.nome] as const)])}</div>
+      <FiltroTipos tipos={tipos} atual={tipo} onChange={setTipo} />
       <div className="filtros">
         {chip(quem, setQuem, [["", "Jason e Lucia"], ["J", "Jason"], ["L", "Lucia"]] as const)}
         <span className="filtros-sep" aria-hidden />

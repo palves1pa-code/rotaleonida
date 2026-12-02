@@ -1,9 +1,10 @@
 // Recebe a pasta gerada por coletar-gtafits.mjs (preços e imagens do GTAFits, uso autorizado).
 // Uso: node scripts/importar-gtafits-extras.mjs caminho/gtafits-export
 //   precos.json  -> data/gtafits/precos.json (lido por build-pontos.mjs)
-//   imagens/*.webp -> public/pecas/*.webp, reduzidas a 96 px (hospedadas aqui, sem hotlink)
+//   imagens/*.webp -> public/pecas/*.webp reduzidas a 96 px (mapa) e public/pecas/g/*.webp originais 256 px
+//   (catálogo e outfit). Hospedadas aqui, sem hotlink.
 // Depois rode: npm run dados:gerar
-import { readdir, readFile, writeFile, mkdir, access } from "node:fs/promises";
+import { readdir, readFile, writeFile, mkdir, access, copyFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const raiz = new URL("../", import.meta.url);
@@ -22,10 +23,12 @@ if (await existe(`${pasta}/precos.json`)) {
 }
 
 const destino = new URL("public/pecas/", raiz);
-await mkdir(destino, { recursive: true });
+await mkdir(new URL("g/", destino), { recursive: true });
 let novas = 0, falhas = 0;
 const arquivos = (await readdir(`${pasta}/imagens`).catch(() => [])).filter((f) => /^[ir]-[\w-]+\.webp$/.test(f));
 for (const f of arquivos) {
+  const grande = new URL(`g/${f}`, destino);
+  if (!(await existe(grande))) await copyFile(`${pasta}/imagens/${f}`, grande);
   const saida = new URL(f, destino);
   if (await existe(saida)) continue;
   try {

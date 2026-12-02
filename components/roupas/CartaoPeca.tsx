@@ -16,7 +16,7 @@ export function CartaoPeca({ p }: { p: DadosCartao }) {
   return (
     <Link href={p.href} className="peca-card">
       {p.foto ? (
-        <img className="peca-card__foto" src={`/pecas/${p.foto}.webp`} alt={p.nome} width={96} height={96} loading="lazy" decoding="async" />
+        <img className="peca-card__foto" src={`/pecas/g/${p.foto}.webp`} alt={p.nome} width={256} height={256} loading="lazy" decoding="async" />
       ) : (
         <span className="peca-card__foto peca-card__foto--vazia" aria-hidden>
           <Shirt size={32} />
