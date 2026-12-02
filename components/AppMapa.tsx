@@ -1,10 +1,11 @@
 "use client";
 
 import { urlDados } from "@/lib/versao";
+import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, BookOpen, Crosshair, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
+import { Bookmark, BookOpen, Crosshair, Shirt, Sparkles, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -93,6 +94,7 @@ export function AppMapa() {
   }, []);
   const pinoAberto = pinoId ? listaPinos.find((p) => p.id === pinoId) ?? null : null;
   const [rota, setRota] = useState<{ titulo: string; ids: string[] } | null>(null);
+  const pecasOutfit = useOutfit().pecas.length;
   const [mostrarGangues, setMostrarGangues] = useState(false);
   const [gangues, setGangues] = useState<Gangue[]>([]);
   const [gangueId, setGangueId] = useState<string | null>(null);
@@ -354,6 +356,13 @@ export function AppMapa() {
             {tela.ativo ? <Lightbulb size={20} /> : <LightbulbOff size={20} />}
           </button>
         )}
+        <Link href="/roupas" className="btn-arsenal btn-topo-sec" aria-label="Roupas" title="Roupas: catálogo com foto, preço e loja">
+          <Shirt size={18} aria-hidden /> <span>Roupas</span>
+        </Link>
+        <Link href="/outfit" className="btn-arsenal btn-topo-sec" aria-label="Montar outfit" title="Montar outfit: preço total, lojas e rota">
+          <Sparkles size={18} aria-hidden /> <span>Outfit</span>
+          {pecasOutfit > 0 && <b className="btn-topo-conta">{pecasOutfit}</b>}
+        </Link>
         <Link href="/arsenal" className="btn-arsenal" aria-label="Arsenal (beta)" title="Arsenal: suas armas e onde encontrar">
           <Crosshair size={18} aria-hidden /> <span>Arsenal</span>
         </Link>
