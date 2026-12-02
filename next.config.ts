@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Muda a cada publicação: entra no endereço dos arquivos de /data (lib/versao.ts)
+  env: { NEXT_PUBLIC_VERSAO_DADOS: (process.env.VERCEL_GIT_COMMIT_SHA ?? Date.now().toString(36)).slice(0, 8) },
   // Categorias renomeadas na taxonomia por objetivo
   async redirects() {
     const mapa: Record<string, string> = {

@@ -1,5 +1,6 @@
 "use client";
 
+import { urlDados } from "@/lib/versao";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { MapPin, Plus, Search, Share2, Trash2, X } from "lucide-react";
@@ -51,7 +52,7 @@ export function ArsenalApp() {
   const pinos = usePinos();
   const [variantes, setVariantes] = useState<{ id: string; nome: string; slug: string; preco: string | null; onde: string | null; traduzido: boolean; fotos?: number }[]>([]);
   useEffect(() => {
-    fetch("/data/variantes.json")
+    fetch(urlDados("variantes.json"))
       .then((r) => (r.ok ? r.json() : []))
       .then(setVariantes)
       .catch(() => {});

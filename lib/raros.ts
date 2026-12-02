@@ -1,5 +1,6 @@
 "use client";
 // Fichas de veículos e armas raras (Map Genie, uso autorizado), carregadas sob demanda.
+import { urlDados } from "@/lib/versao";
 import { useEffect, useState } from "react";
 
 export interface FichaRaro {
@@ -15,7 +16,7 @@ export const urlFotoRaro = (id: string, n = 1) => `/midia/r/${id}-${n}.webp`;
 type Tabela = Record<string, FichaRaro>;
 let cache: Promise<Tabela> | null = null;
 export const carregarFichas = (): Promise<Tabela> =>
-  (cache ??= fetch("/data/raros.json")
+  (cache ??= fetch(urlDados("raros.json"))
     .then((r): Promise<Tabela> => (r.ok ? r.json() : Promise.resolve({})))
     .catch((): Tabela => ({})));
 

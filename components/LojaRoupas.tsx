@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { progresso, useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
+import { urlDados } from "@/lib/versao";
 
 type Peca = [nome: string, tipo: string | null, personagem: "J" | "L" | null, slug: string, foto: string | null, preco: number | null, grupo: string | null];
 
@@ -16,7 +17,7 @@ interface Dados {
 }
 let cache: Promise<Dados | null> | null = null;
 const carregar = (): Promise<Dados | null> =>
-  (cache ??= fetch("/data/pecas.json")
+  (cache ??= fetch(urlDados("pecas.json"))
     .then((r): Promise<Dados | null> => (r.ok ? r.json() : Promise.resolve(null)))
     .catch((): null => null));
 

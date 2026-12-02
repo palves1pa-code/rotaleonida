@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
+import { urlDados } from "@/lib/versao";
 import { CartaoPeca } from "./CartaoPeca";
 
 type Bruta = [string, string | null, "J" | "L" | null, string, string | null, number | null, string | null];
@@ -27,7 +28,7 @@ export function CatalogoRoupas({ grupos }: { grupos: GrupoMin[] }) {
   const porTag = useMemo(() => new Map(grupos.map((g) => [g.tag, g])), [grupos]);
 
   useEffect(() => {
-    fetch("/data/pecas.json")
+    fetch(urlDados("pecas.json"))
       .then((r) => r.json())
       .then((d) => setPecas(d.pecas))
       .catch(() => setPecas([]));

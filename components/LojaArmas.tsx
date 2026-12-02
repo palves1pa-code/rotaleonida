@@ -1,6 +1,7 @@
 "use client";
 // Bloco "Nesta loja" no cartão de lojas de armas: estoque, serviços e armas exclusivas
 // vendidas ali (Map Genie, uso autorizado). Carregado só quando o cartão é de uma loja.
+import { urlDados } from "@/lib/versao";
 import { useEffect, useState } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { urlFotoRaro } from "@/lib/raros";
@@ -15,7 +16,7 @@ interface Loja {
 type Tabela = Record<string, Loja>;
 let cache: Promise<Tabela> | null = null;
 const carregar = (): Promise<Tabela> =>
-  (cache ??= fetch("/data/lojas.json")
+  (cache ??= fetch(urlDados("lojas.json"))
     .then((r): Promise<Tabela> => (r.ok ? r.json() : Promise.resolve({})))
     .catch((): Tabela => ({})));
 

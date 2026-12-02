@@ -347,6 +347,7 @@ try {
   /* sem dados do GTAFits */
 }
 const lojaGFParaPonto = [];
+const pontoDaLojaGF = [];
 const usadosGF = new Set();
 for (const l of lojasGF) {
   let alvo = null;
@@ -379,13 +380,16 @@ for (const l of lojasGF) {
   }
   usadosGF.add(alvo.id);
   lojaGFParaPonto.push(alvo.origemId);
+  pontoDaLojaGF.push(alvo);
 }
 if (lojasGF.length) {
   // pecas: [nome, tipo, personagem (J/L/null), slug, foto, preço]; lojas: id do ponto -> { nome, estilo, pecas: [índices] }
   const P = { J: "Jason", L: "Lucia" };
   const lojasSaida = {};
   lojasGF.forEach((l, i) => {
-    lojasSaida[lojaGFParaPonto[i]] = { nome: l.nome, estilo: l.estilo, pecas: [] };
+    const p = pontoDaLojaGF[i];
+    // slug e bairro do ponto no mapa: usados pelo montador de outfit (rota e lista de lojas)
+    lojasSaida[lojaGFParaPonto[i]] = { nome: l.nome, estilo: l.estilo, pecas: [], slug: p.slug, onde: p.bairro ?? p.regiao ?? null };
   });
   pecasGF.forEach((p, j) => p.lojas.forEach((i) => lojasSaida[lojaGFParaPonto[i]]?.pecas.push(j)));
   // Preços e imagens (opcionais): data/gtafits/precos.json e public/pecas/*.webp, via importar-gtafits-extras.mjs

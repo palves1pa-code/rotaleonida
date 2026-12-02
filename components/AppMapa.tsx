@@ -1,5 +1,6 @@
 "use client";
 
+import { urlDados } from "@/lib/versao";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
@@ -102,7 +103,7 @@ export function AppMapa() {
   }, [selId, missaoId, pinoId]);
   useEffect(() => {
     if (!mostrarGangues || gangues.length) return;
-    fetch("/data/gangues.json")
+    fetch(urlDados("gangues.json"))
       .then((r) => r.json())
       .then((fc: { features: { properties: Gangue }[] }) => {
         const vistos = new Map<string, Gangue>();
@@ -116,11 +117,11 @@ export function AppMapa() {
 
   // Carrega os pontos e lê ?p=slug / ?categoria=id da URL
   useEffect(() => {
-    fetch("/data/pontos.min.json")
+    fetch(urlDados("pontos.min.json"))
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((json) => setPontos(decodificar(json)))
       .catch(() => setErro(true));
-    fetch("/data/missoes.json")
+    fetch(urlDados("missoes.json"))
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then(setDadosMissoes)
       .catch(() => setDadosMissoes(null));
@@ -257,14 +258,33 @@ export function AppMapa() {
     setPainelAberto(false);
   };
 
-  const tracarRota = (titulo: string, lista: PontoCliente[]) => {
-    const faltam = lista.filter((p) => !achados.has(p.id));
+  const tracarRota = (titulo: string, lista: PontoCliente[], incluirAchados = false) => {
+    const faltam = incluirAchados ? lista : lista.filter((p) => !achados.has(p.id));
     if (faltam.length < 2) return;
     const ordem = ordenarRota(faltam, mapa.current?.centro() ?? undefined);
     setRota({ titulo, ids: ordem.map((p) => p.id) });
     setPainelAberto(false);
     setTimeout(() => mapa.current?.enquadrar(ordem.map((p) => p.lngLat)), 50);
   };
+  // Rota vinda de outra página (/outfit -> /?rota=slug1,slug2&titulo=...): lojas a visitar, mesmo as já achadas
+  useEffect(() => {
+    if (!pontos) return;
+    const q = new URLSearchParams(window.location.search);
+    const slugs = q.get("rota")?.split(",").filter(Boolean) ?? [];
+    if (!slugs.length) return;
+    const porSlug = new Map(pontos.map((p) => [p.slug, p]));
+    const lista = slugs.map((s) => porSlug.get(s)).filter((p): p is PontoCliente => !!p);
+    if (lista.length >= 2) tracarRota(q.get("titulo") || "Rota", lista, true);
+    else if (lista.length === 1) {
+      setSelId(lista[0].id);
+      setTimeout(() => mapa.current?.voarPara(lista[0]), 400);
+    }
+    const url = new URL(window.location.href);
+    url.searchParams.delete("rota");
+    url.searchParams.delete("titulo");
+    window.history.replaceState(null, "", url);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pontos]);
   const paradas = useMemo(
     () => (rota ? rota.ids.map((id) => porId.get(id)).filter((p): p is PontoCliente => !!p) : []),
     [rota, porId],
