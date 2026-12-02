@@ -3,14 +3,14 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, BookOpen, Crosshair, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Star, X } from "lucide-react";
+import { Bookmark, BookOpen, Crosshair, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
-import { registrarServiceWorker, useMapaOffline, useTelaLigada } from "@/lib/offline";
+import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
 import { ordenarRota } from "@/lib/rotas";
 import roteiros from "@/data/roteiros.json";
 import dadosArmas from "@/data/armas.json";
-import { useCapitulo, visivel, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
+import { capituloPeloProgresso, definirCapitulo, proximaMissao, TERMINEI, useCapitulo, useSemSpoiler, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
 import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { favoritos as favoritosStore, progresso, useAchados, useFavoritos } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
@@ -45,7 +45,7 @@ const MODOS: { id: Modo; nome: string }[] = [
 const TODAS = new Set(CATEGORIAS.map((c) => c.id));
 const PADRAO = new Set(CATEGORIAS.filter((c) => !c.ocultaPorPadrao).map((c) => c.id));
 const CHAVE_FILTROS = "rotaleonida:filtros:v2";
-type Aba = "mapa" | "historia";
+type Aba = "mapa" | "real" | "historia";
 
 export function AppMapa() {
   const [pontos, setPontos] = useState<PontoCliente[] | null>(null);
@@ -57,6 +57,14 @@ export function AppMapa() {
   const capitulo = useCapitulo();
   const tela = useTelaLigada();
   const offline = useMapaOffline();
+  const app = useInstalarApp();
+  const semSpoiler = useSemSpoiler();
+  const [aviso, setAviso] = useState<string | null>(null);
+  useEffect(() => {
+    if (!aviso) return;
+    const t = setTimeout(() => setAviso(null), 3500);
+    return () => clearTimeout(t);
+  }, [aviso]);
   useEffect(() => registrarServiceWorker(), []);
   const [modo, setModo] = useState<Modo>("todos");
   const [busca, setBusca] = useState("");
@@ -119,7 +127,7 @@ export function AppMapa() {
       const salvo = JSON.parse(localStorage.getItem(CHAVE_FILTROS) ?? "null");
       if (salvo?.modo) setModo(salvo.modo);
       if (Array.isArray(salvo?.ativas)) setAtivas(new Set(salvo.ativas.filter((c: CategoriaId) => TODAS.has(c))));
-      if (salvo?.aba === "historia") setAba("historia");
+      if (salvo?.aba === "historia" || salvo?.aba === "real") setAba(salvo.aba);
     } catch {}
     const q = new URLSearchParams(window.location.search);
     const cat = q.get("categoria") as CategoriaId | null;
@@ -167,12 +175,12 @@ export function AppMapa() {
     const palavras = termo.split(/\s+/).filter(Boolean);
     return pontos.filter(
       (p) =>
-        ativas.has(p.categoria) &&
+        (aba === "real" ? !!(p.realNome || p.fotoReal) : ativas.has(p.categoria)) &&
         (modo === "todos" ||
           (modo === "favoritos" ? favoritos.has(p.id) : (modo === "achados") === achados.has(p.id))) &&
         palavras.every((w) => p.busca.includes(w)),
     );
-  }, [pontos, ativas, modo, achados, favoritos, termo]);
+  }, [pontos, ativas, modo, achados, favoritos, termo, aba]);
 
   const resultados = useMemo(() => {
     if (!termo) return [];
@@ -205,11 +213,20 @@ export function AppMapa() {
     [porId],
   );
 
-  // Missões visíveis pelo anti-spoiler
-  const missoes = useMemo(
-    () => (dadosMissoes ? [...dadosMissoes.principais, ...dadosMissoes.secundarias].filter((m) => visivel(m, capitulo)) : []),
-    [dadosMissoes, capitulo],
-  );
+  // Sem spoiler: o capítulo é deduzido das missões marcadas (e salvo, para a nuvem)
+  useEffect(() => {
+    if (!dadosMissoes) return;
+    const alvo = semSpoiler ? capituloPeloProgresso(dadosMissoes.principais, achados) : TERMINEI;
+    if (alvo !== capitulo) definirCapitulo(alvo);
+  }, [dadosMissoes, semSpoiler, achados, capitulo]);
+
+  // Missões visíveis: com "sem spoiler", só as concluídas e a próxima
+  const missoes = useMemo(() => {
+    if (!dadosMissoes) return [];
+    const proxima = proximaMissao(dadosMissoes.principais, achados);
+    const ok = (m: Missao) => !semSpoiler || m.capitulo === null || achados.has(m.id) || m.id === proxima?.id;
+    return [...dadosMissoes.principais, ...dadosMissoes.secundarias].filter(ok);
+  }, [dadosMissoes, semSpoiler, achados]);
   const missaoAberta: Missao | null = missaoId ? missoes.find((m) => m.id === missaoId) ?? null : null;
   const missoesDoPonto = useMemo(() => {
     const mp = new Map<string, Missao[]>();
@@ -301,7 +318,14 @@ export function AppMapa() {
         {tela.suportado && (
           <button
             className={`icone-btn topo-sobre ${tela.ativo ? "ligado" : ""}`}
-            onClick={tela.alternar}
+            onClick={() => {
+              setAviso(
+                tela.ativo
+                  ? "Tela sempre ligada: desativado. O celular volta a apagar normalmente."
+                  : "Tela sempre ligada: ativado. O celular não apaga enquanto o mapa estiver aberto.",
+              );
+              tela.alternar();
+            }}
             aria-pressed={tela.ativo}
             aria-label={tela.ativo ? "Tela sempre ligada: ativado" : "Manter a tela ligada"}
             title={tela.ativo ? "Tela sempre ligada (toque para desligar)" : "Manter a tela ligada enquanto joga"}
@@ -309,8 +333,8 @@ export function AppMapa() {
             {tela.ativo ? <Lightbulb size={20} /> : <LightbulbOff size={20} />}
           </button>
         )}
-        <Link href="/arsenal" className="icone-btn topo-sobre" aria-label="Arsenal (beta)" title="Arsenal (beta)">
-          <Crosshair size={20} />
+        <Link href="/arsenal" className="btn-arsenal" aria-label="Arsenal (beta)" title="Arsenal: suas armas e onde encontrar">
+          <Crosshair size={18} aria-hidden /> <span>Arsenal</span>
         </Link>
         <BotaoConta />
         <Link href="/sobre" className="icone-btn topo-sobre" aria-label="Sobre o projeto">
@@ -388,6 +412,11 @@ export function AppMapa() {
             </button>
           </div>
         )}
+        {aviso && (
+          <div className="aviso-toast" role="status">
+            {aviso}
+          </div>
+        )}
         {erro && <div className="aviso-erro">Não foi possível carregar os pontos. Recarregue a página.</div>}
       </main>
 
@@ -413,12 +442,35 @@ export function AppMapa() {
             <button role="tab" aria-selected={aba === "mapa"} className="aba" onClick={() => setAba("mapa")}>
               <IconeMapa size={18} aria-hidden /> Lugares
             </button>
+            <button role="tab" aria-selected={aba === "real"} className="aba" onClick={() => setAba("real")}>
+              <Globe2 size={18} aria-hidden /> Vida real
+            </button>
             <button role="tab" aria-selected={aba === "historia"} className="aba" onClick={() => setAba("historia")}>
               <BookOpen size={18} aria-hidden /> História
             </button>
           </div>
 
-          {aba === "historia" ? (
+          {aba === "real" ? (
+            <section className="painel-real">
+              <h2>Lugares inspirados na vida real</h2>
+              <p className="dica">
+                O mapa mostra só os {formatarNumero(filtrados.length)} lugares do jogo que têm um lugar real equivalente na
+                Flórida. Toque em um para ver a foto do jogo ao lado da foto real e abrir o endereço no Google Maps.
+              </p>
+              <div className="filtros" role="radiogroup" aria-label="Mostrar">
+                {MODOS.map((m) => (
+                  <button key={m.id} role="radio" aria-checked={modo === m.id} className="chip" onClick={() => setModo(m.id)}>
+                    {m.nome}
+                  </button>
+                ))}
+              </div>
+              <p>
+                <Link href="/inspirado-em" className="chip">
+                  Ver a lista completa Jogo × Real
+                </Link>
+              </p>
+            </section>
+          ) : aba === "historia" ? (
             <PainelHistoria dados={dadosMissoes} concluidas={achados} onAbrirMissao={(id) => { abrirMissao(id); setPainelAberto(false); }} />
           ) : (
             <>
@@ -564,10 +616,16 @@ export function AppMapa() {
                 <section className="categorias">
                   <div className="categorias-topo">
                     <h2>O que mostrar</h2>
-                    <button onClick={() => setAtivas(ativas.size === TODAS.size ? new Set() : new Set(TODAS))}>
-                      {ativas.size === TODAS.size ? "Limpar" : "Todas"}
+                  </div>
+                  <div className="filtros acoes-mapa">
+                    <button className="chip" onClick={() => setAtivas(new Set())} disabled={ativas.size === 0}>
+                      <EyeOff size={14} aria-hidden /> Limpar mapa
+                    </button>
+                    <button className="chip" onClick={() => setAtivas(new Set(TODAS))} disabled={ativas.size === TODAS.size}>
+                      <Eye size={14} aria-hidden /> Mostrar tudo
                     </button>
                   </div>
+                  {ativas.size === 0 && <p className="dica">Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.</p>}
                   <PainelCategorias
                     pontos={pontos ?? []}
                     ativas={ativas}
@@ -597,9 +655,33 @@ export function AppMapa() {
             </>
           )}
 
+          {!app.instalado && (app.podeInstalar || app.ios) && (
+            <section className="bloco-offline">
+              <h2>Instalar o app</h2>
+              {app.podeInstalar ? (
+                <>
+                  <p className="dica">Abre direto da tela inicial, em tela cheia, como um aplicativo.</p>
+                  <button className="chip" onClick={app.instalar}>
+                    <Smartphone size={16} aria-hidden /> Instalar a Rota Leonida
+                  </button>
+                </>
+              ) : (
+                <p className="dica">
+                  No iPhone: toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.
+                </p>
+              )}
+            </section>
+          )}
+
           {offline.estado !== "indisponivel" && (
             <section className="bloco-offline">
-              <h2>Usar sem internet</h2>
+              <h2>Usar como segunda tela</h2>
+              {tela.suportado && (
+                <button className="chip" aria-pressed={tela.ativo} onClick={tela.alternar}>
+                  {tela.ativo ? <Lightbulb size={16} aria-hidden /> : <LightbulbOff size={16} aria-hidden />}
+                  {tela.ativo ? "Tela sempre ligada: ativado" : "Manter a tela ligada enquanto joga"}
+                </button>
+              )}
               {offline.estado === "sim" ? (
                 <p>
                   Mapa salvo neste aparelho.{" "}
@@ -623,7 +705,8 @@ export function AppMapa() {
 
           <footer className="painel-rodape">
             <p>
-              <Link href="/perguntas-frequentes">Perguntas frequentes</Link> · <Link href="/arsenal">Arsenal (beta)</Link> ·{" "}
+              <Link href="/perguntas-frequentes">Perguntas frequentes</Link> · <Link href="/conquistas">Conquistas</Link> ·{" "}
+              <Link href="/easter-eggs">Easter eggs</Link> · <Link href="/arsenal">Arsenal (beta)</Link> ·{" "}
               <Link href="/regioes">Regiões</Link> ·{" "}
               <Link href="/inspirado-em">Jogo × Real</Link> · <Link href="/categorias">Categorias</Link> ·{" "}
               <Link href="/sobre">Sobre, créditos e licenças</Link> · <Link href="/privacidade">Privacidade</Link>

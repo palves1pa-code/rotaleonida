@@ -13,6 +13,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
         </Link>
         <nav>
           <Link href="/perguntas-frequentes">Dúvidas</Link>
+          <Link href="/conquistas">Conquistas</Link>
           <Link href="/arsenal">Arsenal</Link>
           <Link href="/inspirado-em">Jogo × Real</Link>
           <Link href="/regioes">Regiões</Link>

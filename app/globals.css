@@ -367,7 +367,7 @@ h2 {
 .aviso-legal { color: var(--rl-text-muted); font-size: var(--rl-text-sm); }
 
 /* ---------- Abas Lugares / História ---------- */
-.abas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--rl-space-2); margin-bottom: var(--rl-space-4); }
+.abas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--rl-space-2); margin-bottom: var(--rl-space-4); }
 .aba {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--rl-space-2);
   min-height: 44px; border-radius: var(--rl-radius-sm);
@@ -722,3 +722,54 @@ h2 {
 
 .chip-perigo { color: var(--rl-text-muted); }
 .chip-perigo:hover { color: var(--rl-text); }
+
+/* ---------- Topo: Arsenal em destaque e aviso rápido ---------- */
+.btn-arsenal {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px;
+  border-radius: var(--rl-radius-md); background: var(--rl-manga); color: var(--rl-ink, #14161a);
+  font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); text-transform: uppercase;
+  letter-spacing: 0.02em; text-decoration: none;
+}
+.btn-arsenal:hover { filter: brightness(1.08); }
+@media (max-width: 480px) { .btn-arsenal span { display: none; } .btn-arsenal { padding: 0 10px; } }
+.aviso-toast {
+  position: absolute; left: 50%; top: var(--rl-space-3); transform: translateX(-50%); z-index: 30;
+  max-width: min(92vw, 420px); padding: var(--rl-space-2) var(--rl-space-3); border-radius: var(--rl-radius-md);
+  background: var(--rl-surface); color: var(--rl-text); box-shadow: 0 6px 24px rgb(0 0 0 / 0.35); text-align: center;
+}
+.acoes-mapa { margin: 0 0 var(--rl-space-2); }
+.acoes-mapa .chip:disabled { opacity: 0.45; }
+.painel-real h2 { margin-top: var(--rl-space-3); }
+.btn-sem-spoiler { width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--rl-space-2); margin: var(--rl-space-3) 0 var(--rl-space-1); }
+.missao-proxima { background: color-mix(in srgb, var(--rl-manga) 8%, transparent); border-radius: var(--rl-radius-sm); }
+.missoes-ocultas { display: flex; gap: 6px; align-items: center; }
+
+/* ---------- Conquistas ---------- */
+.lista-conquistas { list-style: none; margin: var(--rl-space-3) 0; padding: 0; }
+.conquista { display: flex; gap: var(--rl-space-3); padding: var(--rl-space-3) 0; border-top: 1px solid var(--rl-border); }
+.conquista.feita .conquista-texto { opacity: 0.65; }
+.conquista-texto { flex: 1; min-width: 0; }
+.conquista-texto b { display: block; font-size: var(--rl-text-lg); margin: 4px 0 2px; }
+.conquista-texto p { margin: 0 0 var(--rl-space-1); }
+.selo-trofeu { display: inline-flex; align-items: center; gap: 4px; font-size: var(--rl-text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--rl-text-muted); }
+.trofeu-platina { color: #b9d6f2; } .trofeu-ouro { color: var(--rl-manga); } .trofeu-prata { color: #c9ccd3; } .trofeu-bronze { color: #d49a6a; }
+.easter-egg { border-top: 1px solid var(--rl-border); padding-top: var(--rl-space-3); }
+
+.abas .aba { font-size: var(--rl-text-md); padding-left: 6px; padding-right: 6px; white-space: nowrap; gap: 6px; }
+.missao-proxima .rotulo-placa { display: block; margin-bottom: 2px; }
+.topo .busca { min-width: 0; }
+
+/* ---------- História recolhida ---------- */
+.missao-cabeca { display: flex; align-items: center; gap: 4px; }
+.missao-expandir { width: 28px; height: 28px; flex: none; }
+.missao-feita .missao-titulo { opacity: 0.7; }
+.missao-oculta .spoiler { margin: 0; }
+.caixa-vazia { opacity: 0.35; }
+.capitulo-concluido { padding: 0; }
+.capitulo-resumo {
+  display: flex; align-items: center; gap: var(--rl-space-2); width: 100%; text-align: left;
+  background: none; border: 0; padding: var(--rl-space-2) 0; color: inherit; font: inherit; cursor: pointer;
+}
+.capitulo-resumo svg:first-child { color: var(--rl-found, var(--rl-manga)); flex: none; }
+.capitulo-resumo b { flex: 1; font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); text-transform: uppercase; }
+h3 .capitulo-resumo { display: inline-flex; width: auto; padding: 0; text-transform: inherit; }

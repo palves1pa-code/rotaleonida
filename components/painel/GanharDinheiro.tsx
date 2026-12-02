@@ -42,7 +42,7 @@ export function GanharDinheiro({ pontos, achados, onRota, onMostrar }: Props) {
   return (
     <details className="rotas-prontas ganhar-dinheiro" onToggle={(e) => setAberto((e.target as HTMLDetailsElement).open)}>
       <summary>
-        <DollarSign size={18} aria-hidden /> Ganhar dinheiro
+        <DollarSign size={18} aria-hidden /> Rota do dinheiro
       </summary>
       <p className="dica">{respostaFaq("ganhar-dinheiro")}</p>
 

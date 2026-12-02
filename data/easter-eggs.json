@@ -1,0 +1,53 @@
+{
+  "_fonte": {
+    "nome": "GTA Wiki: Secrets and Easter Eggs in GTA VI",
+    "url": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_VI",
+    "licenca": "CC BY-SA 3.0"
+  },
+  "easterEggs": [
+    {
+      "id": "malibu-club-ps2",
+      "titulo": "Portal para o Malibu Club estilo PS2",
+      "descricao": "Resolvendo um quebra-cabeça de 12 subestações espalhadas por Leonida e visitando o Reactor 2 da Turtle Head Power Station à noite, abre-se um portal para um Malibu Club no estilo do PS2. Concluir a sequência libera roupas inspiradas em Tommy Vercetti (como a camisa característica dele) e uma moto, não uma jaqueta.",
+      "onde": "12 subestações por Leonida e o Reactor 2 da Turtle Head Power Station, à noite.",
+      "local": {
+        "nome": "Turtle Head Power Station"
+      },
+      "referencia": "GTA: Vice City (o código \"LIFE IS PASSING ME BY\", o Malibu Club e Tommy Vercetti)",
+      "spoiler": false,
+      "fonte": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_VI"
+    },
+    {
+      "id": "bones-mario-luigi",
+      "titulo": "Bonés de Mario e Luigi",
+      "descricao": "Jason e Lucia podem desbloquear bonés no estilo de Mario e Luigi, cada um com a inicial do personagem (\"J\" e \"L\"). Basta fumar um bong dentro de uma fábrica de papel em ruínas para revelar um bloco flutuante invisível e quebrar ou atirar nele para os dois bonés caírem.",
+      "onde": "Fábrica de papel em ruínas em Lummox County.",
+      "local": {
+        "nome": "Lummox County"
+      },
+      "referencia": "Super Mario Bros.",
+      "spoiler": false,
+      "fonte": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_VI"
+    },
+    {
+      "id": "tenis-strife-final-fantasy",
+      "titulo": "Tênis \"Strife\" no Snapmatic",
+      "descricao": "Um post no Snapmatic de @erith anuncia tênis \"Strife\", e há um comentário de \"zackattack\". São referências a Aerith, Cloud e Zack.",
+      "onde": null,
+      "local": null,
+      "referencia": "Final Fantasy VII (Aerith, Cloud Strife e Zack)",
+      "spoiler": false,
+      "fonte": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_VI"
+    },
+    {
+      "id": "tartarugas-ninja-esgoto",
+      "titulo": "Tartarugas e rato no esgoto",
+      "descricao": "Perto de um esgoto aparecem quatro tartarugas e um rato, junto com uma gosma verde (a que transformou as tartarugas em mutantes) e pizza.",
+      "onde": "Perto de um esgoto (local exato não informado na wiki).",
+      "local": null,
+      "referencia": "Teenage Mutant Ninja Turtles (série de TV)",
+      "spoiler": false,
+      "fonte": "https://gta.fandom.com/wiki/Secrets_and_Easter_Eggs_in_GTA_VI"
+    }
+  ]
+}

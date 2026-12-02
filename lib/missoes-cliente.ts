@@ -90,3 +90,45 @@ export function useCapitulo() {
 /** 99 = "terminei a história" */
 export const TERMINEI = 99;
 export const visivel = (m: Missao, capitulo: number) => m.capitulo === null || m.capitulo <= capitulo;
+
+// ---- Sem spoiler por progresso: as missões aparecem conforme você marca as anteriores ----
+const CHAVE_SEM_SPOILER = "rotaleonida:sem-spoiler:v1";
+const ouvintesSS = new Set<() => void>();
+const lerSemSpoiler = () => {
+  try {
+    return localStorage.getItem(CHAVE_SEM_SPOILER) !== "0";
+  } catch {
+    return true;
+  }
+};
+export function definirSemSpoiler(ligado: boolean) {
+  try {
+    localStorage.setItem(CHAVE_SEM_SPOILER, ligado ? "1" : "0");
+  } catch {}
+  ouvintesSS.forEach((f) => f());
+}
+export function useSemSpoiler() {
+  return useSyncExternalStore(
+    (f) => {
+      ouvintesSS.add(f);
+      return () => ouvintesSS.delete(f);
+    },
+    lerSemSpoiler,
+    () => true,
+  );
+}
+
+/** Missões principais na ordem da história */
+export const emOrdem = (principais: Missao[]) =>
+  principais
+    .map((m, i) => ({ m, i }))
+    .sort((a, b) => (a.m.capitulo ?? 0) - (b.m.capitulo ?? 0) || (a.m.ordem ?? a.i) - (b.m.ordem ?? b.i) || a.i - b.i)
+    .map((x) => x.m);
+
+/** Próxima missão principal ainda não concluída (null = terminou tudo) */
+export const proximaMissao = (principais: Missao[], concluidas: ReadonlySet<string>) =>
+  emOrdem(principais).find((m) => !concluidas.has(m.id)) ?? null;
+
+/** Capítulo em que o jogador está, deduzido das missões marcadas */
+export const capituloPeloProgresso = (principais: Missao[], concluidas: ReadonlySet<string>) =>
+  proximaMissao(principais, concluidas)?.capitulo ?? TERMINEI;

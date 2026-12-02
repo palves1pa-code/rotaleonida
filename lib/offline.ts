@@ -101,3 +101,34 @@ export function useTelaLigada() {
 
   return { suportado, ativo, alternar: () => setAtivo((v) => !v) };
 }
+
+/** Instalar como app (PWA): Android/Chrome usam o pedido do navegador; iPhone mostra as instruções */
+type PedidoInstalacao = Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> };
+export function useInstalarApp() {
+  const [pedido, setPedido] = useState<PedidoInstalacao | null>(null);
+  const [instalado, setInstalado] = useState(false);
+  const [ios, setIos] = useState(false);
+  useEffect(() => {
+    setInstalado(window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true);
+    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
+    const guardar = (e: Event) => {
+      e.preventDefault();
+      setPedido(e as PedidoInstalacao);
+    };
+    const pronto = () => setInstalado(true);
+    window.addEventListener("beforeinstallprompt", guardar);
+    window.addEventListener("appinstalled", pronto);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", guardar);
+      window.removeEventListener("appinstalled", pronto);
+    };
+  }, []);
+  async function instalar() {
+    if (!pedido) return;
+    await pedido.prompt();
+    const { outcome } = await pedido.userChoice;
+    if (outcome === "accepted") setInstalado(true);
+    setPedido(null);
+  }
+  return { instalado, podeInstalar: !!pedido, ios, instalar };
+}
