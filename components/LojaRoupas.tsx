@@ -117,11 +117,9 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
                       referrerPolicy="no-referrer"
                       width={56}
                       height={56}
-                      onError={(e) => ((e.target as HTMLImageElement).style.visibility = "hidden")}
+                      onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
                     />
-                  ) : (
-                    <span className="peca-foto" aria-hidden />
-                  )}
+                  ) : null}
                   <span className="peca-nome">
                     <b>{p[0]}</b>
                     <small>{p[1] ?? "Item"}</small>
