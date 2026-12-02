@@ -388,7 +388,7 @@ if (lojasGF.length) {
     lojasSaida[lojaGFParaPonto[i]] = { nome: l.nome, estilo: l.estilo, pecas: [] };
   });
   pecasGF.forEach((p, j) => p.lojas.forEach((i) => lojasSaida[lojaGFParaPonto[i]]?.pecas.push(j)));
-  const pecasSaida = pecasGF.map((p) => [p.nome, p.tipo, p.personagem ? p.personagem[0] : null, p.slug]);
+  const pecasSaida = pecasGF.map((p) => [p.nome, p.tipo, p.personagem ? p.personagem[0] : null, p.slug, p.img ?? null]);
   await writeFile(new URL("public/data/pecas.json", raiz), JSON.stringify({ pecas: pecasSaida, lojas: lojasSaida, personagens: P }));
   const novos = pontos.filter((p) => p.fonte === "gtafits").length;
   console.log(`GTAFits: ${lojasGF.length} lojas (${lojasGF.length - novos} ligadas a pontos existentes, ${novos} novas), ${pecasGF.length} peças`);

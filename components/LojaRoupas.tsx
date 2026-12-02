@@ -6,7 +6,12 @@ import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { progresso, useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
 
-type Peca = [nome: string, tipo: string | null, personagem: "J" | "L" | null, slug: string];
+type Peca = [nome: string, tipo: string | null, personagem: "J" | "L" | null, slug: string, img: string | null];
+
+// Imagens exibidas direto do CDN do GTAFits (uso autorizado); se não carregar, a miniatura some
+const CDN = "https://cdn.gtafits.com/gta6/items/";
+const urlImagem = (img: string | null) =>
+  img ? `${CDN}${img.startsWith("i:") ? "icons-v1" : "renders-v1/256"}/${img.slice(2)}.webp` : null;
 interface Dados {
   pecas: Peca[];
   lojas: Record<string, { nome: string; estilo: string; pecas: number[] }>;
@@ -102,6 +107,21 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
                   >
                     {tem && <Check size={14} strokeWidth={3} />}
                   </button>
+                  {urlImagem(p[4]) ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      className="peca-foto"
+                      src={urlImagem(p[4])!}
+                      alt=""
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      width={56}
+                      height={56}
+                      onError={(e) => ((e.target as HTMLImageElement).style.visibility = "hidden")}
+                    />
+                  ) : (
+                    <span className="peca-foto" aria-hidden />
+                  )}
                   <span className="peca-nome">
                     <b>{p[0]}</b>
                     <small>{p[1] ?? "Item"}</small>

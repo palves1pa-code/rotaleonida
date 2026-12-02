@@ -133,6 +133,11 @@ const pecas = dados.data
       grupo: cat?.tag ?? null,
       personagem: quem.length === 1 ? quem[0] : null,
       slug: it.slug,
+      // imagem no CDN do GTAFits: "i:<id>" (ícone) ou "r:<id>" (render 256 px)
+      img: (() => {
+        const m = (it.img ?? "").match(/\/(icons-v1|renders-v1\/256)\/([^/]+)\.webp$/);
+        return m ? `${m[1].startsWith("icons") ? "i" : "r"}:${m[2]}` : null;
+      })(),
       lojas: (it.sources ?? []).map((s) => lojaPorGf.get(String(s))).filter((i) => i !== undefined),
     };
   })

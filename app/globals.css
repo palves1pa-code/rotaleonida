@@ -807,3 +807,4 @@ h3 .capitulo-resumo { display: inline-flex; width: auto; padding: 0; text-transf
 .selo-personagem { flex: none; font-size: var(--rl-text-xs); font-weight: var(--rl-weight-label); padding: 2px 8px; border-radius: 999px; }
 .p-J { background: #2f6fe0; color: #fff; }
 .p-L { background: var(--rl-rosa); color: var(--rl-asfalto); }
+.peca-foto { flex: none; width: 56px; height: 56px; border-radius: var(--rl-radius-sm); background: #efe7da; object-fit: contain; }
