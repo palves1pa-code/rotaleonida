@@ -336,6 +336,64 @@ for (const it of itensMG.filter((x) => x.categoria === "armas-unicas" && x.campo
 }
 for (const l of Object.values(lojas)) l.exclusivas.sort((a, b) => a.nome.localeCompare(b.nome));
 
+// ---- Lojas de roupa, salões e estúdios do GTAFits (uso autorizado) ----
+// Liga cada loja deles ao nosso ponto da mesma categoria a até 40 unidades; sem ponto, cria um.
+let lojasGF = [];
+let pecasGF = [];
+try {
+  lojasGF = JSON.parse(await readFile(new URL("data/gtafits/lojas.json", raiz), "utf8"));
+  pecasGF = JSON.parse(await readFile(new URL("data/gtafits/pecas.json", raiz), "utf8"));
+} catch {
+  /* sem dados do GTAFits */
+}
+const lojaGFParaPonto = [];
+const usadosGF = new Set();
+for (const l of lojasGF) {
+  let alvo = null;
+  let melhor = 40;
+  for (const p of pontos) {
+    if (p.categoria !== l.categoria || usadosGF.has(p.id)) continue;
+    const d = Math.hypot(p.coords.x - l.coords.x, p.coords.y - l.coords.y);
+    if (d < melhor) {
+      melhor = d;
+      alvo = p;
+    }
+  }
+  if (!alvo) {
+    const { x, y } = l.coords;
+    const poligono = areaDoPonto(x, y);
+    const base = slugify(`${l.nome}-${poligono?.name ?? poligono?.municipality ?? "leonida"}`);
+    const n = (slugsUsados.get(base) ?? 0) + 1;
+    slugsUsados.set(base, n);
+    alvo = {
+      id: l.id, origemId: l.id, slug: n === 1 ? base : `${base}-${n}`, nome: l.nome.replace(/\s+-\s+.*$/, ""), rua: null,
+      bairro: poligono && poligono.name !== poligono.municipality ? poligono.name : null,
+      regiao: poligono?.municipality ?? poligono?.name ?? null, condado: poligono?.county ?? null,
+      area: poligono?.name ?? null, categoria: l.categoria, camada: "leonida",
+      coords: { x, y }, lngLat: jogoParaLngLat(x, y), lugarReal: null,
+      status: { interior: true, demolido: false, fechado: false, naoConfirmado: false },
+      descricao: null, fotos: [], capitulo: null, spoiler: 0, premium: false, temPagina: false,
+      fonte: "gtafits", atualizadoEm: null,
+    };
+    pontos.push(alvo);
+  }
+  usadosGF.add(alvo.id);
+  lojaGFParaPonto.push(alvo.origemId);
+}
+if (lojasGF.length) {
+  // pecas: [nome, tipo, personagem (J/L/null), slug]; lojas: id do ponto -> { nome, estilo, pecas: [índices] }
+  const P = { J: "Jason", L: "Lucia" };
+  const lojasSaida = {};
+  lojasGF.forEach((l, i) => {
+    lojasSaida[lojaGFParaPonto[i]] = { nome: l.nome, estilo: l.estilo, pecas: [] };
+  });
+  pecasGF.forEach((p, j) => p.lojas.forEach((i) => lojasSaida[lojaGFParaPonto[i]]?.pecas.push(j)));
+  const pecasSaida = pecasGF.map((p) => [p.nome, p.tipo, p.personagem ? p.personagem[0] : null, p.slug]);
+  await writeFile(new URL("public/data/pecas.json", raiz), JSON.stringify({ pecas: pecasSaida, lojas: lojasSaida, personagens: P }));
+  const novos = pontos.filter((p) => p.fonte === "gtafits").length;
+  console.log(`GTAFits: ${lojasGF.length} lojas (${lojasGF.length - novos} ligadas a pontos existentes, ${novos} novas), ${pecasGF.length} peças`);
+}
+
 if (itensMG.length) {
   // chave = id usado no navegador (origemId, o mesmo de pontos.min.json)
   const origem = Object.fromEntries(pontos.map((p) => [p.id, p.origemId]));

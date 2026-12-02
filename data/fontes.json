@@ -25,5 +25,14 @@
     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida",
     "repositorio": "https://mapgenie.io/grand-theft-auto-6/maps/leonida",
     "usado": "Localização e fichas de veículos raros, veículos do Randy e do Moses, carros abandonados do Wyman e variantes únicas de armas, traduzidas para o português com autorização. Todos os direitos sobre esse conteúdo são do Map Genie"
+  },
+  {
+    "id": "gtafits",
+    "nome": "GTAFits (gtafits.com)",
+    "licenca": "uso autorizado",
+    "licencaUrl": "https://gtafits.com/pt-br/items",
+    "url": "https://gtafits.com/pt-br/items",
+    "repositorio": "https://gtafits.com/pt-br/items",
+    "usado": "Lista de roupas, cortes de cabelo, tatuagens e maquiagem e as lojas onde cada item é vendido, usada com autorização. Todos os direitos sobre esse conteúdo são do GTAFits"
   }
 ]

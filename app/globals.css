@@ -796,3 +796,14 @@ h3 .capitulo-resumo { display: inline-flex; width: auto; padding: 0; text-transf
   .trilho-grupos { flex-direction: row; overflow-x: auto; scrollbar-width: none; background: var(--rl-bg); }
   .trilho-grupos button { flex: none; }
 }
+
+/* ---------- Loja de roupas: itens do GTAFits ---------- */
+.busca-loja { margin: var(--rl-space-2) 0; }
+.lista-pecas { list-style: none; margin: 0 0 var(--rl-space-2); padding: 0; max-height: 360px; overflow-y: auto; }
+.lista-pecas li { display: flex; align-items: center; gap: var(--rl-space-2); padding: 6px 0; border-top: 1px solid var(--rl-border); }
+.peca-nome { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.peca-nome b { font-weight: var(--rl-weight-label); }
+.peca-nome small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
+.selo-personagem { flex: none; font-size: var(--rl-text-xs); font-weight: var(--rl-weight-label); padding: 2px 8px; border-radius: 999px; }
+.p-J { background: #2f6fe0; color: #fff; }
+.p-L { background: var(--rl-rosa); color: var(--rl-asfalto); }

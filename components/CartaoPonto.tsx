@@ -7,6 +7,7 @@ import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Missao } from "@/lib/missoes-cliente";
 import { urlFotoRaro, useFichaRaro } from "@/lib/raros";
 import { LojaArmas } from "./LojaArmas";
+import { LojaRoupas } from "./LojaRoupas";
 import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { urlFoto } from "@/lib/site";
 import { IconeCategoria } from "./IconeCategoria";
@@ -93,6 +94,9 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
       )}
 
       {(p.categoria === "armas" || p.categoria === "penhores") && <LojaArmas id={p.id} nomePonto={p.nome} />}
+      {(p.categoria === "roupas" || p.categoria === "barbearias" || p.categoria === "tatuagem") && (
+        <LojaRoupas id={p.id} nomePonto={p.nome} />
+      )}
 
       {raro && (
         <div className="cartao-real ficha-raro">
@@ -202,6 +206,14 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
               Map Genie
             </a>{" "}
             (mapgenie.io), traduzido e usado com autorização. Mapa base: gtadb.org (CC BY 4.0)
+          </>
+        ) : p.id.startsWith("gf-") ? (
+          <>
+            Fonte:{" "}
+            <a href="https://gtafits.com/pt-br/items" target="_blank" rel="noopener noreferrer">
+              GTAFits
+            </a>{" "}
+            (gtafits.com), usado com autorização. Mapa base: gtadb.org (CC BY 4.0)
           </>
         ) : (
           <>
