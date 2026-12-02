@@ -27,6 +27,8 @@ import { PainelHistoria } from "./painel/PainelHistoria";
 import { MelhoresCarros } from "./painel/MelhoresCarros";
 import { BotaoConta, ConviteConta } from "./BotaoConta";
 import { IconeCategoria } from "./IconeCategoria";
+import { GanharDinheiro } from "./painel/GanharDinheiro";
+import { intencoesDaBusca, respostaFaq } from "@/lib/intencoes";
 
 const MapaLeonida = dynamic(() => import("./mapa/MapaLeonida").then((m) => m.MapaLeonida), {
   ssr: false,
@@ -228,6 +230,15 @@ export function AppMapa() {
     }
   };
   // ---- Rotas ----
+  /** Mostra só estas categorias no mapa (atalhos da busca e do guia de dinheiro) */
+  const mostrarCategorias = (ids: CategoriaId[]) => {
+    setAtivas(new Set(ids.filter((c) => TODAS.has(c))));
+    setModo("todos");
+    setBusca("");
+    setSelId(null);
+    setPainelAberto(false);
+  };
+
   const tracarRota = (titulo: string, lista: PontoCliente[]) => {
     const faltam = lista.filter((p) => !achados.has(p.id));
     if (faltam.length < 2) return;
@@ -438,6 +449,15 @@ export function AppMapa() {
               </div>
 
               {!termo && (
+                <GanharDinheiro
+                  pontos={pontos ?? []}
+                  achados={achados}
+                  onRota={tracarRota}
+                  onMostrar={mostrarCategorias}
+                />
+              )}
+
+              {!termo && (
                 <MelhoresCarros
                   pontos={pontos ?? []}
                   achados={achados}
@@ -496,6 +516,24 @@ export function AppMapa() {
                       </li>
                     ))}
                   </ul>
+                </section>
+              )}
+
+              {termo && intencoesDaBusca(buscaAdiada).length > 0 && (
+                <section className="atalhos-busca" aria-label="Atalhos para a sua pergunta">
+                  {intencoesDaBusca(buscaAdiada).map((i) => {
+                    const n = (pontos ?? []).filter((p) => i.categorias.includes(p.categoria)).length;
+                    const resposta = respostaFaq(i.faq);
+                    return (
+                      <div key={i.id} className="atalho-busca">
+                        <b>{i.titulo}</b>
+                        {resposta && <p>{resposta}</p>}
+                        <button className="btn btn-principal" onClick={() => mostrarCategorias(i.categorias)}>
+                          <IconeCategoria id={i.categorias[0]} /> Mostrar no mapa ({formatarNumero(n)})
+                        </button>
+                      </div>
+                    );
+                  })}
                 </section>
               )}
 

@@ -695,3 +695,27 @@ h2 {
 .lista-loja img { flex: none; width: 72px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rl-radius-sm); background: var(--rl-surface); }
 .lista-loja b { flex: 1; min-width: 0; font-weight: var(--rl-weight-label); }
 .lista-loja span { flex: none; font-family: var(--rl-font-display); color: var(--rl-manga); }
+
+/* ---------- Busca por pergunta ---------- */
+.atalhos-busca { display: grid; gap: var(--rl-space-2); margin-bottom: var(--rl-space-3); }
+.atalho-busca {
+  padding: var(--rl-space-3); border-radius: var(--rl-radius-md); background: var(--rl-surface);
+  border-left: 4px solid var(--rl-manga);
+}
+.atalho-busca b { display: block; font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); font-size: var(--rl-text-lg); text-transform: uppercase; }
+.atalho-busca p { margin: var(--rl-space-1) 0 var(--rl-space-2); color: var(--rl-text-muted); }
+.atalho-busca .btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--rl-space-2); }
+
+/* ---------- Ganhar dinheiro ---------- */
+.ganhar-dinheiro h4 { margin: var(--rl-space-3) 0 var(--rl-space-1); font-size: var(--rl-text-md); }
+
+/* ---------- Perdíveis (aba História) ---------- */
+.capitulo-contagem { margin-left: var(--rl-space-2); font-size: var(--rl-text-sm); color: var(--rl-text-muted); font-family: var(--rl-font-body); }
+.perdiveis { margin: var(--rl-space-2) 0; padding: var(--rl-space-2) var(--rl-space-3); border-radius: var(--rl-radius-sm); background: var(--rl-surface); }
+.perdiveis .rotulo-placa { display: inline-flex; align-items: center; gap: 6px; color: var(--rl-text-muted); }
+.perdiveis.tem { border-left: 4px solid var(--rl-manga); }
+.perdiveis.tem .rotulo-placa { color: var(--rl-manga); }
+.perdiveis .dica { margin: var(--rl-space-1) 0 0; }
+.lista-perdiveis { list-style: none; margin: var(--rl-space-1) 0 0; padding: 0; display: grid; gap: var(--rl-space-1); }
+.lista-perdiveis li { display: flex; gap: 6px; align-items: baseline; }
+.lista-perdiveis svg { flex: none; color: var(--rl-manga); }

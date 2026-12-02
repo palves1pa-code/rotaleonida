@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, EyeOff, Lock, MapPin } from "lucide-react";
-import { definirCapitulo, TERMINEI, useCapitulo, visivel, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
+import { AlertTriangle, Check, EyeOff, Lock, MapPin } from "lucide-react";
+import { definirCapitulo, TERMINEI, useCapitulo, visivel, type DadosMissoes, type Missao, type Perdivel } from "@/lib/missoes-cliente";
 import { progresso } from "@/lib/progresso";
 
 interface Props {
@@ -46,6 +46,7 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
             ) : (
               <p>{m.resumo}</p>
             ))}
+          {(m.perdiveis?.length ?? 0) > 0 && !escondido && <ListaPerdiveis itens={m.perdiveis!} />}
           {m.locais.length > 0 && (
             <button className="missao-local" onClick={() => onAbrirMissao(m.id)}>
               <MapPin size={14} aria-hidden />
@@ -87,9 +88,18 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
           );
         }
         const semDetalhes = missoes.every((m) => !m.resumo);
+        const feitasCap = missoes.filter((m) => concluidas.has(m.id)).length;
+        const perdiveis = [...(c.perdiveis ?? []), ...missoes.flatMap((m) => m.perdiveis ?? [])];
         return (
           <section key={c.numero} className="capitulo">
-            <h3>{c.titulo}</h3>
+            <h3>
+              {c.titulo}
+              {missoes.length > 0 && (
+                <small className="capitulo-contagem">
+                  {feitasCap}/{missoes.length}
+                </small>
+              )}
+            </h3>
             {c.original && !c.titulo.endsWith(c.original) && <span className="titulo-original">{c.original}</span>}
             {c.resumo && <p className="dica">{c.resumo}</p>}
             {semDetalhes && (
@@ -98,6 +108,18 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
                 pelas nossas fontes.
               </p>
             )}
+            <div className={`perdiveis ${perdiveis.length ? "tem" : ""}`}>
+              <span className="rotulo-placa">
+                <AlertTriangle size={14} aria-hidden /> Perdíveis deste capítulo
+              </span>
+              {perdiveis.length ? (
+                <ListaPerdiveis itens={perdiveis} />
+              ) : (
+                <p className="dica">
+                  Nenhum perdível confirmado pelas nossas fontes até agora. Quando houver, aparece aqui, antes de você avançar.
+                </p>
+              )}
+            </div>
             <ul>{missoes.map(linha)}</ul>
           </section>
         );
@@ -119,5 +141,20 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
         traduzidos e adaptados.
       </p>
     </div>
+  );
+}
+
+function ListaPerdiveis({ itens }: { itens: Perdivel[] }) {
+  return (
+    <ul className="lista-perdiveis">
+      {itens.map((p) => (
+        <li key={p.texto}>
+          <AlertTriangle size={14} aria-hidden /> {p.texto}{" "}
+          <a href={p.fonte.url} target="_blank" rel="noopener noreferrer">
+            ({p.fonte.nome})
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

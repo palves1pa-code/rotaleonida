@@ -26,12 +26,20 @@ export interface Missao {
   fonte: { url: string };
   premium: boolean;
   edicao: string | null;
+  /** O que se perde de vez se não for feito/pego durante esta missão (só com fonte) */
+  perdiveis?: Perdivel[];
+}
+export interface Perdivel {
+  texto: string;
+  fonte: { nome: string; url: string };
 }
 export interface Capitulo {
   numero: number;
   titulo: string;
   original: string | null;
   resumo: string | null;
+  /** O que se perde de vez ao sair deste capítulo (só com fonte) */
+  perdiveis?: Perdivel[];
 }
 export interface DadosMissoes {
   fonte: { nome: string; licenca: string; url: string };
