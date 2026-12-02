@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { Shirt } from "lucide-react";
+import { formatarNumero } from "@/lib/texto";
+
+export interface DadosCartao {
+  nome: string;
+  tipo: string;
+  personagem: "Jason" | "Lucia" | null;
+  foto: string | null;
+  preco: number | null;
+  href: string;
+}
+
+/** Cartão de uma peça na grade do catálogo (funciona no servidor e no navegador) */
+export function CartaoPeca({ p }: { p: DadosCartao }) {
+  return (
+    <Link href={p.href} className="peca-card">
+      {p.foto ? (
+        <img className="peca-card__foto" src={`/pecas/${p.foto}.webp`} alt={p.nome} width={96} height={96} loading="lazy" decoding="async" />
+      ) : (
+        <span className="peca-card__foto peca-card__foto--vazia" aria-hidden>
+          <Shirt size={32} />
+        </span>
+      )}
+      <span className="peca-card__nome">{p.nome}</span>
+      <span className="peca-card__tipo">{p.tipo}</span>
+      <span className="peca-card__meta">
+        {p.personagem && <span className={`selo-personagem p-${p.personagem[0]}`}>{p.personagem}</span>}
+        {p.preco != null && <span className="peca-preco">${formatarNumero(p.preco)}</span>}
+      </span>
+    </Link>
+  );
+}

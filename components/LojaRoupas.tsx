@@ -1,6 +1,7 @@
 "use client";
 // Bloco "O que tem nesta loja" no cartão de lojas de roupa, salões e estúdios de tatuagem.
 // Dados do GTAFits (uso autorizado), carregados só quando o cartão é de uma dessas lojas.
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { progresso, useAchados } from "@/lib/progresso";
@@ -19,6 +20,11 @@ const carregar = (): Promise<Dados | null> =>
     .then((r): Promise<Dados | null> => (r.ok ? r.json() : Promise.resolve(null)))
     .catch((): null => null));
 
+// Mesmos slugs de lib/roupas.ts (GRUPOS), para o link da página de cada peça
+const GRUPO_SLUG: Record<string, string> = {
+  Tops: "parte-de-cima", Bottoms: "parte-de-baixo", "One Pieces": "vestidos-e-macacoes", Footwear: "calcados",
+  Accessories: "acessorios", Tattoos: "tatuagens", Hair: "cabelos", Makeup: "maquiagem", Piercings: "piercings", Grillz: "grillz", Other: "outros",
+};
 const CHAVE = (slug: string) => `peca:${slug}`;
 const POR_VEZ = 80;
 
@@ -129,7 +135,9 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
                   </button>
                   {p[4] && <img className="peca-foto" src={`/pecas/${p[4]}.webp`} alt="" width={48} height={48} loading="lazy" decoding="async" />}
                   <span className="peca-nome">
-                    <b>{p[0]}</b>
+                    <b>
+                      <Link href={`/roupas/${GRUPO_SLUG[p[6] ?? "Other"] ?? "outros"}/${p[3]}`}>{p[0]}</Link>
+                    </b>
                     <small>{p[1] ?? "Item"}</small>
                   </span>
                   {p[2] && <span className={`selo-personagem p-${p[2]}`}>{p[2] === "J" ? "Jason" : "Lucia"}</span>}

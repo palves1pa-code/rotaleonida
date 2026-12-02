@@ -3,6 +3,7 @@ import { CATEGORIAS } from "@/lib/categorias";
 import { cidadesReais, pontosComPagina, pontosDaCategoria } from "@/lib/dados";
 import { SITE } from "@/lib/site";
 import { REGIOES } from "@/lib/regioes";
+import { GRUPOS, PECAS, grupoListaTudo, pecasDoGrupo, tiposDoGrupo, urlPeca, urlTipo } from "@/lib/roupas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`;
@@ -16,6 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/inspirado-em"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/regioes"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/arsenal"), changeFrequency: "weekly", priority: 0.7 },
+    { url: u("/roupas"), changeFrequency: "weekly", priority: 0.8 },
+    ...GRUPOS.filter((g) => pecasDoGrupo(g).length).map((g) => ({ url: u(`/roupas/${g.slug}`), changeFrequency: "weekly" as const, priority: 0.7 })),
+    ...GRUPOS.filter((g) => !grupoListaTudo(g)).flatMap((g) => tiposDoGrupo(g).map(([t]) => ({ url: u(urlTipo(g, t)), changeFrequency: "weekly" as const, priority: 0.6 }))),
+    ...PECAS.map((p) => ({ url: u(urlPeca(p)), changeFrequency: "monthly" as const, priority: 0.4 })),
     { url: u("/perguntas-frequentes"), changeFrequency: "weekly", priority: 0.8 },
     ...REGIOES.map((r) => ({ url: u(`/regiao/${r.slug}`), changeFrequency: "weekly" as const, priority: r.tipo === "area" ? 0.5 : 0.7 })),
     ...cidadesReais().map((c) => ({ url: u(`/inspirado-em/${c.slug}`), changeFrequency: "weekly" as const, priority: 0.6 })),

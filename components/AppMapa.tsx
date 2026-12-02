@@ -737,7 +737,7 @@ export function AppMapa() {
           <footer className="painel-rodape">
             <p>
               <Link href="/perguntas-frequentes">Perguntas frequentes</Link> · <Link href="/conquistas">Conquistas</Link> ·{" "}
-              <Link href="/easter-eggs">Easter eggs</Link> · <Link href="/arsenal">Arsenal (beta)</Link> ·{" "}
+              <Link href="/easter-eggs">Easter eggs</Link> · <Link href="/arsenal">Arsenal (beta)</Link> · <Link href="/roupas">Roupas</Link> ·{" "}
               <Link href="/regioes">Regiões</Link> ·{" "}
               <Link href="/inspirado-em">Jogo × Real</Link> · <Link href="/categorias">Categorias</Link> ·{" "}
               <Link href="/sobre">Sobre, créditos e licenças</Link> · <Link href="/privacidade">Privacidade</Link>
