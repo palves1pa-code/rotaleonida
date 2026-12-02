@@ -16,6 +16,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
           <Link href="/conquistas">Conquistas</Link>
           <Link href="/arsenal">Arsenal</Link>
           <Link href="/roupas">Roupas</Link>
+          <Link href="/outfit">Outfit</Link>
           <Link href="/inspirado-em">Jogo × Real</Link>
           <Link href="/regioes">Regiões</Link>
           <Link href="/categorias">Categorias</Link>

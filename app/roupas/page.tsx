@@ -41,6 +41,12 @@ export default function PaginaRoupas() {
         ))}
       </nav>
 
+      <p>
+        <Link href="/outfit" className="btn btn-principal">
+          Montar um outfit: preço total, lojas e rota
+        </Link>
+      </p>
+
       <h2>Buscar no catálogo</h2>
       <CatalogoRoupas grupos={GRUPOS.map(({ tag, slug, nome }) => ({ tag, slug, nome }))} />
 

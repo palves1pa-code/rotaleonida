@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink, Map, Shirt } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
+import { BotaoOutfit } from "@/components/roupas/BotaoOutfit";
 import { BotaoTenho } from "@/components/roupas/BotaoTenho";
 import { CartaoPeca } from "@/components/roupas/CartaoPeca";
 import { PECAS, grupoListaTudo, grupoPorSlug, pecaPorSlug, urlPeca, urlTipo, type Peca } from "@/lib/roupas";
@@ -96,7 +97,10 @@ export default async function PaginaPeca({ params }: Props) {
           <dd>{p.personagem ?? "Jason e Lucia"}</dd>
         </div>
       </dl>
-      <BotaoTenho slug={p.slug} />
+      <div className="botoes-linha">
+        <BotaoTenho slug={p.slug} />
+        <BotaoOutfit slug={p.slug} grupo={p.grupo.tag} tipo={p.tipo} />
+      </div>
 
       <h2>Onde comprar</h2>
       {p.lojas.length ? (

@@ -15,7 +15,8 @@ export function BoasVindas({ totalPontos }: { totalPontos: number }) {
   useEffect(() => {
     try {
       const jaViu = localStorage.getItem(CHAVE);
-      const linkDireto = new URLSearchParams(window.location.search).has("p");
+      const q = new URLSearchParams(window.location.search);
+      const linkDireto = q.has("p") || q.has("rota") || q.has("marcar");
       if (!jaViu && !linkDireto) setAberta(true);
     } catch {
       /* sem armazenamento: não mostra */
