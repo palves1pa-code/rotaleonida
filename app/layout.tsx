@@ -3,6 +3,7 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
 import "@/public/brand/tokens/tokens.css";
 import "@/public/brand/tokens/components.css";
 import { COR, MARCA } from "@/lib/marca";
+import { Rastreio } from "@/components/Rastreio";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -47,6 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: [MARCA.og] },
   alternates: { canonical: "/" },
+  // Google Search Console: código do método "Tag HTML" em NEXT_PUBLIC_GOOGLE_VERIFICACAO
+  verification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICACAO ? { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICACAO } : undefined,
 };
 
 export const viewport: Viewport = {
@@ -59,7 +62,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${display.variable} ${corpo.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Rastreio />
+      </body>
     </html>
   );
 }

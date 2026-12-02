@@ -45,10 +45,25 @@ export default function Privacidade() {
         dados com mais ninguém, e não usamos seus dados para publicidade.
       </p>
 
+      <h2>Medição de audiência</h2>
+      <p>
+        Para saber quantas pessoas usam o site e quais páginas ajudam mais, usamos o Vercel Web Analytics, que conta visitas
+        de forma agregada (página, site de origem, país e tipo de aparelho), sem cookies e sem identificar você.
+      </p>
+      <p>
+        Também podemos usar o Microsoft Clarity para ver, de forma agregada, onde as pessoas clicam e até onde rolam as
+        páginas. Ele usa cookies próprios, mascara o texto digitado e não recebe seu nome nem seu e-mail. Os dados ficam com
+        a Microsoft, de acordo com a{" "}
+        <a href="https://privacy.microsoft.com/pt-br/privacystatement" target="_blank" rel="noopener noreferrer">
+          política de privacidade dela
+        </a>
+        .
+      </p>
+
       <h2>Cookies e armazenamento local</h2>
       <p>
-        Usamos o armazenamento do navegador para guardar suas marcações e, se você entrar, a sessão de login. Não usamos
-        cookies de rastreamento nem de publicidade.
+        Usamos o armazenamento do navegador para guardar suas marcações e, se você entrar, a sessão de login. Fora a medição
+        de audiência descrita acima, não usamos cookies de rastreamento, e nunca de publicidade.
       </p>
 
       <h2>Por quanto tempo</h2>
