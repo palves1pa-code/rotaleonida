@@ -235,7 +235,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
               "text-optional": true,
               "text-max-width": 9,
             },
-            paint: { "text-color": COR.branco, "text-halo-color": COR.asfalto, "text-halo-width": 1.6 },
+            paint: { "text-color": COR.branco, "text-halo-color": COR.noite, "text-halo-width": 1.6 },
           },
           {
             id: "rotulo-agua",
@@ -268,7 +268,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
               "symbol-sort-key": ["get", "ordem"],
               "text-padding": 4,
             },
-            paint: { "text-color": COR.branco, "text-halo-color": COR.asfalto, "text-halo-width": 1.8 },
+            paint: { "text-color": COR.branco, "text-halo-color": COR.noite, "text-halo-width": 1.8 },
           },
           {
             id: "rotulo-cidade",
@@ -284,7 +284,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
               "text-max-width": 8,
               "symbol-sort-key": ["get", "ordem"],
             },
-            paint: { "text-color": COR.branco, "text-halo-color": COR.asfalto, "text-halo-width": 2.2 },
+            paint: { "text-color": COR.branco, "text-halo-color": COR.noite, "text-halo-width": 2.2 },
           },
           {
             // Estilo placa: "CONDADO DE" pequeno em manga, nome em Barlow Condensed 800
@@ -306,7 +306,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             },
             paint: {
               "text-color": COR.branco,
-              "text-halo-color": COR.asfalto,
+              "text-halo-color": COR.noite,
               "text-halo-width": 2.4,
               "text-opacity": ["interpolate", ["linear"], ["zoom"], 3.4, 1, 4.2, 0],
             },
@@ -324,7 +324,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
               "text-letter-spacing": 0.04,
               "text-allow-overlap": true,
             },
-            paint: { "text-color": COR.laranja, "text-halo-color": COR.asfalto, "text-halo-width": 2 },
+            paint: { "text-color": COR.laranja, "text-halo-color": COR.noite, "text-halo-width": 2 },
           },
           {
             // Rota: linha manga tracejada, como faixa de pista (BRAND.md)
@@ -342,8 +342,8 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             filter: ["==", ["geometry-type"], "Point"],
             paint: {
               "circle-radius": 11,
-              "circle-color": ["case", ["==", ["get", "feito"], 1], COR.asfalto, COR.manga],
-              "circle-stroke-color": COR.asfalto,
+              "circle-color": ["case", ["==", ["get", "feito"], 1], COR.noite, COR.manga],
+              "circle-stroke-color": COR.noite,
               "circle-stroke-width": 2,
             },
           },
@@ -359,7 +359,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
               "text-allow-overlap": true,
               "text-ignore-placement": true,
             },
-            paint: { "text-color": ["case", ["==", ["get", "feito"], 1], COR.manga, COR.asfalto] },
+            paint: { "text-color": ["case", ["==", ["get", "feito"], 1], COR.manga, COR.noite] },
           },
           {
             // Pinos próprios do jogador
@@ -397,7 +397,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
               "text-offset": [0, 0.2],
               "text-optional": true,
             },
-            paint: { "text-color": COR.manga, "text-halo-color": COR.asfalto, "text-halo-width": 1.8 },
+            paint: { "text-color": COR.manga, "text-halo-color": COR.noite, "text-halo-width": 1.8 },
           },
           {
             // Destaque: ponto selecionado com o marcador rosa da marca

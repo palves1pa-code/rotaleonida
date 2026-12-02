@@ -95,7 +95,7 @@ export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
   // Cada grupo tem sua cor (a mesma do painel): fundo do marcador na cor do grupo e ícone escuro
   for (const c of CATEGORIAS) {
     const cor = GRUPO_POR_ID[c.grupo]?.cor;
-    const icone = svgDoIcone(ICONES[c.icone] ?? Building, cor ? COR.asfalto : COR.branco);
+    const icone = svgDoIcone(ICONES[c.icone] ?? Building, cor ? COR.noite : COR.branco);
     const base = cor ? padrao.replace(/(<rect x="6" y="6"[^>]*fill=")[^"]*"/, `$1${cor}"`) : padrao;
     const svg = base.replace("</svg>", `<g transform="translate(12 12)">${icone}</g></svg>`);
     tarefas.push([`cat-${c.id}`, carregar(redimensionar(svg, W, H), W, H)]);

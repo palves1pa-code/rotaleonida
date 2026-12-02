@@ -10,8 +10,6 @@ next-env.d.ts
 # cache local de tiles/fotos (gerado por scripts/)
 .cache/
 # cópia gerada de /brand (scripts/copiar-marca.mjs)
-public/marca/
-public/favicon.ico
 
 # brutos do Map Genie (IDs e textos originais): fora do repositório público
 data/mapgenie/itens.json

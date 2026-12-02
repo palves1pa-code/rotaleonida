@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Map } from "lucide-react";
 import { formatarNumero } from "@/lib/texto";
 import { AVISO_LEGAL } from "@/lib/site";
-import { HeroPorDoSol } from "./marca/HeroPorDoSol";
+import { HeroLeonida } from "./marca/HeroLeonida";
 
 const CHAVE = "rotaleonida:boas-vindas:v1";
 
@@ -33,7 +33,7 @@ export function BoasVindas({ totalPontos }: { totalPontos: number }) {
   return (
     <div className="boas-vindas" role="dialog" aria-modal="true" aria-labelledby="boas-vindas-titulo">
       <div className="boas-vindas-caixa">
-        <HeroPorDoSol prioridade />
+        <HeroLeonida prioridade />
         <div className="boas-vindas-texto">
           <span className="rotulo-placa">Saída 6 · Vice City</span>
           <h1 id="boas-vindas-titulo">O mapa de Leonida, em português</h1>

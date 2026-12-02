@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import fontes from "@/data/fontes.json";
-import { HeroPorDoSol } from "@/components/marca/HeroPorDoSol";
+import { HeroLeonida } from "@/components/marca/HeroLeonida";
 import { Pagina } from "@/components/Pagina";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import { PONTOS } from "@/lib/dados";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function Sobre() {
   return (
     <Pagina>
-      <HeroPorDoSol prioridade />
+      <HeroLeonida prioridade />
       <span className="rotulo-placa">Saída 6 · Vice City</span>
       <h1>Sobre a Rota Leonida</h1>
       <p>
