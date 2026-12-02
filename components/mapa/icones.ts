@@ -1,4 +1,4 @@
-// Imagens do mapa a partir dos SVGs oficiais de /brand/markers (48×56, ponta embaixo = local exato).
+// Imagens do mapa a partir dos SVGs oficiais de /brand/markers (v2: 48×58, âncora no centro da base).
 //
 // - "cat-<id>": marcador padrão da marca com o ícone da categoria (Lucide, ISC) em branco no centro,
 //   para distinguir os tipos de lugar. Forma, cores, moldura e ponta são as do arquivo da marca.
@@ -88,7 +88,7 @@ export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
     texto(MARCA.marcador.destaque),
     texto(MARCA.marcador.premium),
   ]);
-  const W = 48 * ESCALA, H = 56 * ESCALA;
+  const W = 48 * ESCALA, H = 58 * ESCALA;
   const tarefas: [string, Promise<HTMLImageElement>][] = [];
 
   // Área interna do marcador: quadrado de 36 px a partir de (6,6); ícone Lucide de 24 px centralizado
@@ -96,16 +96,19 @@ export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
   for (const c of CATEGORIAS) {
     const cor = GRUPO_POR_ID[c.grupo]?.cor;
     const icone = svgDoIcone(ICONES[c.icone] ?? Building, cor ? COR.noite : COR.branco);
-    const base = cor ? padrao.replace(/(<rect x="6" y="6"[^>]*fill=")[^"]*"/, `$1${cor}"`) : padrao;
+    // marcador padrão da v2: troca o sol do centro pelo ícone da categoria e o verde pela cor do grupo
+    const semSol = padrao.replace(/<circle cx="24" cy="24"[^>]*\/>/, "");
+    const base = cor ? semSol.replace(/(<rect x="7" y="7" width="34" height="34" rx="8" fill=")url\(#mkf\)"/, `$1${cor}"`) : semSol;
     const svg = base.replace("</svg>", `<g transform="translate(12 12)">${icone}</g></svg>`);
     tarefas.push([`cat-${c.id}`, carregar(redimensionar(svg, W, H), W, H)]);
   }
   // Missão: marcador padrão da marca com uma bandeira
   {
-    const svg = padrao.replace("</svg>", `<g transform="translate(12 12)">${svgDoIcone(Flag)}</g></svg>`);
+    const semSolM = padrao.replace(/<circle cx="24" cy="24"[^>]*\/>/, "");
+    const svg = semSolM.replace("</svg>", `<g transform="translate(12 12)">${svgDoIcone(Flag)}</g></svg>`);
     tarefas.push(["missao", carregar(redimensionar(svg, W, H), W, H)]);
     // Pino próprio do jogador: marcador padrão com um marcador de página
-    const pino = padrao.replace("</svg>", `<g transform="translate(12 12)">${svgDoIcone(Bookmark)}</g></svg>`);
+    const pino = semSolM.replace("</svg>", `<g transform="translate(12 12)">${svgDoIcone(Bookmark)}</g></svg>`);
     tarefas.push(["pino", carregar(redimensionar(pino, W, H), W, H)]);
   }
   tarefas.push(["marcador-achado", carregar(redimensionar(achado, W, H), W, H)]);
@@ -113,7 +116,10 @@ export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
   tarefas.push(["marcador-premium", carregar(redimensionar(premium, W, H), W, H)]);
 
   // Cluster = marcador sem a ponta (remove o <path> e corta o viewBox em 48×48)
-  const semPonta = padrao.replace(/<path[^>]*\/>/, "").replace('viewBox="0 0 48 56"', 'viewBox="0 0 48 48"');
+  const semPonta = padrao
+    .replace(/<path d="M18 44h12l-6 9z"[^>]*\/>/, "")
+    .replace(/<circle cx="24" cy="24"[^>]*\/>/, "")
+    .replace('viewBox="0 0 48 58"', 'viewBox="0 0 48 48"');
   for (const t of TAMANHOS_CLUSTER) {
     const px = t * ESCALA;
     tarefas.push([`cluster-${t}`, carregar(redimensionar(semPonta, px, px), px, px)]);
