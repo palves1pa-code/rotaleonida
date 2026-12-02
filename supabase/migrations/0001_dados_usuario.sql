@@ -1,5 +1,5 @@
 -- Rota Leonida: progresso de cada jogador (uma linha por usuário).
--- Cole no SQL Editor do Supabase e rode uma vez.
+-- Aplicada no projeto amyefdyqdvsmmgifqfob em 2026-12-02 (não precisa rodar de novo).
 
 create table if not exists public.dados_usuario (
   user_id uuid primary key references auth.users (id) on delete cascade,
@@ -29,3 +29,6 @@ alter table public.dados_usuario
   add constraint favoritos_tamanho check (cardinality(favoritos) <= 5000),
   add constraint pinos_tamanho check (jsonb_array_length(pinos) <= 2000),
   add constraint arsenais_tamanho check (jsonb_array_length(arsenais) <= 100);
+
+-- Visitantes sem login não acessam a tabela
+revoke all on public.dados_usuario from anon;
