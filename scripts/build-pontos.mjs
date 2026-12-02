@@ -401,11 +401,11 @@ if (lojasGF.length) {
   } catch {
     /* ainda sem imagens */
   }
-  // [nome, tipo, personagem, slug, imagem (nome do arquivo em /pecas, sem .webp) | null, preço | null]
+  // [nome, tipo, personagem, slug, imagem (nome do arquivo em /pecas, sem .webp) | null, preço | null, grupo (tag do GTAFits)]
   const pecasSaida = pecasGF.map((p) => {
     const foto = p.img ? p.img.replace(":", "-") : null;
     const vals = (precos[p.slug] ?? []).filter((v) => typeof v === "number" && v > 0);
-    return [p.nome, p.tipo, p.personagem ? p.personagem[0] : null, p.slug, foto && fotos.has(foto) ? foto : null, vals.length ? Math.min(...vals) : null];
+    return [p.nome, p.tipo, p.personagem ? p.personagem[0] : null, p.slug, foto && fotos.has(foto) ? foto : null, vals.length ? Math.min(...vals) : null, p.grupo];
   });
   await writeFile(new URL("public/data/pecas.json", raiz), JSON.stringify({ pecas: pecasSaida, lojas: lojasSaida, personagens: P }));
   const novos = pontos.filter((p) => p.fonte === "gtafits").length;

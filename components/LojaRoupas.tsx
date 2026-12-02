@@ -6,7 +6,7 @@ import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { progresso, useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
 
-type Peca = [nome: string, tipo: string | null, personagem: "J" | "L" | null, slug: string, foto: string | null, preco: number | null];
+type Peca = [nome: string, tipo: string | null, personagem: "J" | "L" | null, slug: string, foto: string | null, preco: number | null, grupo: string | null];
 
 // p[4]: arquivo da imagem em /pecas (hospedada aqui, sem hotlink); p[5]: preço no jogo. Ambos do GTAFits.
 interface Dados {

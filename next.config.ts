@@ -33,8 +33,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Dados mudam a cada publicação: o navegador sempre confere se há versão nova (a CDN é renovada no deploy)
         source: "/data/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate, s-maxage=86400" }],
+      },
+      {
+        // Fotos das peças: o nome é o código da imagem, então não mudam
+        source: "/pecas/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
       },
     ];
   },
