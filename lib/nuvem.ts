@@ -12,6 +12,7 @@ import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
 import { evento } from "./eventos";
 import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
 import { favoritos, progresso } from "./progresso";
+import { definirPasse, passe } from "./passe";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const CHAVE_PUBLICA = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -136,8 +137,25 @@ function agendarEnvio() {
 
 let iniciado = false;
 let desassinar: (() => void)[] = [];
+async function conferirPasse(sb: SupabaseClient, uid: string) {
+  const { data, error } = await sb.from("passes").select("status").eq("user_id", uid).maybeSingle();
+  if (!error) definirPasse(data?.status === "ativo");
+  return !error && data?.status === "ativo";
+}
+
 async function aoEntrar(sb: SupabaseClient, usuario: User) {
   mudar({ usuario, status: "sincronizando" });
+  conferirPasse(sb, usuario.id)
+    .catch(() => false)
+    .then((tem) => {
+      // Voltou do login pelo botão "Liberar meu Passe": segue direto para o pagamento
+      let queriaComprar = false;
+      try {
+        queriaComprar = sessionStorage.getItem(CHAVE_COMPRA) === "1";
+        sessionStorage.removeItem(CHAVE_COMPRA);
+      } catch {}
+      if (queriaComprar && !tem) comprarPasse();
+    });
   const chaveAparelho = `rotaleonida:sincronizado:${usuario.id}`;
   try {
     const nuvem = await baixar(sb, usuario.id);
@@ -179,6 +197,7 @@ export function iniciarConta() {
       desassinar.forEach((f) => f());
       desassinar = [];
       mudar({ usuario: null, status: "desligado" });
+      definirPasse(false);
     }
   });
 }
@@ -209,4 +228,77 @@ export async function apagarDadosDaNuvem() {
 
 export async function sair() {
   await supabase()?.auth.signOut();
+}
+
+// ---- Passe Leonida (pagamento pelo Mercado Pago, ver app/api/passe) ----
+const CHAVE_COMPRA = "rotaleonida:comprar-apos-login";
+
+async function token() {
+  const { data } = (await supabase()?.auth.getSession()) ?? { data: { session: null } };
+  return data.session?.access_token ?? null;
+}
+
+export type ResultadoCompra = "redirecionando" | "login" | "ja-tem" | "erro" | "indisponivel";
+
+/** Botão "Liberar meu Passe": exige login (o Passe fica na conta) e manda para o checkout do Mercado Pago */
+export async function comprarPasse(): Promise<ResultadoCompra> {
+  evento("passe_compra_iniciada");
+  const tk = await token();
+  if (!tk) {
+    try {
+      sessionStorage.setItem(CHAVE_COMPRA, "1");
+    } catch {}
+    await entrarComGoogle();
+    return "login";
+  }
+  try {
+    const r = await fetch("/api/passe/checkout", { method: "POST", headers: { Authorization: `Bearer ${tk}` } });
+    const j = (await r.json().catch(() => ({}))) as { url?: string; jaTem?: boolean; erro?: string };
+    if (j.jaTem) {
+      definirPasse(true);
+      passe.fechar();
+      return "ja-tem";
+    }
+    if (j.url) {
+      window.location.href = j.url;
+      return "redirecionando";
+    }
+    return r.status === 503 ? "indisponivel" : "erro";
+  } catch {
+    return "erro";
+  }
+}
+
+/** Volta do Mercado Pago (/passe): confere o pagamento no servidor */
+export async function confirmarPasse(pagamento: string | null): Promise<{ ativo: boolean; status?: string } | null> {
+  const tk = await token();
+  if (!tk) return null;
+  try {
+    const r = await fetch("/api/passe/confirmar", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ pagamento }),
+    });
+    const j = (await r.json()) as { ativo?: boolean; status?: string };
+    if (j.ativo) {
+      definirPasse(true);
+      evento("passe_comprado");
+    }
+    return { ativo: Boolean(j.ativo), status: j.status };
+  } catch {
+    return null;
+  }
+}
+
+/** "Já comprei?": entra com o Google; o login confere o Passe sozinho */
+export async function jaComprei() {
+  const sb = supabase();
+  const uid = estado.usuario?.id;
+  if (sb && uid) {
+    const tem = await conferirPasse(sb, uid).catch(() => false);
+    if (tem) passe.fechar();
+    return tem;
+  }
+  await entrarComGoogle();
+  return false;
 }

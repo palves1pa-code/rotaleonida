@@ -1,0 +1,140 @@
+import "server-only";
+// Passe Leonida no servidor: Mercado Pago (Checkout Pro) + gravação no Supabase.
+// Variáveis (cadastradas na Vercel, nunca no código):
+//   MP_ACCESS_TOKEN            Access Token de produção do Mercado Pago
+//   SUPABASE_SERVICE_ROLE_KEY  chave service_role do Supabase (só o servidor grava os passes)
+//   MP_WEBHOOK_SECRET          (opcional) assinatura secreta dos avisos do Mercado Pago
+import { createHmac, timingSafeEqual } from "node:crypto";
+import { createClient } from "@supabase/supabase-js";
+import { PRECO_PASSE } from "@/lib/passe-preco";
+
+const MP = "https://api.mercadopago.com";
+
+export function configurado() {
+  return Boolean(process.env.MP_ACCESS_TOKEN && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL);
+}
+
+function admin() {
+  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+async function mp(caminho: string, init?: RequestInit) {
+  const r = await fetch(MP + caminho, {
+    ...init,
+    headers: { Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}`, "Content-Type": "application/json", ...init?.headers },
+    cache: "no-store",
+  });
+  if (!r.ok) throw new Error(`Mercado Pago ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  return r.json();
+}
+
+/** Usuário dono do token de login (Authorization: Bearer <access_token do Supabase>) */
+export async function usuarioDoPedido(req: Request) {
+  const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+  if (!token) return null;
+  const { data, error } = await admin().auth.getUser(token);
+  return error ? null : data.user;
+}
+
+export async function passeDoUsuario(userId: string) {
+  const { data } = await admin().from("passes").select("status").eq("user_id", userId).maybeSingle();
+  return data?.status === "ativo";
+}
+
+/** Cria o pagamento no Mercado Pago e devolve o endereço do checkout */
+export async function criarCheckout(user: { id: string; email?: string | null }, origem: string) {
+  const pref = await mp("/checkout/preferences", {
+    method: "POST",
+    headers: { "X-Idempotency-Key": `passe-${user.id}-${Date.now()}` },
+    body: JSON.stringify({
+      items: [
+        {
+          id: "passe-leonida",
+          title: "Passe Leonida (Rota Leonida)",
+          description: "Acesso vitalício aos recursos do Passe Leonida",
+          quantity: 1,
+          currency_id: "BRL",
+          unit_price: PRECO_PASSE,
+        },
+      ],
+      payer: user.email ? { email: user.email } : undefined,
+      external_reference: user.id,
+      metadata: { user_id: user.id },
+      notification_url: `${origem}/api/passe/webhook`,
+      back_urls: {
+        success: `${origem}/passe?resultado=aprovado`,
+        pending: `${origem}/passe?resultado=pendente`,
+        failure: `${origem}/passe?resultado=falhou`,
+      },
+      auto_return: "approved",
+      statement_descriptor: "ROTALEONIDA",
+    }),
+  });
+  return pref.init_point as string;
+}
+
+type Pagamento = {
+  id: number;
+  status: string;
+  transaction_amount: number;
+  external_reference: string | null;
+  payment_type_id?: string;
+  date_approved?: string | null;
+};
+
+/**
+ * Lê o pagamento direto no Mercado Pago (fonte da verdade) e atualiza o passe.
+ * Devolve o status do pagamento e se o passe ficou ativo.
+ */
+export async function processarPagamento(id: string, donoEsperado?: string) {
+  const p: Pagamento = await mp(`/v1/payments/${encodeURIComponent(id)}`);
+  const userId = p.external_reference;
+  if (!userId || (donoEsperado && userId !== donoEsperado)) return { status: p.status, ativo: false };
+  const db = admin();
+  await db.from("pagamentos").upsert({
+    pagamento_id: String(p.id),
+    user_id: userId,
+    status: p.status,
+    valor: p.transaction_amount,
+    metodo: p.payment_type_id ?? null,
+    atualizado_em: new Date().toISOString(),
+  });
+  if (p.status === "approved" && p.transaction_amount >= PRECO_PASSE - 0.01) {
+    await db.from("passes").upsert({
+      user_id: userId,
+      status: "ativo",
+      pagamento_id: String(p.id),
+      valor: p.transaction_amount,
+      metodo: p.payment_type_id ?? null,
+      pago_em: p.date_approved ?? new Date().toISOString(),
+      atualizado_em: new Date().toISOString(),
+    });
+    return { status: p.status, ativo: true };
+  }
+  if (p.status === "refunded" || p.status === "charged_back") {
+    // Só desliga se o passe veio deste pagamento
+    await db
+      .from("passes")
+      .update({ status: "reembolsado", atualizado_em: new Date().toISOString() })
+      .eq("user_id", userId)
+      .eq("pagamento_id", String(p.id));
+  }
+  return { status: p.status, ativo: false };
+}
+
+/** Confere a assinatura do aviso do Mercado Pago (se MP_WEBHOOK_SECRET estiver definido) */
+export function assinaturaValida(req: Request, dataId: string) {
+  const segredo = process.env.MP_WEBHOOK_SECRET;
+  if (!segredo) return true;
+  const partes = Object.fromEntries(
+    (req.headers.get("x-signature") ?? "").split(",").map((p) => p.trim().split("=", 2) as [string, string]),
+  );
+  if (!partes.ts || !partes.v1) return false;
+  const manifesto = `id:${dataId.toLowerCase()};request-id:${req.headers.get("x-request-id") ?? ""};ts:${partes.ts};`;
+  const esperado = createHmac("sha256", segredo).update(manifesto).digest("hex");
+  const a = Buffer.from(esperado);
+  const b = Buffer.from(partes.v1);
+  return a.length === b.length && timingSafeEqual(a, b);
+}

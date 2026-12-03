@@ -1,0 +1,92 @@
+"use client";
+// Volta do Mercado Pago: confere o pagamento e mostra se o Passe foi liberado.
+// Pix pode ficar "pendente" alguns instantes: conferimos de novo a cada 5 s por 2 minutos.
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Crown, Loader2, Map } from "lucide-react";
+import { confirmarPasse, entrarComGoogle, useConta } from "@/lib/nuvem";
+import { useTemPasse } from "@/lib/passe";
+import { useT } from "@/lib/idioma";
+
+type Fase = "conferindo" | "ativo" | "pendente" | "falhou" | "sem-login";
+
+export function RetornoPasse() {
+  const t = useT();
+  const conta = useConta();
+  const jaTinha = useTemPasse();
+  const [fase, setFase] = useState<Fase>("conferindo");
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const pagamento = q.get("payment_id") ?? q.get("collection_id");
+    const resultado = q.get("resultado");
+    let tentativas = 0;
+    let parar = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const conferir = async () => {
+      const r = await confirmarPasse(pagamento && pagamento !== "null" ? pagamento : null);
+      if (parar) return;
+      if (r === null) {
+        // Sessão ainda carregando: tenta de novo; sem login depois de alguns segundos
+        if (++tentativas > 4) return setFase("sem-login");
+        timer = setTimeout(conferir, 1500);
+        return;
+      }
+      if (r.ativo) return setFase("ativo");
+      if (resultado === "falhou" || r.status === "rejected" || r.status === "cancelled") return setFase("falhou");
+      setFase("pendente");
+      if (++tentativas < 28) timer = setTimeout(conferir, 5000);
+    };
+    conferir();
+    return () => {
+      parar = true;
+      clearTimeout(timer);
+    };
+  }, [conta.usuario?.id]);
+
+  const ativo = fase === "ativo" || jaTinha;
+  return (
+    <section className="passe-retorno">
+      <span className="rotulo-placa">Passe Leonida</span>
+      {ativo ? (
+        <>
+          <h1>
+            <Crown aria-hidden /> {t("Passe liberado!")}
+          </h1>
+          <p>{t("Obrigado por apoiar a Rota Leonida. Tudo do Passe já está liberado na sua conta, em qualquer aparelho em que você entrar com o Google.")}</p>
+        </>
+      ) : fase === "conferindo" ? (
+        <>
+          <h1>
+            <Loader2 className="girando" aria-hidden /> {t("Conferindo o pagamento…")}
+          </h1>
+        </>
+      ) : fase === "pendente" ? (
+        <>
+          <h1>{t("Pagamento em análise")}</h1>
+          <p>
+            {t("Assim que o Mercado Pago confirmar, o Passe libera sozinho. No Pix isso leva poucos segundos; pode deixar esta página aberta.")}
+          </p>
+        </>
+      ) : fase === "falhou" ? (
+        <>
+          <h1>{t("O pagamento não foi concluído")}</h1>
+          <p>{t("Nada foi cobrado. Você pode tentar de novo pelo botão do Passe no mapa.")}</p>
+        </>
+      ) : (
+        <>
+          <h1>{t("Entre com o Google para ver seu Passe")}</h1>
+          <p>{t("O Passe fica na conta Google usada na compra.")}</p>
+          <button className="btn btn-principal" onClick={() => entrarComGoogle()}>
+            {t("Entrar com o Google")}
+          </button>
+        </>
+      )}
+      <p>
+        <Link href="/" className="btn btn-principal">
+          <Map size={18} aria-hidden /> {t("Abrir o mapa")}
+        </Link>
+      </p>
+    </section>
+  );
+}

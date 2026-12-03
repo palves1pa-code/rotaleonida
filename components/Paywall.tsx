@@ -1,10 +1,12 @@
 "use client";
-// Tela do Passe Leonida (prévia). O botão de compra ainda não cobra nada.
-import { useEffect } from "react";
+// Tela do Passe Leonida. "Liberar meu Passe" exige login e leva ao checkout do Mercado Pago.
+import { useEffect, useState } from "react";
 import { Check, Cloud, Crown, Infinity, Lock, RotateCcw, ShieldCheck, X, Zap } from "lucide-react";
 import { MARCA } from "@/lib/marca";
 import { formatarNumero } from "@/lib/texto";
-import { passe, useBloqueado, useMotivoPasse, PINOS_GRATIS, type MotivoPasse } from "@/lib/passe";
+import { passe, useBloqueado, useMotivoPasse, usePrevia, useTemPasse, PINOS_GRATIS, type MotivoPasse } from "@/lib/passe";
+import { comprarPasse, jaComprei, useConta } from "@/lib/nuvem";
+import { PRECO_CHEIO, PRECO_PASSE } from "@/lib/passe-preco";
 import { useT } from "@/lib/idioma";
 
 const TITULO: Record<MotivoPasse, string> = {
@@ -41,8 +43,26 @@ export function Paywall({ locais, carros, lendarias }: Props) {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [motivo]);
+  const conta = useConta();
+  const [ocupado, setOcupado] = useState(false);
+  const [aviso, setAviso] = useState<string | null>(null);
+  useEffect(() => setAviso(null), [motivo]);
   if (!motivo) return null;
-  const preview = () => alert(t("Prévia: o pagamento ainda não está ativo."));
+  const comprar = async () => {
+    setOcupado(true);
+    setAviso(null);
+    const r = await comprarPasse();
+    if (r === "erro") setAviso(t("Não deu para abrir o pagamento agora. Tente de novo em instantes."));
+    if (r === "indisponivel") setAviso(t("O pagamento ainda não está disponível. Volte em breve."));
+    if (r !== "redirecionando" && r !== "login") setOcupado(false);
+  };
+  const entrar = async () => {
+    setOcupado(true);
+    const tem = await jaComprei();
+    if (!tem && conta.usuario) setAviso(t("Não encontramos um Passe nesta conta. Se pagou agora, aguarde um minuto e tente de novo."));
+    setOcupado(false);
+  };
+  const real = (v: number) => `R$ ${v.toFixed(2).replace(".", ",")}`;
 
   return (
     <div className="passe-fundo" role="dialog" aria-modal="true" aria-labelledby="passe-titulo" onClick={passe.fechar}>
@@ -99,7 +119,7 @@ export function Paywall({ locais, carros, lendarias }: Props) {
             <div>
               <small>{t("Pagamento único")}</small>
               <p>
-                <s>R$ 19,90</s> <b>R$ 14,90</b>
+                <s>{real(PRECO_CHEIO)}</s> <b>{real(PRECO_PASSE)}</b>
               </p>
               <small>{t("preço de lançamento")}</small>
             </div>
@@ -107,9 +127,15 @@ export function Paywall({ locais, carros, lendarias }: Props) {
               <Infinity size={16} aria-hidden /> {t("Seu para sempre")}
             </span>
           </div>
-          <button className="btn btn-principal passe-cta" onClick={preview}>
-            <Crown size={18} aria-hidden /> {t("Liberar meu Passe")}
+          <button className="btn btn-principal passe-cta" onClick={comprar} disabled={ocupado}>
+            <Crown size={18} aria-hidden /> {ocupado ? t("Abrindo o pagamento…") : t("Liberar meu Passe")}
           </button>
+          {!conta.usuario && <p className="passe-nota">{t("Você entra com o Google antes de pagar: o Passe fica na sua conta e vale em qualquer aparelho.")}</p>}
+          {aviso && (
+            <p className="passe-nota passe-nota--aviso" role="alert">
+              {aviso}
+            </p>
+          )}
           <ul className="passe-confianca">
             <li>
               <ShieldCheck size={14} aria-hidden /> {t("Pix ou cartão")}
@@ -121,9 +147,16 @@ export function Paywall({ locais, carros, lendarias }: Props) {
               <RotateCcw size={14} aria-hidden /> {t("7 dias para desistir")}
             </li>
           </ul>
-          <button className="passe-depois" onClick={preview}>
-            {t("Já comprei? Entrar com o Google")}
+          <button className="passe-depois" onClick={entrar} disabled={ocupado}>
+            {conta.usuario ? t("Já comprei? Conferir meu Passe") : t("Já comprei? Entrar com o Google")}
           </button>
+          <p className="passe-nota">
+            {t("Ao comprar, você concorda com os")}{" "}
+            <a href="/termos" target="_blank">
+              {t("Termos de uso")}
+            </a>
+            .
+          </p>
           <button className="passe-depois passe-depois--fraco" onClick={passe.fechar}>
             {t("Continuar no grátis")}
           </button>
@@ -136,8 +169,9 @@ export function Paywall({ locais, carros, lendarias }: Props) {
 /** Faixa no topo avisando que a prévia está ligada */
 export function FaixaPrevia() {
   const t = useT();
-  const bloqueado = useBloqueado();
-  if (!bloqueado) return null;
+  const previa = usePrevia();
+  const tem = useTemPasse();
+  if (!previa || tem) return null;
   return (
     <div className="passe-faixa" role="status">
       <Lock size={14} aria-hidden /> {t("Prévia do bloqueio")}

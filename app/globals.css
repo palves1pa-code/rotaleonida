@@ -1208,3 +1208,13 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .idioma__lista button b { width: 26px; font-family: var(--rl-font-display); color: var(--rl-text-muted); }
 .idioma__lista button svg { margin-left: auto; color: var(--rl-manga); }
 @media (max-width: 480px) { .idioma__botao svg { display: none; } .idioma__botao { padding: 0 8px; } }
+
+/* ---------- Passe: compra e volta do Mercado Pago ---------- */
+.passe-nota { margin: 8px 0 0; font-size: 13px; line-height: 1.45; color: var(--rl-text-muted); text-align: center; }
+.passe-nota--aviso { color: var(--rl-manga); }
+.passe-cta:disabled { opacity: 0.7; cursor: wait; }
+.passe-retorno { max-width: 560px; margin: var(--rl-space-6) auto; text-align: center; }
+.passe-retorno h1 { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.passe-retorno p { margin: var(--rl-space-4) 0; }
+.girando { animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }

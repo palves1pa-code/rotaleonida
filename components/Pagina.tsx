@@ -25,7 +25,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
         </p>
         <p style={{ marginTop: "var(--rl-space-5)" }}>{CREDITO_MAPA}</p>
         <p>
-          <Link href="/sobre">Sobre e créditos</Link> · <Link href="/privacidade">Política de Privacidade</Link>
+          <Link href="/sobre">Sobre e créditos</Link> · <Link href="/privacidade">Política de Privacidade</Link> · <Link href="/termos">Termos de uso</Link>
         </p>
         <p className="aviso-legal">{AVISO_LEGAL}</p>
       </footer>

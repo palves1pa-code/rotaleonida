@@ -814,7 +814,7 @@ export function AppMapa() {
               <Link href="/easter-eggs">Easter eggs</Link> · <Link href="/arsenal">{t("Arsenal (beta)")}</Link> · <Link href="/roupas">{t("Roupas")}</Link> · <Link href="/outfit">{t("Montar outfit")}</Link> · <Link href="/armeiro">{t("Armeiro")}</Link> · <Link href="/oficina">{t("Oficina")}</Link> ·{" "}
               <Link href="/regioes">{t("Regiões")}</Link> ·{" "}
               <Link href="/inspirado-em">{t("Jogo × Real")}</Link> · <Link href="/categorias">{t("Categorias")}</Link> ·{" "}
-              <Link href="/sobre">{t("Sobre, créditos e licenças")}</Link> · <Link href="/privacidade">{t("Privacidade")}</Link>
+              <Link href="/sobre">{t("Sobre, créditos e licenças")}</Link> · <Link href="/privacidade">{t("Privacidade")}</Link> · <Link href="/termos">{t("Termos de uso")}</Link>
             </p>
             <p>{t(CREDITO_MAPA)}</p>
             <p className="aviso-legal">{t(AVISO_LEGAL)}</p>

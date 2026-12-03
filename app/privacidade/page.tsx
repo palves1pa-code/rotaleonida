@@ -12,11 +12,12 @@ export const metadata: Metadata = {
 export default function Privacidade() {
   return (
     <Pagina>
-      <span className="rotulo-placa">Atualizada em 2 de dezembro de 2026</span>
+      <span className="rotulo-placa">Atualizada em 3 de dezembro de 2026</span>
       <h1>Política de Privacidade</h1>
       <p>
-        A Rota Leonida é um mapa interativo de GTA VI feito por fãs, gratuito e sem fins comerciais. Esta página explica
-        quais dados guardamos e o que você pode fazer com eles.
+        A Rota Leonida é um mapa interativo de GTA VI feito por fãs. O mapa é gratuito; alguns recursos extras fazem parte
+        do Passe Leonida, um pagamento único opcional. Esta página explica quais dados guardamos e o que você pode fazer
+        com eles.
       </p>
 
       <h2>Sem conta</h2>
@@ -38,10 +39,19 @@ export default function Privacidade() {
         Não acessamos seus contatos, e-mails, arquivos nem qualquer outro dado da sua conta Google.
       </p>
 
+      <h2>Se você comprar o Passe Leonida</h2>
+      <p>
+        O pagamento é feito no Mercado Pago (Pix ou cartão). Os dados de pagamento, como número do cartão e CPF, são
+        informados direto ao Mercado Pago e nunca passam por nós. Recebemos do Mercado Pago só o número do pagamento, o
+        valor, a forma de pagamento (Pix ou cartão) e a situação (aprovado, pendente, reembolsado), e guardamos isso junto
+        da sua conta para liberar o Passe. Esses registros são mantidos pelo prazo exigido pela legislação fiscal e de
+        defesa do consumidor, mesmo que você apague o progresso.
+      </p>
+
       <h2>Quem tem acesso</h2>
       <p>
         Só você vê o seu progresso. Os dados ficam armazenados no Supabase (banco de dados e login) e o site é hospedado
-        na Vercel, que funcionam como nossos fornecedores de infraestrutura. Não vendemos, alugamos nem compartilhamos seus
+        na Vercel, e os pagamentos são processados pelo Mercado Pago, que funcionam como nossos fornecedores. Não vendemos, alugamos nem compartilhamos seus
         dados com mais ninguém, e não usamos seus dados para publicidade.
       </p>
 
@@ -88,7 +98,7 @@ export default function Privacidade() {
         Dúvidas sobre esta política: <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
       </p>
       <p>
-        <Link href="/sobre">Sobre, créditos e licenças →</Link>
+        <Link href="/termos">Termos de uso e do Passe Leonida →</Link> · <Link href="/sobre">Sobre, créditos e licenças →</Link>
       </p>
     </Pagina>
   );
