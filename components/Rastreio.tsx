@@ -1,10 +1,11 @@
 // Medição de audiência.
 // - Vercel Web Analytics: visitas, páginas, origem (Google, redes) e país, sem cookies. Ligar em Vercel > Analytics.
-// - Microsoft Clarity (opcional): mapa de cliques e rolagem. Só carrega se NEXT_PUBLIC_CLARITY_ID estiver definido.
+// - Microsoft Clarity: mapa de cliques, rolagem e gravação das sessões. O ID do projeto é público (vai no HTML);
+//   NEXT_PUBLIC_CLARITY_ID troca o projeto, se um dia for preciso.
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 
-const CLARITY = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
+const CLARITY = process.env.NEXT_PUBLIC_CLARITY_ID?.trim() || "zncanv425z";
 
 export function Rastreio() {
   return (
