@@ -3,13 +3,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Crosshair, Shirt, Wrench } from "lucide-react";
 
 /** Recursos: sempre juntos, no começo e em destaque */
 const RECURSOS = [
-  { href: "/outfit", nome: "Outfit", emoji: "👗" },
-  { href: "/armeiro", nome: "Armeiro", emoji: "🔫", breve: true },
-  { href: "/oficina", nome: "Oficina", emoji: "🔧", breve: true },
+  { href: "/outfit", nome: "Outfit", Icone: Shirt },
+  { href: "/armeiro", nome: "Armeiro", Icone: Crosshair, breve: true },
+  { href: "/oficina", nome: "Oficina", Icone: Wrench, breve: true },
 ];
 /** Listagens: dentro do menu "Guias", em ordem alfabética */
 const GUIAS = [
@@ -143,7 +143,7 @@ export function NavTopo() {
             className="nav-topo__item nav-recurso"
             aria-current={ativo === i.href ? "page" : undefined}
           >
-            <span aria-hidden className="nav-recurso__emoji">{i.emoji}</span>
+            <i.Icone size={16} aria-hidden />
             {i.nome}
             {i.breve && <small className="nav-topo__breve">em breve</small>}
           </Link>

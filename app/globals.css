@@ -1189,3 +1189,5 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .btn-recurso__emoji { font-size: 16px; line-height: 1; }
 @media (max-width: 900px) { .btn-recurso span:not(.btn-recurso__emoji) { display: none; } .btn-recurso { padding: 0 10px; } .topo-recursos { gap: 4px; } }
 .btn-arsenal.btn-recurso .btn-recurso__emoji { display: inline; }
+/* O hover global dos links (texto manga) apagava o texto sobre o fundo manga */
+.btn-arsenal:hover, .btn-arsenal:focus-visible { color: var(--rl-noite); }

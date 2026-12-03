@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
+import { Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -365,14 +365,14 @@ export function AppMapa() {
         )}
         <div className="topo-recursos">
           <Link href="/outfit" className="btn-arsenal btn-recurso" aria-label="Montar outfit" title="Montar outfit: preço total, lojas e rota">
-            <span aria-hidden className="btn-recurso__emoji">👗</span> <span>Outfit</span>
+            <Shirt size={18} aria-hidden /> <span>Outfit</span>
             {pecasOutfit > 0 && <b className="btn-topo-conta">{pecasOutfit}</b>}
           </Link>
           <Link href="/armeiro" className="btn-arsenal btn-recurso" aria-label="Armeiro (em breve)" title="Armeiro: monte a arma, veja o custo e as lojas">
-            <span aria-hidden className="btn-recurso__emoji">🔫</span> <span>Armeiro</span>
+            <Crosshair size={18} aria-hidden /> <span>Armeiro</span>
           </Link>
           <Link href="/oficina" className="btn-arsenal btn-recurso" aria-label="Oficina (em breve)" title="Oficina: monte o carro, veja o custo e as oficinas">
-            <span aria-hidden className="btn-recurso__emoji">🔧</span> <span>Oficina</span>
+            <Wrench size={18} aria-hidden /> <span>Oficina</span>
           </Link>
         </div>
         <BotaoConta />
