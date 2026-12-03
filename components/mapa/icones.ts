@@ -5,11 +5,36 @@
 // - "marcador-achado" / "marcador-destaque" / "marcador-premium": arquivos da marca sem alteração.
 // - "cluster-36|44|52": o mesmo marcador padrão sem a ponta (quadrado verde com moldura branca),
 //   nos tamanhos 36 / 44 / 52 px descritos no BRAND.md.
-import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Flag, Bookmark, Egg, Layers, type IconNode } from "lucide";
+import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Flag, Bookmark, Egg, Layers, Sparkles, Bird, Coins, ShipWheel, Watch, BookOpen, Radio, Paintbrush, Flower2, Rocket, Waves, Wind, Mountain, CreditCard, Vault, Siren, FlaskConical, Drone, Gamepad2, Fish, Dribbble, CircleDot, FlagTriangleRight, Warehouse, Check, type IconNode } from "lucide";
 import { CATEGORIAS, GRUPO_POR_ID } from "@/lib/categorias";
 import { COR, MARCA } from "@/lib/marca";
 
 const ICONES: Record<string, IconNode> = {
+  "sparkles": Sparkles,
+  "bird": Bird,
+  "coins": Coins,
+  "ship-wheel": ShipWheel,
+  "watch": Watch,
+  "book-open": BookOpen,
+  "radio": Radio,
+  "paintbrush": Paintbrush,
+  "flower-2": Flower2,
+  "rocket": Rocket,
+  "waves": Waves,
+  "wind": Wind,
+  "mountain": Mountain,
+  "credit-card": CreditCard,
+  "vault": Vault,
+  "siren": Siren,
+  "flask-conical": FlaskConical,
+  "flag": Flag,
+  "drone": Drone,
+  "gamepad-2": Gamepad2,
+  "fish": Fish,
+  "dribbble": Dribbble,
+  "circle-dot": CircleDot,
+  "flag-triangle-right": FlagTriangleRight,
+  "warehouse": Warehouse,
   "anchor": Anchor,
   "banknote": Banknote,
   "beer": Beer,
@@ -59,6 +84,7 @@ const ICONES: Record<string, IconNode> = {
 
 export const ESCALA = 2; // imagens rasterizadas em 2x (pixelRatio 2)
 export const TAMANHOS_CLUSTER = [36, 44, 52] as const;
+export const TAMANHO_BLIP = 28;
 
 function svgDoIcone(no: IconNode, cor: string = COR.branco) {
   const filhos = no
@@ -116,6 +142,20 @@ export async function imagensDoMapa(): Promise<[string, HTMLImageElement][]> {
   tarefas.push(["marcador-achado", carregar(redimensionar(achado, W, H), W, H)]);
   tarefas.push(["marcador-destaque", carregar(redimensionar(destaque, W, H), W, H)]);
   tarefas.push(["marcador-premium", carregar(redimensionar(premium, W, H), W, H)]);
+
+  // Blips (zoom afastado): círculo na cor do grupo, borda branca e sombra, com o ícone escuro.
+  // Desenho próprio, no espírito dos ícones redondos de radar dos jogos de mundo aberto.
+  const B = TAMANHO_BLIP * ESCALA;
+  const blip = (fundo: string, icone: string) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${B}" height="${B}" viewBox="0 0 32 32">` +
+    `<circle cx="16" cy="16.8" r="14.2" fill="#000" opacity=".35"/>` +
+    `<circle cx="16" cy="16" r="13.4" fill="${fundo}" stroke="#fff" stroke-width="2.2"/>` +
+    `<g transform="translate(8.2 8.2) scale(.65)">${icone}</g></svg>`;
+  for (const c of CATEGORIAS) {
+    const cor = GRUPO_POR_ID[c.grupo]?.cor ?? COR.verde;
+    tarefas.push([`blip-${c.id}`, carregar(blip(cor, svgDoIcone(ICONES[c.icone] ?? Building, COR.noite)), B, B)]);
+  }
+  tarefas.push(["blip-achado", carregar(blip("#5B6472", svgDoIcone(Check, COR.branco)), B, B)]);
 
   // Cluster = marcador sem a ponta (remove o <path> e corta o viewBox em 48×48)
   const semPonta = padrao

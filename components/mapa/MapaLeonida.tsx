@@ -67,6 +67,9 @@ interface Props {
 
 type Feicao = GeoJSON.Feature<GeoJSON.Point, { id: string; c: string; a: number; f: number; pr: number; n: string }>;
 
+/** A partir deste zoom os blips dão lugar aos marcadores completos (todos, com nome) */
+const ZOOM_MARCADORES = 5;
+
 function paraGeoJSON(
   pontos: PontoCliente[],
   achados: ReadonlySet<string>,
@@ -186,9 +189,6 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
           pontos: {
             type: "geojson",
             data: { type: "FeatureCollection", features: [] },
-            cluster: true,
-            clusterMaxZoom: 4,
-            clusterRadius: 44,
           },
           selecao: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
           missoes: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
@@ -219,26 +219,25 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             paint: { "line-color": COR.laranja, "line-width": 2, "line-dasharray": [3, 2] },
           },
           {
-            // Cluster: quadrado verde com moldura branca (marcador sem ponta), 36 / 44 / 52 px
-            id: "clusters",
+            // Zoom afastado: blips redondos por categoria, sem sobreposição (o mapa mostra uma
+            // amostra limpa de cada área; ao aproximar, aparecem todos os marcadores)
+            id: "blips",
             type: "symbol",
             source: "pontos",
-            filter: ["has", "point_count"],
+            maxzoom: ZOOM_MARCADORES,
             layout: {
-              "icon-image": ["step", ["get", "point_count"], "cluster-36", 25, "cluster-44", 150, "cluster-52"],
-              "text-field": ["get", "point_count_abbreviated"],
-              "text-font": [FONTE_DISPLAY],
-              "text-size": ["step", ["get", "point_count"], 17, 25, 20, 150, 23],
-              "icon-allow-overlap": true,
-              "text-allow-overlap": true,
+              "icon-image": ["case", ["==", ["get", "a"], 1], "blip-achado", ["concat", "blip-", ["get", "c"]]],
+              "icon-size": ["interpolate", ["linear"], ["zoom"], 1, 0.72, 4, 0.9, ZOOM_MARCADORES, 1],
+              "icon-padding": 1,
+              // favoritos primeiro, achados por último
+              "symbol-sort-key": ["-", ["*", ["get", "a"], 10], ["get", "f"]],
             },
-            paint: { "text-color": COR.branco },
           },
           {
             id: "pontos",
             type: "symbol",
             source: "pontos",
-            filter: ["!", ["has", "point_count"]],
+            minzoom: ZOOM_MARCADORES,
             layout: {
               "icon-image": [
                 "case",
@@ -462,7 +461,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
 
     m.on("click", async (e) => {
       if (emModoPino.current) return aoClicarMapa.current?.([e.lngLat.lng, e.lngLat.lat]);
-      const [f] = m.queryRenderedFeatures(e.point, { layers: ["pinos", "missoes", "clusters", "pontos"] });
+      const [f] = m.queryRenderedFeatures(e.point, { layers: ["pinos", "missoes", "blips", "pontos"] });
       if (!f) {
         const [g] = m.getLayoutProperty("gangues-area", "visibility") === "visible"
           ? m.queryRenderedFeatures(e.point, { layers: ["gangues-rotulo", "gangues-area"] })
@@ -472,14 +471,9 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
       }
       if (f.layer.id === "missoes") return aoSelecionarMissao.current?.(String(f.properties.id));
       if (f.layer.id === "pinos") return aoSelecionarPino.current?.(String(f.properties.id));
-      if (f.layer.id === "clusters") {
-        const zoom = await (m.getSource("pontos") as GeoJSONSource).getClusterExpansionZoom(f.properties.cluster_id);
-        m.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom: zoom + 0.3 });
-      } else {
-        aoSelecionar.current(String(f.properties.id));
-      }
+      aoSelecionar.current(String(f.properties.id));
     });
-    for (const camada of ["pinos", "missoes", "clusters", "pontos"]) {
+    for (const camada of ["pinos", "missoes", "blips", "pontos"]) {
       m.on("mouseenter", camada, () => (m.getCanvas().style.cursor = "pointer"));
       m.on("mouseleave", camada, () => (m.getCanvas().style.cursor = ""));
     }
