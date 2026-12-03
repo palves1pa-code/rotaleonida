@@ -6,6 +6,8 @@ const ITENS = [
   { href: "/roupas", nome: "Roupas" },
   { href: "/outfit", nome: "Outfit" },
   { href: "/arsenal", nome: "Arsenal" },
+  { href: "/armeiro", nome: "Armeiro", novo: true },
+  { href: "/oficina", nome: "Oficina", novo: true },
   { href: "/conquistas", nome: "Conquistas" },
   { href: "/inspirado-em", nome: "Jogo × Real" },
   { href: "/regioes", nome: "Regiões" },
@@ -26,6 +28,7 @@ export function NavTopo() {
       {ITENS.map((i) => (
         <Link key={i.href} href={i.href} className="nav-topo__item" aria-current={ativo === i.href ? "page" : undefined}>
           {i.nome}
+          {"novo" in i && <small className="nav-topo__breve">em breve</small>}
         </Link>
       ))}
     </nav>

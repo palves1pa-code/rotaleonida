@@ -237,7 +237,7 @@ for (const it of itensMG) {
     const v = it.campos[k];
     const valor = k === "Era" ? traduzirEra(v) : VALORES[v] ?? v;
     // "$2,475" -> "$2.475" (milhar com ponto, como no Brasil)
-    return [ROTULOS[k], valor.replace(/\$([\d,]+)/g, (_, n) => "$" + n.replace(/,/g, "."))];
+    return [ROTULOS[k], valor.replace(/\$+([\d,]+)/g, (_, n) => "$" + n.replace(/,/g, "."))];
   });
   // fotos baixadas por scripts/baixar-fotos-raros.py (public/midia/r/{id}-{n}.webp)
   let nFotos = 0;
