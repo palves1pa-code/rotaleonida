@@ -173,6 +173,12 @@ const ROTULOS = {
   Access: "Acesso", Security: "Alarme", Tracker: "Rastreador", Type: "Tipo", Era: "Época",
   "Body Condition": "Lataria", Seats: "Lugares", Specialist: "Especialista", Storage: "Espaço de carga",
   "Sell Value": "Valor de venda", "Cost to Register": "Custo de registro", Price: "Preço", Collection: "Coleção",
+  Towable: "Rebocável", Challenge: "Desafio", "Par Time": "Tempo-alvo", "Take Value": "Valor do roubo",
+  Features: "Tem no local", "Race Number": "Corrida nº", Reward: "Prêmio", "Max Payout": "Prêmio máximo",
+  Laps: "Voltas", Racers: "Corredores", "Buy In": "Inscrição", Rating: "Classificação", "Rental Car": "Aluguel do carro",
+  "Vehicle Rental": "Aluguel do veículo", Medals: "Medalhas", Cost: "Custo", Class: "Classe", "Parking Spots": "Vagas",
+  Book: "Livro", Treasure: "Tesouros", Treasures: "Tesouros", Vehicle: "Veículo", Waiver: "Taxa",
+  "Track Marshal": "Fiscal da pista", "Time to beat": "Tempo a bater", Specialty: "Especialidade",
 };
 const VALORES = {
   Unlocked: "Destrancado", Locked: "Trancado", "Key Cloner": "Clonador de chave",
@@ -182,12 +188,22 @@ const VALORES = {
   Riverboat: "Barco de rio", Motorcycle: "Moto", Boat: "Barco", Truck: "Caminhão", Sports: "Esportivo",
   Top: "Excelente", Good: "Boa", Average: "Média", Poor: "Ruim", Scrap: "Sucata",
   Luxury: "Luxo", "Dirt Bikes": "Motos de trilha", Lowriders: "Lowriders",
+  Yes: "Sim", Low: "Baixa", Medium: "Média", High: "Alta", "Time Trial": "Contra o relógio", Individual: "Individual",
+  "Dirt Track": "Pista de terra", Supercars: "Superesportivos", "Stunt Run": "Percurso de acrobacias",
+  Superbikes: "Superbikes", "Demolition Race": "Corrida de demolição", Oval: "Oval", "Street Race": "Corrida de rua",
+  "Requires Partner": "Precisa de parceiro",
 };
+// listas "- ATM - Changing Room" -> "Caixa eletrônico · Provador"
+const ITENS_LISTA = { ATM: "Caixa eletrônico", "Changing Room": "Provador", "Arcade Cabinet": "Fliperama", Gold: "Ouro", Silver: "Prata", Bronze: "Bronze" };
+const traduzirLista = (v) =>
+  v.startsWith("- ")
+    ? v.slice(2).split(/\s+-\s+/).map((x) => x.replace(/^([^:]+)(:.*)?$/, (_, a, b = "") => (ITENS_LISTA[a.trim()] ?? a.trim()) + b)).join(" · ")
+    : v;
 const traduzirEra = (v) =>
   v.replace(/^(\d{4})s\s+/, "Anos $1 · ")
     .replace(/Current$/, "atual").replace(/Modern$/, "moderno").replace(/Restored$/, "restaurado")
     .replace(/Antique$/, "antigo").replace(/Classic$/, "clássico");
-const ORDEM = ["Collection", "Access", "Security", "Tracker", "Sell Value", "Cost to Register", "Price", "Type", "Era", "Body Condition", "Seats", "Storage", "Specialist"];
+const ORDEM = ["Collection", "Towable", "Challenge", "Par Time", "Security", "Take Value", "Features", "Race Number", "Buy In", "Rental Car", "Vehicle Rental", "Rating", "Max Payout", "Reward", "Laps", "Racers", "Medals", "Cost", "Class", "Parking Spots", "Book", "Treasure", "Treasures", "Vehicle", "Waiver", "Track Marshal", "Time to beat", "Specialty", "Access", "Security", "Tracker", "Sell Value", "Cost to Register", "Price", "Type", "Era", "Body Condition", "Seats", "Storage", "Specialist"];
 
 const raros = {};
 const arqMG = new URL("data/mapgenie/itens.json", raiz);
@@ -201,25 +217,37 @@ let traducoesMG = {};
 try {
   traducoesMG = JSON.parse(await readFile(new URL("data/mapgenie/traducoes.json", raiz), "utf8"));
 } catch {}
+// nomes traduzidos (só a parte genérica; nomes próprios ficam como no jogo)
+let nomesMG = {};
+try {
+  nomesMG = JSON.parse(await readFile(new URL("data/mapgenie/nomes.json", raiz), "utf8"));
+} catch {}
+let camposPT = {};
+try {
+  camposPT = JSON.parse(await readFile(new URL("data/mapgenie/campos-pt.json", raiz), "utf8"));
+} catch {}
+const NOMES_FIXOS = { ATM: "Caixa eletrônico", "ATM (Towable)": "Caixa eletrônico (rebocável)" };
+const nomeMG = (it) => nomesMG[it.id] ?? NOMES_FIXOS[it.titulo] ?? it.titulo;
+const GRUPO_DA_CATEGORIA = Object.fromEntries(categorias.map((c) => [c.id, c.grupo]));
 for (const it of itensMG) {
   if (it.categoria === "lojas-armas") continue; // tratadas abaixo
   const { x, y } = it.coords;
   const poligono = areaDoPonto(x, y);
-  const base = slugify(`${it.titulo}-${poligono?.name ?? poligono?.municipality ?? "leonida"}`);
+  const base = slugify(`${nomeMG(it)}-${poligono?.name ?? poligono?.municipality ?? "leonida"}`);
   const n = (slugsUsados.get(base) ?? 0) + 1;
   slugsUsados.set(base, n);
   pontos.push({
     id: it.id,
     origemId: it.id,
     slug: n === 1 ? base : `${base}-${n}`,
-    nome: it.titulo,
+    nome: nomeMG(it),
     rua: null,
     bairro: poligono && poligono.name !== poligono.municipality ? poligono.name : null,
     regiao: poligono?.municipality ?? poligono?.name ?? null,
     condado: poligono?.county ?? null,
     area: poligono?.name ?? null,
     categoria: it.categoria,
-    camada: it.categoria === "armas-unicas" || it.categoria === "cartas" ? "colecionaveis" : it.categoria === "easter-eggs" ? "easter-eggs" : "veiculos",
+    camada: it.categoria === "easter-eggs" ? "easter-eggs" : it.categoria === "armas-unicas" || GRUPO_DA_CATEGORIA[it.categoria] === "colecionaveis" ? "colecionaveis" : GRUPO_DA_CATEGORIA[it.categoria] === "raros" ? "veiculos" : "leonida",
     coords: { x, y },
     lngLat: jogoParaLngLat(x, y),
     lugarReal: null,
@@ -234,11 +262,12 @@ for (const it of itensMG) {
     atualizadoEm: null,
     ...(it.campos.Collection ? { subcategoria: it.campos.Collection } : {}),
   });
-  const ficha = ORDEM.filter((k) => it.campos[k]).map((k) => {
+  const ficha = [...new Set(ORDEM)].filter((k) => it.campos[k]).map((k) => {
     const v = it.campos[k];
-    const valor = k === "Era" ? traduzirEra(v) : VALORES[v] ?? v;
+    const valor = k === "Era" ? traduzirEra(v) : VALORES[v] ?? camposPT[v] ?? traduzirLista(v);
     // "$2,475" -> "$2.475" (milhar com ponto, como no Brasil)
-    return [ROTULOS[k], valor.replace(/\$+([\d,]+)/g, (_, n) => "$" + n.replace(/,/g, "."))];
+    const rotulo = k === "Security" && /^(Low|Medium|High)$/.test(v) ? "Segurança" : ROTULOS[k];
+    return [rotulo, valor.replace(/\$+([\d,]+)/g, (_, n) => "$" + n.replace(/,/g, "."))];
   });
   // fotos baixadas por scripts/baixar-fotos-raros.py (public/midia/r/{id}-{n}.webp)
   let nFotos = 0;

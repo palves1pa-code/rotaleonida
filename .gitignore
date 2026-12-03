@@ -15,4 +15,6 @@ next-env.d.ts
 data/mapgenie/itens.json
 data/mapgenie/ids.json
 data/mapgenie/traducoes.json
+data/mapgenie/nomes.json
+data/mapgenie/campos-pt.json
 data/gtafits/

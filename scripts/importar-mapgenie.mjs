@@ -20,7 +20,26 @@ export const CATEGORIAS_MG = {
   29166: "armas-unicas",
   29041: "lojas-armas", // estoque e serviços das lojas de armas
   29066: "easter-eggs", // "Curiosity": lugares escondidos para escanear com o celular
+  // Colecionáveis
+  29155: "meteoritos", 29182: "flamingos", 29146: "dobroes", 29149: "tesouro", 29148: "tesouro",
+  29185: "visuais-unicos", 29184: "visuais-unicos", 29183: "visuais-unicos",
+  29120: "leituras", 29093: "leituras", 29143: "playlists",
+  29144: "murais", 29152: "murais", 29153: "murais", 29196: "meditacao",
+  // Saltos e acrobacias
+  29019: "saltos", 29060: "sob-pontes", 29059: "voo-faca", 29057: "base-jump",
+  // Dinheiro e crime
+  29021: "caixas-eletronicos", 29037: "caixas-eletronicos", 29083: "cofres",
+  29051: "lojas-assalto", 29054: "lojas-assalto", 29052: "lojas-assalto", 29216: "laboratorios",
+  // Diversão
+  29084: "corridas", 29085: "corridas", 29086: "corridas", 29087: "corridas", 29088: "corridas",
+  29089: "corridas", 29090: "corridas", 29091: "corridas", 29142: "drones", 29028: "fliperamas",
+  29099: "pesca", 29017: "estandes-tiro", 29011: "basquete", 29061: "sinuca", 29013: "golfe", 29015: "golfe",
+  // Garagens à venda
+  29062: "garagens", 29063: "garagens",
 };
+// Categorias antigas (veículos e armas raras) guardam até 3 fotos; as novas, 1 (tamanho do site).
+const ANTIGAS = new Set(["veiculos-raros", "veiculos-randy", "veiculos-moses", "carros-wyman", "armas-unicas", "lojas-armas", "easter-eggs", "cartas"]);
+const EXTRAS = { 29037: { Towable: "Yes" } };
 // Cartas colecionáveis: uma categoria nossa, com a coleção (time, série) guardada no item
 export const COLECOES_CARTAS = {
   29167: "Los Santos Corkers", 29168: "Vice City Flamingos", 29169: "Liberty City Swingers",
@@ -73,14 +92,16 @@ const itens = dados.locations
     mgId: l.id,
     categoria: CATEGORIAS_MG[l.category_id],
     titulo: l.title.trim(),
-    campos: { ...campos(l.description), ...(COLECOES_CARTAS[l.category_id] ? { Collection: COLECOES_CARTAS[l.category_id] } : {}) },
+    campos: { ...campos(l.description), ...(COLECOES_CARTAS[l.category_id] ? { Collection: COLECOES_CARTAS[l.category_id] } : {}), ...EXTRAS[l.category_id] },
+    // texto livre (sem "**Campo:**"), ex.: buracos do golfe, tesouros do naufrágio
+    texto: /\*\*[^*:]+:\*\*/.test(l.description ?? "") ? null : (l.description ?? "").trim() || null,
     coords: paraJogo(Number(l.longitude), Number(l.latitude)),
     link: `${MAPA}?locationIds=${l.id}`,
     // até 3 fotos de como chegar (baixadas para o nosso site por scripts/baixar-fotos-raros.py)
     fotosOrigem: (l.media ?? [])
       .filter((m) => m.type === "image" && m.url)
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-      .slice(0, 3)
+      .slice(0, ANTIGAS.has(CATEGORIAS_MG[l.category_id]) ? 3 : 1)
       .map((m) => m.url),
   }))
   .sort((a, b) => a.mgId - b.mgId);

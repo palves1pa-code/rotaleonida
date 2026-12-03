@@ -69,5 +69,5 @@ export const nomeCondado = (c: string | null, idioma: Idioma = "pt") =>
   c ? traduzir(idioma, "Condado de {nome}", { nome: c.replace(/ County$/, "") }) : null;
 
 export function localPonto(p: { bairro: string | null; regiao: string | null }) {
-  return [p.bairro, p.regiao].filter(Boolean).join(", ") || "Leonida";
+  return [...new Set([p.bairro, p.regiao].filter(Boolean))].join(", ") || "Leonida";
 }

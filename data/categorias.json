@@ -123,6 +123,245 @@
      "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
     },
     "ocultaPorPadrao": false
+   },
+   {
+    "id": "meteoritos",
+    "nome": "Meteoritos",
+    "singular": "Meteorito",
+    "icone": "sparkles",
+    "tags": [],
+    "palavras": [
+     "meteorito",
+     "meteorite"
+    ],
+    "oQueFazer": "Fragmentos de meteorito espalhados por Leonida. Cada ficha diz onde ele está.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "flamingos",
+    "nome": "Flamingos de cocaína",
+    "singular": "Flamingo de cocaína",
+    "icone": "bird",
+    "tags": [],
+    "palavras": [
+     "flamingo"
+    ],
+    "oQueFazer": "Flamingos de plástico recheados escondidos pelo mapa, muitos perto da água.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "dobroes",
+    "nome": "Dobrões de ouro",
+    "singular": "Dobrão de ouro",
+    "icone": "coins",
+    "tags": [],
+    "palavras": [
+     "dobrão",
+     "doubloon",
+     "moeda"
+    ],
+    "oQueFazer": "Moedas de ouro afundadas no litoral, em grupos perto uns dos outros.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "tesouro",
+    "nome": "Tesouro do Kenton e naufrágios",
+    "singular": "Tesouro",
+    "icone": "ship-wheel",
+    "tags": [],
+    "palavras": [
+     "tesouro",
+     "naufrágio",
+     "treasure"
+    ],
+    "oQueFazer": "Peças do tesouro escondidas em naufrágios e no fundo do mar.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "visuais-unicos",
+    "nome": "Relógios e visuais únicos",
+    "singular": "Visual único",
+    "icone": "watch",
+    "tags": [],
+    "palavras": [
+     "relógio",
+     "penteado",
+     "boné",
+     "roupa única"
+    ],
+    "oQueFazer": "Relógios, penteados e acessórios únicos que você pega no mundo e passa a poder usar.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "leituras",
+    "nome": "Revistas, HQs e livros",
+    "singular": "Leitura",
+    "icone": "book-open",
+    "tags": [],
+    "palavras": [
+     "revista",
+     "livro",
+     "hq",
+     "quadrinho"
+    ],
+    "oQueFazer": "Revistas, quadrinhos e pontos de troca de livros para colecionar.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "playlists",
+    "nome": "Playlists únicas",
+    "singular": "Playlist",
+    "icone": "radio",
+    "tags": [],
+    "palavras": [
+     "playlist",
+     "música"
+    ],
+    "oQueFazer": "Pôsteres e anúncios que desbloqueiam playlists únicas.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "murais",
+    "nome": "Murais, outdoors e pichações",
+    "singular": "Mural",
+    "icone": "paintbrush",
+    "tags": [],
+    "palavras": [
+     "mural",
+     "pichação",
+     "outdoor",
+     "grafite"
+    ],
+    "oQueFazer": "Murais para fotografar, outdoors para escanear e pichações escondidas.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "meditacao",
+    "nome": "Pontos de meditação",
+    "singular": "Ponto de meditação",
+    "icone": "flower-2",
+    "tags": [],
+    "palavras": [
+     "meditar",
+     "meditação"
+    ],
+    "oQueFazer": "Lugares onde dá para meditar.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   }
+  ]
+ },
+ {
+  "id": "manobras",
+  "nome": "Saltos e acrobacias",
+  "cor": "#22D3EE",
+  "icone": "rocket",
+  "categorias": [
+   {
+    "id": "saltos",
+    "nome": "Saltos de dublê",
+    "singular": "Salto de dublê",
+    "icone": "rocket",
+    "tags": [],
+    "palavras": [
+     "salto",
+     "rampa",
+     "stunt"
+    ],
+    "oQueFazer": "Rampas para saltos de dublê. A ficha mostra o desafio de cada um.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "sob-pontes",
+    "nome": "Passagens sob pontes",
+    "singular": "Passagem sob ponte",
+    "icone": "waves",
+    "tags": [],
+    "palavras": [
+     "ponte",
+     "avião",
+     "voar"
+    ],
+    "oQueFazer": "Pontes para passar por baixo voando.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "voo-faca",
+    "nome": "Voos de faca",
+    "singular": "Voo de faca",
+    "icone": "wind",
+    "tags": [],
+    "palavras": [
+     "voo",
+     "avião",
+     "entre prédios"
+    ],
+    "oQueFazer": "Passagens estreitas entre prédios para atravessar voando de lado.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "base-jump",
+    "nome": "Base jumps",
+    "singular": "Base jump",
+    "icone": "mountain",
+    "tags": [],
+    "palavras": [
+     "paraquedas",
+     "base jump"
+    ],
+    "oQueFazer": "Pontos altos para saltar de paraquedas, com tempo-alvo.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
    }
   ]
  },
@@ -210,6 +449,76 @@
     ],
     "oQueFazer": null,
     "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "caixas-eletronicos",
+    "nome": "Caixas eletrônicos",
+    "singular": "Caixa eletrônico",
+    "icone": "credit-card",
+    "tags": [],
+    "palavras": [
+     "atm",
+     "caixa",
+     "sacar"
+    ],
+    "oQueFazer": "Caixas para sacar dinheiro. Os marcados como rebocáveis podem ser arrancados e levados.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "cofres",
+    "nome": "Cofres",
+    "singular": "Cofre",
+    "icone": "vault",
+    "tags": [],
+    "palavras": [
+     "cofre",
+     "safe"
+    ],
+    "oQueFazer": "Cofres para arrombar, com a localização exata dentro do lugar.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "lojas-assalto",
+    "nome": "Lojas para assaltar",
+    "singular": "Loja para assaltar",
+    "icone": "siren",
+    "tags": [],
+    "palavras": [
+     "assalto",
+     "assaltar",
+     "roubo"
+    ],
+    "oQueFazer": "Conveniências, lojas de bebida e lanchonetes que podem ser assaltadas, com segurança e valor do roubo.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "laboratorios",
+    "nome": "Laboratórios",
+    "singular": "Laboratório",
+    "icone": "flask-conical",
+    "tags": [],
+    "palavras": [
+     "laboratório",
+     "lab"
+    ],
+    "oQueFazer": "Laboratórios escondidos em trailers e casas.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
     "ocultaPorPadrao": false
    }
   ]
@@ -667,6 +976,23 @@
      "url": "https://gta.fandom.com/wiki/Safehouses_in_GTA_VI"
     },
     "ocultaPorPadrao": false
+   },
+   {
+    "id": "garagens",
+    "nome": "Garagens à venda",
+    "singular": "Garagem",
+    "icone": "warehouse",
+    "tags": [],
+    "palavras": [
+     "garagem",
+     "comprar"
+    ],
+    "oQueFazer": "Garagens que dá para comprar, com preço e vagas.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
    }
   ]
  },
@@ -763,6 +1089,142 @@
     ],
     "oQueFazer": null,
     "fonteOQueFazer": null,
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "corridas",
+    "nome": "Corridas",
+    "singular": "Corrida",
+    "icone": "flag",
+    "tags": [],
+    "palavras": [
+     "corrida",
+     "race"
+    ],
+    "oQueFazer": "Corridas de rua, terra, oval e contra o relógio, com inscrição, prêmio e voltas.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "drones",
+    "nome": "Corridas de drone",
+    "singular": "Corrida de drone",
+    "icone": "drone",
+    "tags": [],
+    "palavras": [
+     "drone"
+    ],
+    "oQueFazer": "Percursos de drone da Top Fun Drones, com tempo-alvo e prêmio.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "fliperamas",
+    "nome": "Fliperamas",
+    "singular": "Fliperama",
+    "icone": "gamepad-2",
+    "tags": [],
+    "palavras": [
+     "arcade",
+     "fliperama"
+    ],
+    "oQueFazer": "Máquinas de fliperama para jogar.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "pesca",
+    "nome": "Pontos de pesca",
+    "singular": "Ponto de pesca",
+    "icone": "fish",
+    "tags": [],
+    "palavras": [
+     "pesca",
+     "pescar",
+     "peixe"
+    ],
+    "oQueFazer": "Melhores pontos para pescar cada peixe.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "estandes-tiro",
+    "nome": "Estandes de tiro",
+    "singular": "Estande de tiro",
+    "icone": "crosshair",
+    "tags": [],
+    "palavras": [
+     "tiro",
+     "estande"
+    ],
+    "oQueFazer": "Estandes com desafios de tiro.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "basquete",
+    "nome": "Cestas de basquete",
+    "singular": "Cesta de basquete",
+    "icone": "dribbble",
+    "tags": [],
+    "palavras": [
+     "basquete",
+     "cesta"
+    ],
+    "oQueFazer": "Cestas com bola para arremessar.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "sinuca",
+    "nome": "Sinuca",
+    "singular": "Mesa de sinuca",
+    "icone": "circle-dot",
+    "tags": [],
+    "palavras": [
+     "sinuca",
+     "bilhar"
+    ],
+    "oQueFazer": "Mesas com adversários para jogar sinuca.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "golfe",
+    "nome": "Golfe e minigolfe",
+    "singular": "Campo de golfe",
+    "icone": "flag-triangle-right",
+    "tags": [],
+    "palavras": [
+     "golfe",
+     "minigolfe"
+    ],
+    "oQueFazer": "Campos de golfe e minigolfe.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
     "ocultaPorPadrao": false
    }
   ]
