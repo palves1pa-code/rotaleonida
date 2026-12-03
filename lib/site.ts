@@ -14,6 +14,16 @@ export { AVISO_LEGAL, CREDITO_MAPA } from "./marca";
 /** E-mail de contato do projeto (privacidade, pedidos de exclusão) */
 export const CONTATO = "rotaleonidagta6@gmail.com";
 
+/** WhatsApp do suporte do Passe (só números, com DDI 55). Vazio: o botão de suporte abre o e-mail. */
+export const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, "");
+
+/** Link de "comprei e não liberou": WhatsApp com a mensagem pronta (ou e-mail, se não houver número) */
+export function linkSuporte(mensagem: string) {
+  return WHATSAPP
+    ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`
+    : `mailto:${CONTATO}?subject=${encodeURIComponent("Passe Leonida")}&body=${encodeURIComponent(mensagem)}`;
+}
+
 /** Arquivo PMTiles do mapa (no próprio site). NEXT_PUBLIC_TILES_URL permite mover para um CDN/R2. */
 export const TILES_URL = process.env.NEXT_PUBLIC_TILES_URL || "/tiles/leonida.pmtiles";
 

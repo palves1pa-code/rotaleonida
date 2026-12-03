@@ -7,6 +7,7 @@ import { Crown, Loader2, Map } from "lucide-react";
 import { confirmarPasse, entrarComGoogle, useConta } from "@/lib/nuvem";
 import { useTemPasse } from "@/lib/passe";
 import { useT } from "@/lib/idioma";
+import { BotaoSuporte } from "./BotaoSuporte";
 
 type Fase = "conferindo" | "ativo" | "pendente" | "falhou" | "sem-login";
 
@@ -67,11 +68,13 @@ export function RetornoPasse() {
           <p>
             {t("Assim que o Mercado Pago confirmar, o Passe libera sozinho. No Pix isso leva poucos segundos; pode deixar esta página aberta.")}
           </p>
+          <BotaoSuporte />
         </>
       ) : fase === "falhou" ? (
         <>
           <h1>{t("O pagamento não foi concluído")}</h1>
           <p>{t("Nada foi cobrado. Você pode tentar de novo pelo botão do Passe no mapa.")}</p>
+          <BotaoSuporte />
         </>
       ) : (
         <>

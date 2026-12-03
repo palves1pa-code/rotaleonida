@@ -1218,3 +1218,48 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .passe-retorno p { margin: var(--rl-space-4) 0; }
 .girando { animation: girar 1s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
+
+/* Botão "Liberar versão completa" no topo do mapa (some para quem tem o Passe) */
+.btn-premium {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; cursor: pointer;
+  border-radius: 999px; border: 1.5px solid rgb(255 255 255 / .85); color: #fff; background: var(--rl-grad-placa);
+  font-family: var(--rl-font-display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .03em; font-size: 15px;
+  box-shadow: 0 0 0 0 rgb(255 255 255 / .5); animation: premium-pulso 2.6s ease-out infinite; white-space: nowrap;
+}
+.btn-premium:hover, .btn-premium:focus-visible { filter: brightness(1.1); color: #fff; }
+.btn-premium__curto { display: none; }
+@keyframes premium-pulso { 0% { box-shadow: 0 0 0 0 rgb(255 120 160 / .55); } 70%, 100% { box-shadow: 0 0 0 10px rgb(255 120 160 / 0); } }
+@media (prefers-reduced-motion: reduce) { .btn-premium { animation: none; } }
+@media (max-width: 1100px) { .btn-premium__longo { display: none; } .btn-premium__curto { display: inline; } .btn-premium { padding: 0 12px; } }
+@media (max-width: 600px) { .btn-premium__curto { display: none; } .btn-premium { width: 40px; padding: 0; justify-content: center; } }
+
+/* "Comprei e não liberou" */
+.passe-suporte {
+  display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 0; padding: 8px;
+  color: var(--rl-text-muted); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+.passe-suporte:hover { color: var(--rl-manga); }
+.passe-retorno .passe-suporte { justify-content: flex-start; padding-inline: 0; }
+
+/* Painel /admin */
+.admin { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+.admin h1 { margin: 0 0 16px; }
+.admin-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.admin-card { padding: 14px; border-radius: var(--rl-radius-card); background: var(--rl-grad-card); border: 1px solid rgb(255 255 255 / .1); }
+.admin-card b { display: block; font-family: var(--rl-font-display); font-size: 30px; line-height: 1.1; }
+.admin-card small { color: var(--rl-text-muted); }
+.admin-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.admin-filtros input { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid rgb(255 255 255 / .2); background: rgb(0 0 0 / .25); color: inherit; font: inherit; }
+.admin-tabela-caixa { overflow-x: auto; border-radius: var(--rl-radius-card); border: 1px solid rgb(255 255 255 / .1); }
+.admin-tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin-tabela th, .admin-tabela td { padding: 10px; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(255 255 255 / .08); }
+.admin-tabela th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--rl-text-muted); white-space: nowrap; }
+.admin-tabela td small { display: block; color: var(--rl-text-muted); }
+.admin-status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.admin-status--premium { background: var(--rl-grad-placa); color: #fff; }
+.admin-status--logado { background: rgb(255 255 255 / .12); }
+.admin-status--off { background: rgb(255 80 80 / .2); }
+.admin-acao { white-space: nowrap; }
+.admin-acao button { height: 32px; padding: 0 10px; border-radius: 8px; border: 0; cursor: pointer; font-weight: 700; }
+.admin-acao .liberar { background: var(--rl-manga); color: var(--rl-noite); }
+.admin-acao .revogar { background: rgb(255 255 255 / .12); color: inherit; }

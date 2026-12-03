@@ -233,7 +233,7 @@ export async function sair() {
 // ---- Passe Leonida (pagamento pelo Mercado Pago, ver app/api/passe) ----
 const CHAVE_COMPRA = "rotaleonida:comprar-apos-login";
 
-async function token() {
+export async function token() {
   const { data } = (await supabase()?.auth.getSession()) ?? { data: { session: null } };
   return data.session?.access_token ?? null;
 }

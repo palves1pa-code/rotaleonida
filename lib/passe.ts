@@ -1,6 +1,6 @@
 "use client";
 // Passe Leonida (monetização).
-// - Bloqueio valendo para todos: NEXT_PUBLIC_PASSE_ATIVO=1 na Vercel.
+// - Bloqueio valendo para todos (desde 2026-12-03). Para desligar: NEXT_PUBLIC_PASSE_ATIVO=0 na Vercel.
 // - Prévia: abrir o site com ?previa=vip liga o bloqueio só nesta aba (sessionStorage); ?previa=off desliga.
 // - Quem tem o Passe (tabela passes no Supabase, conferida no login) nunca é bloqueado.
 import { useSyncExternalStore } from "react";
@@ -9,9 +9,9 @@ import { evento } from "./eventos";
 const CHAVE = "rotaleonida:previa-vip";
 const CHAVE_PASSE = "rotaleonida:passe";
 export const PINOS_GRATIS = 3;
-export const PASSE_ATIVO = process.env.NEXT_PUBLIC_PASSE_ATIVO === "1";
+export const PASSE_ATIVO = process.env.NEXT_PUBLIC_PASSE_ATIVO !== "0";
 
-export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias";
+export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias" | "completo";
 
 let motivoAberto: MotivoPasse | null = null;
 const ouvintes = new Set<() => void>();

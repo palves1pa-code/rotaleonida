@@ -1,0 +1,227 @@
+"use client";
+// Painel do dono: usuários cadastrados, quem tem o Passe e liberação manual.
+// Os dados vêm de /api/admin/* e só chegam para quem está na tabela public.admins.
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Crown, RefreshCw } from "lucide-react";
+import { entrarComGoogle, token, useConta } from "@/lib/nuvem";
+
+type Usuario = {
+  id: string;
+  email: string | null;
+  nome: string | null;
+  criado: string;
+  ultimoLogin: string | null;
+  achados: number;
+  sincronizado: string | null;
+  passe: { status: string; origem: string; valor: number; metodo: string | null; pagoEm: string | null; observacao: string | null } | null;
+  pagamentos: { id: string; status: string; valor: number | null; metodo: string | null; em: string }[];
+};
+type Filtro = "todos" | "premium" | "logados" | "pendentes" | "sem-passe";
+
+const data = (s: string | null) =>
+  s ? new Date(s).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+const premium = (u: Usuario) => u.passe?.status === "ativo";
+const pendente = (u: Usuario) => !premium(u) && u.pagamentos.some((p) => p.status === "pending" || p.status === "in_process");
+const STATUS_PAG: Record<string, string> = {
+  approved: "aprovado",
+  pending: "pendente",
+  in_process: "em análise",
+  rejected: "recusado",
+  cancelled: "cancelado",
+  refunded: "estornado",
+  charged_back: "contestado",
+};
+
+export function PainelAdmin() {
+  const conta = useConta();
+  const [usuarios, setUsuarios] = useState<Usuario[] | null>(null);
+  const [erro, setErro] = useState<string | null>(null);
+  const [busca, setBusca] = useState("");
+  const [filtro, setFiltro] = useState<Filtro>("todos");
+  const [ocupado, setOcupado] = useState<string | null>(null);
+
+  const carregar = useCallback(async () => {
+    setErro(null);
+    const tk = await token();
+    if (!tk) return;
+    const r = await fetch("/api/admin/usuarios", { headers: { Authorization: `Bearer ${tk}` }, cache: "no-store" });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 403) return setErro("Esta conta não tem acesso ao painel.");
+    if (!r.ok) return setErro("Não deu para carregar agora. Tente de novo.");
+    setUsuarios(j.usuarios);
+  }, []);
+
+  useEffect(() => {
+    if (conta.usuario) carregar();
+  }, [conta.usuario, carregar]);
+
+  const mudarPasse = async (u: Usuario, ativo: boolean) => {
+    const observacao = ativo
+      ? window.prompt(`Liberar o Passe para ${u.email}? Anote o motivo (ex.: comprovante Pix pelo WhatsApp):`, "Comprovante pelo WhatsApp")
+      : window.prompt(`Revogar o Passe de ${u.email}? Motivo:`, "");
+    if (observacao === null) return;
+    setOcupado(u.id);
+    const tk = await token();
+    const r = await fetch("/api/admin/passe", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: u.id, ativo, observacao }),
+    });
+    setOcupado(null);
+    if (!r.ok) return window.alert("Não deu certo. Tente de novo.");
+    carregar();
+  };
+
+  const totais = useMemo(() => {
+    const l = usuarios ?? [];
+    const pagos = l.filter((u) => premium(u) && u.passe?.origem !== "manual");
+    return {
+      total: l.length,
+      premium: l.filter(premium).length,
+      manuais: l.filter((u) => premium(u) && u.passe?.origem === "manual").length,
+      logados: l.filter((u) => !premium(u)).length,
+      pendentes: l.filter(pendente).length,
+      receita: pagos.reduce((s, u) => s + (u.passe?.valor ?? 0), 0),
+      hoje: l.filter((u) => u.criado.slice(0, 10) === new Date().toISOString().slice(0, 10)).length,
+    };
+  }, [usuarios]);
+
+  const lista = useMemo(() => {
+    const q = busca.trim().toLowerCase();
+    return (usuarios ?? []).filter((u) => {
+      if (filtro === "premium" && !premium(u)) return false;
+      if (filtro === "logados" && premium(u)) return false;
+      if (filtro === "pendentes" && !pendente(u)) return false;
+      if (filtro === "sem-passe" && (premium(u) || !u.passe)) return false;
+      return !q || `${u.email} ${u.nome} ${u.id}`.toLowerCase().includes(q);
+    });
+  }, [usuarios, busca, filtro]);
+
+  if (!conta.usuario)
+    return (
+      <section className="admin">
+        <h1>Painel</h1>
+        <p>Entre com a conta Google de administrador.</p>
+        <button className="btn btn-principal" onClick={() => entrarComGoogle()}>
+          Entrar com o Google
+        </button>
+      </section>
+    );
+
+  return (
+    <section className="admin">
+      <h1>Painel</h1>
+      {erro && <p className="passe-nota--aviso">{erro}</p>}
+      {usuarios && (
+        <>
+          <div className="admin-cards">
+            <div className="admin-card">
+              <b>{totais.total}</b>
+              <small>cadastrados ({totais.hoje} hoje)</small>
+            </div>
+            <div className="admin-card">
+              <b>{totais.premium}</b>
+              <small>premium ({totais.manuais} liberados à mão)</small>
+            </div>
+            <div className="admin-card">
+              <b>{totais.logados}</b>
+              <small>só logados (grátis)</small>
+            </div>
+            <div className="admin-card">
+              <b>{totais.pendentes}</b>
+              <small>pagamento pendente</small>
+            </div>
+            <div className="admin-card">
+              <b>R$ {totais.receita.toFixed(2).replace(".", ",")}</b>
+              <small>vendido pelo Mercado Pago</small>
+            </div>
+          </div>
+          <div className="admin-filtros">
+            <input type="search" placeholder="Buscar e-mail ou nome" value={busca} onChange={(e) => setBusca(e.target.value)} />
+            {(
+              [
+                ["todos", "Todos"],
+                ["premium", "Premium"],
+                ["logados", "Só logados"],
+                ["pendentes", "Pendentes"],
+                ["sem-passe", "Revogados/estornados"],
+              ] as [Filtro, string][]
+            ).map(([f, nome]) => (
+              <button key={f} className={`chip ${filtro === f ? "ativo" : ""}`} aria-pressed={filtro === f} onClick={() => setFiltro(f)}>
+                {nome}
+              </button>
+            ))}
+            <button className="chip" onClick={carregar} aria-label="Atualizar">
+              <RefreshCw size={14} aria-hidden /> Atualizar
+            </button>
+          </div>
+          <div className="admin-tabela-caixa">
+            <table className="admin-tabela">
+              <thead>
+                <tr>
+                  <th>Usuário</th>
+                  <th>Status</th>
+                  <th>Cadastro / último login</th>
+                  <th>Uso</th>
+                  <th>Pagamentos</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                {lista.map((u) => (
+                  <tr key={u.id}>
+                    <td>
+                      {u.email ?? "—"}
+                      {u.nome && <small>{u.nome}</small>}
+                    </td>
+                    <td>
+                      {premium(u) ? (
+                        <span className="admin-status admin-status--premium">
+                          <Crown size={11} aria-hidden /> Premium{u.passe?.origem === "manual" ? " (manual)" : ""}
+                        </span>
+                      ) : u.passe ? (
+                        <span className="admin-status admin-status--off">{u.passe.status}</span>
+                      ) : (
+                        <span className="admin-status admin-status--logado">Só logado</span>
+                      )}
+                      {u.passe?.observacao && <small>{u.passe.observacao}</small>}
+                    </td>
+                    <td>
+                      {data(u.criado)}
+                      <small>{data(u.ultimoLogin)}</small>
+                    </td>
+                    <td>
+                      {u.achados} marcados
+                      <small>sync {data(u.sincronizado)}</small>
+                    </td>
+                    <td>
+                      {u.pagamentos.length === 0
+                        ? "—"
+                        : u.pagamentos.slice(0, 3).map((p) => (
+                            <small key={p.id}>
+                              #{p.id} · {STATUS_PAG[p.status] ?? p.status} · {p.metodo ?? ""} · {data(p.em)}
+                            </small>
+                          ))}
+                    </td>
+                    <td className="admin-acao">
+                      {premium(u) ? (
+                        <button className="revogar" disabled={ocupado === u.id} onClick={() => mudarPasse(u, false)}>
+                          Revogar
+                        </button>
+                      ) : (
+                        <button className="liberar" disabled={ocupado === u.id} onClick={() => mudarPasse(u, true)}>
+                          Liberar Premium
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+      {!usuarios && !erro && <p>Carregando…</p>}
+    </section>
+  );
+}

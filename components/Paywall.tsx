@@ -8,6 +8,7 @@ import { passe, useBloqueado, useMotivoPasse, usePrevia, useTemPasse, PINOS_GRAT
 import { comprarPasse, jaComprei, useConta } from "@/lib/nuvem";
 import { PRECO_CHEIO, PRECO_PASSE } from "@/lib/passe-preco";
 import { useT } from "@/lib/idioma";
+import { BotaoSuporte } from "./passe/BotaoSuporte";
 
 const TITULO: Record<MotivoPasse, string> = {
   rota: "Rotas são do Passe Leonida",
@@ -18,6 +19,7 @@ const TITULO: Record<MotivoPasse, string> = {
   favoritos: "Favoritos são do Passe Leonida",
   ranking: "O ranking dos carros é do Passe Leonida",
   lendarias: "As armas lendárias são do Passe Leonida",
+  completo: "Libere a versão completa do Rota Leonida",
 };
 
 const BENEFICIOS = [
@@ -150,6 +152,7 @@ export function Paywall({ locais, carros, lendarias }: Props) {
           <button className="passe-depois" onClick={entrar} disabled={ocupado}>
             {conta.usuario ? t("Já comprei? Conferir meu Passe") : t("Já comprei? Entrar com o Google")}
           </button>
+          <BotaoSuporte />
           <p className="passe-nota">
             {t("Ao comprar, você concorda com os")}{" "}
             <a href="/termos" target="_blank">

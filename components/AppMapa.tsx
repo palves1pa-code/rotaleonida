@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
+import { Crown, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -371,6 +371,20 @@ export function AppMapa() {
             title={tela.ativo ? t("Tela sempre ligada (toque para desligar)") : t("Manter a tela ligada enquanto joga")}
           >
             {tela.ativo ? <Lightbulb size={20} /> : <LightbulbOff size={20} />}
+          </button>
+        )}
+        {bloqueado && (
+          <button
+            type="button"
+            className="btn-premium"
+            onClick={() => {
+              evento("passe_botao_topo");
+              passe.abrir("completo");
+            }}
+            title={t("Liberar a versão completa: rotas, progresso salvo, pinos ilimitados e mapa offline")}
+          >
+            <Crown size={18} aria-hidden /> <span className="btn-premium__longo">{t("Liberar versão completa")}</span>
+            <span className="btn-premium__curto">Premium</span>
           </button>
         )}
         <div className="topo-recursos">

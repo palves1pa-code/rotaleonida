@@ -254,4 +254,19 @@ export const CARTOES: Dicionario = {
   "Ao comprar, você concorda com os": { en: "By buying, you agree to the", es: "Al comprar, aceptas los" },
   "Termos de uso": { en: "Terms of use (Portuguese)", es: "Términos de uso (en portugués)" },
   "Entrar com o Google": { en: "Sign in with Google", es: "Iniciar sesión con Google" },
+  "Libere a versão completa do Rota Leonida": { en: "Unlock the full version of Rota Leonida", es: "Desbloquea la versión completa de Rota Leonida" },
+  "Liberar versão completa": { en: "Unlock full version", es: "Desbloquear versión completa" },
+  "Liberar a versão completa: rotas, progresso salvo, pinos ilimitados e mapa offline": {
+    en: "Unlock the full version: routes, saved progress, unlimited pins and offline map",
+    es: "Desbloquea la versión completa: rutas, progreso guardado, pines ilimitados y mapa sin conexión",
+  },
+  "Comprei e não liberou? Fale com a gente": { en: "Paid but not unlocked? Talk to us", es: "¿Pagaste y no se desbloqueó? Habla con nosotros" },
+  "Olá! Comprei o Passe Leonida e não liberou. Meu login no site é {email}. Vou mandar o comprovante aqui.": {
+    en: "Hi! I bought the Passe Leonida but it wasn't unlocked. My login on the site is {email}. I'll send the receipt here.",
+    es: "¡Hola! Compré el Passe Leonida y no se desbloqueó. Mi login en el sitio es {email}. Voy a enviar el comprobante aquí.",
+  },
+  "Olá! Comprei o Passe Leonida e não liberou. Vou mandar o comprovante e o e-mail que usei para entrar no site.": {
+    en: "Hi! I bought the Passe Leonida but it wasn't unlocked. I'll send the receipt and the e-mail I used to sign in.",
+    es: "¡Hola! Compré el Passe Leonida y no se desbloqueó. Voy a enviar el comprobante y el e-mail que usé para entrar.",
+  },
 };
