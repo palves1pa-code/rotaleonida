@@ -1,7 +1,7 @@
 "use client";
 // Tela do Passe Leonida (prévia). O botão de compra ainda não cobra nada.
 import { useEffect } from "react";
-import { Check, Crown, Infinity, Lock, RotateCcw, ShieldCheck, WifiOff, X, Zap } from "lucide-react";
+import { Check, Cloud, Crown, Infinity, Lock, RotateCcw, ShieldCheck, X, Zap } from "lucide-react";
 import { MARCA } from "@/lib/marca";
 import { formatarNumero } from "@/lib/texto";
 import { passe, useBloqueado, useMotivoPasse, PINOS_GRATIS, type MotivoPasse } from "@/lib/passe";
@@ -11,23 +11,27 @@ const TITULO: Record<MotivoPasse, string> = {
   pinos: `Você já usou os ${PINOS_GRATIS} pinos grátis`,
   offline: "Mapa sem internet é do Passe Leonida",
   atalho: "Isso faz parte do Passe Leonida",
+  progresso: "Salvar progresso é do Passe Leonida",
+  favoritos: "Favoritos são do Passe Leonida",
+  ranking: "O ranking dos carros é do Passe Leonida",
+  lendarias: "As armas lendárias são do Passe Leonida",
 };
 
 const BENEFICIOS = [
+  "Seu progresso salvo: locais achados, missões, conquistas, roupas e favoritos, em qualquer aparelho",
   "Rota traçada no mapa para dinheiro, carros raros, cada categoria e o seu outfit",
-  "Ranking dos carros raros por valor de venda e custo de registro",
-  "Pinos ilimitados, com nota, para marcar o que você achar",
-  "Mapa offline: segunda tela ao lado do console mesmo sem sinal",
+  "Ranking dos carros raros e onde estão as armas lendárias",
+  "Pinos ilimitados e mapa offline para usar como segunda tela",
   "Tudo o que entrar no Passe daqui pra frente, sem pagar de novo",
 ];
 
 interface Props {
   locais: number;
   carros: number;
-  rotas: number;
+  lendarias: number;
 }
 
-export function Paywall({ locais, carros, rotas }: Props) {
+export function Paywall({ locais, carros, lendarias }: Props) {
   const motivo = useMotivoPasse();
   useEffect(() => {
     if (!motivo) return;
@@ -73,12 +77,12 @@ export function Paywall({ locais, carros, rotas }: Props) {
               <small>carros raros</small>
             </div>
             <div>
-              <b>{formatarNumero(rotas)}+</b>
-              <small>rotas prontas</small>
+              <b>{formatarNumero(lendarias)}</b>
+              <small>armas lendárias</small>
             </div>
             <div>
-              <WifiOff size={22} aria-hidden />
-              <small>funciona sem internet</small>
+              <Cloud size={22} aria-hidden />
+              <small>progresso na nuvem</small>
             </div>
           </div>
           <ul className="passe-lista">

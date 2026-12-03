@@ -3,11 +3,12 @@
 // abrir o site com ?previa=vip liga o modo bloqueado nesta aba do navegador (sessionStorage).
 // Fora da prévia, tudo continua liberado para todo mundo.
 import { useSyncExternalStore } from "react";
+import { evento } from "./eventos";
 
 const CHAVE = "rotaleonida:previa-vip";
 export const PINOS_GRATIS = 3;
 
-export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho";
+export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias";
 
 let motivoAberto: MotivoPasse | null = null;
 const ouvintes = new Set<() => void>();
@@ -34,7 +35,14 @@ export function useBloqueado() {
 }
 
 export const passe = {
+  /** Na prévia, bloqueia e abre a tela do Passe. Devolve true se bloqueou. */
+  barrar(m: MotivoPasse) {
+    if (typeof window === "undefined" || !lerPrevia()) return false;
+    passe.abrir(m);
+    return true;
+  },
   abrir(m: MotivoPasse) {
+    evento("passe_tela_aberta", { motivo: m });
     motivoAberto = m;
     avisar();
   },

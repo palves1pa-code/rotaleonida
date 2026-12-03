@@ -1,6 +1,7 @@
 "use client";
 // Pinos próprios do jogador ("deixei o carro aqui"), salvos no aparelho.
 // Fase 2: sincronizar com o Supabase mantendo este formato.
+import { evento } from "./eventos";
 import { useSyncExternalStore } from "react";
 
 export interface Pino {
@@ -50,6 +51,7 @@ export const pinos = {
     gravar(lista);
   },
   criar(lngLat: [number, number], extra: { nome?: string; armaId?: string } = {}): Pino {
+    evento("pino_criado");
     const lista = ler();
     const p: Pino = {
       id: `pino-${Date.now().toString(36)}`,

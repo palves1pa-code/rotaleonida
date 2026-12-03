@@ -31,8 +31,9 @@ import { MelhoresCarros } from "./painel/MelhoresCarros";
 import { BotaoConta, ConviteConta } from "./BotaoConta";
 import { IconeCategoria } from "./IconeCategoria";
 import { GanharDinheiro } from "./painel/GanharDinheiro";
-import { FaixaPrevia, Paywall, SeloPasse } from "./Paywall";
+import { SeloPasse } from "./Paywall";
 import { PINOS_GRATIS, passe, useBloqueado } from "@/lib/passe";
+import { evento } from "@/lib/eventos";
 import { intencoesDaBusca, respostaFaq } from "@/lib/intencoes";
 
 const MapaLeonida = dynamic(() => import("./mapa/MapaLeonida").then((m) => m.MapaLeonida), {
@@ -210,8 +211,9 @@ export function AppMapa() {
 
   const selecionar = useCallback(
     (id: string | null, voar = false) => {
-      setSelId(id);
       const p = id ? porId.get(id) : null;
+      if (p?.categoria === "armas-unicas" && passe.barrar("lendarias")) return;
+      setSelId(id);
       if (p && voar) {
         mapa.current?.voarPara(p);
         setPainelAberto(false);
@@ -265,6 +267,7 @@ export function AppMapa() {
 
   const tracarRota = (titulo: string, lista: PontoCliente[], incluirAchados = false) => {
     if (bloqueado) return passe.abrir("rota");
+    evento("rota_tracada", { titulo });
     const faltam = incluirAchados ? lista : lista.filter((p) => !achados.has(p.id));
     if (faltam.length < 2) return;
     const ordem = ordenarRota(faltam, mapa.current?.centro() ?? undefined);
@@ -570,7 +573,15 @@ export function AppMapa() {
               )}
 
               {!termo && (
-                <div className="atalho-vip">
+                <div
+                  className="atalho-vip"
+                  onClickCapture={(e) => {
+                    if ((e.target as HTMLElement).closest("summary") && passe.barrar("ranking")) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                    }
+                  }}
+                >
                 <SeloPasse />
                 <MelhoresCarros
                   pontos={pontos ?? []}
@@ -768,7 +779,7 @@ export function AppMapa() {
               ) : (
                 <>
                   <p className="dica">Para usar no celular ao lado do console mesmo sem sinal. Ocupa 25 MB.</p>
-                  <button className="chip" onClick={() => (bloqueado ? passe.abrir("offline") : offline.baixar())}>
+                  <button className="chip" onClick={() => (bloqueado ? passe.abrir("offline") : (evento("offline_baixado"), offline.baixar()))}>
                     <Download size={16} aria-hidden /> Baixar mapa para usar sem internet
                   </button>
                   {offline.estado === "erro" && <p className="dica">Não deu certo. Tente de novo com uma conexão melhor.</p>}
@@ -792,12 +803,6 @@ export function AppMapa() {
         </div>
       </aside>
 
-      <Paywall
-        locais={totalGeral}
-        carros={(pontos ?? []).filter((p) => p.categoria === "veiculos-raros" || p.categoria === "veiculos-randy" || p.categoria === "veiculos-moses").length}
-        rotas={roteiros.length + CATEGORIAS.length}
-      />
-      <FaixaPrevia />
       {gangueAberta ? (
         <CartaoGangue gangue={gangueAberta} onFechar={() => setGangueId(null)} />
       ) : pinoAberto ? (

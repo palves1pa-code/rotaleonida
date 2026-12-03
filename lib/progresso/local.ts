@@ -1,4 +1,6 @@
 import type { ProgressoStore } from "./tipos";
+import { passe } from "../passe";
+import { evento } from "../eventos";
 
 const VAZIO: ReadonlySet<string> = new Set();
 
@@ -46,6 +48,9 @@ export class LocalStorageProgresso implements ProgressoStore {
   definir(id: string, achado: boolean) {
     this.carregar();
     if (this.atual.has(id) === achado) return;
+    const favorito = this.CHAVE.includes("favoritos");
+    if (passe.barrar(favorito ? "favoritos" : "progresso")) return;
+    if (achado) evento(favorito ? "favorito_marcado" : "progresso_marcado", { tipo: id.split(":")[0].includes("-") ? "local" : id.split(":")[0] });
     const novo = new Set(this.atual);
     if (achado) novo.add(id);
     else novo.delete(id);

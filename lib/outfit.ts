@@ -1,5 +1,6 @@
 "use client";
 // Outfit em montagem: lista de slugs de peças, salva no aparelho. Compartilhável pelo endereço (#o=...).
+import { evento } from "./eventos";
 import { useSyncExternalStore } from "react";
 
 const CHAVE = "rotaleonida:outfit:v1";
@@ -33,6 +34,7 @@ export const outfit = {
   definir: (e: Estado) => gravar(e),
   /** Põe a peça; `tirar` são as peças que ela substitui (ex.: outra calça) */
   por(slug: string, tirar: string[] = []) {
+    evento("outfit_peca_escolhida");
     const e = ler();
     gravar({ ...e, pecas: [...e.pecas.filter((s) => s !== slug && !tirar.includes(s)), slug] });
   },

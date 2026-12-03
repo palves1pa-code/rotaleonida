@@ -9,6 +9,7 @@
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
 import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
+import { evento } from "./eventos";
 import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
 import { favoritos, progresso } from "./progresso";
 
@@ -183,6 +184,7 @@ export function iniciarConta() {
 }
 
 export async function entrarComGoogle() {
+  evento("login_iniciado");
   const sb = supabase();
   if (!sb) return;
   await sb.auth.signInWithOAuth({
