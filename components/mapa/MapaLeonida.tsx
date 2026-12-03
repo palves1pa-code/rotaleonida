@@ -552,6 +552,9 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
         b.setAttribute("aria-label", traduzir(idioma, pt));
       }
     }
+    // Crédito do mapa (o MapLibre monta o texto uma vez; trocamos só o conteúdo do link)
+    const credito = m.getContainer().querySelector<HTMLAnchorElement>('.maplibregl-ctrl-attrib-inner a[href="/sobre"]');
+    if (credito) credito.textContent = traduzir(idioma, CREDITO_MAPA);
     return () => {
       ativo = false;
     };

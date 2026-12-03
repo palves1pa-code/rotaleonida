@@ -500,7 +500,7 @@ export function AppMapa() {
             <Search size={18} aria-hidden />
             <input
               type="search"
-              placeholder="Buscar local, bairro, carro…"
+              placeholder={t("Buscar local, bairro, carro…")}
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               aria-label={t("Buscar no mapa")}
@@ -517,7 +517,7 @@ export function AppMapa() {
               <span className="menu-num">{pontos ? formatarNumero(filtrados.length) : "…"}</span>{" "}
               {t("no mapa · {achados} de {total} achados", { achados: formatarNumero(totalAchados), total: formatarNumero(totalGeral) })}
             </p>
-            <b>{(totalGeral ? Math.round((totalAchados / totalGeral) * 1000) / 10 : 0).toLocaleString("pt-BR")}%</b>
+            <b>{formatarNumero(totalGeral ? Math.round((totalAchados / totalGeral) * 1000) / 10 : 0)}%</b>
           </div>
           <div className="rl-progress">
             <div className="rl-progress__bar" style={{ width: `${Math.max(totalGeral ? Math.round((totalAchados / totalGeral) * 1000) / 10 : 0, totalAchados ? 1 : 0)}%` }} />
@@ -671,11 +671,11 @@ export function AppMapa() {
                 </section>
               )}
 
-              {termo && intencoesDaBusca(buscaAdiada).length > 0 && (
+              {termo && intencoesDaBusca(buscaAdiada, idioma).length > 0 && (
                 <section className="atalhos-busca" aria-label={t("Atalhos para a sua pergunta")}>
-                  {intencoesDaBusca(buscaAdiada).map((i) => {
+                  {intencoesDaBusca(buscaAdiada, idioma).map((i) => {
                     const n = (pontos ?? []).filter((p) => i.categorias.includes(p.categoria)).length;
-                    const resposta = respostaFaq(i.faq);
+                    const resposta = respostaFaq(i.faq, idioma);
                     return (
                       <div key={i.id} className="atalho-busca">
                         <b>{i.titulo}</b>

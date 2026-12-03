@@ -4,6 +4,7 @@
 // Escolha salva no navegador; na primeira visita segue o idioma do navegador. ?lang=en|es|pt força.
 import { useCallback, useSyncExternalStore } from "react";
 import { evento } from "./eventos";
+import { definirLocaleNumeros } from "./texto";
 import { traduzir, type Idioma } from "./traducao";
 export { traduzir, type Idioma };
 
@@ -58,7 +59,10 @@ export function definirIdioma(i: Idioma) {
 
 /** Idioma atual (no servidor e na hidratação, sempre "pt") */
 export function useIdioma(): Idioma {
-  return useSyncExternalStore(assinar, ler, () => "pt");
+  const i = useSyncExternalStore<Idioma>(assinar, ler, () => "pt");
+  // Os números (formatarNumero) acompanham o idioma desta renderização: 5.549 em PT/ES, 5,549 em EN
+  definirLocaleNumeros(i === "en" ? "en-US" : i === "es" ? "es-ES" : "pt-BR");
+  return i;
 }
 
 type Vars = Record<string, string | number>;

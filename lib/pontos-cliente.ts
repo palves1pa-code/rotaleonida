@@ -56,7 +56,9 @@ export function tituloPonto(p: { nome: string | null; categoria: CategoriaId }, 
   if (p.nome) return p.nome;
   const c = CATEGORIAS.find((c) => c.id === p.categoria);
   return c && c.id !== "edificios"
-    ? traduzir(idioma, "{tipo} sem nome", { tipo: traduzir(idioma, c.singular) })
+    ? traduzir(idioma, "{tipo} sem nome", {
+        tipo: idioma === "en" ? traduzir(idioma, c.singular).toLowerCase() : traduzir(idioma, c.singular),
+      })
     : traduzir(idioma, "Edifício sem nome");
 }
 
