@@ -3,7 +3,9 @@
 // Item, foto, preço, ficha e onde achar são reais; atributos e peças são exemplo (marcados na tela).
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Bell, Check, Crown, Lock, MapPin, Plus, Route, X } from "lucide-react";
+import { Bell, Car, Check, Crown, Lock, MapPin, Plus, Route, X } from "lucide-react";
+import { SilhuetaArma } from "@/components/arsenal/SilhuetaArma";
+import type { Base } from "@/lib/montador";
 import type { ConfigMontador, Opcao } from "@/lib/montador";
 import { formatarNumero } from "@/lib/texto";
 import { evento } from "@/lib/eventos";
@@ -17,9 +19,25 @@ interface Props {
 }
 
 const $ = (n: number) => `$${formatarNumero(n)}`;
+// atributos guardados de 0 a 100; na tela, de 0 a 10 com uma casa
+const dez = (n: number) => (n / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+function Imagem({ base, grande = false }: { base: Base; grande?: boolean }) {
+  if (base.foto)
+    return grande ? (
+      <img className="montador-foto" src={base.foto} alt={base.nome} width={640} height={360} />
+    ) : (
+      <img src={base.foto} alt="" width={120} height={68} loading="lazy" />
+    );
+  return (
+    <span className={grande ? "montador-foto montador-foto--icone" : "montador-base__icone"} aria-hidden>
+      {base.icone === "carro" ? <Car size={grande ? 72 : 30} strokeWidth={1.5} /> : <SilhuetaArma tipo={base.icone ?? ""} largura={grande ? 260 : 96} />}
+    </span>
+  );
+}
 
 export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
-  const { bases, atributos, slots, lojas } = config;
+  const { bases, atributos, slots, lojas, fonteAtributos } = config;
   const [baseId, setBaseId] = useState(bases[0]?.id);
   const [escolhas, setEscolhas] = useState<Record<string, string>>({});
   const [aberto, setAberto] = useState<string | null>(slots[0]?.id ?? null);
@@ -78,7 +96,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
               setEscolhas({});
             }}
           >
-            {b.foto && <img src={b.foto} alt="" width={120} height={68} loading="lazy" />}
+            <Imagem base={b} />
             <span>{b.nome}</span>
           </button>
         ))}
@@ -86,13 +104,11 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
 
       <div className="montador-grade">
         <section className="montador-vitrine" aria-label={base.nome}>
-          {base.foto && <img className="montador-foto" src={base.foto} alt={base.nome} width={640} height={360} />}
+          <Imagem base={base} grande />
           <h2>{base.nome}</h2>
-          {base.preco != null && (
-            <p className="montador-preco-base">
-              <small>{base.precoRotulo}</small> <b>{$(base.preco)}</b>
-            </p>
-          )}
+          <p className="montador-preco-base">
+            <small>{base.precoRotulo}</small> {base.preco != null && <b>{$(base.preco)}</b>}
+          </p>
           {base.ficha.length > 0 && (
             <dl className="montador-ficha">
               {base.ficha
@@ -117,7 +133,14 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
           )}
 
           <h3 className="montador-sub">
-            Atributos <span className="selo-exemplo">exemplo</span>
+            Atributos{" "}
+            {fonteAtributos ? (
+              <span className="selo-exemplo selo-fonte" title="Números do jogo segundo o GTATracker, ainda não conferidos por nós">
+                {fonteAtributos} · 0 a 10
+              </span>
+            ) : (
+              <span className="selo-exemplo">exemplo</span>
+            )}
           </h3>
           <ul className="montador-stats">
             {atributos.map((a) => {
@@ -133,8 +156,8 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
                     {d < 0 && <i className="menos" style={{ left: `${final}%`, width: `${v - final}%` }} />}
                   </span>
                   <b className={d > 0 ? "mais" : d < 0 ? "menos" : ""}>
-                    {final}
-                    {d !== 0 && <small> ({d > 0 ? "+" : ""}{d})</small>}
+                    {dez(final)}
+                    {d !== 0 && <small> ({d > 0 ? "+" : "−"}{dez(Math.abs(d))})</small>}
                   </b>
                 </li>
               );
@@ -167,7 +190,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
                             <b>{o.nome}</b>
                             <small>
                               {Object.entries(o.efeitos)
-                                .map(([k, v]) => `${atributos.find((a) => a.id === k)?.nome} ${v > 0 ? "+" : ""}${v}`)
+                                .map(([k, v]) => `${atributos.find((a) => a.id === k)?.nome} ${v > 0 ? "+" : "−"}${dez(Math.abs(v))}`)
                                 .join(" · ")}
                             </small>
                           </span>

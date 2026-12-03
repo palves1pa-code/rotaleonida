@@ -21,8 +21,9 @@ export default function PaginaOficina() {
         vai gastar e em quais oficinas ir. A rota passa pelo carro e pelas oficinas.
       </p>
       <p className="dica">
-        Prévia: os carros raros, as fotos, o valor de venda, a ficha e onde achar são reais. Os atributos e as peças estão com
-        valores de <b>exemplo</b> enquanto mapeamos os do jogo.
+        Prévia: os 33 carros que o GTATracker marca como vistos no jogo, com velocidade, aceleração, asfalto, fora de estrada e
+        resistência (de 0 a 10) e o tipo de oficina. Os que também estão no nosso mapa trazem foto, valor de venda e onde achar.
+        As peças e seus preços são <b>exemplo</b> enquanto coletamos os do jogo.
       </p>
       <Montador config={configOficina()} recurso="oficina" somarBase={false} rotuloPecas="Peças" />
       <p className="fonte-dados">
@@ -30,7 +31,12 @@ export default function PaginaOficina() {
         <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">
           Map Genie <ExternalLink size={12} aria-hidden />
         </a>{" "}
-        (uso autorizado).
+        (uso autorizado).        {" "}
+        Atributos (escala de 0 a 10):{" "}
+        <a href="https://gtatracker.gg/vi/db" target="_blank" rel="noopener noreferrer">
+          GTATracker <ExternalLink size={12} aria-hidden />
+        </a>{" "}
+        (uso autorizado), ainda não conferidos por nós.
       </p>
     </Pagina>
   );

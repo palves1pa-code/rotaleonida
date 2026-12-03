@@ -21,16 +21,16 @@ export default function PaginaArmeiro() {
         comprar cada peça. Depois é só traçar a rota no mapa.
       </p>
       <p className="dica">
-        Prévia: as armas lendárias, as fotos, os preços e onde comprar são reais. Os atributos e os acessórios estão com valores
-        de <b>exemplo</b> enquanto mapeamos os do jogo.
+        Prévia: as 20 armas com atributos do jogo publicados pelo GTATracker (dano, alcance, precisão e manuseio, de 0 a 10).
+        Preço das armas ainda a confirmar. Os acessórios e seus preços são <b>exemplo</b> enquanto coletamos os do jogo.
       </p>
       <Montador config={configArmeiro()} recurso="armeiro" somarBase rotuloPecas="Acessórios" />
       <p className="fonte-dados">
-        Armas lendárias, fotos, preços e lojas:{" "}
-        <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">
-          Map Genie <ExternalLink size={12} aria-hidden />
+        Armas, ficha e atributos (escala de 0 a 10):{" "}
+        <a href="https://gtatracker.gg/vi/db/weapons" target="_blank" rel="noopener noreferrer">
+          GTATracker <ExternalLink size={12} aria-hidden />
         </a>{" "}
-        (uso autorizado).
+        (uso autorizado), ainda não conferidos por nós. Silhuetas: arte da Rota Leonida.
       </p>
     </Pagina>
   );

@@ -1,0 +1,888 @@
+{
+ "_fonte": "GTATracker.gg (uso autorizado). Atributos do jogo em escala 0 a 10, não verificados por nós.",
+ "veiculos": [
+  {
+   "slug": "benefactor-schafter-s",
+   "nome": "Benefactor Schafter S",
+   "classe": "Sedans",
+   "fabricante": "Benefactor",
+   "era": "2010s Modern",
+   "oficina": "Tuner",
+   "stats": {
+    "Speed": 4.8,
+    "Acceleration": 5.7,
+    "Asphalt Handling": 4.4,
+    "Off-Road Handling": 4.5,
+    "Strength": 3.0
+   },
+   "road": 507.0,
+   "off": 330.0
+  },
+  {
+   "slug": "benefactor-shutzen",
+   "nome": "Benefactor Shutzen",
+   "classe": "Coupes",
+   "fabricante": "Benefactor",
+   "era": "2010s Modern",
+   "oficina": "Luxury",
+   "stats": {
+    "Speed": 6.7,
+    "Acceleration": 7.1,
+    "Asphalt Handling": 5.9,
+    "Off-Road Handling": 3.6,
+    "Strength": 3.0
+   },
+   "road": 662.0,
+   "off": 243.0
+  },
+  {
+   "slug": "bf-bandito-77",
+   "nome": "BF Bandito '77",
+   "classe": "Off-Road",
+   "fabricante": "BF",
+   "era": "1970s Classic",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 3.6,
+    "Acceleration": 6.0,
+    "Asphalt Handling": 3.5,
+    "Off-Road Handling": 7.6,
+    "Strength": 3.5
+   },
+   "road": 459.0,
+   "off": 714.0
+  },
+  {
+   "slug": "bf-greta",
+   "nome": "BF Greta",
+   "classe": "Sedans",
+   "fabricante": "BF",
+   "era": "2010s Modern",
+   "oficina": "Tuner",
+   "stats": {
+    "Speed": 4.3,
+    "Acceleration": 4.7,
+    "Asphalt Handling": 4.1,
+    "Off-Road Handling": 4.3,
+    "Strength": 3.0
+   },
+   "road": 445.0,
+   "off": 283.0
+  },
+  {
+   "slug": "bravado-bison-3800",
+   "nome": "Bravado Bison 3800",
+   "classe": "Pickup Trucks",
+   "fabricante": "Bravado",
+   "era": "2010s Current",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 3.5,
+    "Acceleration": 4.1,
+    "Asphalt Handling": 3.3,
+    "Off-Road Handling": 4.5,
+    "Strength": 3.0
+   },
+   "road": 372.0,
+   "off": 315.0
+  },
+  {
+   "slug": "bravado-bison-900-95",
+   "nome": "Bravado Bison 900 '95",
+   "classe": "Pickup Trucks",
+   "fabricante": "Bravado",
+   "era": "1990s Classic",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 4.1,
+    "Acceleration": 4.6,
+    "Asphalt Handling": 2.8,
+    "Off-Road Handling": 6.7,
+    "Strength": 3.0
+   },
+   "road": 386.0,
+   "off": 580.0
+  },
+  {
+   "slug": "bravado-bogan",
+   "nome": "Bravado Bogan",
+   "classe": "Sedans",
+   "fabricante": "Bravado",
+   "era": "2000s Modern",
+   "oficina": "Tuner",
+   "stats": {
+    "Speed": 4.2,
+    "Acceleration": 4.1,
+    "Asphalt Handling": 3.3,
+    "Off-Road Handling": 4.0,
+    "Strength": 3.0
+   },
+   "road": 385.0,
+   "off": 253.0
+  },
+  {
+   "slug": "bravado-sojourn",
+   "nome": "Bravado Sojourn",
+   "classe": "Vans",
+   "fabricante": "Bravado",
+   "era": "2010s Modern",
+   "oficina": "None",
+   "stats": {
+    "Speed": 4.5,
+    "Acceleration": 4.8,
+    "Asphalt Handling": 3.9,
+    "Off-Road Handling": 4.1,
+    "Strength": 3.0
+   },
+   "road": 444.0,
+   "off": 279.0
+  },
+  {
+   "slug": "bravado-youga-xl-79",
+   "nome": "Bravado Youga XL '79",
+   "classe": "Vans",
+   "fabricante": "Bravado",
+   "era": "1970s Classic",
+   "oficina": "None",
+   "stats": {
+    "Speed": 3.2,
+    "Acceleration": 3.1,
+    "Asphalt Handling": 3.2,
+    "Off-Road Handling": 3.3,
+    "Strength": 3.0
+   },
+   "road": 321.0,
+   "off": 194.0
+  },
+  {
+   "slug": "canis-crawler-82",
+   "nome": "Canis Crawler '82",
+   "classe": "SUVs",
+   "fabricante": "Canis",
+   "era": "1980s Classic",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 2.7,
+    "Acceleration": 3.0,
+    "Asphalt Handling": 3.3,
+    "Off-Road Handling": 6.6,
+    "Strength": 3.0
+   },
+   "road": 313.0,
+   "off": 475.0
+  },
+  {
+   "slug": "declasse-akane",
+   "nome": "Declasse Akane",
+   "classe": "Coupes",
+   "fabricante": "Declasse",
+   "era": "2010s Modern",
+   "oficina": "Tuner",
+   "stats": {
+    "Speed": 4.3,
+    "Acceleration": 5.0,
+    "Asphalt Handling": 3.5,
+    "Off-Road Handling": 4.3,
+    "Strength": 3.0
+   },
+   "road": 431.0,
+   "off": 296.0
+  },
+  {
+   "slug": "declasse-parkland-71",
+   "nome": "Declasse Parkland '71",
+   "classe": "Sedans",
+   "fabricante": "Declasse",
+   "era": "1970s Antique",
+   "oficina": "Muscle",
+   "stats": {
+    "Speed": 3.5,
+    "Acceleration": 3.3,
+    "Asphalt Handling": 3.2,
+    "Off-Road Handling": 3.1,
+    "Strength": 3.0
+   },
+   "road": 337.0,
+   "off": 170.0
+  },
+  {
+   "slug": "declasse-picador-72",
+   "nome": "Declasse Picador '72",
+   "classe": "Muscle",
+   "fabricante": "Declasse",
+   "era": "1970s Antique",
+   "oficina": "Muscle",
+   "stats": {
+    "Speed": 5.1,
+    "Acceleration": 4.8,
+    "Asphalt Handling": 3.4,
+    "Off-Road Handling": 4.4,
+    "Strength": 3.0
+   },
+   "road": 440.0,
+   "off": 313.0
+  },
+  {
+   "slug": "declasse-walton-81",
+   "nome": "Declasse Walton '81",
+   "classe": "Pickup Trucks",
+   "fabricante": "Declasse",
+   "era": "1980s Classic",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 3.8,
+    "Acceleration": 3.8,
+    "Asphalt Handling": 3.6,
+    "Off-Road Handling": 4.2,
+    "Strength": 3.0
+   },
+   "road": 379.0,
+   "off": 274.0
+  },
+  {
+   "slug": "dinka-chavos-xs",
+   "nome": "Dinka Chavos XS",
+   "classe": "Sedans",
+   "fabricante": "Dinka",
+   "era": "2010s Current",
+   "oficina": "None",
+   "stats": {
+    "Speed": 5.2,
+    "Acceleration": 5.7,
+    "Asphalt Handling": 3.9,
+    "Off-Road Handling": 4.2,
+    "Strength": 3.0
+   },
+   "road": 497.0,
+   "off": 315.0
+  },
+  {
+   "slug": "imponte-runner-82",
+   "nome": "Imponte Runner '82",
+   "classe": "Coupes",
+   "fabricante": "Imponte",
+   "era": "1980s Classic",
+   "oficina": "Muscle",
+   "stats": {
+    "Speed": 4.5,
+    "Acceleration": 4.6,
+    "Asphalt Handling": 3.7,
+    "Off-Road Handling": 4.1,
+    "Strength": 3.0
+   },
+   "road": 431.0,
+   "off": 280.0
+  },
+  {
+   "slug": "karin-allander",
+   "nome": "Karin Allander",
+   "classe": "SUVs",
+   "fabricante": "Karin",
+   "era": "2010s Current",
+   "oficina": "Tuner",
+   "stats": {
+    "Speed": 3.6,
+    "Acceleration": 4.4,
+    "Asphalt Handling": 3.9,
+    "Off-Road Handling": 4.6,
+    "Strength": 3.0
+   },
+   "road": 411.0,
+   "off": 322.0
+  },
+  {
+   "slug": "mer-can-blast",
+   "nome": "Mer-Can Blast",
+   "classe": "Off-Road",
+   "fabricante": "Mer-Can",
+   "era": "2020s Modern",
+   "oficina": "None",
+   "stats": {
+    "Speed": 2.0,
+    "Acceleration": 3.4,
+    "Asphalt Handling": 2.5,
+    "Off-Road Handling": 6.5,
+    "Strength": 3.5
+   },
+   "road": 283.0,
+   "off": 516.0
+  },
+  {
+   "slug": "obey-animus",
+   "nome": "Obey Animus",
+   "classe": "Sedans",
+   "fabricante": "Obey",
+   "era": "2020s Current",
+   "oficina": "Tuner",
+   "stats": {
+    "Speed": 4.6,
+    "Acceleration": 5.6,
+    "Asphalt Handling": 4.4,
+    "Off-Road Handling": 4.4,
+    "Strength": 3.0
+   },
+   "road": 499.0,
+   "off": 333.0
+  },
+  {
+   "slug": "pegassi-vitello",
+   "nome": "Pegassi Vitello",
+   "classe": "Super",
+   "fabricante": "Pegassi",
+   "era": "2010s Modern",
+   "oficina": "Luxury",
+   "stats": {
+    "Speed": 8.2,
+    "Acceleration": 8.4,
+    "Asphalt Handling": 8.2,
+    "Off-Road Handling": 3.8,
+    "Strength": 3.0
+   },
+   "road": 832.0,
+   "off": 297.0
+  },
+  {
+   "slug": "ubermacht-apoc",
+   "nome": "Übermacht Apoc",
+   "classe": "Coupes",
+   "fabricante": "Übermacht",
+   "era": "2000s Modern",
+   "oficina": "Tuner",
+   "stats": {
+    "Speed": 4.8,
+    "Acceleration": 5.4,
+    "Asphalt Handling": 4.3,
+    "Off-Road Handling": 4.1,
+    "Strength": 3.0
+   },
+   "road": 488.0,
+   "off": 292.0
+  },
+  {
+   "slug": "vapid-dominator-65",
+   "nome": "Vapid Dominator '65",
+   "classe": "Muscle",
+   "fabricante": "Vapid",
+   "era": "1960s Antique",
+   "oficina": "Muscle",
+   "stats": {
+    "Speed": 5.1,
+    "Acceleration": 5.6,
+    "Asphalt Handling": 3.7,
+    "Off-Road Handling": 4.5,
+    "Strength": 3.0
+   },
+   "road": 481.0,
+   "off": 343.0
+  },
+  {
+   "slug": "vapid-montagne-pickup",
+   "nome": "Vapid Montagne Pickup",
+   "classe": "Pickup Trucks",
+   "fabricante": "Vapid",
+   "era": "2010s Modern",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 3.5,
+    "Acceleration": 4.3,
+    "Asphalt Handling": 3.8,
+    "Off-Road Handling": 4.4,
+    "Strength": 3.0
+   },
+   "road": 399.0,
+   "off": 318.0
+  },
+  {
+   "slug": "vapid-montagne-xl",
+   "nome": "Vapid Montagne XL",
+   "classe": "SUVs",
+   "fabricante": "Vapid",
+   "era": "2000s Modern",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 3.8,
+    "Acceleration": 3.7,
+    "Asphalt Handling": 3.5,
+    "Off-Road Handling": 4.2,
+    "Strength": 3.0
+   },
+   "road": 370.0,
+   "off": 282.0
+  },
+  {
+   "slug": "vapid-montagne",
+   "nome": "Vapid Montagne",
+   "classe": "SUVs",
+   "fabricante": "Vapid",
+   "era": "2010s Current",
+   "oficina": "Tuner",
+   "stats": {
+    "Speed": 4.0,
+    "Acceleration": 4.6,
+    "Asphalt Handling": 4.0,
+    "Off-Road Handling": 4.8,
+    "Strength": 3.0
+   },
+   "road": 433.0,
+   "off": 351.0
+  },
+  {
+   "slug": "vapid-reclaimer-70",
+   "nome": "Vapid Reclaimer '70",
+   "classe": "Pickup Trucks",
+   "fabricante": "Vapid",
+   "era": "1970s Antique",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 2.6,
+    "Acceleration": 2.5,
+    "Asphalt Handling": 2.9,
+    "Off-Road Handling": 3.6,
+    "Strength": 3.0
+   },
+   "road": 275.0,
+   "off": 208.0
+  },
+  {
+   "slug": "vapid-riata",
+   "nome": "Vapid Riata",
+   "classe": "Pickup Trucks",
+   "fabricante": "Vapid",
+   "era": "2010s Modern",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 4.4,
+    "Acceleration": 5.7,
+    "Asphalt Handling": 3.8,
+    "Off-Road Handling": 6.6,
+    "Strength": 3.0
+   },
+   "road": 474.0,
+   "off": 631.0
+  },
+  {
+   "slug": "vapid-sandking-xt",
+   "nome": "Vapid Sandking XT",
+   "classe": "Pickup Trucks",
+   "fabricante": "Vapid",
+   "era": "2020s Current",
+   "oficina": "Off-Road",
+   "stats": {
+    "Speed": 3.6,
+    "Acceleration": 4.3,
+    "Asphalt Handling": 3.0,
+    "Off-Road Handling": 4.6,
+    "Strength": 3.0
+   },
+   "road": 370.0,
+   "off": 311.0
+  },
+  {
+   "slug": "vapid-shifter",
+   "nome": "Vapid Shifter",
+   "classe": "Vans",
+   "fabricante": "Vapid",
+   "era": "2020s Current",
+   "oficina": "None",
+   "stats": {
+    "Speed": 3.6,
+    "Acceleration": 4.2,
+    "Asphalt Handling": 3.6,
+    "Off-Road Handling": 3.3,
+    "Strength": 3.0
+   },
+   "road": 391.0,
+   "off": 206.0
+  },
+  {
+   "slug": "vapid-stanier-g2",
+   "nome": "Vapid Stanier G2",
+   "classe": "Sedans",
+   "fabricante": "Vapid",
+   "era": "2000s Modern",
+   "oficina": "Muscle",
+   "stats": {
+    "Speed": 4.5,
+    "Acceleration": 4.7,
+    "Asphalt Handling": 4.2,
+    "Off-Road Handling": 4.3,
+    "Strength": 3.0
+   },
+   "road": 450.0,
+   "off": 294.0
+  },
+  {
+   "slug": "willard-grouse-92",
+   "nome": "Willard Grouse '92",
+   "classe": "Sedans",
+   "fabricante": "Willard",
+   "era": "1990s Classic",
+   "oficina": "None",
+   "stats": {
+    "Speed": 4.1,
+    "Acceleration": 3.8,
+    "Asphalt Handling": 3.1,
+    "Off-Road Handling": 3.6,
+    "Strength": 3.0
+   },
+   "road": 365.0,
+   "off": 214.0
+  },
+  {
+   "slug": "willard-lasso-90",
+   "nome": "Willard Lasso '90",
+   "classe": "Coupes",
+   "fabricante": "Willard",
+   "era": "1990s Classic",
+   "oficina": "None",
+   "stats": {
+    "Speed": 4.7,
+    "Acceleration": 4.9,
+    "Asphalt Handling": 3.7,
+    "Off-Road Handling": 4.2,
+    "Strength": 3.0
+   },
+   "road": 444.0,
+   "off": 291.0
+  },
+  {
+   "slug": "willard-transient",
+   "nome": "Willard Transient",
+   "classe": "Sedans",
+   "fabricante": "Willard",
+   "era": "2010s Current",
+   "oficina": "None",
+   "stats": {
+    "Speed": 4.8,
+    "Acceleration": 5.2,
+    "Asphalt Handling": 3.9,
+    "Off-Road Handling": 4.3,
+    "Strength": 3.0
+   },
+   "road": 465.0,
+   "off": 312.0
+  }
+ ],
+ "armas": [
+  {
+   "slug": "adb-m350",
+   "nome": "ADB M350",
+   "tipo": "Machine Guns",
+   "descricao": "Belt-fed light machine gun",
+   "baseado": "M249 SAW",
+   "carregador": "100",
+   "modo": "Full Auto",
+   "calibre": "5.56x45MM",
+   "stats": {
+    "Damage": 6.5,
+    "Accuracy": 3.0,
+    "Handling": 3.2,
+    "Range": 6.2
+   }
+  },
+  {
+   "slug": "bzi-vatra",
+   "nome": "BZI Vatra",
+   "tipo": "Machine Guns",
+   "descricao": "Compact machine pistol",
+   "baseado": "Scorpion Mini-SMG",
+   "carregador": "20",
+   "modo": "Full Auto",
+   "calibre": "9MM",
+   "stats": {
+    "Damage": 4.2,
+    "Accuracy": 3.8,
+    "Handling": 6.5,
+    "Range": 4.0
+   }
+  },
+  {
+   "slug": "deever-tech-glr40",
+   "nome": "Deever Tech GLR40",
+   "tipo": "Heavy Weapons",
+   "descricao": "Multi-shot 40mm grenade launcher",
+   "baseado": "Milkor MGL",
+   "carregador": "6",
+   "modo": "Semi-Auto",
+   "calibre": "40MM Grenade",
+   "stats": {
+    "Damage": 9.2,
+    "Accuracy": 6.0,
+    "Handling": 5.0,
+    "Range": 4.0
+   }
+  },
+  {
+   "slug": "duke-1922",
+   "nome": "Duke 1922",
+   "tipo": "Handguns",
+   "descricao": "Large-frame .45 pistol",
+   "baseado": "M1911 Variant",
+   "carregador": "8",
+   "modo": "Semi-Auto",
+   "calibre": ".45 Cal",
+   "stats": {
+    "Damage": 5.5,
+    "Accuracy": 4.8,
+    "Handling": 8.0,
+    "Range": 4.6
+   }
+  },
+  {
+   "slug": "duke-556",
+   "nome": "Duke 556",
+   "tipo": "Assault Rifles",
+   "descricao": "M16-pattern service rifle",
+   "baseado": "M16 A1 and M16 A2 military rifles",
+   "carregador": "30",
+   "modo": "Full Auto",
+   "calibre": "5.56x45MM",
+   "stats": {
+    "Damage": 5.0,
+    "Accuracy": 6.0,
+    "Handling": 5.8,
+    "Range": 6.2
+   }
+  },
+  {
+   "slug": "duke-mustang-357",
+   "nome": "Duke Mustang .357",
+   "tipo": "Handguns",
+   "descricao": ".357 Magnum revolver",
+   "baseado": "Colt Python (.357 Magnum)",
+   "carregador": "6",
+   "modo": "Semi-Auto",
+   "calibre": ".357 Magnum",
+   "stats": {
+    "Damage": 5.7,
+    "Accuracy": 4.5,
+    "Handling": 8.0,
+    "Range": 5.5
+   }
+  },
+  {
+   "slug": "fortune-son-moreland-850",
+   "nome": "Fortune & Son Moreland 850",
+   "tipo": "Shotguns",
+   "descricao": "Pump-action shotgun",
+   "baseado": "Remington 870",
+   "carregador": "5",
+   "modo": "Pump Action",
+   "calibre": "12-Gauge",
+   "stats": {
+    "Damage": 7.5,
+    "Accuracy": 4.2,
+    "Handling": 5.6,
+    "Range": 2.5
+   }
+  },
+  {
+   "slug": "girardi-es9",
+   "nome": "Girardi ES9",
+   "tipo": "Handguns",
+   "descricao": "9mm service pistol",
+   "baseado": "Beretta 92FS",
+   "carregador": "15",
+   "modo": "Semi-Auto",
+   "calibre": "9MM",
+   "stats": {
+    "Damage": 4.2,
+    "Accuracy": 5.2,
+    "Handling": 8.4,
+    "Range": 4.4
+   }
+  },
+  {
+   "slug": "hawk-little-morgan",
+   "nome": "Hawk & Little Morgan",
+   "tipo": "Handguns",
+   "descricao": "Large-frame .44 revolver",
+   "baseado": "Smith & Wesson Model 629 Classic",
+   "carregador": "6",
+   "modo": "Semi-Auto",
+   "calibre": ".44 Magnum",
+   "stats": {
+    "Damage": 5.7,
+    "Accuracy": 5.4,
+    "Handling": 7.8,
+    "Range": 6.0
+   }
+  },
+  {
+   "slug": "hillinger-m306",
+   "nome": "Hillinger M306",
+   "tipo": "Sniper Rifles",
+   "descricao": "Battle rifle",
+   "baseado": "M14 / Springfield Armory M1A",
+   "carregador": "20",
+   "modo": "Semi-Auto",
+   "calibre": "7.62x51MM",
+   "stats": {
+    "Damage": 6.2,
+    "Accuracy": 7.5,
+    "Handling": 4.8,
+    "Range": 7.5
+   }
+  },
+  {
+   "slug": "klose-k17",
+   "nome": "Klose K17",
+   "tipo": "Handguns",
+   "descricao": "Polymer-frame 9mm pistol",
+   "baseado": "Glock / SIG-Sauer P320 Pistol",
+   "carregador": "17",
+   "modo": "Semi-Auto",
+   "calibre": "9MM",
+   "stats": {
+    "Damage": 4.0,
+    "Accuracy": 4.2,
+    "Handling": 8.5,
+    "Range": 3.8
+   }
+  },
+  {
+   "slug": "kozlov-hind",
+   "nome": "Kozlov Hind",
+   "tipo": "Assault Rifles",
+   "descricao": "AK-pattern compact rifle",
+   "baseado": "Micro Draco",
+   "carregador": "30",
+   "modo": "Full Auto",
+   "calibre": "7.62x39MM",
+   "stats": {
+    "Damage": 5.4,
+    "Accuracy": 4.5,
+    "Handling": 6.1,
+    "Range": 4.5
+   }
+  },
+  {
+   "slug": "kozlov-kz-59",
+   "nome": "Kozlov KZ-59",
+   "tipo": "Assault Rifles",
+   "descricao": "AK-pattern assault rifle",
+   "baseado": "AK-47",
+   "carregador": "30",
+   "modo": "Full Auto",
+   "calibre": "7.62x39MM",
+   "stats": {
+    "Damage": 5.4,
+    "Accuracy": 5.2,
+    "Handling": 5.2,
+    "Range": 6.5
+   }
+  },
+  {
+   "slug": "schlamm-dw-9",
+   "nome": "Schlamm DW-9",
+   "tipo": "Machine Guns",
+   "descricao": "Compact 9mm submachine gun",
+   "baseado": "Brügger & Thomet APC9 K PRO",
+   "carregador": "30",
+   "modo": "Full Auto",
+   "calibre": "9MM",
+   "stats": {
+    "Damage": 4.2,
+    "Accuracy": 4.5,
+    "Handling": 6.8,
+    "Range": 4.0
+   }
+  },
+  {
+   "slug": "scorpio-nipper-38",
+   "nome": "Scorpio Nipper .38",
+   "tipo": "Handguns",
+   "descricao": "Compact .380 pocket pistol",
+   "baseado": "Taurus PT 938 & Bersa Firestorm 380",
+   "carregador": "8",
+   "modo": "Semi-Auto",
+   "calibre": ".380 Cal",
+   "stats": {
+    "Damage": 2.8,
+    "Accuracy": 3.0,
+    "Handling": 9.0,
+    "Range": 3.0
+   }
+  },
+  {
+   "slug": "shrewsbury-drifter",
+   "nome": "Shrewsbury Drifter",
+   "tipo": "Shotguns",
+   "descricao": "Break-action double-barrel shotgun",
+   "baseado": "Stoeger/IGA Longfowler",
+   "carregador": "2",
+   "modo": "Break Action",
+   "calibre": "12-Gauge",
+   "stats": {
+    "Damage": 8.0,
+    "Accuracy": 4.1,
+    "Handling": 5.0,
+    "Range": 2.5
+   }
+  },
+  {
+   "slug": "vom-feuer-vf-g1",
+   "nome": "Vom Feuer VF-G1",
+   "tipo": "Assault Rifles",
+   "descricao": "AR-pattern carbine",
+   "baseado": "AR-15, Remington R5 RGP, HK416",
+   "carregador": "30",
+   "modo": "Full Auto",
+   "calibre": "5.56x45MM",
+   "stats": {
+    "Damage": 5.0,
+    "Accuracy": 6.2,
+    "Handling": 5.8,
+    "Range": 6.5
+   }
+  },
+  {
+   "slug": "vom-feuer-vf5",
+   "nome": "Vom Feuer VF5",
+   "tipo": "Machine Guns",
+   "descricao": "9mm submachine gun",
+   "baseado": "MP5",
+   "carregador": "30",
+   "modo": "Full Auto",
+   "calibre": "9MM",
+   "stats": {
+    "Damage": 4.2,
+    "Accuracy": 5.0,
+    "Handling": 6.7,
+    "Range": 4.5
+   }
+  },
+  {
+   "slug": "wortham-w-10",
+   "nome": "Wortham W-10",
+   "tipo": "Machine Guns",
+   "descricao": "Compact machine pistol",
+   "baseado": "Ingram MAC-11",
+   "carregador": "20",
+   "modo": "Full Auto",
+   "calibre": "9MM",
+   "stats": {
+    "Damage": 4.2,
+    "Accuracy": 3.2,
+    "Handling": 7.5,
+    "Range": 3.5
+   }
+  },
+  {
+   "slug": "wortham-w-22",
+   "nome": "Wortham W-22",
+   "tipo": "Sniper Rifles",
+   "descricao": ".22 rimfire rifle",
+   "baseado": "Ruger 10/22",
+   "carregador": "15",
+   "modo": "Semi-Auto",
+   "calibre": ".22 LR",
+   "stats": {
+    "Damage": 1.5,
+    "Accuracy": 8.0,
+    "Handling": 5.8,
+    "Range": 7.0
+   }
+  }
+ ]
+}
