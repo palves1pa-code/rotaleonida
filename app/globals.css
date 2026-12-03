@@ -1155,3 +1155,37 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .montador-base__icone { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--rl-noite-3); color: var(--rl-texto-2); }
 .montador-foto--icone { display: grid; place-items: center; color: var(--rl-texto-2); background: radial-gradient(circle at 50% 60%, rgb(255 79 139 / .18), transparent 60%), var(--rl-noite-3); }
 .selo-fonte { color: #7FE0B5; border-color: #7FE0B5; border-style: solid; }
+
+/* ---------- Menu do topo: recursos em destaque + menu Guias ---------- */
+.nav-recursos {
+  flex: none; display: inline-flex; gap: 4px; padding: 3px; margin-right: 6px; border-radius: calc(var(--rl-radius-tab) + 3px);
+  background: linear-gradient(var(--rl-noite-2), var(--rl-noite-2)) padding-box, var(--rl-grad-neon) border-box; border: 1.5px solid transparent;
+}
+.nav-recurso { color: var(--rl-text); height: 32px; padding: 0 12px; gap: 6px; }
+.nav-recurso__emoji { font-style: normal; font-size: 15px; line-height: 1; }
+.nav-recurso .nav-topo__breve { margin-left: 0; }
+.nav-guias { flex: none; display: inline-flex; }
+.nav-guias__botao { cursor: pointer; background: none; gap: 4px; }
+.nav-guias__botao[aria-expanded="true"] { color: var(--rl-text); background: var(--rl-surface); }
+.nav-guias__seta { transition: transform 0.15s; }
+.nav-guias__botao[aria-expanded="true"] .nav-guias__seta { transform: rotate(180deg); }
+.nav-guias__lista {
+  position: fixed; z-index: 60; width: 220px; padding: 6px; display: grid; gap: 2px;
+  border-radius: var(--rl-radius-card); background: var(--rl-noite-2); border: 1px solid var(--rl-border, rgb(255 255 255 / .12));
+  box-shadow: 0 14px 36px rgb(0 0 0 / .5);
+}
+.nav-guias__item {
+  display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--rl-text-muted);
+  font-family: var(--rl-font-display); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 15px; letter-spacing: 0.02em;
+}
+.nav-guias__item:hover, .nav-guias__item:focus-visible { color: var(--rl-text); background: var(--rl-surface); }
+.nav-guias__item[aria-current="page"] { color: var(--rl-manga); }
+@media (max-width: 1100px) {
+  .nav-recurso { height: 28px; padding: 0 10px; }
+}
+/* Mapa: Outfit, Armeiro e Oficina juntos, em destaque */
+.topo-recursos { flex: none; display: inline-flex; gap: 6px; }
+.btn-recurso { position: relative; }
+.btn-recurso__emoji { font-size: 16px; line-height: 1; }
+@media (max-width: 900px) { .btn-recurso span:not(.btn-recurso__emoji) { display: none; } .btn-recurso { padding: 0 10px; } .topo-recursos { gap: 4px; } }
+.btn-arsenal.btn-recurso .btn-recurso__emoji { display: inline; }
