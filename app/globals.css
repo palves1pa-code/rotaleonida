@@ -1231,7 +1231,7 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 @keyframes premium-pulso { 0% { box-shadow: 0 0 0 0 rgb(255 120 160 / .55); } 70%, 100% { box-shadow: 0 0 0 10px rgb(255 120 160 / 0); } }
 @media (prefers-reduced-motion: reduce) { .btn-premium { animation: none; } }
 @media (max-width: 1100px) { .btn-premium__longo { display: none; } .btn-premium__curto { display: inline; } .btn-premium { padding: 0 12px; } }
-@media (max-width: 600px) { .btn-premium__curto { display: none; } .btn-premium { width: 40px; padding: 0; justify-content: center; } }
+@media (max-width: 600px) { .btn-premium { padding: 0 10px; gap: 4px; font-size: 14px; } }
 
 /* "Comprei e não liberou" */
 .passe-suporte {

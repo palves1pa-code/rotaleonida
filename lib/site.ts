@@ -15,7 +15,7 @@ export { AVISO_LEGAL, CREDITO_MAPA } from "./marca";
 export const CONTATO = "rotaleonidagta6@gmail.com";
 
 /** WhatsApp do suporte do Passe (só números, com DDI 55). Vazio: o botão de suporte abre o e-mail. */
-export const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP ?? "").replace(/\D/g, "");
+export const WHATSAPP = (process.env.NEXT_PUBLIC_WHATSAPP || "5511972391687").replace(/\D/g, "");
 
 /** Link de "comprei e não liberou": WhatsApp com a mensagem pronta (ou e-mail, se não houver número) */
 export function linkSuporte(mensagem: string) {
