@@ -1020,3 +1020,74 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 }
 .filtro-tipos .chip { flex: none; white-space: nowrap; }
 .chip-conta { opacity: 0.6; font-size: 0.85em; margin-left: 2px; }
+
+/* ===== Passe Leonida (prévia do bloqueio) ===== */
+.passe-fundo {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px;
+  background: rgb(10 8 14 / .72); backdrop-filter: blur(6px);
+}
+.passe-caixa {
+  position: relative; width: min(420px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  border-radius: 22px; background: linear-gradient(var(--rl-noite), var(--rl-noite)) padding-box, var(--rl-grad-neon) border-box;
+  border: 1.5px solid transparent; box-shadow: 0 24px 60px rgb(0 0 0 / .55), 0 0 40px rgb(255 79 139 / .18);
+}
+.passe-topo {
+  position: relative; display: grid; justify-items: center; gap: 10px; padding: 26px 16px 18px;
+  background: var(--rl-grad-ceu); overflow: hidden;
+}
+.passe-topo__brilho {
+  position: absolute; inset: auto -20% -60% -20%; height: 120%;
+  background: radial-gradient(closest-side, rgb(255 193 69 / .45), transparent); pointer-events: none;
+}
+.passe-topo img { position: relative; width: 190px; height: auto; }
+.passe-selo {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  font-family: var(--rl-font-display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .04em; font-size: 13px;
+  color: #fff; background: var(--rl-grad-placa); border: 1.5px solid rgb(255 255 255 / .85);
+}
+.passe-fechar { position: absolute; top: 10px; right: 10px; background: rgb(0 0 0 / .45); border-radius: 999px; color: #fff; }
+.passe-corpo { padding: 18px 18px 20px; }
+.passe-motivo { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--rl-manga); font-weight: 600; font-size: 13px; }
+.passe-corpo h2 {
+  margin: 0 0 6px; font-family: var(--rl-font-display); font-weight: 800; font-style: italic; text-transform: uppercase;
+  font-size: 30px; line-height: 1; color: #fff; letter-spacing: 0;
+}
+.passe-corpo h2 em { font-style: italic; background: var(--rl-grad-neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.passe-sub { margin: 0 0 14px; color: var(--rl-text-muted); font-size: 14px; }
+.passe-numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+.passe-numeros div {
+  display: grid; justify-items: center; align-content: start; gap: 2px; padding: 10px 4px; text-align: center;
+  border-radius: 12px; background: var(--rl-noite-2); border: 1px solid rgb(255 255 255 / .08);
+}
+.passe-numeros b { font-family: var(--rl-font-display); font-weight: 800; font-size: 20px; color: #fff; line-height: 1.1; }
+.passe-numeros svg { color: var(--rl-manga); height: 24px; }
+.passe-numeros small { font-size: 11px; color: var(--rl-text-muted); line-height: 1.2; }
+.passe-lista { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.passe-lista li { display: flex; gap: 8px; align-items: flex-start; }
+.passe-lista svg { flex: none; margin-top: 2px; color: var(--rl-manga); }
+.passe-preco {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 12px 14px; margin-bottom: 12px;
+  border-radius: 14px; background: var(--rl-grad-card); border: 1px solid rgb(255 79 139 / .35);
+}
+.passe-preco p { margin: 0; white-space: nowrap; }
+.passe-preco small { display: block; font-size: 12px; color: var(--rl-text-muted); }
+.passe-preco s { color: var(--rl-text-muted); font-size: 15px; }
+.passe-preco b { font-family: var(--rl-font-display); font-weight: 800; font-size: 36px; line-height: 1; color: #fff; }
+.passe-sempre { display: inline-flex; align-items: center; gap: 4px; color: var(--rl-manga); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.passe-cta { width: 100%; justify-content: center; font-size: 17px; padding-block: 14px; }
+.passe-confianca { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin: 10px 0 6px; padding: 0; font-size: 12px; color: var(--rl-text-muted); }
+.passe-confianca li { display: inline-flex; align-items: center; gap: 4px; }
+.passe-confianca svg { color: var(--rl-rosa); }
+.passe-depois { display: block; width: 100%; padding: 8px; background: none; border: 0; color: var(--rl-manga); font-weight: 600; cursor: pointer; }
+.passe-depois--fraco { color: var(--rl-text-muted); font-weight: 500; }
+.passe-faixa {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: 8px;
+  white-space: nowrap; padding: 6px 6px 6px 12px; border-radius: 999px; box-shadow: 0 6px 20px rgb(0 0 0 / .4); background: var(--rl-manga); color: #1a1020; font-size: 13px; font-weight: 600;
+}
+.passe-faixa button { background: #1a1020; color: #fff; border: 0; border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+.passe-mini {
+  display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 2px 7px; border-radius: 999px; vertical-align: middle;
+  font-size: 11px; font-weight: 700; color: #1a1020; background: var(--rl-grad-neon); font-style: normal; text-transform: none; letter-spacing: 0;
+}
+.atalho-vip { position: relative; }
+.atalho-vip > .passe-mini { position: absolute; top: 8px; right: 10px; z-index: 2; margin: 0; }
