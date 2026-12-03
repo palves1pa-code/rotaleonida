@@ -2,6 +2,7 @@
 import { CATEGORIAS } from "./categorias";
 import type { CategoriaId } from "./tipos";
 import { normalizar } from "./texto";
+import { traduzir, type Idioma } from "./traducao";
 
 export interface PontoCliente {
   id: string;
@@ -51,13 +52,16 @@ export function decodificar(json: { pontos: Linha[] }): PontoCliente[] {
   }));
 }
 
-export function tituloPonto(p: { nome: string | null; categoria: CategoriaId }) {
+export function tituloPonto(p: { nome: string | null; categoria: CategoriaId }, idioma: Idioma = "pt") {
   if (p.nome) return p.nome;
   const c = CATEGORIAS.find((c) => c.id === p.categoria);
-  return c && c.id !== "edificios" ? `${c.singular} sem nome` : "Edifício sem nome";
+  return c && c.id !== "edificios"
+    ? traduzir(idioma, "{tipo} sem nome", { tipo: traduzir(idioma, c.singular) })
+    : traduzir(idioma, "Edifício sem nome");
 }
 
-export const nomeCondado = (c: string | null) => (c ? `Condado de ${c.replace(/ County$/, "")}` : null);
+export const nomeCondado = (c: string | null, idioma: Idioma = "pt") =>
+  c ? traduzir(idioma, "Condado de {nome}", { nome: c.replace(/ County$/, "") }) : null;
 
 export function localPonto(p: { bairro: string | null; regiao: string | null }) {
   return [p.bairro, p.regiao].filter(Boolean).join(", ") || "Leonida";

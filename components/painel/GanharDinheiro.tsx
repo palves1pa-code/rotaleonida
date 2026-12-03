@@ -7,6 +7,7 @@ import { respostaFaq } from "@/lib/intencoes";
 import type { PontoCliente } from "@/lib/pontos-cliente";
 import type { CategoriaId } from "@/lib/tipos";
 import { formatarNumero } from "@/lib/texto";
+import { useT } from "@/lib/idioma";
 
 const CARROS = new Set(["veiculos-raros", "veiculos-randy", "veiculos-moses"]);
 const valor = (f?: FichaRaro) => {
@@ -22,6 +23,11 @@ interface Props {
 }
 
 export function GanharDinheiro({ pontos, achados, onRota, onMostrar }: Props) {
+  const t = useT();
+  const faq = (id: string) => {
+    const r = respostaFaq(id);
+    return r ? t(r) : null;
+  };
   const [aberto, setAberto] = useState(false);
   const [fichas, setFichas] = useState<Record<string, FichaRaro> | null>(null);
   useEffect(() => {
@@ -46,53 +52,57 @@ export function GanharDinheiro({ pontos, achados, onRota, onMostrar }: Props) {
           <DollarSign size={22} strokeWidth={2.4} aria-hidden />
         </span>
         <span className="rl-feature__txt">
-          <span className="rl-feature__title">Rota do dinheiro</span>
-          <span className="rl-feature__sub">Carros que valem mais e assaltos, em ordem</span>
+          <span className="rl-feature__title">{t("Rota do dinheiro")}</span>
+          <span className="rl-feature__sub">{t("Carros que valem mais e assaltos, em ordem")}</span>
         </span>
         <span className="rl-feature__palm menu-palm" aria-hidden />
       </summary>
-      <p className="dica">{respostaFaq("ganhar-dinheiro")}</p>
+      <p className="dica">{faq("ganhar-dinheiro")}</p>
 
-      <h4>1. Vender veículos raros</h4>
+      <h4>{t("1. Vender veículos raros")}</h4>
       {!fichas ? (
-        <p className="dica">Carregando…</p>
+        <p className="dica">{t("Carregando…")}</p>
       ) : carros.length >= 2 ? (
-        <button className="btn btn-principal btn-rota" onClick={() => onRota("Carros mais valiosos que faltam", carros)}>
-          <Route size={18} aria-hidden /> Rota pelos {carros.length} mais valiosos (${formatarNumero(somaCarros)})
+        <button className="btn btn-principal btn-rota" onClick={() => onRota(t("Carros mais valiosos que faltam"), carros)}>
+          <Route size={18} aria-hidden />{" "}
+          {t("Rota pelos {n} mais valiosos (${total})", { n: carros.length, total: formatarNumero(somaCarros) })}
         </button>
       ) : (
-        <p className="dica">Você já achou os carros mais valiosos.</p>
+        <p className="dica">{t("Você já achou os carros mais valiosos.")}</p>
       )}
       <div className="filtros">
         <button className="chip chip-mini" onClick={() => onMostrar(["veiculos-moses"])}>
-          Veículos do Moses ({conta(["veiculos-moses"])})
+          {t("Veículos do Moses ({n})", { n: conta(["veiculos-moses"]) })}
         </button>
         <button className="chip chip-mini" onClick={() => onMostrar(["veiculos-randy"])}>
-          Veículos do Randy ({conta(["veiculos-randy"])})
+          {t("Veículos do Randy ({n})", { n: conta(["veiculos-randy"]) })}
         </button>
         <button className="chip chip-mini" onClick={() => onMostrar(["veiculos-raros"])}>
-          Todos os raros ({conta(["veiculos-raros"])})
+          {t("Todos os raros ({n})", { n: conta(["veiculos-raros"]) })}
         </button>
       </div>
 
-      <h4>2. Assaltar lojas</h4>
-      <p className="dica">{respostaFaq("roubar-lojas")}</p>
+      <h4>{t("2. Assaltar lojas")}</h4>
+      <p className="dica">{faq("roubar-lojas")}</p>
       {penhores.length >= 2 && (
-        <button className="btn btn-rota" onClick={() => onRota("Casas de penhores que faltam", penhores)}>
-          <Route size={18} aria-hidden /> Rota pelas {penhores.length} casas de penhores que faltam
+        <button className="btn btn-rota" onClick={() => onRota(t("Casas de penhores que faltam"), penhores)}>
+          <Route size={18} aria-hidden />{" "}
+          {t("Rota pelas {n} casas de penhores que faltam", { n: penhores.length })}
         </button>
       )}
       <div className="filtros">
         <button className="chip chip-mini" onClick={() => onMostrar(["mercados"])}>
-          Lojas de conveniência ({conta(["mercados"])})
+          {t("Lojas de conveniência ({n})", { n: conta(["mercados"]) })}
         </button>
         <button className="chip chip-mini" onClick={() => onMostrar(["penhores"])}>
-          Casas de penhores ({conta(["penhores"])})
+          {t("Casas de penhores ({n})", { n: conta(["penhores"]) })}
         </button>
       </div>
 
       <p className="dica">
-        Ainda sem resposta confirmada: como aumentar o limite da conta no banco e como liberar o planejamento de golpes.
+        {t(
+          "Ainda sem resposta confirmada: como aumentar o limite da conta no banco e como liberar o planejamento de golpes.",
+        )}
       </p>
     </details>
   );

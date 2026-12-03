@@ -8,6 +8,8 @@ import { ENQUADRAMENTO_INICIAL, LIMITES } from "@/lib/coords";
 import type { PontoCliente } from "@/lib/pontos-cliente";
 import { CREDITO_MAPA, TILES_URL } from "@/lib/site";
 import { COR } from "@/lib/marca";
+import { useIdioma } from "@/lib/idioma";
+import { traduzir, type Idioma } from "@/lib/traducao";
 import { ESCALA, imagensDoMapa } from "./icones";
 
 let protocoloRegistrado = false;
@@ -89,6 +91,27 @@ function folgaDaInterface() {
   return desktop ? { left: 380, right: 0, top: 0, bottom: 0 } : { top: 60, bottom: Math.round(window.innerHeight * 0.45), left: 0, right: 0 };
 }
 
+type Rotulo = GeoJSON.Feature<GeoJSON.Point, { tipo: string; nome: string; original: string }>;
+
+/** Nome do rótulo no idioma: em inglês vale o nome original do jogo; nos outros, o dicionário (PT é a chave) */
+function nomeDoRotulo(p: Rotulo["properties"], idioma: Idioma) {
+  if (idioma === "en" && p.tipo !== "condado" && p.original) return p.original;
+  return traduzir(idioma, p.nome);
+}
+
+/** Placa do condado: "CONDADO DE" pequeno acima do nome (em inglês, "COUNTY" pequeno abaixo) */
+function textoCondado(idioma: Idioma) {
+  const pequeno = { "font-scale": 0.5, "text-font": ["literal", [FONTE_ROTULO]], "text-color": COR.manga };
+  const termo = traduzir(idioma, "CONDADO DE");
+  return idioma === "en"
+    ? ["format", ["get", "nome"], {}, `\n${termo}`, pequeno]
+    : ["format", `${termo}\n`, pequeno, ["get", "nome"], {}];
+}
+
+function textoGangue(idioma: Idioma) {
+  return ["format", `${traduzir(idioma, "TERRITÓRIO")}\n`, { "font-scale": 0.6, "text-font": ["literal", [FONTE_ROTULO]] }, ["get", "nome"], {}];
+}
+
 function folgaInicial() {
   const desktop = window.matchMedia("(min-width: 900px)").matches;
   return { top: 70, bottom: desktop ? 16 : 70, left: 12, right: 12 };
@@ -98,8 +121,10 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
   { pontos, achados, selecionado, onSelecionar, missoes = [], onSelecionarMissao, favoritos, pinos = [], onSelecionarPino, modoPino = false, onCliqueMapa, rota = [], mostrarGangues = false, onSelecionarGangue },
   ref,
 ) {
+  const idioma = useIdioma();
   const container = useRef<HTMLDivElement>(null);
   const mapa = useRef<MLMap | null>(null);
+  const rotulosBase = useRef<Promise<GeoJSON.FeatureCollection<GeoJSON.Point> | null> | null>(null);
   const [pronto, setPronto] = useState(false);
   const aoSelecionar = useRef(onSelecionar);
   aoSelecionar.current = onSelecionar;
@@ -294,11 +319,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             maxzoom: 4.2,
             filter: ["==", ["get", "tipo"], "condado"],
             layout: {
-              "text-field": [
-                "format",
-                "CONDADO DE\n", { "font-scale": 0.5, "text-font": ["literal", [FONTE_ROTULO]], "text-color": COR.manga },
-                ["get", "nome"], {},
-              ],
+              "text-field": textoCondado("pt") as maplibregl.ExpressionSpecification,
               "text-font": [FONTE_DISPLAY],
               "text-size": ["interpolate", ["linear"], ["zoom"], 0.5, 22, 4, 32],
               "text-letter-spacing": 0.08,
@@ -318,7 +339,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             filter: ["==", ["geometry-type"], "Point"],
             layout: {
               visibility: "none",
-              "text-field": ["format", "TERRITÓRIO\n", { "font-scale": 0.6, "text-font": ["literal", [FONTE_ROTULO]] }, ["get", "nome"], {}],
+              "text-field": textoGangue("pt") as maplibregl.ExpressionSpecification,
               "text-font": [FONTE_DISPLAY],
               "text-size": ["interpolate", ["linear"], ["zoom"], 2, 14, 6, 20],
               "text-letter-spacing": 0.04,
@@ -502,6 +523,40 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
       mapa.current?.setLayoutProperty(id, "visibility", mostrarGangues ? "visible" : "none");
   }, [pronto, mostrarGangues]);
 
+  // Idioma: nomes dos rótulos, placas de condado/território e dicas dos botões, sem recriar o mapa
+  useEffect(() => {
+    const m = mapa.current;
+    if (!pronto || !m) return;
+    let ativo = true;
+    m.setLayoutProperty("rotulo-condado", "text-field", textoCondado(idioma));
+    m.setLayoutProperty("gangues-rotulo", "text-field", textoGangue(idioma));
+    rotulosBase.current ??= fetch(`${window.location.origin}/data/rotulos.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+    rotulosBase.current.then((base) => {
+      if (!ativo || !base || mapa.current !== m) return;
+      (m.getSource("rotulos") as GeoJSONSource | undefined)?.setData({
+        ...base,
+        features: (base.features as Rotulo[]).map((f) => ({ ...f, properties: { ...f.properties, nome: nomeDoRotulo(f.properties, idioma) } })),
+      });
+    });
+    const dicas: [string, string][] = [
+      [".maplibregl-ctrl-zoom-in", "Aproximar"],
+      [".maplibregl-ctrl-zoom-out", "Afastar"],
+      [".maplibregl-ctrl-attrib-button", "Mostrar créditos"],
+    ];
+    for (const [sel, pt] of dicas) {
+      const b = m.getContainer().querySelector<HTMLElement>(sel);
+      if (b) {
+        b.title = traduzir(idioma, pt);
+        b.setAttribute("aria-label", traduzir(idioma, pt));
+      }
+    }
+    return () => {
+      ativo = false;
+    };
+  }, [pronto, idioma]);
+
   // Cursor de mira no modo "novo pino"
   useEffect(() => {
     const c = mapa.current?.getCanvas();
@@ -537,7 +592,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
     <div
       ref={container}
       className="mapa"
-      aria-label="Mapa interativo de Leonida"
+      aria-label={traduzir(idioma, "Mapa interativo de Leonida")}
       // fora da área desenhada aparece o fundo: mesma cor do mar dos tiles, para não haver emenda
       style={{ background: OCEANO_DOS_TILES }}
     />

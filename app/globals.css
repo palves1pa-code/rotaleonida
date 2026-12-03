@@ -1191,3 +1191,20 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .btn-arsenal.btn-recurso .btn-recurso__emoji { display: inline; }
 /* O hover global dos links (texto manga) apagava o texto sobre o fundo manga */
 .btn-arsenal:hover, .btn-arsenal:focus-visible { color: var(--rl-noite); }
+
+/* ---------- Seletor de idioma (topo do mapa) ---------- */
+.idioma { position: relative; flex: none; }
+.idioma__botao { width: auto; padding: 0 10px; gap: 5px; display: inline-flex; align-items: center; }
+.idioma__botao b { font-family: var(--rl-font-display); font-size: 14px; letter-spacing: 0.02em; }
+.idioma__lista {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; min-width: 170px; margin: 0; padding: 6px; list-style: none;
+  border-radius: var(--rl-radius-card); background: var(--rl-noite-2); border: 1px solid var(--rl-border); box-shadow: 0 14px 36px rgb(0 0 0 / .5);
+}
+.idioma__lista button {
+  width: 100%; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 0; border-radius: 8px;
+  background: none; color: var(--rl-text); font: inherit; text-align: left; cursor: pointer;
+}
+.idioma__lista button:hover { background: var(--rl-surface); }
+.idioma__lista button b { width: 26px; font-family: var(--rl-font-display); color: var(--rl-text-muted); }
+.idioma__lista button svg { margin-left: auto; color: var(--rl-manga); }
+@media (max-width: 480px) { .idioma__botao svg { display: none; } .idioma__botao { padding: 0 8px; } }

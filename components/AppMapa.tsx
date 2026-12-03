@@ -35,11 +35,18 @@ import { SeloPasse } from "./Paywall";
 import { PINOS_GRATIS, passe, useBloqueado } from "@/lib/passe";
 import { evento } from "@/lib/eventos";
 import { intencoesDaBusca, respostaFaq } from "@/lib/intencoes";
+import { useIdioma, useT } from "@/lib/idioma";
+import { SeletorIdioma } from "./SeletorIdioma";
 
 const MapaLeonida = dynamic(() => import("./mapa/MapaLeonida").then((m) => m.MapaLeonida), {
   ssr: false,
-  loading: () => <div className="mapa mapa-carregando">Carregando Leonida…</div>,
+  loading: () => <Carregando />,
 });
+
+function Carregando() {
+  const t = useT();
+  return <div className="mapa mapa-carregando">{t("Carregando Leonida…")}</div>;
+}
 
 type Modo = "todos" | "achados" | "faltam" | "favoritos";
 const MODOS: { id: Modo; nome: string }[] = [
@@ -66,6 +73,9 @@ export function AppMapa() {
   const bloqueado = useBloqueado();
   const app = useInstalarApp();
   const semSpoiler = useSemSpoiler();
+  const t = useT();
+  const idioma = useIdioma();
+  const titulo = (p: PontoCliente) => tituloPonto(p, idioma);
   const [aviso, setAviso] = useState<string | null>(null);
   useEffect(() => {
     if (!aviso) return;
@@ -283,7 +293,7 @@ export function AppMapa() {
     if (!slugs.length) return;
     const porSlug = new Map(pontos.map((p) => [p.slug, p]));
     const lista = slugs.map((s) => porSlug.get(s)).filter((p): p is PontoCliente => !!p);
-    if (lista.length >= 2) tracarRota(q.get("titulo") || "Rota", lista, true);
+    if (lista.length >= 2) tracarRota(q.get("titulo") || t("Rota"), lista, true);
     else if (lista.length === 1) {
       setSelId(lista[0].id);
       setTimeout(() => mapa.current?.voarPara(lista[0]), 400);
@@ -324,23 +334,23 @@ export function AppMapa() {
   return (
     <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado || missaoAberta || pinoAberto || gangueAberta ? "com-cartao" : ""}`}>
       <header className="topo">
-        <Link href="/" className="topo-logo" aria-label="Rota Leonida, início">
+        <Link href="/" className="topo-logo" aria-label={t("Rota Leonida, início")}>
           <LogoCabecalho />
         </Link>
         <div className="busca">
           <Search size={18} aria-hidden />
           <input
             type="search"
-            placeholder="Buscar local, bairro, lugar real…"
+            placeholder={t("Buscar local, bairro, lugar real…")}
             value={busca}
             onChange={(e) => {
               setBusca(e.target.value);
               if (e.target.value) setPainelAberto(true);
             }}
-            aria-label="Buscar no mapa"
+            aria-label={t("Buscar no mapa")}
           />
           {busca && (
-            <button className="icone-btn" onClick={() => setBusca("")} aria-label="Limpar busca">
+            <button className="icone-btn" onClick={() => setBusca("")} aria-label={t("Limpar busca")}>
               <X size={18} />
             </button>
           )}
@@ -351,32 +361,33 @@ export function AppMapa() {
             onClick={() => {
               setAviso(
                 tela.ativo
-                  ? "Tela sempre ligada: desativado. O celular volta a apagar normalmente."
-                  : "Tela sempre ligada: ativado. O celular não apaga enquanto o mapa estiver aberto.",
+                  ? t("Tela sempre ligada: desativado. O celular volta a apagar normalmente.")
+                  : t("Tela sempre ligada: ativado. O celular não apaga enquanto o mapa estiver aberto."),
               );
               tela.alternar();
             }}
             aria-pressed={tela.ativo}
-            aria-label={tela.ativo ? "Tela sempre ligada: ativado" : "Manter a tela ligada"}
-            title={tela.ativo ? "Tela sempre ligada (toque para desligar)" : "Manter a tela ligada enquanto joga"}
+            aria-label={tela.ativo ? t("Tela sempre ligada: ativado") : t("Manter a tela ligada")}
+            title={tela.ativo ? t("Tela sempre ligada (toque para desligar)") : t("Manter a tela ligada enquanto joga")}
           >
             {tela.ativo ? <Lightbulb size={20} /> : <LightbulbOff size={20} />}
           </button>
         )}
         <div className="topo-recursos">
-          <Link href="/outfit" className="btn-arsenal btn-recurso" aria-label="Montar outfit" title="Montar outfit: preço total, lojas e rota">
+          <Link href="/outfit" className="btn-arsenal btn-recurso" aria-label={t("Montar outfit")} title={t("Montar outfit: preço total, lojas e rota")}>
             <Shirt size={18} aria-hidden /> <span>Outfit</span>
             {pecasOutfit > 0 && <b className="btn-topo-conta">{pecasOutfit}</b>}
           </Link>
-          <Link href="/armeiro" className="btn-arsenal btn-recurso" aria-label="Armeiro (em breve)" title="Armeiro: monte a arma, veja o custo e as lojas">
-            <Crosshair size={18} aria-hidden /> <span>Armeiro</span>
+          <Link href="/armeiro" className="btn-arsenal btn-recurso" aria-label={t("Armeiro (em breve)")} title={t("Armeiro: monte a arma, veja o custo e as lojas")}>
+            <Crosshair size={18} aria-hidden /> <span>{t("Armeiro")}</span>
           </Link>
-          <Link href="/oficina" className="btn-arsenal btn-recurso" aria-label="Oficina (em breve)" title="Oficina: monte o carro, veja o custo e as oficinas">
-            <Wrench size={18} aria-hidden /> <span>Oficina</span>
+          <Link href="/oficina" className="btn-arsenal btn-recurso" aria-label={t("Oficina (em breve)")} title={t("Oficina: monte o carro, veja o custo e as oficinas")}>
+            <Wrench size={18} aria-hidden /> <span>{t("Oficina")}</span>
           </Link>
         </div>
+        <SeletorIdioma />
         <BotaoConta />
-        <Link href="/sobre" className="icone-btn topo-sobre" aria-label="Sobre o projeto">
+        <Link href="/sobre" className="icone-btn topo-sobre" aria-label={t("Sobre o projeto")}>
           <Info size={20} />
         </Link>
       </header>
@@ -423,31 +434,31 @@ export function AppMapa() {
             setArmaParaMarcar(null);
           }}
           aria-pressed={modoPino}
-          aria-label={modoPino ? "Cancelar novo pino" : "Adicionar um pino meu"}
-          title={modoPino ? "Toque no mapa para colocar o pino" : "Adicionar um pino meu"}
+          aria-label={modoPino ? t("Cancelar novo pino") : t("Adicionar um pino meu")}
+          title={modoPino ? t("Toque no mapa para colocar o pino") : t("Adicionar um pino meu")}
         >
           {modoPino ? <X size={20} /> : <MapPinPlus size={20} />}
         </button>
         {modoPino && (
           <div className="aviso-modo">
-            {armaParaMarcar ? `Toque onde está: ${armaParaMarcar.nome}` : "Toque no mapa onde quer o pino"}
+            {armaParaMarcar ? t("Toque onde está: {nome}", { nome: armaParaMarcar.nome }) : t("Toque no mapa onde quer o pino")}
           </div>
         )}
         {rota && (
-          <div className="barra-rota" role="region" aria-label="Rota">
+          <div className="barra-rota" role="region" aria-label={t("Rota")}>
             <Route size={18} aria-hidden />
             <span className="barra-rota-texto">
               <b>{rota.titulo}</b>
               <small>
-                {paradas.filter((p) => achados.has(p.id)).length} de {paradas.length} paradas
+                {t("{feitas} de {total} paradas", { feitas: paradas.filter((p) => achados.has(p.id)).length, total: paradas.length })}
               </small>
             </span>
             {proxima && (
               <button className="chip chip-mini" onClick={() => selecionar(proxima.id, true)}>
-                Próxima <ChevronRight size={14} aria-hidden />
+                {t("Próxima")} <ChevronRight size={14} aria-hidden />
               </button>
             )}
-            <button className="icone-btn" onClick={() => setRota(null)} aria-label="Encerrar rota">
+            <button className="icone-btn" onClick={() => setRota(null)} aria-label={t("Encerrar rota")}>
               <X size={18} />
             </button>
           </div>
@@ -457,10 +468,10 @@ export function AppMapa() {
             {aviso}
           </div>
         )}
-        {erro && <div className="aviso-erro">Não foi possível carregar os pontos. Recarregue a página.</div>}
+        {erro && <div className="aviso-erro">{t("Não foi possível carregar os pontos. Recarregue a página.")}</div>}
       </main>
 
-      <aside className="painel rl-sidebar" aria-label="Filtros e progresso">
+      <aside className="painel rl-sidebar" aria-label={t("Filtros e progresso")}>
         <span className="rl-sidebar__glow" aria-hidden />
         <span className="rl-sidebar__palm menu-palm" aria-hidden />
         <button className="painel-alca" onClick={() => setPainelAberto((v) => !v)} aria-expanded={painelAberto}>
@@ -469,11 +480,11 @@ export function AppMapa() {
             <SlidersHorizontal size={16} aria-hidden />
             {pontos ? (
               <>
-                <b>{formatarNumero(filtrados.length)}</b>&nbsp;no mapa · {formatarNumero(totalAchados)} de{" "}
-                {formatarNumero(totalGeral)} achados
+                <b>{formatarNumero(filtrados.length)}</b>&nbsp;
+                {t("no mapa · {achados} de {total} achados", { achados: formatarNumero(totalAchados), total: formatarNumero(totalGeral) })}
               </>
             ) : (
-              "Carregando pontos…"
+              t("Carregando pontos…")
             )}
           </span>
           <ChevronUp size={18} className="painel-seta" aria-hidden />
@@ -492,19 +503,19 @@ export function AppMapa() {
               placeholder="Buscar local, bairro, carro…"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
-              aria-label="Buscar no mapa"
+              aria-label={t("Buscar no mapa")}
             />
             {busca && (
-              <button className="icone-btn" onClick={() => setBusca("")} aria-label="Limpar busca">
+              <button className="icone-btn" onClick={() => setBusca("")} aria-label={t("Limpar busca")}>
                 <X size={18} />
               </button>
             )}
           </div>
 
-          <div className="menu-contador" aria-label="Progresso geral">
+          <div className="menu-contador" aria-label={t("Progresso geral")}>
             <p>
-              <span className="menu-num">{pontos ? formatarNumero(filtrados.length) : "…"}</span> no mapa ·{" "}
-              {formatarNumero(totalAchados)} de {formatarNumero(totalGeral)} achados
+              <span className="menu-num">{pontos ? formatarNumero(filtrados.length) : "…"}</span>{" "}
+              {t("no mapa · {achados} de {total} achados", { achados: formatarNumero(totalAchados), total: formatarNumero(totalGeral) })}
             </p>
             <b>{(totalGeral ? Math.round((totalAchados / totalGeral) * 1000) / 10 : 0).toLocaleString("pt-BR")}%</b>
           </div>
@@ -514,35 +525,37 @@ export function AppMapa() {
 
           <div className="abas" role="tablist">
             <button role="tab" aria-selected={aba === "mapa"} className="rl-tab" onClick={() => setAba("mapa")}>
-              <IconeMapa size={17} aria-hidden /> Lugares
+              <IconeMapa size={17} aria-hidden /> {t("Lugares")}
             </button>
             <button role="tab" aria-selected={aba === "real"} className="rl-tab" onClick={() => setAba("real")}>
-              <Globe2 size={17} aria-hidden /> Vida real
+              <Globe2 size={17} aria-hidden /> {t("Vida real")}
             </button>
             <button role="tab" aria-selected={aba === "historia"} className="rl-tab" onClick={() => setAba("historia")}>
-              <BookOpen size={17} aria-hidden /> História
+              <BookOpen size={17} aria-hidden /> {t("História")}
             </button>
           </div>
 
           {aba === "real" ? (
             <section className="painel-real">
-              <h2>Lugares inspirados na vida real</h2>
+              <h2>{t("Lugares inspirados na vida real")}</h2>
               <p className="dica">
-                O mapa mostra só os {formatarNumero(filtrados.length)} lugares do jogo que têm um lugar real equivalente na
-                Flórida. Toque em um para ver a foto do jogo ao lado da foto real e abrir o endereço no Google Maps.
+                {t(
+                  "O mapa mostra só os {n} lugares do jogo que têm um lugar real equivalente na Flórida. Toque em um para ver a foto do jogo ao lado da foto real e abrir o endereço no Google Maps.",
+                  { n: formatarNumero(filtrados.length) },
+                )}
               </p>
-              <div className="filtros" role="group" aria-label="Mostrar">
+              <div className="filtros" role="group" aria-label={t("Mostrar")}>
                 {MODOS.map((m) => (
                   <button key={m.id} aria-pressed={modo === m.id} className="rl-chip" onClick={() => setModo(m.id)}>
                     {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
                     {m.id === "favoritos" && <Star size={16} aria-hidden />}
-                    {m.nome}
+                    {t(m.nome)}
                   </button>
                 ))}
               </div>
               <p>
                 <Link href="/inspirado-em" className="chip">
-                  Ver a lista completa Jogo × Real
+                  {t("Ver a lista completa Jogo × Real")}
                 </Link>
               </p>
             </section>
@@ -550,18 +563,18 @@ export function AppMapa() {
             <PainelHistoria dados={dadosMissoes} concluidas={achados} onAbrirMissao={(id) => { abrirMissao(id); setPainelAberto(false); }} />
           ) : (
             <>
-              <div className="filtros" role="group" aria-label="Mostrar">
+              <div className="filtros" role="group" aria-label={t("Mostrar")}>
                 {MODOS.map((m) => (
                   <button key={m.id} aria-pressed={modo === m.id} className="rl-chip" onClick={() => setModo(m.id)}>
                     {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
                     {m.id === "favoritos" && <Star size={16} aria-hidden />}
-                    {m.nome}
+                    {t(m.nome)}
                   </button>
                 ))}
               </div>
               <ConviteConta />
 
-              {!termo && <h2 className="rl-section-title">Atalhos</h2>}
+              {!termo && <h2 className="rl-section-title">{t("Atalhos")}</h2>}
               {!termo && (
                 <div className="atalho-vip">
                 <SeloPasse />
@@ -606,14 +619,15 @@ export function AppMapa() {
                       <Route size={22} strokeWidth={2.4} aria-hidden />
                     </span>
                     <span className="rl-feature__txt">
-                      <span className="rl-feature__title">Rotas prontas</span>
-                      <span className="rl-feature__sub">Pegue tudo numa ordem sugerida</span>
+                      <span className="rl-feature__title">{t("Rotas prontas")}</span>
+                      <span className="rl-feature__sub">{t("Pegue tudo numa ordem sugerida")}</span>
                     </span>
                     <span className="rl-feature__palm menu-palm" aria-hidden />
                   </summary>
                   <p className="dica">
-                    Ordem sugerida a partir do centro do mapa, ligando os pontos em linha reta (não segue as ruas). Só entram
-                    os que você ainda não achou.
+                    {t(
+                      "Ordem sugerida a partir do centro do mapa, ligando os pontos em linha reta (não segue as ruas). Só entram os que você ainda não achou.",
+                    )}
                   </p>
                   <ul>
                     {roteiros.map((r) => {
@@ -621,10 +635,10 @@ export function AppMapa() {
                       const faltam = lista.filter((p) => !achados.has(p.id)).length;
                       return (
                         <li key={r.id}>
-                          <button disabled={faltam < 2} onClick={() => tracarRota(r.nome, lista)}>
-                            <b>{r.nome}</b>
+                          <button disabled={faltam < 2} onClick={() => tracarRota(t(r.nome), lista)}>
+                            <b>{t(r.nome)}</b>
                             <small>
-                              {r.descricao} {faltam} paradas.
+                              {t(r.descricao)} {t("{n} paradas.", { n: faltam })}
                             </small>
                           </button>
                         </li>
@@ -637,7 +651,7 @@ export function AppMapa() {
 
               {listaPinos.length > 0 && !termo && (
                 <section className="meus-pinos">
-                  <h2>Meus pinos</h2>
+                  <h2>{t("Meus pinos")}</h2>
                   <ul>
                     {listaPinos.map((p) => (
                       <li key={p.id}>
@@ -658,7 +672,7 @@ export function AppMapa() {
               )}
 
               {termo && intencoesDaBusca(buscaAdiada).length > 0 && (
-                <section className="atalhos-busca" aria-label="Atalhos para a sua pergunta">
+                <section className="atalhos-busca" aria-label={t("Atalhos para a sua pergunta")}>
                   {intencoesDaBusca(buscaAdiada).map((i) => {
                     const n = (pontos ?? []).filter((p) => i.categorias.includes(p.categoria)).length;
                     const resposta = respostaFaq(i.faq);
@@ -667,7 +681,7 @@ export function AppMapa() {
                         <b>{i.titulo}</b>
                         {resposta && <p>{resposta}</p>}
                         <button className="btn btn-principal" onClick={() => mostrarCategorias(i.categorias)}>
-                          <IconeCategoria id={i.categorias[0]} /> Mostrar no mapa ({formatarNumero(n)})
+                          <IconeCategoria id={i.categorias[0]} /> {t("Mostrar no mapa ({n})", { n: formatarNumero(n) })}
                         </button>
                       </div>
                     );
@@ -678,7 +692,10 @@ export function AppMapa() {
               {termo ? (
                 <section className="resultados">
                   <h2>
-                    {formatarNumero(filtrados.length)} resultado{filtrados.length === 1 ? "" : "s"} para “{buscaAdiada}”
+                    {t(filtrados.length === 1 ? "{n} resultado para “{busca}”" : "{n} resultados para “{busca}”", {
+                      n: formatarNumero(filtrados.length),
+                      busca: buscaAdiada,
+                    })}
                   </h2>
                   <ul>
                     {resultados.map((p) => (
@@ -686,7 +703,7 @@ export function AppMapa() {
                         <button onClick={() => selecionar(p.id, true)} className={achados.has(p.id) ? "achado" : ""}>
                           <IconeCategoria id={p.categoria} />
                           <span>
-                            <b>{tituloPonto(p)}</b>
+                            <b>{titulo(p)}</b>
                             <small>
                               {localPonto(p)}
                               {p.realNome ? ` · ${p.realNome}` : ""}
@@ -696,23 +713,23 @@ export function AppMapa() {
                       </li>
                     ))}
                   </ul>
-                  {filtrados.length > resultados.length && <p className="dica">Refine a busca para ver mais.</p>}
+                  {filtrados.length > resultados.length && <p className="dica">{t("Refine a busca para ver mais.")}</p>}
                 </section>
               ) : (
                 <section className="categorias">
-                  <h2 className="rl-section-title">O que mostrar</h2>
+                  <h2 className="rl-section-title">{t("O que mostrar")}</h2>
                   <div className="filtros acoes-mapa">
                     <button className="rl-chip" onClick={() => setAtivas(new Set())} disabled={ativas.size === 0}>
-                      <EyeOff size={18} aria-hidden /> Limpar mapa
+                      <EyeOff size={18} aria-hidden /> {t("Limpar mapa")}
                     </button>
                     <button className="rl-chip" onClick={() => setAtivas(new Set(TODAS))} disabled={ativas.size === TODAS.size}>
-                      <Eye size={18} aria-hidden /> Mostrar tudo
+                      <Eye size={18} aria-hidden /> {t("Mostrar tudo")}
                     </button>
                     <button className="rl-chip" aria-pressed={mostrarGangues} onClick={() => setMostrarGangues((v) => !v)}>
-                      <Skull size={18} aria-hidden /> Territórios de gangues
+                      <Skull size={18} aria-hidden /> {t("Territórios de gangues")}
                     </button>
                   </div>
-                  {ativas.size === 0 && <p className="dica">Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.</p>}
+                  {ativas.size === 0 && <p className="dica">{t("Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.")}</p>}
                   <PainelCategorias
                     pontos={pontos ?? []}
                     ativas={ativas}
@@ -724,7 +741,7 @@ export function AppMapa() {
                     }}
                     onRota={(cat) =>
                       tracarRota(
-                        CATEGORIA_POR_ID[cat].nome,
+                        t(CATEGORIA_POR_ID[cat].nome),
                         (pontos ?? []).filter((p) => p.categoria === cat),
                       )
                     }
@@ -732,9 +749,9 @@ export function AppMapa() {
                   {totalAchados > 0 && (
                     <button
                       className="link-perigo"
-                      onClick={() => confirm("Apagar todo o progresso salvo neste aparelho?") && progresso.limpar()}
+                      onClick={() => confirm(t("Apagar todo o progresso salvo neste aparelho?")) && progresso.limpar()}
                     >
-                      Zerar meu progresso
+                      {t("Zerar meu progresso")}
                     </button>
                   )}
                 </section>
@@ -744,17 +761,18 @@ export function AppMapa() {
 
           {!app.instalado && (app.podeInstalar || app.ios) && (
             <section className="bloco-offline">
-              <h2>Instalar o app</h2>
+              <h2>{t("Instalar o app")}</h2>
               {app.podeInstalar ? (
                 <>
-                  <p className="dica">Abre direto da tela inicial, em tela cheia, como um aplicativo.</p>
+                  <p className="dica">{t("Abre direto da tela inicial, em tela cheia, como um aplicativo.")}</p>
                   <button className="chip" onClick={app.instalar}>
-                    <Smartphone size={16} aria-hidden /> Instalar a Rota Leonida
+                    <Smartphone size={16} aria-hidden /> {t("Instalar a Rota Leonida")}
                   </button>
                 </>
               ) : (
                 <p className="dica">
-                  No iPhone: toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.
+                  {t("No iPhone: toque em")} <b>{t("Compartilhar")}</b> {t("(o quadrado com a seta) e depois em")}{" "}
+                  <b>{t("Adicionar à Tela de Início")}</b>.
                 </p>
               )}
             </section>
@@ -762,29 +780,29 @@ export function AppMapa() {
 
           {offline.estado !== "indisponivel" && (
             <section className="bloco-offline">
-              <h2>Usar como segunda tela</h2>
+              <h2>{t("Usar como segunda tela")}</h2>
               {tela.suportado && (
                 <button className="chip" aria-pressed={tela.ativo} onClick={tela.alternar}>
                   {tela.ativo ? <Lightbulb size={16} aria-hidden /> : <LightbulbOff size={16} aria-hidden />}
-                  {tela.ativo ? "Tela sempre ligada: ativado" : "Manter a tela ligada enquanto joga"}
+                  {tela.ativo ? t("Tela sempre ligada: ativado") : t("Manter a tela ligada enquanto joga")}
                 </button>
               )}
               {offline.estado === "sim" ? (
                 <p>
-                  Mapa salvo neste aparelho.{" "}
+                  {t("Mapa salvo neste aparelho.")}{" "}
                   <button className="link-perigo" onClick={offline.remover}>
-                    Apagar (libera 25 MB)
+                    {t("Apagar (libera 25 MB)")}
                   </button>
                 </p>
               ) : offline.estado === "baixando" ? (
-                <p>Baixando o mapa… {Math.round(offline.progresso * 100)}%</p>
+                <p>{t("Baixando o mapa…")} {Math.round(offline.progresso * 100)}%</p>
               ) : (
                 <>
-                  <p className="dica">Para usar no celular ao lado do console mesmo sem sinal. Ocupa 25 MB.</p>
+                  <p className="dica">{t("Para usar no celular ao lado do console mesmo sem sinal. Ocupa 25 MB.")}</p>
                   <button className="chip" onClick={() => (bloqueado ? passe.abrir("offline") : (evento("offline_baixado"), offline.baixar()))}>
-                    <Download size={16} aria-hidden /> Baixar mapa para usar sem internet
+                    <Download size={16} aria-hidden /> {t("Baixar mapa para usar sem internet")}
                   </button>
-                  {offline.estado === "erro" && <p className="dica">Não deu certo. Tente de novo com uma conexão melhor.</p>}
+                  {offline.estado === "erro" && <p className="dica">{t("Não deu certo. Tente de novo com uma conexão melhor.")}</p>}
                 </>
               )}
             </section>
@@ -792,14 +810,14 @@ export function AppMapa() {
 
           <footer className="painel-rodape">
             <p>
-              <Link href="/perguntas-frequentes">Perguntas frequentes</Link> · <Link href="/conquistas">Conquistas</Link> ·{" "}
-              <Link href="/easter-eggs">Easter eggs</Link> · <Link href="/arsenal">Arsenal (beta)</Link> · <Link href="/roupas">Roupas</Link> · <Link href="/outfit">Montar outfit</Link> · <Link href="/armeiro">Armeiro</Link> · <Link href="/oficina">Oficina</Link> ·{" "}
-              <Link href="/regioes">Regiões</Link> ·{" "}
-              <Link href="/inspirado-em">Jogo × Real</Link> · <Link href="/categorias">Categorias</Link> ·{" "}
-              <Link href="/sobre">Sobre, créditos e licenças</Link> · <Link href="/privacidade">Privacidade</Link>
+              <Link href="/perguntas-frequentes">{t("Perguntas frequentes")}</Link> · <Link href="/conquistas">{t("Conquistas")}</Link> ·{" "}
+              <Link href="/easter-eggs">Easter eggs</Link> · <Link href="/arsenal">{t("Arsenal (beta)")}</Link> · <Link href="/roupas">{t("Roupas")}</Link> · <Link href="/outfit">{t("Montar outfit")}</Link> · <Link href="/armeiro">{t("Armeiro")}</Link> · <Link href="/oficina">{t("Oficina")}</Link> ·{" "}
+              <Link href="/regioes">{t("Regiões")}</Link> ·{" "}
+              <Link href="/inspirado-em">{t("Jogo × Real")}</Link> · <Link href="/categorias">{t("Categorias")}</Link> ·{" "}
+              <Link href="/sobre">{t("Sobre, créditos e licenças")}</Link> · <Link href="/privacidade">{t("Privacidade")}</Link>
             </p>
-            <p>{CREDITO_MAPA}</p>
-            <p className="aviso-legal">{AVISO_LEGAL}</p>
+            <p>{t(CREDITO_MAPA)}</p>
+            <p className="aviso-legal">{t(AVISO_LEGAL)}</p>
           </footer>
           </div>
         </div>

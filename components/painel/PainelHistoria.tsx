@@ -14,6 +14,9 @@ import {
   type Perdivel,
 } from "@/lib/missoes-cliente";
 import { progresso } from "@/lib/progresso";
+import { useIdioma, useT } from "@/lib/idioma";
+
+type T = ReturnType<typeof useT>;
 
 interface Props {
   dados: DadosMissoes | null;
@@ -21,16 +24,19 @@ interface Props {
   onAbrirMissao(id: string): void;
 }
 
-const NOME_CAP = (n: number) => (n === 0 ? "Prólogo" : `Capítulo ${["", "I", "II", "III", "IV", "V"][n]}`);
+const NOME_CAP = (n: number, t: T) =>
+  n === 0 ? t("Prólogo") : t("Capítulo {n}", { n: ["", "I", "II", "III", "IV", "V"][n] });
 
 export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
+  const t = useT();
+  const idioma = useIdioma();
   const semSpoiler = useSemSpoiler();
   // missões com detalhes abertos, missões futuras reveladas (spoiler aceito) e capítulos abertos/revelados
   const [abertas, setAbertas] = useState<Set<string>>(new Set());
   const [reveladas, setReveladas] = useState<Set<string>>(new Set());
   const [capsAbertos, setCapsAbertos] = useState<Set<number>>(new Set());
   const [capsRevelados, setCapsRevelados] = useState<Set<number>>(new Set());
-  if (!dados) return <p className="dica">Carregando a história…</p>;
+  if (!dados) return <p className="dica">{t("Carregando a história…")}</p>;
 
   const ordem = emOrdem(dados.principais);
   const proxima = proximaMissao(dados.principais, concluidas);
@@ -43,7 +49,7 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
     return n;
   };
   const revelar = (id: string) => {
-    if (confirm("Ver esta missão? O nome e o resumo podem ter spoiler da história.")) {
+    if (confirm(t("Ver esta missão? O nome e o resumo podem ter spoiler da história."))) {
       setReveladas(new Set(reveladas).add(id));
       setAbertas(new Set(abertas).add(id));
     }
@@ -60,7 +66,7 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
         <li key={m.id} className="missao missao-oculta">
           <span className="caixa caixa-vazia" aria-hidden />
           <button className="spoiler" onClick={() => revelar(m.id)}>
-            <Lock size={14} aria-hidden /> Missão {n}: toque para ver (spoiler)
+            <Lock size={14} aria-hidden /> {t("Missão {n}: toque para ver (spoiler)", { n })}
           </button>
         </li>
       );
@@ -71,22 +77,22 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
           className={`caixa ${feita ? "marcada" : ""}`}
           onClick={() => progresso.definir(m.id, !feita)}
           aria-pressed={feita}
-          aria-label={`Marcar ${m.titulo} como concluída`}
+          aria-label={t("Marcar {nome} como concluída", { nome: idioma === "pt" ? m.titulo : m.original })}
         >
           {feita && <Check size={14} strokeWidth={3} />}
         </button>
         <div className="missao-texto">
-          {ehProxima && semSpoiler && <span className="rotulo-placa">Próxima missão</span>}
+          {ehProxima && semSpoiler && <span className="rotulo-placa">{t("Próxima missão")}</span>}
           <div className="missao-cabeca">
             <button className="missao-titulo" onClick={() => onAbrirMissao(m.id)}>
-              {m.titulo}
+              {idioma === "pt" ? m.titulo : m.original}
             </button>
             {!ehProxima && (
               <button
                 className="icone-btn missao-expandir"
                 onClick={() => setAbertas(alternar(abertas, m.id))}
                 aria-expanded={aberta}
-                aria-label={aberta ? "Recolher detalhes" : "Ver detalhes"}
+                aria-label={aberta ? t("Recolher detalhes") : t("Ver detalhes")}
               >
                 {aberta ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
               </button>
@@ -94,14 +100,14 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
           </div>
           {aberta && (
             <>
-              {m.original !== m.titulo && <span className="titulo-original">{m.original}</span>}
+              {idioma === "pt" && m.original !== m.titulo && <span className="titulo-original">{m.original}</span>}
               {m.edicao && <span className="selo-edicao">{m.edicao}</span>}
               {m.resumo && <p>{m.resumo}</p>}
               {(m.perdiveis?.length ?? 0) > 0 && <ListaPerdiveis itens={m.perdiveis!} />}
               {m.locais.length > 0 && (
                 <button className="missao-local" onClick={() => onAbrirMissao(m.id)}>
                   <MapPin size={14} aria-hidden />
-                  {m.locais.map((l) => l.nome + (l.aproximado ? " (área)" : "")).join(" · ")}
+                  {m.locais.map((l) => l.nome + (l.aproximado ? ` ${t("(área)")}` : "")).join(" · ")}
                 </button>
               )}
             </>
@@ -119,35 +125,36 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
         onClick={() => definirSemSpoiler(!semSpoiler)}
       >
         {semSpoiler ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
-        Sem spoiler: {semSpoiler ? "ligado" : "desligado"}
+        {semSpoiler ? t("Sem spoiler: ligado") : t("Sem spoiler: desligado")}
       </button>
       <p className="dica">
         {semSpoiler
-          ? "Marque cada missão ao concluir: a próxima aparece na hora, aqui e no mapa. Desligue para ver a história inteira."
-          : "Mostrando a história inteira, com spoilers."}{" "}
-        {feitas} de {ordem.length} concluídas.
+          ? t("Marque cada missão ao concluir: a próxima aparece na hora, aqui e no mapa. Desligue para ver a história inteira.")
+          : t("Mostrando a história inteira, com spoilers.")}{" "}
+        {t("{feitas} de {total} concluídas.", { feitas, total: ordem.length })}
       </p>
 
       {dados.capitulos.map((c) => {
         const missoes = ordem.filter((m) => m.capitulo === c.numero);
         const faltam = missoes.filter((m) => !concluidas.has(m.id));
         const feitasCap = missoes.length - faltam.length;
-        const nome = NOME_CAP(c.numero);
+        const nome = NOME_CAP(c.numero, t);
+        const titulo = t(c.titulo);
         if (c.numero > atual && !capsRevelados.has(c.numero)) {
           return (
             <section key={c.numero} className="capitulo bloqueado">
               <h3>
                 <Lock size={16} aria-hidden /> {nome}
               </h3>
-              <p className="dica">{missoes.length} missões ocultas para não dar spoiler.</p>
+              <p className="dica">{t("{n} missões ocultas para não dar spoiler.", { n: missoes.length })}</p>
               <button
                 className="chip chip-mini"
                 onClick={() =>
-                  confirm(`Ver as missões do ${nome}? Os nomes podem ter spoiler.`) &&
+                  confirm(t("Ver as missões do {capitulo}? Os nomes podem ter spoiler.", { capitulo: nome })) &&
                   setCapsRevelados(new Set(capsRevelados).add(c.numero))
                 }
               >
-                <Eye size={14} aria-hidden /> Ver mesmo assim
+                <Eye size={14} aria-hidden /> {t("Ver mesmo assim")}
               </button>
             </section>
           );
@@ -157,9 +164,9 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
           return (
             <section key={c.numero} className="capitulo capitulo-concluido">
               <button className="capitulo-resumo" onClick={() => setCapsAbertos(alternar(capsAbertos, c.numero))} aria-expanded={false}>
-                <Check size={16} aria-hidden /> <b>{c.titulo}</b>
+                <Check size={16} aria-hidden /> <b>{titulo}</b>
                 <small className="capitulo-contagem">
-                  concluído · {feitasCap}/{missoes.length}
+                  {t("concluído")} · {feitasCap}/{missoes.length}
                 </small>
                 <ChevronRight size={16} aria-hidden />
               </button>
@@ -173,10 +180,10 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
             <h3>
               {concluido ? (
                 <button className="capitulo-resumo" onClick={() => setCapsAbertos(alternar(capsAbertos, c.numero))} aria-expanded>
-                  <Check size={16} aria-hidden /> {c.titulo} <ChevronDown size={16} aria-hidden />
+                  <Check size={16} aria-hidden /> {titulo} <ChevronDown size={16} aria-hidden />
                 </button>
               ) : (
-                c.titulo
+                titulo
               )}
               {missoes.length > 0 && (
                 <small className="capitulo-contagem">
@@ -184,24 +191,27 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
                 </small>
               )}
             </h3>
-            {c.original && !c.titulo.endsWith(c.original) && <span className="titulo-original">{c.original}</span>}
-            {c.resumo && !concluido && <p className="dica">{c.resumo}</p>}
+            {c.original && !titulo.endsWith(c.original) && <span className="titulo-original">{c.original}</span>}
+            {c.resumo && !concluido && <p className="dica">{t(c.resumo)}</p>}
             {semDetalhes && (
               <p className="aviso-dados">
-                Por enquanto só temos os nomes das missões deste capítulo. A ordem e os detalhes ainda não foram confirmados
-                pelas nossas fontes.
+                {t(
+                  "Por enquanto só temos os nomes das missões deste capítulo. A ordem e os detalhes ainda não foram confirmados pelas nossas fontes.",
+                )}
               </p>
             )}
             {!concluido && (
               <div className={`perdiveis ${perdiveis.length ? "tem" : ""}`}>
                 <span className="rotulo-placa">
-                  <AlertTriangle size={14} aria-hidden /> Perdíveis deste capítulo
+                  <AlertTriangle size={14} aria-hidden /> {t("Perdíveis deste capítulo")}
                 </span>
                 {perdiveis.length ? (
                   <ListaPerdiveis itens={perdiveis} />
                 ) : (
                   <p className="dica">
-                    Nenhum perdível confirmado pelas nossas fontes até agora. Quando houver, aparece aqui, antes de você avançar.
+                    {t(
+                      "Nenhum perdível confirmado pelas nossas fontes até agora. Quando houver, aparece aqui, antes de você avançar.",
+                    )}
                   </p>
                 )}
               </div>
@@ -211,11 +221,11 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
               <button
                 className="chip chip-mini"
                 onClick={() =>
-                  confirm(`Marcar todas as missões do ${nome} como concluídas?`) &&
+                  confirm(t("Marcar todas as missões do {capitulo} como concluídas?", { capitulo: nome })) &&
                   faltam.forEach((m) => progresso.definir(m.id, true))
                 }
               >
-                <CheckCheck size={14} aria-hidden /> Já terminei o {nome}
+                <CheckCheck size={14} aria-hidden /> {t("Já terminei o {capitulo}", { capitulo: nome })}
               </button>
             )}
           </section>
@@ -224,18 +234,19 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
 
       {dados.secundarias.length > 0 && (
         <section className="capitulo">
-          <h3>Missões secundárias</h3>
+          <h3>{t("Missões secundárias")}</h3>
           <ul>{dados.secundarias.map((m, i) => linha(m, i + 1))}</ul>
         </section>
       )}
 
       <p className="fonte-dados">
-        Títulos traduzidos pela Rota Leonida; o nome oficial no jogo em português pode ser diferente. O original em
-        inglês aparece abaixo de cada título.
+        {t(
+          "Títulos traduzidos pela Rota Leonida; o nome oficial no jogo em português pode ser diferente. O original em inglês aparece abaixo de cada título.",
+        )}
       </p>
       <p className="fonte-dados">
-        Missões e resumos: <a href={dados.fonte.url} target="_blank" rel="noopener noreferrer">{dados.fonte.nome}</a> ({dados.fonte.licenca}),
-        traduzidos e adaptados.
+        {t("Missões e resumos:")} <a href={dados.fonte.url} target="_blank" rel="noopener noreferrer">{dados.fonte.nome}</a> ({dados.fonte.licenca}),
+        {t("traduzidos e adaptados.")}
       </p>
     </div>
   );

@@ -8,6 +8,7 @@ import { tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { progresso } from "@/lib/progresso";
 import { formatarNumero } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
+import { useIdioma, useT } from "@/lib/idioma";
 import { IconeCategoria, ICONES } from "../IconeCategoria";
 
 // ícones do trilho que não são de categoria
@@ -25,6 +26,8 @@ interface Props {
 }
 
 export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecionarPonto, onRota }: Props) {
+  const t = useT();
+  const idioma = useIdioma();
   // todos os grupos abertos por padrão; o jogador recolhe os que quiser
   const [fechados, setFechados] = useState<Set<string>>(new Set());
   const [atual, setAtual] = useState<string | null>(null);
@@ -58,7 +61,7 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
 
   return (
     <div className="painel-grupos">
-      <nav className="trilho-grupos" aria-label="Ir para o grupo">
+      <nav className="trilho-grupos" aria-label={t("Ir para o grupo")}>
         {visiveis.map((g) => {
           const Icone = iconeGrupo(g.icone);
           return (
@@ -67,8 +70,8 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
               className={atual === g.id ? "on" : ""}
               style={{ "--c": g.cor } as React.CSSProperties}
               onClick={() => irPara(g.id)}
-              title={g.nome}
-              aria-label={g.nome}
+              title={t(g.nome)}
+              aria-label={t(g.nome)}
             >
               <Icone size={20} aria-hidden />
             </button>
@@ -105,15 +108,15 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
                 aria-expanded={aberto}
               >
                 {aberto ? <ChevronDown size={18} aria-hidden /> : <ChevronRight size={18} aria-hidden />}
-                <span>{g.nome}</span>
+                <span>{t(g.nome)}</span>
                 <small>{formatarNumero(total)}</small>
               </button>
               <button
                 className="icone-btn grupo-olho"
                 onClick={() => alternar(ids, ligadas === 0)}
                 aria-pressed={ligadas > 0}
-                aria-label={ligadas > 0 ? `Esconder ${g.nome} do mapa` : `Mostrar ${g.nome} no mapa`}
-                title={ligadas > 0 ? "Esconder o grupo" : "Mostrar o grupo"}
+                aria-label={ligadas > 0 ? t("Esconder {grupo} do mapa", { grupo: t(g.nome) }) : t("Mostrar {grupo} no mapa", { grupo: t(g.nome) })}
+                title={ligadas > 0 ? t("Esconder o grupo") : t("Mostrar o grupo")}
               >
                 {ligadas > 0 ? <Eye size={18} /> : <EyeOff size={18} />}
               </button>
@@ -128,7 +131,7 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
                       <div className={`cat ${ativas.has(c.id) ? "ativa" : ""}`}>
                         <button className="cat-alternar" onClick={() => alternar([c.id], !ativas.has(c.id))} aria-pressed={ativas.has(c.id)}>
                           <IconeCategoria id={c.id} />
-                          <span className="cat-nome">{c.nome}</span>
+                          <span className="cat-nome">{t(c.nome)}</span>
                           <span className="cat-num">
                             {formatarNumero(feitos(c.id))}/{formatarNumero(n(c.id))}
                           </span>
@@ -137,25 +140,25 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
                           className="icone-btn cat-lista-btn"
                           onClick={() => setListaAberta(listaVisivel ? null : c.id)}
                           aria-expanded={listaVisivel}
-                          aria-label={`Lista de ${c.nome}`}
+                          aria-label={t("Lista de {categoria}", { categoria: t(c.nome) })}
                         >
                           {listaVisivel ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
                         </button>
                       </div>
                       {listaVisivel && (
                         <div className="cat-lista">
-                          {c.oQueFazer && <p className="o-que-fazer">{c.oQueFazer}</p>}
+                          {c.oQueFazer && <p className="o-que-fazer">{t(c.oQueFazer)}</p>}
                           <div className="cat-lista-acoes">
                             <button className="chip chip-mini" onClick={() => setAtivas(new Set([c.id]))}>
-                              Só esta no mapa
+                              {t("Só esta no mapa")}
                             </button>
                             {onRota && n(c.id) - feitos(c.id) >= 2 && n(c.id) - feitos(c.id) <= 300 && (
                               <button className="chip chip-mini" onClick={() => onRota(c.id)}>
-                                Rota pelos que faltam
+                                {t("Rota pelos que faltam")}
                               </button>
                             )}
                             <small>
-                              {formatarNumero(feitos(c.id))} de {formatarNumero(n(c.id))}
+                              {t("{feitos} de {total}", { feitos: formatarNumero(feitos(c.id)), total: formatarNumero(n(c.id)) })}
                             </small>
                           </div>
                           <ul>
@@ -165,12 +168,12 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
                                   className={`caixa ${achados.has(p.id) ? "marcada" : ""}`}
                                   onClick={() => progresso.definir(p.id, !achados.has(p.id))}
                                   aria-pressed={achados.has(p.id)}
-                                  aria-label={`Marcar ${tituloPonto(p)} como achado`}
+                                  aria-label={t("Marcar {nome} como achado", { nome: tituloPonto(p, idioma) })}
                                 >
                                   {achados.has(p.id) && <Check size={14} strokeWidth={3} />}
                                 </button>
                                 <button className="item-nome" onClick={() => onSelecionarPonto(p.id)}>
-                                  <b>{tituloPonto(p)}</b>
+                                  <b>{tituloPonto(p, idioma)}</b>
                                   <small>{[p.bairro, p.regiao].filter(Boolean).join(", ") || "Leonida"}</small>
                                 </button>
                               </li>

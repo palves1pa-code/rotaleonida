@@ -1,0 +1,165 @@
+import type { Dicionario } from "./index";
+import { AVISO_LEGAL, CREDITO_MAPA } from "../marca";
+
+/** AppMapa, topo do mapa e seletor de idioma */
+export const MAPA: Dicionario = {
+  // Topo
+  "Carregando Leonida…": { en: "Loading Leonida…", es: "Cargando Leonida…" },
+  "Rota Leonida, início": { en: "Rota Leonida, home", es: "Rota Leonida, inicio" },
+  "Buscar local, bairro, lugar real…": { en: "Search place, neighborhood, real spot…", es: "Buscar lugar, barrio, sitio real…" },
+  "Buscar local, bairro, carro…": { en: "Search place, neighborhood, car…", es: "Buscar lugar, barrio, auto…" },
+  "Buscar no mapa": { en: "Search the map", es: "Buscar en el mapa" },
+  "Limpar busca": { en: "Clear search", es: "Borrar búsqueda" },
+  "Tela sempre ligada: desativado. O celular volta a apagar normalmente.": {
+    en: "Keep screen on: off. Your phone will sleep normally again.",
+    es: "Pantalla siempre encendida: desactivado. El celular vuelve a apagarse normalmente.",
+  },
+  "Tela sempre ligada: ativado. O celular não apaga enquanto o mapa estiver aberto.": {
+    en: "Keep screen on: on. Your phone won't sleep while the map is open.",
+    es: "Pantalla siempre encendida: activado. El celular no se apaga mientras el mapa esté abierto.",
+  },
+  "Tela sempre ligada: ativado": { en: "Keep screen on: on", es: "Pantalla siempre encendida: activado" },
+  "Manter a tela ligada": { en: "Keep the screen on", es: "Mantener la pantalla encendida" },
+  "Tela sempre ligada (toque para desligar)": { en: "Screen stays on (tap to turn off)", es: "Pantalla siempre encendida (toca para apagar)" },
+  "Manter a tela ligada enquanto joga": { en: "Keep the screen on while you play", es: "Mantener la pantalla encendida mientras juegas" },
+  "Montar outfit": { en: "Build outfit", es: "Armar outfit" },
+  "Montar outfit: preço total, lojas e rota": { en: "Build an outfit: total price, stores and route", es: "Arma un outfit: precio total, tiendas y ruta" },
+  Armeiro: { en: "Gunsmith", es: "Armero" },
+  "Armeiro (em breve)": { en: "Gunsmith (coming soon)", es: "Armero (próximamente)" },
+  "Armeiro: monte a arma, veja o custo e as lojas": { en: "Gunsmith: build the weapon, see the cost and the stores", es: "Armero: arma tu arma, mira el costo y las tiendas" },
+  Oficina: { en: "Garage", es: "Taller" },
+  "Oficina (em breve)": { en: "Garage (coming soon)", es: "Taller (próximamente)" },
+  "Oficina: monte o carro, veja o custo e as oficinas": { en: "Garage: build the car, see the cost and the shops", es: "Taller: arma tu auto, mira el costo y los talleres" },
+  "Sobre o projeto": { en: "About the project", es: "Sobre el proyecto" },
+  Idioma: { en: "Language", es: "Idioma" },
+  "Idioma: {nome}": { en: "Language: {nome}", es: "Idioma: {nome}" },
+
+  // Pinos e rota
+  "Cancelar novo pino": { en: "Cancel new pin", es: "Cancelar nuevo pin" },
+  "Adicionar um pino meu": { en: "Add my own pin", es: "Agregar un pin propio" },
+  "Toque no mapa para colocar o pino": { en: "Tap the map to drop the pin", es: "Toca el mapa para poner el pin" },
+  "Toque onde está: {nome}": { en: "Tap where it is: {nome}", es: "Toca dónde está: {nome}" },
+  "Toque no mapa onde quer o pino": { en: "Tap the map where you want the pin", es: "Toca el mapa donde quieres el pin" },
+  Rota: { en: "Route", es: "Ruta" },
+  "{feitas} de {total} paradas": { en: "{feitas} of {total} stops", es: "{feitas} de {total} paradas" },
+  Próxima: { en: "Next", es: "Siguiente" },
+  "Encerrar rota": { en: "End route", es: "Terminar ruta" },
+  "Não foi possível carregar os pontos. Recarregue a página.": {
+    en: "Couldn't load the map points. Please reload the page.",
+    es: "No se pudieron cargar los puntos. Recarga la página.",
+  },
+
+  // Painel
+  "Filtros e progresso": { en: "Filters and progress", es: "Filtros y progreso" },
+  "no mapa · {achados} de {total} achados": { en: "on map · {achados} of {total} found", es: "en el mapa · {achados} de {total} encontrados" },
+  "Carregando pontos…": { en: "Loading points…", es: "Cargando puntos…" },
+  "Progresso geral": { en: "Overall progress", es: "Progreso general" },
+  Lugares: { en: "Places", es: "Lugares" },
+  "Vida real": { en: "Real life", es: "Vida real" },
+  História: { en: "Story", es: "Historia" },
+  "Lugares inspirados na vida real": { en: "Places inspired by real life", es: "Lugares inspirados en la vida real" },
+  "O mapa mostra só os {n} lugares do jogo que têm um lugar real equivalente na Flórida. Toque em um para ver a foto do jogo ao lado da foto real e abrir o endereço no Google Maps.":
+    {
+      en: "The map shows only the {n} in-game places that have a real-life match in Florida. Tap one to see the game photo next to the real photo and open the address in Google Maps.",
+      es: "El mapa muestra solo los {n} lugares del juego que tienen un equivalente real en Florida. Toca uno para ver la foto del juego junto a la foto real y abrir la dirección en Google Maps.",
+    },
+  Mostrar: { en: "Show", es: "Mostrar" },
+  Todos: { en: "All", es: "Todos" },
+  Achados: { en: "Found", es: "Encontrados" },
+  Faltam: { en: "Missing", es: "Faltan" },
+  Favoritos: { en: "Favorites", es: "Favoritos" },
+  "Ver a lista completa Jogo × Real": { en: "See the full Game × Real list", es: "Ver la lista completa Juego × Real" },
+  Atalhos: { en: "Shortcuts", es: "Atajos" },
+  "Rotas prontas": { en: "Ready-made routes", es: "Rutas listas" },
+  "Pegue tudo numa ordem sugerida": { en: "Grab everything in a suggested order", es: "Consigue todo en un orden sugerido" },
+  "Ordem sugerida a partir do centro do mapa, ligando os pontos em linha reta (não segue as ruas). Só entram os que você ainda não achou.":
+    {
+      en: "Suggested order starting from the center of the map, connecting points in straight lines (it doesn't follow streets). Only places you haven't found yet are included.",
+      es: "Orden sugerido desde el centro del mapa, uniendo los puntos en línea recta (no sigue las calles). Solo entran los que aún no encontraste.",
+    },
+  "{n} paradas.": { en: "{n} stops.", es: "{n} paradas." },
+  "Meus pinos": { en: "My pins", es: "Mis pines" },
+  "Atalhos para a sua pergunta": { en: "Shortcuts for your question", es: "Atajos para tu pregunta" },
+  "Mostrar no mapa ({n})": { en: "Show on map ({n})", es: "Mostrar en el mapa ({n})" },
+  "{n} resultado para “{busca}”": { en: "{n} result for “{busca}”", es: "{n} resultado para “{busca}”" },
+  "{n} resultados para “{busca}”": { en: "{n} results for “{busca}”", es: "{n} resultados para “{busca}”" },
+  "Refine a busca para ver mais.": { en: "Refine your search to see more.", es: "Afina la búsqueda para ver más." },
+  "O que mostrar": { en: "What to show", es: "Qué mostrar" },
+  "Limpar mapa": { en: "Clear map", es: "Limpiar mapa" },
+  "Mostrar tudo": { en: "Show everything", es: "Mostrar todo" },
+  "Territórios de gangues": { en: "Gang territories", es: "Territorios de pandillas" },
+  "Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.": {
+    en: "Map cleared. Tap the categories below to show only what you want.",
+    es: "Mapa limpio. Toca las categorías de abajo para mostrar solo lo que quieras.",
+  },
+  "Apagar todo o progresso salvo neste aparelho?": {
+    en: "Erase all progress saved on this device?",
+    es: "¿Borrar todo el progreso guardado en este dispositivo?",
+  },
+  "Zerar meu progresso": { en: "Reset my progress", es: "Reiniciar mi progreso" },
+  "Instalar o app": { en: "Install the app", es: "Instalar la app" },
+  "Abre direto da tela inicial, em tela cheia, como um aplicativo.": {
+    en: "Opens straight from your home screen, full screen, like an app.",
+    es: "Se abre directo desde la pantalla de inicio, en pantalla completa, como una app.",
+  },
+  "Instalar a Rota Leonida": { en: "Install Rota Leonida", es: "Instalar Rota Leonida" },
+  "No iPhone: toque em": { en: "On iPhone: tap", es: "En iPhone: toca" },
+  Compartilhar: { en: "Share", es: "Compartir" },
+  "(o quadrado com a seta) e depois em": { en: "(the square with the arrow) and then", es: "(el cuadrado con la flecha) y luego" },
+  "Adicionar à Tela de Início": { en: "Add to Home Screen", es: "Agregar a pantalla de inicio" },
+  "Usar como segunda tela": { en: "Use as a second screen", es: "Usar como segunda pantalla" },
+  "Mapa salvo neste aparelho.": { en: "Map saved on this device.", es: "Mapa guardado en este dispositivo." },
+  "Apagar (libera 25 MB)": { en: "Delete (frees 25 MB)", es: "Borrar (libera 25 MB)" },
+  "Baixando o mapa…": { en: "Downloading the map…", es: "Descargando el mapa…" },
+  "Para usar no celular ao lado do console mesmo sem sinal. Ocupa 25 MB.": {
+    en: "Use it on your phone next to the console, even with no signal. Takes 25 MB.",
+    es: "Para usar en el celular junto a la consola incluso sin señal. Ocupa 25 MB.",
+  },
+  "Baixar mapa para usar sem internet": { en: "Download map for offline use", es: "Descargar mapa para usar sin internet" },
+  "Não deu certo. Tente de novo com uma conexão melhor.": {
+    en: "That didn't work. Try again with a better connection.",
+    es: "No funcionó. Inténtalo de nuevo con una mejor conexión.",
+  },
+
+  // Rodapé do painel
+  "Perguntas frequentes": { en: "FAQ (Portuguese)", es: "Preguntas frecuentes (portugués)" },
+  Conquistas: { en: "Achievements", es: "Logros" },
+  "Arsenal (beta)": { en: "Arsenal (beta)", es: "Arsenal (beta)" },
+  Roupas: { en: "Clothing", es: "Ropa" },
+  Regiões: { en: "Regions", es: "Regiones" },
+  "Jogo × Real": { en: "Game × Real", es: "Juego × Real" },
+  Categorias: { en: "Categories", es: "Categorías" },
+  "Sobre, créditos e licenças": { en: "About, credits and licenses", es: "Acerca de, créditos y licencias" },
+  Privacidade: { en: "Privacy", es: "Privacidad" },
+  [CREDITO_MAPA]: {
+    en: "Map and landmarks: GTA VI Mapping Community / gtadb.org (CC BY 4.0)",
+    es: "Mapa y puntos de referencia: GTA VI Mapping Community / gtadb.org (CC BY 4.0)",
+  },
+  [AVISO_LEGAL]: {
+    en: "Fan project, not affiliated with Rockstar Games or Take-Two Interactive. Grand Theft Auto and GTA are registered trademarks of Take-Two Interactive.",
+    es: "Proyecto de fans, sin vínculo con Rockstar Games ni Take-Two Interactive. Grand Theft Auto y GTA son marcas registradas de Take-Two Interactive.",
+  },
+
+  // Rotas prontas (data/roteiros.json)
+  "Assaltos a casas de penhores": { en: "Pawn shop robberies", es: "Asaltos a casas de empeño" },
+  "Todas as casas de penhores mapeadas. Dá para achar a combinação do cofre ou explodi-lo.": {
+    en: "Every mapped pawn shop. You can find the safe combination or blow it open.",
+    es: "Todas las casas de empeño del mapa. Puedes encontrar la combinación de la caja fuerte o volarla.",
+  },
+  "Tour pelos pontos turísticos": { en: "Landmark tour", es: "Tour por los puntos turísticos" },
+  "Os marcos de Leonida, de ponta a ponta.": { en: "Leonida's landmarks, end to end.", es: "Los íconos de Leonida, de punta a punta." },
+  "Armas e oficinas": { en: "Guns and garages", es: "Armas y talleres" },
+  "Lojas de armas, oficinas e Pay 'n' Spray.": { en: "Gun stores, garages and Pay 'n' Spray.", es: "Armerías, talleres y Pay 'n' Spray." },
+  "Visual novo em Vice City": { en: "New look in Vice City", es: "Look nuevo en Vice City" },
+  "Barbearias, estúdios de tatuagem e lojas de roupa de Vice City.": {
+    en: "Barbershops, tattoo studios and clothing stores in Vice City.",
+    es: "Barberías, estudios de tatuaje y tiendas de ropa de Vice City.",
+  },
+  "Noite em Vice Beach": { en: "Night out in Vice Beach", es: "Noche en Vice Beach" },
+  "Bares e boates de Vice Beach.": { en: "Bars and nightclubs in Vice Beach.", es: "Bares y discotecas de Vice Beach." },
+  "Hotéis de Vice Beach": { en: "Vice Beach hotels", es: "Hoteles de Vice Beach" },
+  "Os hotéis da orla, inspirados em Miami Beach.": {
+    en: "The beachfront hotels, inspired by Miami Beach.",
+    es: "Los hoteles frente al mar, inspirados en Miami Beach.",
+  },
+};

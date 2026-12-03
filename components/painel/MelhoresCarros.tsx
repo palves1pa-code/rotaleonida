@@ -5,6 +5,7 @@ import { Car, Check, Route } from "lucide-react";
 import { carregarFichas, urlFotoRaro, type FichaRaro } from "@/lib/raros";
 import { tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { formatarNumero } from "@/lib/texto";
+import { useIdioma, useT } from "@/lib/idioma";
 
 const CATS = new Set(["veiculos-raros", "veiculos-randy", "veiculos-moses"]);
 type Ordem = "venda" | "registro" | "nome";
@@ -19,6 +20,8 @@ interface Props {
 }
 
 export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props) {
+  const t = useT();
+  const idioma = useIdioma();
   const [aberto, setAberto] = useState(false);
   const [fichas, setFichas] = useState<Record<string, FichaRaro> | null>(null);
   const [ordem, setOrdem] = useState<Ordem>("venda");
@@ -70,13 +73,13 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
           <Car size={22} strokeWidth={2.4} aria-hidden />
         </span>
         <span className="rl-feature__txt">
-          <span className="rl-feature__title">Carros para vender</span>
-          <span className="rl-feature__sub">Onde achar os que valem mais</span>
+          <span className="rl-feature__title">{t("Carros para vender")}</span>
+          <span className="rl-feature__sub">{t("Onde achar os que valem mais")}</span>
         </span>
         <span className="rl-feature__palm menu-palm" aria-hidden />
       </summary>
       {!fichas ? (
-        <p className="dica">Carregando…</p>
+        <p className="dica">{t("Carregando…")}</p>
       ) : (
         <>
           <div className="filtros">
@@ -88,7 +91,7 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
               ] as [Ordem, string][]
             ).map(([id, nome]) => (
               <button key={id} className="chip chip-mini" aria-pressed={ordem === id} onClick={() => setOrdem(id)}>
-                {nome}
+                {t(nome)}
               </button>
             ))}
           </div>
@@ -100,20 +103,20 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
               ["destrancado", "Destrancado"],
             ].map(([id, nome]) => (
               <button key={id} className="chip chip-mini" aria-pressed={tem(id)} onClick={() => alternar(id)}>
-                {nome}
+                {t(nome)}
               </button>
             ))}
           </div>
           {top.length >= 2 && (
             <button
               className="btn btn-principal btn-rota"
-              onClick={() => onRota("Carros mais valiosos que faltam", top.map((c) => c.p))}
+              onClick={() => onRota(t("Carros mais valiosos que faltam"), top.map((c) => c.p))}
             >
-              <Route size={18} aria-hidden /> Rota pelos {top.length} mais valiosos
+              <Route size={18} aria-hidden /> {t("Rota pelos {n} mais valiosos", { n: top.length })}
             </button>
           )}
           <p className="dica">
-            {formatarNumero(carros.length)} veículos. Valores e ficha: Map Genie (mapgenie.io), usado com autorização.
+            {t("{n} veículos. Valores e ficha: Map Genie (mapgenie.io), usado com autorização.", { n: formatarNumero(carros.length) })}
           </p>
           <ul className="lista-carros">
             {carros.slice(0, 60).map((c) => (
@@ -127,13 +130,13 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
                   )}
                   <span className="carro-nome">
                     <b>
-                      {tituloPonto(c.p)} {achados.has(c.p.id) && <Check size={14} aria-label="achado" />}
+                      {tituloPonto(c.p, idioma)} {achados.has(c.p.id) && <Check size={14} aria-label={t("achado")} />}
                     </b>
                     <small>
                       {[
-                        c.acesso,
-                        c.alarme === "Com alarme" ? "com alarme" : null,
-                        c.rastreador && c.rastreador !== "Nenhum" ? `rastreador ${c.rastreador.toLowerCase()}` : null,
+                        c.acesso ? t(c.acesso) : null,
+                        c.alarme === "Com alarme" ? t("com alarme") : null,
+                        c.rastreador && c.rastreador !== "Nenhum" ? t("rastreador {tipo}", { tipo: t(c.rastreador).toLowerCase() }) : null,
                       ]
                         .filter(Boolean)
                         .join(" · ")}
@@ -141,7 +144,7 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
                   </span>
                   <span className="carro-valores">
                     <b>{c.venda !== null ? `$${formatarNumero(c.venda)}` : "—"}</b>
-                    <small>{c.registro !== null ? `registro $${formatarNumero(c.registro)}` : ""}</small>
+                    <small>{c.registro !== null ? t("registro ${valor}", { valor: formatarNumero(c.registro) }) : ""}</small>
                   </span>
                 </button>
               </li>
