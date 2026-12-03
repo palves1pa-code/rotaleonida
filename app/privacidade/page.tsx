@@ -22,8 +22,8 @@ export default function Privacidade() {
 
       <h2>Sem conta</h2>
       <p>
-        Dá para usar tudo sem fazer login. Nesse caso, o que você marca (locais achados, missões, favoritos, pinos, arsenais e
-        o capítulo do anti-spoiler) fica salvo só no navegador do seu aparelho. Nada disso é enviado para nós.
+        Dá para navegar no mapa sem fazer login. Nesse caso, o que fica guardado no seu aparelho (como pinos, preferências e
+        marcações antigas) fica só no navegador. Nada disso é enviado para nós.
       </p>
 
       <h2>Com login do Google</h2>
@@ -48,9 +48,16 @@ export default function Privacidade() {
         defesa do consumidor, mesmo que você apague o progresso.
       </p>
 
+      <h2>Se você pedir ajuda pelo WhatsApp</h2>
+      <p>
+        O botão &quot;Comprei e não liberou?&quot; abre uma conversa no WhatsApp com a mensagem pronta e o e-mail da sua conta.
+        O que você mandar ali (como o comprovante do pagamento) é usado só para conferir a compra e liberar seu Passe.
+      </p>
+
       <h2>Quem tem acesso</h2>
       <p>
-        Só você vê o seu progresso. Os dados ficam armazenados no Supabase (banco de dados e login) e o site é hospedado
+        Seu progresso e os dados da sua conta só são vistos por você e pela administração da Rota Leonida, que usa um painel
+        interno para dar suporte e liberar o Passe (por exemplo, para ver se um pagamento foi aprovado). Os dados ficam armazenados no Supabase (banco de dados e login) e o site é hospedado
         na Vercel, e os pagamentos são processados pelo Mercado Pago, que funcionam como nossos fornecedores. Não vendemos, alugamos nem compartilhamos seus
         dados com mais ninguém, e não usamos seus dados para publicidade.
       </p>
@@ -61,8 +68,9 @@ export default function Privacidade() {
         de forma agregada (página, site de origem, país e tipo de aparelho), sem cookies e sem identificar você.
       </p>
       <p>
-        Também podemos usar o Microsoft Clarity para ver, de forma agregada, onde as pessoas clicam e até onde rolam as
-        páginas. Ele usa cookies próprios, mascara o texto digitado e não recebe seu nome nem seu e-mail. Os dados ficam com
+        Também usamos o Microsoft Clarity para entender como o site é usado: onde as pessoas clicam, até onde rolam as
+        páginas e gravações anônimas da navegação. Ele usa cookies próprios, mascara o texto digitado e não recebe seu nome
+        nem seu e-mail. Os dados ficam com
         a Microsoft, de acordo com a{" "}
         <a href="https://privacy.microsoft.com/pt-br/privacystatement" target="_blank" rel="noopener noreferrer">
           política de privacidade dela

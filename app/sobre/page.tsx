@@ -22,8 +22,13 @@ export default function Sobre() {
       <p>
         A Rota Leonida é um mapa interativo de Leonida feito por fãs, em português, pensado para usar no celular ao lado do
         console. Hoje ele reúne {formatarNumero(PONTOS.length)} pontos de referência, com o tipo de cada lugar, a região e o
-        lugar real na Flórida que inspirou cada construção. Você pode marcar o que já encontrou, salvar favoritos e pinos,
-        seguir as missões por capítulo sem spoiler e montar rotas.
+        lugar real na Flórida que inspirou cada construção.
+      </p>
+      <p>
+        O mapa com todos os locais, as fotos, a história por capítulo e os guias são grátis. O{" "}
+        <Link href="/termos">Passe Leonida</Link> é um pagamento único que libera a versão completa: marcar o que você já
+        encontrou com o progresso salvo na nuvem, favoritos, pinos ilimitados, rotas traçadas no mapa, ranking dos carros
+        raros, armas lendárias e mapa offline. É o que mantém o projeto no ar.
       </p>
 
       <h2>Aviso legal</h2>
@@ -70,14 +75,16 @@ export default function Sobre() {
 
       <h2>Seus dados</h2>
       <p>
-        Dá para usar tudo sem conta: o que você marca fica salvo no navegador deste aparelho. Se preferir, entre com sua
-        conta Google para salvar na nuvem e continuar em qualquer aparelho.
+        Para navegar no mapa não precisa de conta. O login com o Google serve para guardar o Passe Leonida na sua conta e
+        salvar seu progresso na nuvem, para continuar em qualquer aparelho.
       </p>
       <p>
-        Com login, guardamos apenas seu nome, e-mail e foto da conta Google (para identificar você) e o seu progresso no
-        mapa: locais achados, missões concluídas, favoritos, pinos, arsenais e o capítulo do anti-spoiler. Ninguém além de
-        você tem acesso a esses dados, e eles não são vendidos nem compartilhados. Para apagar sua conta e seus dados, fale
-        com a gente. Detalhes na <Link href="/privacidade">Política de Privacidade</Link>.
+        Com login, guardamos seu nome, e-mail e foto da conta Google, o seu progresso no mapa (locais achados, missões,
+        favoritos, pinos, arsenais e o capítulo do anti-spoiler) e, se você comprar o Passe, a situação do pagamento. O
+        pagamento é feito no Mercado Pago: dados de cartão e CPF nunca passam por nós. Só você e a administração da Rota
+        Leonida (para dar suporte e liberar o Passe) têm acesso a esses dados, e eles não são vendidos nem compartilhados.
+        Para apagar sua conta e seus dados, fale com a gente. Detalhes na{" "}
+        <Link href="/privacidade">Política de Privacidade</Link>.
       </p>
 
       <h2>Achou um erro?</h2>
