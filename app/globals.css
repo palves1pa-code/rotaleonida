@@ -1293,3 +1293,10 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 }
 .colecao-grupo__rota { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 6px 26px; }
 .colecao-grupo > ul { padding-left: 22px !important; }
+
+/* Filtro por condado */
+.filtro-condado { align-items: center; }
+.filtro-condado__icone { color: var(--rl-texto-2, #aab); flex: none; }
+.rl-chip__num { opacity: .65; font-size: .85em; margin-left: .25em; font-variant-numeric: tabular-nums; }
+.filtro-condado { gap: 6px; }
+.filtro-condado .rl-chip { min-height: 34px; padding: 4px 10px; font-size: 13px; }

@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
+import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -85,6 +85,8 @@ export function AppMapa() {
   }, [aviso]);
   useEffect(() => registrarServiceWorker(), []);
   const [modo, setModo] = useState<Modo>("todos");
+  /** Condado escolhido no filtro (nome original, ex.: "Vice-Dale County"); null = todos */
+  const [condado, setCondado] = useState<string | null>(null);
   const [busca, setBusca] = useState("");
   const [selId, setSelId] = useState<string | null>(null);
   const [painelAberto, setPainelAberto] = useState(false);
@@ -145,6 +147,7 @@ export function AppMapa() {
     try {
       const salvo = JSON.parse(localStorage.getItem(CHAVE_FILTROS) ?? "null");
       if (salvo?.modo) setModo(salvo.modo);
+      if (typeof salvo?.condado === "string") setCondado(salvo.condado);
       if (Array.isArray(salvo?.ativas)) setAtivas(new Set(salvo.ativas.filter((c: CategoriaId) => TODAS.has(c))));
       if (salvo?.aba === "historia" || salvo?.aba === "real") setAba(salvo.aba);
     } catch {}
@@ -155,9 +158,9 @@ export function AppMapa() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(CHAVE_FILTROS, JSON.stringify({ modo, ativas: [...ativas], aba }));
+      localStorage.setItem(CHAVE_FILTROS, JSON.stringify({ modo, ativas: [...ativas], aba, condado }));
     } catch {}
-  }, [modo, ativas, aba]);
+  }, [modo, ativas, aba, condado]);
 
   const porId = useMemo(() => new Map((pontos ?? []).map((p) => [p.id, p])), [pontos]);
   const selecionado = selId ? porId.get(selId) ?? null : null;
@@ -189,17 +192,27 @@ export function AppMapa() {
   }, [pontos, selecionado]);
 
   const termo = normalizar(buscaAdiada);
+  // Condados com contagem (para os chips) e pontos do condado escolhido
+  const condados = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const p of pontos ?? []) if (p.condado) n.set(p.condado, (n.get(p.condado) ?? 0) + 1);
+    return [...n].sort((a, b) => b[1] - a[1]);
+  }, [pontos]);
+  const pontosCondado = useMemo(
+    () => (pontos && condado ? pontos.filter((p) => p.condado === condado) : pontos),
+    [pontos, condado],
+  );
   const filtrados = useMemo(() => {
-    if (!pontos) return [];
+    if (!pontosCondado) return [];
     const palavras = termo.split(/\s+/).filter(Boolean);
-    return pontos.filter(
+    return pontosCondado.filter(
       (p) =>
         (aba === "real" ? !!(p.realNome || p.fotoReal) : ativas.has(p.categoria)) &&
         (modo === "todos" ||
           (modo === "favoritos" ? favoritos.has(p.id) : (modo === "achados") === achados.has(p.id))) &&
         palavras.every((w) => p.busca.includes(w)),
     );
-  }, [pontos, ativas, modo, achados, favoritos, termo, aba]);
+  }, [pontosCondado, ativas, modo, achados, favoritos, termo, aba]);
 
   const resultados = useMemo(() => {
     if (!termo) return [];
@@ -587,6 +600,19 @@ export function AppMapa() {
                   </button>
                 ))}
               </div>
+              {condados.length > 1 && (
+                <div className="filtros filtro-condado" role="group" aria-label={t("Condado")}>
+                  <MapPinned size={16} aria-hidden className="filtro-condado__icone" />
+                  <button className="rl-chip" aria-pressed={!condado} onClick={() => setCondado(null)}>
+                    {t("Todos os condados")}
+                  </button>
+                  {condados.map(([c, n]) => (
+                    <button key={c} className="rl-chip" aria-pressed={condado === c} onClick={() => setCondado(condado === c ? null : c)}>
+                      {c.replace(/ County$/, "")} <span className="rl-chip__num">{formatarNumero(n)}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
               <ConviteConta />
 
               {!termo && <h2 className="rl-section-title">{t("Atalhos")}</h2>}
@@ -785,7 +811,7 @@ export function AppMapa() {
                   </div>
                   {ativas.size === 0 && <p className="dica">{t("Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.")}</p>}
                   <PainelCategorias
-                    pontos={pontos ?? []}
+                    pontos={pontosCondado ?? []}
                     ativas={ativas}
                     setAtivas={setAtivas}
                     achados={achados}
