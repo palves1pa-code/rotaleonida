@@ -5,7 +5,7 @@
 // - "marcador-achado" / "marcador-destaque" / "marcador-premium": arquivos da marca sem alteração.
 // - "cluster-36|44|52": o mesmo marcador padrão sem a ponta (quadrado verde com moldura branca),
 //   nos tamanhos 36 / 44 / 52 px descritos no BRAND.md.
-import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Flag, Bookmark, type IconNode } from "lucide";
+import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Flag, Bookmark, Egg, Layers, type IconNode } from "lucide";
 import { CATEGORIAS, GRUPO_POR_ID } from "@/lib/categorias";
 import { COR, MARCA } from "@/lib/marca";
 
@@ -23,6 +23,8 @@ const ICONES: Record<string, IconNode> = {
   "cross": Cross,
   "crosshair": Crosshair,
   "droplets": Droplets,
+  "egg": Egg,
+  "layers": Layers,
   "factory": Factory,
   "ferris-wheel": FerrisWheel,
   "fuel": Fuel,

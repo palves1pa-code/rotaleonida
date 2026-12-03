@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Crown, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
+import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -31,6 +31,7 @@ import { MelhoresCarros } from "./painel/MelhoresCarros";
 import { BotaoConta, ConviteConta } from "./BotaoConta";
 import { IconeCategoria } from "./IconeCategoria";
 import { GanharDinheiro } from "./painel/GanharDinheiro";
+import { AtalhoColecao } from "./painel/AtalhoColecao";
 import { SeloPasse } from "./Paywall";
 import { PINOS_GRATIS, passe, useBloqueado } from "@/lib/passe";
 import { evento } from "@/lib/eventos";
@@ -589,6 +590,37 @@ export function AppMapa() {
               <ConviteConta />
 
               {!termo && <h2 className="rl-section-title">{t("Atalhos")}</h2>}
+              {!termo && (
+                <div className="atalho-vip atalho-destaque">
+                  <span className="atalho-novo">{t("Novo")}</span>
+                  <AtalhoColecao
+                    titulo={t("Cartas colecionáveis")}
+                    sub={t("Todas as coleções, com onde achar")}
+                    Icone={Layers}
+                    categoria="cartas"
+                    porColecao
+                    pontos={pontos ?? []}
+                    achados={achados}
+                    onMostrar={mostrarCategorias}
+                    onRota={tracarRota}
+                  />
+                </div>
+              )}
+              {!termo && (
+                <div className="atalho-vip atalho-destaque">
+                  <span className="atalho-novo">{t("Novo")}</span>
+                  <AtalhoColecao
+                    titulo={t("Easter eggs")}
+                    sub={t("Segredos e curiosidades escondidos")}
+                    Icone={Egg}
+                    categoria="easter-eggs"
+                    pontos={pontos ?? []}
+                    achados={achados}
+                    onMostrar={mostrarCategorias}
+                    onRota={tracarRota}
+                  />
+                </div>
+              )}
               {!termo && (
                 <div className="atalho-vip">
                 <SeloPasse />

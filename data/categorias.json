@@ -73,6 +73,60 @@
   ]
  },
  {
+  "id": "colecionaveis",
+  "nome": "Colecionáveis e easter eggs",
+  "cor": "#E879F9",
+  "icone": "layers",
+  "descricao": "Cartas colecionáveis e easter eggs escondidos por Leonida, com onde encontrar cada um.",
+  "categorias": [
+   {
+    "id": "cartas",
+    "nome": "Cartas colecionáveis",
+    "singular": "Carta colecionável",
+    "icone": "layers",
+    "tags": [],
+    "palavras": [
+     "carta",
+     "cartas",
+     "card",
+     "cards",
+     "colecionavel",
+     "colecionaveis",
+     "figurinha",
+     "trading card"
+    ],
+    "oQueFazer": "Cartas de times e séries de Leonida, escondidas em casas, lojas e esconderijos. A ficha mostra a coleção e onde a carta fica.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   },
+   {
+    "id": "easter-eggs",
+    "nome": "Easter eggs e curiosidades",
+    "singular": "Easter egg",
+    "icone": "egg",
+    "tags": [],
+    "palavras": [
+     "easter egg",
+     "easter eggs",
+     "segredo",
+     "segredos",
+     "curiosidade",
+     "curiosidades",
+     "escondido"
+    ],
+    "oQueFazer": "Lugares escondidos e referências para encontrar e escanear com o celular do personagem.",
+    "fonteOQueFazer": {
+     "titulo": "Map Genie (mapgenie.io), usado com autorização",
+     "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
+    },
+    "ocultaPorPadrao": false
+   }
+  ]
+ },
+ {
   "id": "crime",
   "nome": "Dinheiro e crime",
   "cor": "#FF4F8B",

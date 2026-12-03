@@ -19,7 +19,18 @@ export const CATEGORIAS_MG = {
   29186: "carros-wyman",
   29166: "armas-unicas",
   29041: "lojas-armas", // estoque e serviços das lojas de armas
+  29066: "easter-eggs", // "Curiosity": lugares escondidos para escanear com o celular
 };
+// Cartas colecionáveis: uma categoria nossa, com a coleção (time, série) guardada no item
+export const COLECOES_CARTAS = {
+  29167: "Los Santos Corkers", 29168: "Vice City Flamingos", 29169: "Liberty City Swingers",
+  29170: "Vice City Narcos", 29171: "Los Santos Panic", 29172: "Liberty City Penetrators",
+  29173: "Vice City Manatees", 29174: "Los Santos Pounders", 29175: "Liberty City Wrath",
+  29176: "Vice City Club de Futbol", 29177: "B.A.M. Backyard Wrestling", 29178: "America's Next Top Hooker",
+  29112: "Jack of Hearts", 29113: "Delights", 29114: "Nine1Nine",
+  29179: "Right Wing: America's Hero", 29180: "Ed Universe", 29181: "Legends of Ratface",
+};
+for (const id of Object.keys(COLECOES_CARTAS)) CATEGORIAS_MG[id] = "cartas";
 
 const T = JSON.parse(await readFile(new URL("data/mapgenie/transform.json", raiz), "utf8"));
 const paraJogo = (lng, lat) => ({
@@ -62,7 +73,7 @@ const itens = dados.locations
     mgId: l.id,
     categoria: CATEGORIAS_MG[l.category_id],
     titulo: l.title.trim(),
-    campos: campos(l.description),
+    campos: { ...campos(l.description), ...(COLECOES_CARTAS[l.category_id] ? { Collection: COLECOES_CARTAS[l.category_id] } : {}) },
     coords: paraJogo(Number(l.longitude), Number(l.latitude)),
     link: `${MAPA}?locationIds=${l.id}`,
     // até 3 fotos de como chegar (baixadas para o nosso site por scripts/baixar-fotos-raros.py)

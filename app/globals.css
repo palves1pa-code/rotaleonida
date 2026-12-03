@@ -1263,3 +1263,16 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .admin-acao button { height: 32px; padding: 0 10px; border-radius: 8px; border: 0; cursor: pointer; font-weight: 700; }
 .admin-acao .liberar { background: var(--rl-manga); color: var(--rl-noite); }
 .admin-acao .revogar { background: rgb(255 255 255 / .12); color: inherit; }
+
+/* Atalhos de colecionáveis (cartas e easter eggs), em destaque no topo dos atalhos */
+.atalho-destaque > details > .rl-feature { border-color: #E879F9; box-shadow: 0 0 0 1px rgb(232 121 249 / .35), 0 0 18px rgb(232 121 249 / .25); }
+.atalho-destaque .rl-feature__icon { background: linear-gradient(135deg, #E879F9, #FF8A3D); }
+.atalho-novo {
+  position: absolute; top: 8px; right: 10px; z-index: 2; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: #C026D3;
+}
+.atalho-colecao__acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--rl-space-2); }
+.atalho-colecao__acoes .chip { display: inline-flex; align-items: center; gap: 4px; }
+.atalho-colecao__acoes .chip:disabled { opacity: .5; }
+.atalho-colecao__lista { max-height: 340px; overflow-y: auto; }
+.atalho-colecao__lista b { font-size: var(--rl-text-sm); }

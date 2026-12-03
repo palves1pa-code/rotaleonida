@@ -172,7 +172,7 @@ for (const chave of ids) {
 const ROTULOS = {
   Access: "Acesso", Security: "Alarme", Tracker: "Rastreador", Type: "Tipo", Era: "Época",
   "Body Condition": "Lataria", Seats: "Lugares", Specialist: "Especialista", Storage: "Espaço de carga",
-  "Sell Value": "Valor de venda", "Cost to Register": "Custo de registro", Price: "Preço",
+  "Sell Value": "Valor de venda", "Cost to Register": "Custo de registro", Price: "Preço", Collection: "Coleção",
 };
 const VALORES = {
   Unlocked: "Destrancado", Locked: "Trancado", "Key Cloner": "Clonador de chave",
@@ -187,7 +187,7 @@ const traduzirEra = (v) =>
   v.replace(/^(\d{4})s\s+/, "Anos $1 · ")
     .replace(/Current$/, "atual").replace(/Modern$/, "moderno").replace(/Restored$/, "restaurado")
     .replace(/Antique$/, "antigo").replace(/Classic$/, "clássico");
-const ORDEM = ["Access", "Security", "Tracker", "Sell Value", "Cost to Register", "Price", "Type", "Era", "Body Condition", "Seats", "Storage", "Specialist"];
+const ORDEM = ["Collection", "Access", "Security", "Tracker", "Sell Value", "Cost to Register", "Price", "Type", "Era", "Body Condition", "Seats", "Storage", "Specialist"];
 
 const raros = {};
 const arqMG = new URL("data/mapgenie/itens.json", raiz);
@@ -219,7 +219,7 @@ for (const it of itensMG) {
     condado: poligono?.county ?? null,
     area: poligono?.name ?? null,
     categoria: it.categoria,
-    camada: it.categoria === "armas-unicas" ? "colecionaveis" : "veiculos",
+    camada: it.categoria === "armas-unicas" || it.categoria === "cartas" ? "colecionaveis" : it.categoria === "easter-eggs" ? "easter-eggs" : "veiculos",
     coords: { x, y },
     lngLat: jogoParaLngLat(x, y),
     lugarReal: null,
@@ -232,6 +232,7 @@ for (const it of itensMG) {
     temPagina: false,
     fonte: "mapgenie",
     atualizadoEm: null,
+    ...(it.campos.Collection ? { subcategoria: it.campos.Collection } : {}),
   });
   const ficha = ORDEM.filter((k) => it.campos[k]).map((k) => {
     const v = it.campos[k];
@@ -471,6 +472,8 @@ const compacto = {
     p.lugarReal?.endereco ?? "",
     flags(p),
     p.condado ?? "",
+    // 13º campo opcional: coleção (cartas colecionáveis)
+    ...(p.subcategoria ? [p.subcategoria] : []),
   ]),
 };
 await mkdir(new URL("public/data/", raiz), { recursive: true });

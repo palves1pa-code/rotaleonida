@@ -35,7 +35,7 @@ export default function Sobre() {
       <p>{AVISO_LEGAL}</p>
       <p>
         A identidade visual da Rota Leonida é própria: não usamos logos, tipografia, artes nem personagens oficiais da
-        Rockstar. As fotos de veículos e armas raras são capturas do jogo cedidas pelo Map Genie, com autorização.
+        Rockstar. As fotos de veículos, armas raras, cartas colecionáveis e easter eggs são capturas do jogo cedidas pelo Map Genie, com autorização.
       </p>
 
       <h2>Créditos e licenças</h2>
@@ -58,8 +58,8 @@ export default function Sobre() {
         arquivo PMTiles. Os dados derivados seguem sob a mesma licença CC BY 4.0.
       </p>
       <p>
-        Categorias e classificação dos lugares são nossas, feitas a partir das etiquetas e dos nomes do gtadb. Veículos e
-        armas raras vêm do Map Genie, traduzidos com autorização deles; não usamos dados de outros mapas sem permissão.
+        Categorias e classificação dos lugares são nossas, feitas a partir das etiquetas e dos nomes do gtadb. Veículos, armas raras, cartas colecionáveis e
+        easter eggs vêm do Map Genie, traduzidos com autorização deles; não usamos dados de outros mapas sem permissão.
       </p>
       <p>Componentes de software:</p>
       <ul>

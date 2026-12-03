@@ -23,13 +23,15 @@ export interface PontoCliente {
   fotoJogo: boolean;
   fotoReal: boolean;
   premium: boolean;
+  /** Coleção (cartas colecionáveis) */
+  colecao: string | null;
   busca: string;
 }
 
-type Linha = [string, string, string, string, string, number, number, number, string, string, number, string];
+type Linha = [string, string, string, string, string, number, number, number, string, string, number, string, string?];
 
 export function decodificar(json: { pontos: Linha[] }): PontoCliente[] {
-  return json.pontos.map(([id, slug, nome, bairro, regiao, cat, lng, lat, realNome, realEnd, f, condado]) => ({
+  return json.pontos.map(([id, slug, nome, bairro, regiao, cat, lng, lat, realNome, realEnd, f, condado, colecao]) => ({
     id,
     slug,
     nome: nome || null,
@@ -48,7 +50,8 @@ export function decodificar(json: { pontos: Linha[] }): PontoCliente[] {
     fotoJogo: !!(f & 32),
     fotoReal: !!(f & 64),
     premium: !!(f & 128),
-    busca: normalizar([nome, bairro, regiao, condado, realNome, realEnd].filter(Boolean).join(" | ")),
+    colecao: colecao || null,
+    busca: normalizar([nome, bairro, regiao, condado, realNome, realEnd, colecao].filter(Boolean).join(" | ")),
   }));
 }
 

@@ -1,5 +1,5 @@
 import type React from "react";
-import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, type LucideIcon } from "lucide-react";
+import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Egg, Layers, type LucideIcon } from "lucide-react";
 import { CATEGORIA_POR_ID, corDaCategoria } from "@/lib/categorias";
 import type { CategoriaId } from "@/lib/tipos";
 
@@ -18,6 +18,8 @@ export const ICONES: Record<string, LucideIcon> = {
   "cross": Cross,
   "crosshair": Crosshair,
   "droplets": Droplets,
+  "egg": Egg,
+  "layers": Layers,
   "factory": Factory,
   "ferris-wheel": FerrisWheel,
   "fuel": Fuel,
