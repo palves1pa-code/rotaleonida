@@ -173,4 +173,7 @@ export const MAPA: Dicionario = {
   "rota das {n} que faltam": { en: "route to the {n} missing", es: "ruta de las {n} que faltan" },
   "completa!": { en: "complete!", es: "¡completa!" },
   "Outras": { en: "Others", es: "Otras" },
+  "Coleção": { en: "Collection", es: "Colección" },
+  "{n} coleções. Toque numa coleção para ver as cartas dela.": { en: "{n} collections. Tap a collection to see its cards.", es: "{n} colecciones. Toca una colección para ver sus cartas." },
+  "Rota das {n} cartas que faltam": { en: "Route to the {n} missing cards", es: "Ruta de las {n} cartas que faltan" },
 };

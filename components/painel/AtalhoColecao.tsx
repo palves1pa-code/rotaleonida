@@ -1,10 +1,13 @@
 "use client";
-// Atalhos de colecionáveis (cartas e easter eggs): mostrar no mapa, rota das que faltam e progresso por coleção.
+// Atalhos de colecionáveis (cartas e easter eggs): mostrar no mapa, rota das que faltam e,
+// nas cartas, cada coleção expansível com as cartas dela.
 import { useMemo } from "react";
-import { Eye, Route, type LucideIcon } from "lucide-react";
-import type { PontoCliente } from "@/lib/pontos-cliente";
+import { Check, ChevronRight, Eye, Route, type LucideIcon } from "lucide-react";
+import { tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
+import { progresso } from "@/lib/progresso";
 import type { CategoriaId } from "@/lib/tipos";
-import { useT } from "@/lib/idioma";
+import { useIdioma, useT } from "@/lib/idioma";
+import { agruparPorColecao } from "./PainelCategorias";
 
 interface Props {
   titulo: string;
@@ -15,28 +18,39 @@ interface Props {
   achados: ReadonlySet<string>;
   onMostrar(ids: CategoriaId[]): void;
   onRota(titulo: string, lista: PontoCliente[]): void;
+  onSelecionar(id: string): void;
   /** Agrupa por coleção (cartas) */
   porColecao?: boolean;
 }
 
-export function AtalhoColecao({ titulo, sub, Icone, categoria, pontos, achados, onMostrar, onRota, porColecao }: Props) {
+export function AtalhoColecao({ titulo, sub, Icone, categoria, pontos, achados, onMostrar, onRota, onSelecionar, porColecao }: Props) {
   const t = useT();
+  const idioma = useIdioma();
   const itens = useMemo(() => pontos.filter((p) => p.categoria === categoria), [pontos, categoria]);
-  const achadas = itens.filter((p) => achados.has(p.id)).length;
-  const colecoes = useMemo(() => {
-    if (!porColecao) return [];
-    const m = new Map<string, PontoCliente[]>();
-    for (const p of itens) {
-      const c = p.colecao ?? t("Outras");
-      m.set(c, [...(m.get(c) ?? []), p]);
-    }
-    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [itens, porColecao, t]);
+  const colecoes = useMemo(() => (porColecao ? agruparPorColecao(itens) : []), [itens, porColecao]);
   if (!itens.length) return null;
+  const achadas = itens.filter((p) => achados.has(p.id)).length;
   const faltam = itens.length - achadas;
 
+  const linha = (p: PontoCliente) => (
+    <li key={p.id} className="item-lista">
+      <button
+        className={`caixa ${achados.has(p.id) ? "marcada" : ""}`}
+        onClick={() => progresso.definir(p.id, !achados.has(p.id))}
+        aria-pressed={achados.has(p.id)}
+        aria-label={t("Marcar {nome} como achado", { nome: tituloPonto(p, idioma) })}
+      >
+        {achados.has(p.id) && <Check size={14} strokeWidth={3} />}
+      </button>
+      <button className="item-nome" onClick={() => onSelecionar(p.id)}>
+        <b>{tituloPonto(p, idioma)}</b>
+        <small>{[...new Set([p.bairro, p.regiao].filter(Boolean))].join(", ") || "Leonida"}</small>
+      </button>
+    </li>
+  );
+
   return (
-    <details className="rotas-prontas atalho atalho-colecao">
+    <details className="atalho atalho-colecao">
       <summary className="rl-feature">
         <span className="rl-feature__icon">
           <Icone size={22} strokeWidth={2.4} aria-hidden />
@@ -57,24 +71,37 @@ export function AtalhoColecao({ titulo, sub, Icone, categoria, pontos, achados, 
           <Route size={14} aria-hidden /> {t("Rota das que faltam ({n})", { n: faltam })}
         </button>
       </div>
-      {porColecao && (
-        <ul className="atalho-colecao__lista">
-          {colecoes.map(([nome, lista]) => {
-            const ok = lista.filter((p) => achados.has(p.id)).length;
-            const resta = lista.length - ok;
-            return (
-              <li key={nome}>
-                <button disabled={resta < 2} onClick={() => onRota(nome, lista)} title={t("Traçar rota desta coleção")}>
-                  <b>{nome}</b>
-                  <small>
-                    {ok}/{lista.length} · {resta ? t("rota das {n} que faltam", { n: resta }) : t("completa!")}
-                  </small>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <div className="atalho-colecao__lista">
+        {porColecao ? (
+          <>
+            <p className="atalho-colecao__dica">{t("{n} coleções. Toque numa coleção para ver as cartas dela.", { n: colecoes.length })}</p>
+            {colecoes.map(([nome, lista]) => {
+              const ok = lista.filter((p) => achados.has(p.id)).length;
+              const resta = lista.length - ok;
+              return (
+                <details key={nome} className="colecao-grupo">
+                  <summary>
+                    <ChevronRight size={16} aria-hidden className="colecao-grupo__seta" />
+                    <span className="colecao-grupo__rotulo">{t("Coleção")}</span>
+                    <b>{nome}</b>
+                    <small>
+                      {ok}/{lista.length}
+                    </small>
+                  </summary>
+                  {resta >= 2 && (
+                    <button className="chip chip-mini colecao-grupo__rota" onClick={() => onRota(`${t("Coleção")} ${nome}`, lista)}>
+                      <Route size={13} aria-hidden /> {t("Rota das {n} cartas que faltam", { n: resta })}
+                    </button>
+                  )}
+                  <ul>{lista.map(linha)}</ul>
+                </details>
+              );
+            })}
+          </>
+        ) : (
+          <ul>{itens.map(linha)}</ul>
+        )}
+      </div>
     </details>
   );
 }

@@ -42,6 +42,23 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
   const n = (id: string) => porCat.get(id)?.length ?? 0;
   const feitos = (id: string) => porCat.get(id)?.filter((p) => achados.has(p.id)).length ?? 0;
 
+  const item = (p: PontoCliente) => (
+    <li key={p.id} className="item-lista">
+      <button
+        className={`caixa ${achados.has(p.id) ? "marcada" : ""}`}
+        onClick={() => progresso.definir(p.id, !achados.has(p.id))}
+        aria-pressed={achados.has(p.id)}
+        aria-label={t("Marcar {nome} como achado", { nome: tituloPonto(p, idioma) })}
+      >
+        {achados.has(p.id) && <Check size={14} strokeWidth={3} />}
+      </button>
+      <button className="item-nome" onClick={() => onSelecionarPonto(p.id)}>
+        <b>{tituloPonto(p, idioma)}</b>
+        <small>{[...new Set([p.bairro, p.regiao].filter(Boolean))].join(", ") || "Leonida"}</small>
+      </button>
+    </li>
+  );
+
   const alternar = (ids: string[], ligar: boolean) => {
     const novo = new Set(ativas);
     ids.forEach((id) => (ligar ? novo.add(id) : novo.delete(id)));
@@ -161,24 +178,26 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
                               {t("{feitos} de {total}", { feitos: formatarNumero(feitos(c.id)), total: formatarNumero(n(c.id)) })}
                             </small>
                           </div>
+                          {lista.some((p) => p.colecao) ? (
+                            // Cartas: uma seção por coleção
+                            agruparPorColecao(lista).map(([colecao, itens]) => (
+                              <details key={colecao} className="colecao-grupo">
+                                <summary>
+                                  <ChevronRight size={16} aria-hidden className="colecao-grupo__seta" />
+                                  <span className="colecao-grupo__rotulo">{t("Coleção")}</span>
+                                  <b>{colecao}</b>
+                                  <small>
+                                    {itens.filter((p) => achados.has(p.id)).length}/{itens.length}
+                                  </small>
+                                </summary>
+                                <ul>{itens.map(item)}</ul>
+                              </details>
+                            ))
+                          ) : (
                           <ul>
-                            {lista.slice(0, 300).map((p) => (
-                              <li key={p.id} className="item-lista">
-                                <button
-                                  className={`caixa ${achados.has(p.id) ? "marcada" : ""}`}
-                                  onClick={() => progresso.definir(p.id, !achados.has(p.id))}
-                                  aria-pressed={achados.has(p.id)}
-                                  aria-label={t("Marcar {nome} como achado", { nome: tituloPonto(p, idioma) })}
-                                >
-                                  {achados.has(p.id) && <Check size={14} strokeWidth={3} />}
-                                </button>
-                                <button className="item-nome" onClick={() => onSelecionarPonto(p.id)}>
-                                  <b>{tituloPonto(p, idioma)}</b>
-                                  <small>{[p.bairro, p.regiao].filter(Boolean).join(", ") || "Leonida"}</small>
-                                </button>
-                              </li>
-                            ))}
+                            {lista.slice(0, 300).map(item)}
                           </ul>
+                          )}
                         </div>
                       )}
                     </li>
@@ -192,4 +211,14 @@ export function PainelCategorias({ pontos, ativas, setAtivas, achados, onSelecio
     </div>
     </div>
   );
+}
+
+/** Agrupa as cartas pela coleção (time, série), em ordem alfabética */
+export function agruparPorColecao(lista: PontoCliente[]) {
+  const m = new Map<string, PontoCliente[]>();
+  for (const p of lista) {
+    const c = p.colecao ?? "—";
+    m.set(c, [...(m.get(c) ?? []), p]);
+  }
+  return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 }

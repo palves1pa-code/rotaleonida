@@ -603,6 +603,10 @@ export function AppMapa() {
                     achados={achados}
                     onMostrar={mostrarCategorias}
                     onRota={tracarRota}
+                    onSelecionar={(id) => {
+                      setMissaoId(null);
+                      selecionar(id, true);
+                    }}
                   />
                 </div>
               )}
@@ -618,6 +622,10 @@ export function AppMapa() {
                     achados={achados}
                     onMostrar={mostrarCategorias}
                     onRota={tracarRota}
+                    onSelecionar={(id) => {
+                      setMissaoId(null);
+                      selecionar(id, true);
+                    }}
                   />
                 </div>
               )}

@@ -1274,5 +1274,22 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .atalho-colecao__acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--rl-space-2); }
 .atalho-colecao__acoes .chip { display: inline-flex; align-items: center; gap: 4px; }
 .atalho-colecao__acoes .chip:disabled { opacity: .5; }
-.atalho-colecao__lista { max-height: 340px; overflow-y: auto; }
-.atalho-colecao__lista b { font-size: var(--rl-text-sm); }
+.atalho-colecao__lista { max-height: 420px; overflow-y: auto; }
+.atalho-colecao__lista ul { list-style: none; margin: 0; padding: 0; }
+.atalho-colecao__dica { margin: 0 0 6px; font-size: var(--rl-text-xs); color: var(--rl-text-muted); }
+/* Coleção de cartas: cabeçalho expansível (atalho e lista de categorias) */
+.colecao-grupo { border-top: 1px solid var(--rl-border); }
+.colecao-grupo > summary {
+  list-style: none; display: flex; align-items: center; gap: 6px; padding: 10px 4px; cursor: pointer; flex-wrap: wrap;
+}
+.colecao-grupo > summary::-webkit-details-marker { display: none; }
+.colecao-grupo > summary b { flex: 1; min-width: 0; font-size: var(--rl-text-sm); }
+.colecao-grupo > summary small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
+.colecao-grupo__seta { flex: none; transition: transform .15s; }
+.colecao-grupo[open] .colecao-grupo__seta { transform: rotate(90deg); }
+.colecao-grupo__rotulo {
+  flex: none; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .05em; color: #fff; background: #A21CAF;
+}
+.colecao-grupo__rota { display: inline-flex; align-items: center; gap: 4px; margin: 0 0 6px 26px; }
+.colecao-grupo > ul { padding-left: 22px !important; }
