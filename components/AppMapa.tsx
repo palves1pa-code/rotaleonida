@@ -573,9 +573,10 @@ export function AppMapa() {
 
         <div className="painel-corpo" ref={corpoRef} onScroll={(e) => setCompacto(e.currentTarget.scrollTop > 24)}>
           <div className={`menu-fixo${compacto ? " compacto" : ""}`} ref={fixoRef}>
-          <div className="rl-sidebar__header menu-cabecalho">
+          {/* cena rosa com a placa já desenhada (manual v3); rolando, vira faixa com a placa compacta */}
+          <div className="rl-sidebar__header menu-cabecalho" role="img" aria-label="Rota Leonida">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="rl-logo" src={MARCA.logoEscuro} alt="Rota Leonida" width={230} height={48} />
+            <img className="menu-cabecalho__compacta" src={MARCA.logoCompactoEscuro} alt="" width={960} height={294} />
           </div>
           <div className="menu-fixo__corpo">
           <div className="busca rl-search busca-menu">

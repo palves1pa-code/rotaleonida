@@ -1,91 +1,102 @@
-# Rota Leonida — guia de identidade v2
+# Rota Leonida — guia de identidade v3
 
-Esta versão **substitui** a v1 (placa verde chapada). A marca agora junta:
+Esta versão **substitui a v1 e a v2**. Apague os arquivos e estilos antigos da marca antes de aplicar.
 
-- **Placa Premium:** a placa verde de rodovia, com volume, reflexo e sombra. Vive no ícone.
-- **Assinatura:** o nome em Barlow Condensed **itálico**, com "LEONIDA" em manga.
-- **Elementos de Vice City:** céu de pôr do sol em degradê, sol listrado com brilho, mar com reflexo, coqueiros em silhueta e uma leve textura de filme.
+A marca agora é **Vice City rosa**:
 
-Regra geral: **fundo escuro, cor só em degradês e acentos**. Nada chapado em blocos grandes.
+- **Placa verde de rodovia horizontal**, com "SAÍDA 6 · VICE CITY", "ROTA LEONIDA" e a seta de saída, contornada por **neon rosa**.
+- **Cena de pôr do sol pastel**: céu rosa → pêssego → dourado, sol listrado com brilho, **prédios art déco** rosados com neon ciano e rosa no topo, **mar turquesa** com reflexo, **coqueiros** em vinho e rosa e areia na frente.
+- **Mapa de ruas de Vice City** surgindo de trás dos prédios, só no céu, cada vez mais apagado para cima.
+- **Interface escura puxada para o vinho**, com o rosa neon como cor de ação.
+
+Toda a arte é desenho próprio. Nada de logo "VI", fontes, personagens ou artes oficiais da Rockstar.
 
 ## Onde colocar
 
-Copie esta pasta para `public/brand/` (para servir as imagens em `/brand/...`). Importe `tokens/tokens.css` e depois `tokens/components.css` no layout raiz. Apague os arquivos da v1 que forem substituídos.
+Copie esta pasta para `public/brand/` (as imagens são servidas em `/brand/...`). Importe `tokens/tokens.css` e depois `tokens/components.css` no layout raiz.
+
+Para referência visual exata do menu, abra `referencia/menu-lateral.png` e `referencia/menu-lateral.html`. Esse HTML usa só as classes de `components.css`: o menu do site deve ficar igual a ele.
 
 ## Arquivos
 
 ### Logo
 | Arquivo | Uso |
 |---|---|
-| `logo/rota-leonida-logo-fundo-escuro.svg` (+ `.png`) | Logo principal: ícone + nome + "MAPA DE LEONIDA · PT-BR". Cabeçalho do menu, home, Sobre |
-| `logo/rota-leonida-logo-compacto-fundo-escuro.svg` | Mesmo logo sem a linha de baixo. Barra superior, espaços apertados |
-| `logo/*-fundo-claro.*` | Versões para fundo claro (nome em escuro e rosa-escuro) |
-| `logo/rota-leonida-quadrado.svg` / `.png` | Cena completa 1:1 com logo. Perfil de redes sociais, posts |
+| `logo/rota-leonida-placa.svg` / `.png` | Logo principal: a placa com neon. Topo de páginas, Sobre, telas de carregamento |
+| `logo/rota-leonida-placa-compacta.svg` / `.png` | Sem a linha "SAÍDA 6". Barra superior, espaços apertados |
+| `logo/rota-leonida-placa-sem-neon.svg` / `.png` | Sem o neon. Fundos claros ou muito coloridos |
+| `logo/rota-leonida-quadrado.svg` / `.png` | Cena completa 1:1 com mapa e placa. Igual à foto de perfil |
 
 ### Ícones
 | Arquivo | Uso |
 |---|---|
-| `icon/icon.svg`, `icon/png/icon-192.png`, `icon-512.png` | Ícone do app / PWA |
+| `icon/icon.svg`, `icon/png/icon-192.png`, `icon-512.png` | Ícone do app/PWA: mini cena com a placa "RL" |
 | `icon/icon-maskable.svg`, `icon/png/icon-maskable-512.png` | `purpose: "maskable"` no manifest |
 | `icon/png/apple-touch-icon.png` | iOS 180 px |
-| `icon/favicon.svg`, `icon/favicon.ico` | Favicon (sem o "RL", que some em 16 px) |
+| `icon/favicon.svg`, `icon/favicon.ico` | Favicon: céu, sol, mar e a placa sem texto |
 
-### Elementos de Vice City
+### Cenas e elementos
 | Arquivo | Uso |
 |---|---|
-| `elements/cabecalho-menu.svg` (440×196) | Topo do menu lateral. O logo vai por cima, no canto inferior esquerdo |
-| `elements/cabecalho-menu-com-logo.svg` | O mesmo já com o logo, se preferir uma imagem só |
-| `elements/cabecalho-largo.svg` (1600×400) e `@2x.webp` | Hero da home, topo de páginas de categoria/SEO |
-| `elements/cabecalho-largo-sem-coqueiros.svg` | Versão limpa para quando houver texto em cima |
-| `elements/coqueiro-a.svg`, `coqueiro-b.svg` | Silhuetas em `currentColor`. Marca d'água (6–12% de opacidade) no menu e nos cards |
-| `elements/sol.svg`, `sol-pequeno.svg` | Sol listrado com brilho. Telas de carregamento, estados vazios |
-| `elements/reflexo-do-sol.svg` | Faixas de reflexo no mar. Decoração sob títulos |
-| `elements/onda-divisor.svg` | Divisor em onda (`currentColor`), repetir na horizontal |
-| `elements/textura-granulada.svg` | Grão de filme. Sobrepor em fundos grandes com `opacity: .12; mix-blend-mode: overlay` |
+| `elements/cabecalho-menu-com-placa@2x.webp` (e `.svg`) | **Topo do menu lateral**, 440×196, já com a placa. Use o WebP no site (16 KB); o SVG é pesado por causa do mapa |
+| `elements/cabecalho-menu@2x.webp` (e `.svg`) | O mesmo sem a placa |
+| `elements/cabecalho-largo@2x.webp` (e `.svg`) | Hero da home e topo de páginas de categoria, 1600×500 |
+| `elements/cabecalho-largo-com-placa@2x.webp` (e `.svg`) | Hero com a placa no centro |
+| `elements/predios-art-deco.svg` | Faixa de prédios para rodapés e telas vazias |
+| `elements/mapa-ruas-vice-city.png` | Ruas de Vice City em transparência, para fundos |
+| `elements/coqueiro-a.svg`, `coqueiro-b.svg` | Silhuetas em `currentColor`, para usar como máscara (marca d'água) |
+| `elements/onda-divisor.svg`, `textura-granulada.svg` | Divisor em onda e grão de filme (12%, `mix-blend-mode: overlay`) |
 
-### Mapa e social
+### Mapa e redes
 | Arquivo | Uso |
 |---|---|
-| `markers/marcador-*.svg` (+ `@2x.png`) | Marcadores 48×58: padrão (verde com sol), achado (manga com check), destaque (neon com estrela), premium (laranja com cadeado). Âncora no **centro da base** |
+| `markers/marcador-*.svg` (+ `@2x.png`) | Padrão (verde com sol), achado (manga), destaque (rosa), premium (laranja), 48×58, âncora no **centro da base** |
 | `social/og-image.jpg` / `.svg` | Open Graph 1200×630 |
-| `tokens/tokens.css` | Cores, degradês, fontes, raios, sombras |
-| `tokens/components.css` | Receitas prontas: menu, cabeçalho, título de seção, abas, chips, barra de progresso, card de atalho, busca, foco, sol em CSS |
+| `social/foto-de-perfil-instagram.png`, `foto-de-perfil-tiktok.jpg` | Fotos de perfil oficiais |
 
 ## Cores
 
 | Nome | Hex | Papel |
 |---|---|---|
-| Noite | `#121117` | Fundo |
-| Noite 2 / 3 | `#1D1B23` / `#2F2C37` | Superfícies / bordas |
-| Areia | `#F2EFE8` | Texto |
-| Rosa | `#FF4F8B` | Filtro ativo, início do neon |
-| Laranja / Coral | `#FF8A3D` / `#FF6F5E` | Meio do neon e do céu |
-| Manga | `#FFC145` | "LEONIDA", achados, porcentagem, foco |
-| Verde placa | `#0F6B4B` (degradê `#178A62 → #0A563C`) | Aba ativa, ícone, marcador padrão |
+| Noite | `#17121D` | Fundo do app |
+| Noite 2 / 3 | `#231B2B` / `#382C42` | Superfícies / bordas |
+| Texto | `#F7EEF3` | Texto principal |
+| **Neon rosa** | `#FF3D9A` | Ação: filtro ativo, bordas neon, brilho |
+| Rosa céu / claro | `#FF6FA8` / `#FF8FB4` | Céu, degradês |
+| Pêssego / dourado | `#FFB39A` / `#FFD49A` | Céu baixo, horizonte, fim do degradê neon |
+| Manga | `#FFC145` | Achados, porcentagem, "SAÍDA 6" |
+| Turquesa / clara | `#2FA9B5` / `#5FD3CF` | Mar e apoio |
+| Neon ciano | `#3FF0E0` | Neon secundário e foco do teclado |
+| Vinho | `#6B1F5E` | Coqueiros da frente, sombras |
+| Verde placa | `#0F6B4B` (degradê `#178A62 → #0A563C`) | Placa, aba ativa, botão principal |
 
-**Degradês:** céu (fundos e cabeçalhos), neon rosa→laranja→manga (bordas, barra de progresso, ícones de atalho), placa (verde). Nunca use degradê em texto pequeno. Rosa puro não vai como texto em fundo claro: use o rosa-escuro `#C2185B`.
+**Degradês:** céu (cenas), mar (cenas), neon rosa → pêssego (chip ativo, ícones de atalho), neon rosa → ciano (borda dos cards), placa (aba e botão). Texto pequeno nunca em degradê. Rosa neon como texto só em fundo escuro.
 
 ## Tipografia
 
-- **Barlow Condensed 800 itálico:** logo, títulos de card ("ROTA DO DINHEIRO"), números grandes.
-- **Barlow Condensed 600 normal:** rótulos em CAIXA ALTA com `letter-spacing: .24em` ("O QUE MOSTRAR", "MAPA DE LEONIDA").
-- **Barlow 400/500/600:** texto, filtros, busca, listas.
-- Carregar com `next/font/google`: `Barlow_Condensed({ weight: ["600","800"], style: ["normal","italic"] })` e `Barlow({ weight: ["400","500","600"] })`.
+- **Barlow Condensed 800 normal:** texto da placa (o logo).
+- **Barlow Condensed 800 itálico:** títulos de cards e chamadas ("ROTA DO DINHEIRO").
+- **Barlow Condensed 600 normal:** rótulos em CAIXA ALTA com `letter-spacing: .24em`.
+- **Barlow 400/500/600:** textos, filtros e busca.
+- `next/font/google`: `Barlow_Condensed({ weight: ["600","800"], style: ["normal","italic"] })` e `Barlow({ weight: ["400","500","600"] })`.
 
-## Como montar o menu (referência aprovada)
+## Componentes (components.css)
 
-1. Fundo noite + `.rl-sidebar__glow` (brilho rosa) + `.rl-sidebar__palm` (coqueiro gigante a 6%).
-2. Topo: `cabecalho-menu.svg` com o logo fundo escuro por cima (48 px de altura, canto inferior esquerdo).
-3. Busca → contador ("24 no mapa · 312 de 5.364 achados" + % em manga) → barra de progresso neon.
-4. Abas Lugares / Vida real / História: ativa = placa verde com borda neon.
-5. Filtros: Todos (ativo em neon) · Achados (quadradinho manga) · Faltam · Favoritos.
-6. `.rl-section-title` "ATALHOS" → cards `.rl-feature` (Rota do dinheiro, Carros para vender, Rotas prontas).
-7. `.rl-section-title` "O QUE MOSTRAR" → chips Limpar mapa / Mostrar tudo.
+- `.rl-sidebar` + `__glow` + `__palm` + `__header`: menu lateral com cena, brilho rosa e coqueiro de marca d'água.
+- `.rl-section-title`: solzinho pastel + linha rosa → ciano.
+- `.rl-tab[aria-selected]`: placa verde com moldura branca e brilho neon rosa.
+- `.rl-chip[aria-pressed]`: degradê rosa neon com texto escuro.
+- `.rl-progress__bar`: rosa → pêssego → manga, com brilho.
+- `.rl-feature`: card com borda rosa → ciano, ícone em degradê rosa e coqueiro de marca d'água.
+- `.rl-search`: foco com brilho ciano.
+- `.rl-btn` (placa) e `.rl-btn--neon` (degradê rosa): botões principais, incluindo o do Passe.
+- `.rl-sky-strip`: faixa fina de céu para topo de modais (ex.: o modal do Passe).
+- `.rl-sun`: sol listrado em CSS para carregamento e estados vazios.
 
 ## Regras legais
 
-- Nada de logo "VI", tipografia, artes, personagens ou capturas oficiais da Rockstar. Coqueiros, sol e mar daqui são desenhos próprios.
-- Não usar "GTA" no logo. Pode aparecer em texto e SEO.
+- Nada de logo "VI", fontes, artes, personagens ou capturas oficiais da Rockstar na identidade.
+- "GTA" pode aparecer em texto e SEO, nunca no logo.
 - Rodapé e Sobre: "Projeto de fã, sem vínculo com a Rockstar Games ou a Take-Two Interactive. Grand Theft Auto e GTA são marcas registradas da Take-Two Interactive."
-- Crédito do mapa base: "Mapa e pontos de referência: GTA VI Mapping Community / gtadb.org (CC BY 4.0)".
+- Crédito do mapa base, que também aparece nas cenas da marca: "Mapa e pontos de referência: GTA VI Mapping Community / gtadb.org (CC BY 4.0)".
 - Fontes Barlow: SIL Open Font License.

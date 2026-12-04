@@ -1,204 +1,57 @@
-/* Rota Leonida — receitas de componentes v2. Dependem de tokens.css.
-   São referência: adapte para Tailwind/CSS Modules se o projeto usar, mantendo os valores. */
+/* Rota Leonida — componentes v3. Dependem de tokens.css. Imagens em /brand/... (pasta public/brand). */
 
 /* ---------- Menu lateral ---------- */
-.rl-sidebar {
-  position: relative;
-  overflow: hidden;
-  background: var(--rl-bg);
-  color: var(--rl-text);
-  font-family: var(--rl-font-body);
-}
-/* coqueiro gigante quase invisível no fundo (use /brand/elements/coqueiro-a.svg) */
-.rl-sidebar__palm {
-  position: absolute;
-  right: -90px;
-  bottom: -40px;
-  width: 380px;
-  color: #FF8AB0;
-  opacity: 0.06;
-  pointer-events: none;
-}
-/* brilho rosa atrás do topo */
-.rl-sidebar__glow {
-  position: absolute;
-  left: -120px;
-  top: 180px;
-  width: 680px;
-  height: 260px;
-  background: var(--rl-brilho-rosa);
-  pointer-events: none;
-}
-/* cabeçalho: imagem /brand/elements/cabecalho-menu.svg (440x196) + logo por cima */
-.rl-sidebar__header {
-  position: relative;
-  height: 196px;
-  background: url("/brand/elements/cabecalho-menu.svg") center / cover no-repeat;
-}
-.rl-sidebar__header .rl-logo {
-  position: absolute;
-  left: 20px;
-  bottom: 16px;
-  height: 48px;
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
-}
+.rl-sidebar { position: relative; overflow: hidden; background: var(--rl-bg); color: var(--rl-text); font-family: var(--rl-font-body); }
+.rl-sidebar__glow { position: absolute; left: -120px; top: 170px; width: 680px; height: 280px; background: var(--rl-brilho-rosa); pointer-events: none; }
+.rl-sidebar__palm { position: absolute; right: -90px; bottom: -40px; width: 380px; aspect-ratio: 328 / 388; background: #FF8FB4; opacity: .07; pointer-events: none;
+  -webkit-mask: url("/brand/elements/coqueiro-a.svg") center / contain no-repeat; mask: url("/brand/elements/coqueiro-a.svg") center / contain no-repeat; }
+/* cabeçalho: cena rosa com a placa já desenhada (440x196) */
+.rl-sidebar__header { position: relative; aspect-ratio: 440 / 196; background: url("/brand/elements/cabecalho-menu-com-placa@2x.webp") center / cover no-repeat; }
+.rl-sidebar__header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: linear-gradient(180deg, transparent, var(--rl-bg)); }
 
 /* ---------- Título de seção ---------- */
-.rl-section-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--rl-font-display);
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: var(--rl-tracking-rotulo);
-  text-transform: uppercase;
-  color: var(--rl-text-muted);
-}
-.rl-section-title::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  flex: none;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #FFE3A0, #FF8A3D 60%, #FF4F8B);
-}
-.rl-section-title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(255, 138, 61, 0.6), rgba(255, 79, 139, 0));
-}
+.rl-section-title { display: flex; align-items: center; gap: 10px; font-family: var(--rl-font-display); font-weight: 600; font-size: 13px; letter-spacing: var(--rl-tracking-rotulo); text-transform: uppercase; color: var(--rl-text-muted); }
+.rl-section-title::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--rl-grad-sol); box-shadow: 0 0 8px rgba(255, 179, 154, .7); }
+.rl-section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255, 61, 154, .7), rgba(63, 240, 224, 0)); }
 
-/* ---------- Abas (Lugares / Vida real / História) ---------- */
-.rl-tab {
-  flex: 1;
-  height: 50px;
-  border-radius: var(--rl-radius-tab);
-  background: var(--rl-surface);
-  box-shadow: inset 0 0 0 1px var(--rl-border);
-  color: var(--rl-text-muted);
-  font-family: var(--rl-font-display);
-  font-weight: 800;
-  font-size: 16px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.rl-tab[aria-selected="true"] {
-  color: var(--rl-branco);
-  /* borda neon por fora + placa verde por dentro */
-  border: 1.5px solid transparent;
-  background: var(--rl-grad-placa) padding-box, var(--rl-grad-neon) border-box;
-  box-shadow: var(--rl-borda-placa);
-}
+/* ---------- Abas ---------- */
+.rl-tab { flex: 1; border: 0; cursor: pointer; height: 50px; border-radius: var(--rl-radius-tab); background: var(--rl-surface); box-shadow: inset 0 0 0 1px var(--rl-border); color: var(--rl-text-muted);
+  font-family: var(--rl-font-display); font-weight: 800; font-size: 16px; letter-spacing: .04em; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.rl-tab[aria-selected="true"] { color: var(--rl-branco); background: var(--rl-grad-placa); box-shadow: var(--rl-borda-placa), var(--rl-glow-neon); }
 
 /* ---------- Chips / filtros ---------- */
-.rl-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 16px;
-  border-radius: var(--rl-radius-chip);
-  background: var(--rl-surface);
-  box-shadow: inset 0 0 0 1px var(--rl-border);
-  color: var(--rl-text);
-  font-size: 15px;
-}
-.rl-chip[aria-pressed="true"] {
-  background: var(--rl-grad-neon-curto);
-  color: var(--rl-noite);
-  font-weight: 600;
-  box-shadow: var(--rl-sombra-neon);
-}
-.rl-chip__dot-achado {
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
-  background: var(--rl-manga);
-}
+.rl-chip { border: 0; cursor: pointer; font-family: var(--rl-font-body); display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: var(--rl-radius-chip); background: var(--rl-surface); box-shadow: inset 0 0 0 1px var(--rl-border); color: var(--rl-text); font-size: 15px; }
+.rl-chip[aria-pressed="true"] { background: linear-gradient(110deg, #FF3D9A, #FF8FB4); color: var(--rl-noite); font-weight: 600; box-shadow: 0 6px 18px rgba(255, 61, 154, .45); }
+.rl-chip__dot-achado { width: 9px; height: 9px; border-radius: 2px; background: var(--rl-manga); }
 
 /* ---------- Barra de progresso ---------- */
-.rl-progress {
-  height: 8px;
-  border-radius: 4px;
-  background: #24212C;
-  overflow: hidden;
-}
-.rl-progress__bar {
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #FF4F8B, #FFC145);
-  box-shadow: 0 0 10px rgba(255, 138, 61, 0.7);
-}
+.rl-progress { height: 8px; border-radius: 4px; background: #2C2234; overflow: hidden; }
+.rl-progress__bar { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #FF3D9A, #FFB39A 60%, #FFC145); box-shadow: 0 0 12px rgba(255, 61, 154, .75); }
 
-/* ---------- Card de atalho (Rota do dinheiro etc.) ---------- */
-.rl-feature {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: var(--rl-radius-card);
-  border: 1.5px solid transparent;
-  background: var(--rl-grad-card) padding-box, var(--rl-grad-neon) border-box;
-}
-.rl-feature__icon {
-  width: 42px;
-  height: 42px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(160deg, #FF4F8B, #FF8A3D 60%, #FFC145);
-  color: var(--rl-noite);
-  box-shadow: var(--rl-sombra-neon);
-}
-.rl-feature__title {
-  font-family: var(--rl-font-display);
-  font-style: italic;
-  font-weight: 800;
-  font-size: 22px;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--rl-branco);
-}
-.rl-feature__sub { font-size: 13px; color: #B9B3C2; }
-/* coqueiro de marca d'água no canto do card */
-.rl-feature__palm {
-  position: absolute;
-  right: -18px;
-  bottom: -40px;
-  width: 110px;
-  color: #FF8A9E;
-  opacity: 0.12;
-  pointer-events: none;
-}
+/* ---------- Card de atalho ---------- */
+.rl-feature { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--rl-radius-card);
+  border: 1.5px solid transparent; background: var(--rl-grad-card) padding-box, var(--rl-grad-neon-ciano) border-box; }
+.rl-feature__icon { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 10px; background: linear-gradient(160deg, #FF3D9A, #FF8FB4 60%, #FFB39A); color: var(--rl-noite); box-shadow: 0 6px 16px rgba(255, 61, 154, .45); }
+.rl-feature__title { font-family: var(--rl-font-display); font-style: italic; font-weight: 800; font-size: 22px; line-height: 1; text-transform: uppercase; color: var(--rl-branco); }
+.rl-feature__sub { font-size: 13px; color: var(--rl-text-muted); }
+.rl-feature__palm { position: absolute; right: -18px; bottom: -40px; width: 110px; aspect-ratio: 328 / 388; background: #FF8FB4; opacity: .14; pointer-events: none;
+  -webkit-mask: url("/brand/elements/coqueiro-a.svg") center / contain no-repeat; mask: url("/brand/elements/coqueiro-a.svg") center / contain no-repeat; }
 
 /* ---------- Busca ---------- */
-.rl-search {
-  height: 46px;
-  padding: 0 14px;
-  border-radius: 10px;
-  background: var(--rl-surface);
-  box-shadow: inset 0 0 0 1px var(--rl-border);
-  color: var(--rl-text);
-}
-.rl-search::placeholder { color: var(--rl-text-faint); }
+.rl-search { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 10px; background: var(--rl-surface); box-shadow: inset 0 0 0 1px var(--rl-border); color: var(--rl-text); }
+.rl-search:focus-within { box-shadow: var(--rl-glow-ciano); }
+
+/* ---------- Botão principal (CTA, Passe) ---------- */
+.rl-btn { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 10px; border: 0;
+  background: var(--rl-grad-placa); color: var(--rl-branco); font-family: var(--rl-font-display); font-weight: 800; font-size: 17px; letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: var(--rl-borda-placa), var(--rl-glow-neon); }
+.rl-btn--neon { background: var(--rl-grad-neon); color: var(--rl-noite); box-shadow: 0 10px 26px rgba(255, 61, 154, .45); }
 
 /* ---------- Foco acessível ---------- */
-:where(button, a, input, [tabindex]):focus-visible {
-  outline: 3px solid var(--rl-focus);
-  outline-offset: 2px;
-}
+:where(button, a, input, [tabindex]):focus-visible { outline: 3px solid var(--rl-focus); outline-offset: 2px; }
 
-/* ---------- Sol listrado em CSS (loading, vazio) ---------- */
-.rl-sun {
-  width: 120px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--rl-grad-sol);
-  -webkit-mask-image: var(--rl-mask-sol);
-  mask-image: var(--rl-mask-sol);
-}
+/* ---------- Sol listrado em CSS (carregamento, estados vazios) ---------- */
+.rl-sun { width: 120px; aspect-ratio: 1; border-radius: 50%; background: var(--rl-grad-sol); -webkit-mask-image: var(--rl-mask-sol); mask-image: var(--rl-mask-sol); }
+
+/* ---------- Faixa de céu fininha (topo de modais e páginas) ---------- */
+.rl-sky-strip { height: 6px; background: linear-gradient(90deg, #FF3D9A, #FF8FB4, #FFB39A, #FFD49A, #5FD3CF); }

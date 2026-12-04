@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function Sobre() {
   return (
     <Pagina>
-      <HeroLeonida prioridade />
+      <HeroLeonida prioridade comPlaca />
       <span className="rotulo-placa">Saída 6 · Vice City</span>
       <h1>Sobre a Rota Leonida</h1>
       <p>

@@ -1,66 +1,68 @@
-/* Rota Leonida — tokens v2 (Placa Premium + Assinatura + elementos de Vice City)
-   Importe uma vez no layout raiz, antes de components.css. Tema escuro é o padrão. */
+/* Rota Leonida — tokens v3 (Vice City rosa)
+   Substitui a v2. Importe no layout raiz antes de components.css. */
 
 :root {
-  /* ---- Base ---- */
-  --rl-noite: #121117;      /* fundo do app */
-  --rl-noite-2: #1D1B23;    /* superfícies: inputs, chips, cards */
-  --rl-noite-3: #2F2C37;    /* bordas finas */
-  --rl-areia: #F2EFE8;      /* texto principal */
-  --rl-branco: #F7F7F2;     /* texto sobre verde e sobre degradê */
-  --rl-texto-2: #CFC8D8;    /* texto secundário */
-  --rl-texto-3: #9A94A6;    /* placeholder, legendas */
+  /* ---- Interface (fundo escuro puxado para o vinho) ---- */
+  --rl-noite: #17121D;       /* fundo do app */
+  --rl-noite-2: #231B2B;     /* superfícies: inputs, chips, cards */
+  --rl-noite-3: #382C42;     /* bordas finas */
+  --rl-texto: #F7EEF3;       /* texto principal */
+  --rl-texto-2: #D7C7D6;     /* texto secundário */
+  --rl-texto-3: #A898AC;     /* placeholder, legendas */
+  --rl-branco: #F7F7F2;      /* texto sobre placa e sobre neon escuro */
 
-  /* ---- Cores de marca ---- */
-  --rl-rosa: #FF4F8B;
-  --rl-rosa-escuro: #C2185B; /* rosa para texto em fundo claro */
-  --rl-coral: #FF6F5E;
-  --rl-laranja: #FF8A3D;
-  --rl-manga: #FFC145;       /* "achado", destaques do nome, foco */
+  /* ---- Vice City ---- */
+  --rl-neon-rosa: #FF3D9A;   /* cor principal de ação: filtro ativo, borda neon */
+  --rl-rosa-ceu: #FF6FA8;
+  --rl-rosa-claro: #FF8FB4;
+  --rl-pessego: #FFB39A;
+  --rl-dourado: #FFD49A;     /* horizonte, brilho do sol */
+  --rl-manga: #FFC145;       /* "achado", porcentagem, linha "SAÍDA 6" */
+  --rl-turquesa: #2FA9B5;    /* mar; apoio */
+  --rl-turquesa-clara: #5FD3CF;
+  --rl-neon-ciano: #3FF0E0;  /* neon secundário, foco do teclado */
+  --rl-mar-fundo: #1B6F86;
+  --rl-deco: #E0609E;        /* prédios art déco */
+  --rl-vinho: #6B1F5E;       /* coqueiros da frente, sombras */
   --rl-verde: #0F6B4B;       /* placa */
   --rl-verde-claro: #178A62;
   --rl-verde-escuro: #0A563C;
   --rl-placa-borda: #EEEEE6;
 
-  /* ---- Degradês (a assinatura visual) ---- */
-  --rl-grad-ceu: linear-gradient(180deg, #1E0B2E 0%, #5B1650 34%, #D43C7C 64%, #FF6F5E 84%, #FFB347 100%);
-  --rl-grad-ceu-h: linear-gradient(90deg, #1E0B2E, #5B1650 25%, #D43C7C 50%, #FF6F5E 72%, #FFB347);
-  --rl-grad-neon: linear-gradient(110deg, #FF4F8B 0%, #FF8A3D 55%, #FFC145 100%);
-  --rl-grad-neon-curto: linear-gradient(110deg, #FF4F8B, #FF7A5E);
+  /* ---- Degradês ---- */
+  --rl-grad-ceu: linear-gradient(180deg, #FF6FA8 0%, #FF8FB4 35%, #FFB39A 70%, #FFD49A 100%);
+  --rl-grad-mar: linear-gradient(180deg, #5FD3CF 0%, #2FA9B5 40%, #1B6F86 100%);
+  --rl-grad-neon: linear-gradient(110deg, #FF3D9A 0%, #FF8FB4 55%, #FFB39A 100%);
+  --rl-grad-neon-ciano: linear-gradient(110deg, #FF3D9A 0%, #B86BD8 50%, #3FF0E0 100%);
   --rl-grad-placa: linear-gradient(180deg, #178A62 0%, #0F6B4B 55%, #0A563C 100%);
-  --rl-grad-sol: radial-gradient(circle at 50% 38%, #FFF6D6 0%, #FFD27A 45%, #FF9A4A 100%);
-  --rl-grad-mar: linear-gradient(180deg, #4A1A4E 0%, #241238 40%, #121117 100%);
-  --rl-grad-card: linear-gradient(110deg, #2A1330 0%, #1B1420 55%, #17151C 100%);
-  --rl-brilho-rosa: radial-gradient(ellipse at center, rgba(212, 60, 124, 0.18), rgba(18, 17, 23, 0) 70%);
+  --rl-grad-sol: radial-gradient(circle at 50% 38%, #FFF8E0 0%, #FFE3A8 55%, #FFB98A 100%);
+  --rl-grad-card: linear-gradient(110deg, #3A1A3A 0%, #261A2E 55%, #1E1825 100%);
+  --rl-brilho-rosa: radial-gradient(ellipse at center, rgba(255, 61, 154, 0.20), rgba(23, 18, 29, 0) 70%);
 
   /* ---- Papéis ---- */
   --rl-bg: var(--rl-noite);
   --rl-surface: var(--rl-noite-2);
   --rl-border: var(--rl-noite-3);
-  --rl-text: var(--rl-areia);
+  --rl-text: var(--rl-texto);
   --rl-text-muted: var(--rl-texto-2);
   --rl-text-faint: var(--rl-texto-3);
+  --rl-accent: var(--rl-neon-rosa);
+  --rl-on-accent: var(--rl-noite);
   --rl-found: var(--rl-manga);
-  --rl-focus: var(--rl-manga);
+  --rl-focus: var(--rl-neon-ciano);
 
   /* ---- Tipografia ---- */
-  --rl-font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --rl-font-display: "Barlow Condensed", "Arial Narrow", sans-serif; /* 800 (normal na placa, itálico nos títulos) e 600 nos rótulos */
   --rl-font-body: "Barlow", system-ui, sans-serif;
-  /* Títulos e nomes: Barlow Condensed 800 ITÁLICO. Rótulos: Barlow Condensed 600 normal, CAIXA ALTA, tracking largo. */
   --rl-tracking-rotulo: 0.24em;
 
-  /* ---- Forma ---- */
+  /* ---- Forma e efeitos ---- */
   --rl-radius-chip: 8px;
   --rl-radius-card: 12px;
   --rl-radius-tab: 10px;
-  --rl-radius-icon: 25%;
-
-  /* ---- Efeitos ---- */
   --rl-sombra: 0 14px 28px rgba(0, 0, 0, 0.5);
-  --rl-sombra-neon: 0 6px 16px rgba(255, 79, 139, 0.35);
-  --rl-brilho-sol: 0 0 60px 18px rgba(255, 170, 90, 0.5);
-  --rl-borda-placa: inset 0 0 0 2px rgba(238, 238, 230, 0.85);
-
-  /* sol listrado: aplique como mask em qualquer círculo com --rl-grad-sol */
-  --rl-mask-sol: linear-gradient(180deg, #000 0 52%, transparent 52% 57%, #000 57% 64%, transparent 64% 70%, #000 70% 77%, transparent 77% 85%, #000 85%);
+  --rl-glow-neon: 0 0 0 2px #FF5FAE, 0 0 22px rgba(255, 61, 154, 0.65);
+  --rl-glow-ciano: 0 0 0 2px #3FF0E0, 0 0 18px rgba(63, 240, 224, 0.5);
+  --rl-borda-placa: inset 0 0 0 2px rgba(238, 238, 230, 0.9);
+  --rl-mask-sol: linear-gradient(180deg, #000 0 50%, transparent 50% 54%, #000 54% 60%, transparent 60% 65%, #000 65% 71%, transparent 71% 77%, #000 77% 83%, transparent 83% 91%, #000 91%);
 }

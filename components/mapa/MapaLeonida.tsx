@@ -208,7 +208,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             source: "gangues",
             filter: ["!=", ["geometry-type"], "Point"],
             layout: { visibility: "none" },
-            paint: { "fill-color": COR.laranja, "fill-opacity": 0.18 },
+            paint: { "fill-color": COR.neonRosa, "fill-opacity": 0.18 },
           },
           {
             id: "gangues-borda",
@@ -216,7 +216,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
             source: "gangues",
             filter: ["!=", ["geometry-type"], "Point"],
             layout: { visibility: "none" },
-            paint: { "line-color": COR.laranja, "line-width": 2, "line-dasharray": [3, 2] },
+            paint: { "line-color": COR.neonRosa, "line-width": 2, "line-dasharray": [3, 2] },
           },
           {
             // Zoom afastado: blips redondos por categoria, sem sobreposição (o mapa mostra uma
@@ -344,7 +344,7 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
               "text-letter-spacing": 0.04,
               "text-allow-overlap": true,
             },
-            paint: { "text-color": COR.laranja, "text-halo-color": COR.noite, "text-halo-width": 2 },
+            paint: { "text-color": COR.neonRosa, "text-halo-color": COR.noite, "text-halo-width": 2 },
           },
           {
             // Rota: linha manga tracejada, como faixa de pista (BRAND.md)

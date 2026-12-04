@@ -36,7 +36,7 @@ export function BoasVindas({ totalPontos }: { totalPontos: number }) {
   return (
     <div className="boas-vindas" role="dialog" aria-modal="true" aria-labelledby="boas-vindas-titulo">
       <div className="boas-vindas-caixa">
-        <HeroLeonida prioridade />
+        <HeroLeonida prioridade comPlaca />
         <div className="boas-vindas-texto">
           <span className="rotulo-placa">{t("Saída 6 · Vice City")}</span>
           <h1 id="boas-vindas-titulo">{t("O mapa de Leonida, em português")}</h1>
