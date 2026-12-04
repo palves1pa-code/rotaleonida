@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { CATEGORIAS } from "@/lib/categorias";
 import { cidadesReais, pontosComPagina, pontosDaCategoria } from "@/lib/dados";
 import { SITE } from "@/lib/site";
+import { CATEGORIAS_GUIA } from "@/lib/guias";
 import { REGIOES } from "@/lib/regioes";
 import { GRUPOS, PECAS, grupoListaTudo, pecasDoGrupo, tiposDoGrupo, urlPeca, urlTipo } from "@/lib/roupas";
 
@@ -10,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: u("/"), changeFrequency: "weekly", priority: 1 },
     { url: u("/categorias"), changeFrequency: "weekly", priority: 0.8 },
+    { url: u("/guias"), changeFrequency: "weekly", priority: 0.8 },
+    ...CATEGORIAS_GUIA.map((c) => ({ url: u(`/guia/${c.id}`), changeFrequency: "weekly" as const, priority: 0.7 })),
     { url: u("/sobre"), changeFrequency: "monthly", priority: 0.3 },
     { url: u("/conquistas"), changeFrequency: "weekly", priority: 0.7 },
     { url: u("/easter-eggs"), changeFrequency: "weekly", priority: 0.6 },

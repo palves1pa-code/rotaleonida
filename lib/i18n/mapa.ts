@@ -213,4 +213,5 @@ export const MAPA: Dicionario = {
   "Curiosidades do mapa": { en: "Map curiosities", es: "Curiosidades del mapa" },
   "Prédios, casas, natureza e outros lugares de Leonida. Ligue os que quiser ver no mapa.": { en: "Buildings, homes, nature and other places in Leonida. Turn on the ones you want to see on the map.", es: "Edificios, casas, naturaleza y otros lugares de Leonida. Activa los que quieras ver en el mapa." },
   "Rotas prontas, colecionáveis e a sua própria rota. O mapa liga os pontos numa ordem sugerida.": { en: "Ready-made routes, collectibles and your own route. The map links the points in a suggested order.", es: "Rutas listas, coleccionables y tu propia ruta. El mapa une los puntos en un orden sugerido." },
+  "Guias em checklist: colecionáveis e atividades": { en: "Checklist guides: collectibles and activities", es: "Guías en checklist: coleccionables y actividades" },
 };

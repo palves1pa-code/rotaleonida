@@ -1350,3 +1350,24 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
   .topo-recursos .btn-recurso { width: 34px; height: 34px; }
   .topo { gap: 4px; padding-left: 10px; }
 }
+
+/* Guias em checklist */
+.guia-progresso { position: sticky; top: 0; z-index: 2; background: var(--rl-bg); padding: 10px 0; display: grid; gap: 8px; }
+.guia-progresso p { margin: 0; }
+.guia-esconder { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--rl-text-muted); }
+.guia-secao h2 small { font-size: .6em; color: var(--rl-text-muted); margin-left: 6px; }
+.guia-lista { list-style: none; padding: 0; margin: 0 0 var(--rl-space-4); display: grid; gap: 8px; }
+.guia-lista li { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; border: 1px solid var(--rl-border); border-radius: 12px; padding: 10px 12px; background: var(--rl-surface); }
+.guia-lista li.feito { opacity: .55; }
+.guia-item { display: flex; gap: 10px; align-items: flex-start; flex: 1; min-width: 0; cursor: pointer; }
+.guia-item input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--rl-found, #FFC145); flex: none; }
+.guia-item b { display: block; }
+.guia-item small { display: block; color: var(--rl-text-muted); font-size: 12px; }
+.guia-onde { display: block; margin-top: 4px; font-size: 14px; }
+.guia-detalhe { display: block; margin-top: 4px; font-size: 12px; color: var(--rl-text-muted); }
+.guia-mapa { flex: none; white-space: nowrap; }
+.guias-lista { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.guias-lista a { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--rl-border); border-radius: 12px; background: var(--rl-surface); text-decoration: none; color: inherit; }
+.guias-lista small { display: block; color: var(--rl-text-muted); font-size: 12px; }
+@media (max-width: 600px) { .guia-lista li { flex-direction: column; } .guia-mapa { align-self: flex-end; } }
+.guias-chip { justify-self: start; }

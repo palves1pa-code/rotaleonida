@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus } from "lucide-react";
+import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -646,6 +646,9 @@ export function AppMapa() {
           ) : aba === "rotas" ? (
             <section className="painel-rotas">
               <p className="dica">{t("Rotas prontas, colecionáveis e a sua própria rota. O mapa liga os pontos numa ordem sugerida.")}</p>
+              <Link href="/guias" className="chip guias-chip">
+                <ListChecks size={16} aria-hidden /> {t("Guias em checklist: colecionáveis e atividades")}
+              </Link>
               {(
                 <div className="atalho-vip atalho-destaque">
                   <span className="atalho-novo">{t("Novo")}</span>

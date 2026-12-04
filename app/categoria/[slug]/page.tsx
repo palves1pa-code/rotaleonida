@@ -5,6 +5,7 @@ import { Map } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
 import { CATEGORIAS, CATEGORIA_POR_ID, GRUPO_POR_ID } from "@/lib/categorias";
 import { agruparPorRegiao, pontosDaCategoria } from "@/lib/dados";
+import { CATEGORIAS_GUIA } from "@/lib/guias";
 import { formatarNumero } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
 
@@ -47,7 +48,12 @@ export default async function PaginaCategoria({ params }: Props) {
       <p>
         <Link className="btn btn-principal" href={`/?categoria=${c.id}`}>
           <Map size={16} aria-hidden /> Ver só {c.nome.toLowerCase()} no mapa
-        </Link>
+        </Link>{" "}
+        {CATEGORIAS_GUIA.some((x) => x.id === c.id) && (
+          <Link className="chip" href={`/guia/${c.id}`}>
+            Abrir o guia em checklist
+          </Link>
+        )}
       </p>
 
       {regioes.map(([regiao, lista]) => (
