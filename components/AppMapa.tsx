@@ -14,7 +14,8 @@ import roteiros from "@/data/roteiros.json";
 import dadosArmas from "@/data/armas.json";
 import { capituloPeloProgresso, definirCapitulo, proximaMissao, TERMINEI, useCapitulo, useSemSpoiler, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
 import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
-import { favoritos as favoritosStore, progresso, useAchados, useFavoritos } from "@/lib/progresso";
+import { favoritos as favoritosStore, minhaRota as minhaRotaStore, progresso, useAchados, useFavoritos, useMinhaRota } from "@/lib/progresso";
+import { AtalhoMinhaRota } from "@/components/painel/AtalhoMinhaRota";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
@@ -92,6 +93,7 @@ export function AppMapa() {
   const [painelAberto, setPainelAberto] = useState(false);
   const achados = useAchados();
   const favoritos = useFavoritos();
+  const naMinhaRota = useMinhaRota();
   const listaPinos = usePinos();
   const [pinoId, setPinoId] = useState<string | null>(null);
   const [modoPino, setModoPino] = useState(false);
@@ -691,6 +693,25 @@ export function AppMapa() {
               )}
 
               {!termo && (
+                <div className="atalho-vip" onClickCapture={(e) => {
+                  if ((e.target as HTMLElement).closest("summary") && passe.barrar("rota")) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }
+                }}>
+                <SeloPasse />
+                <AtalhoMinhaRota
+                  porId={porId}
+                  onRota={tracarRota}
+                  onSelecionar={(id) => {
+                    setMissaoId(null);
+                    selecionar(id, true);
+                  }}
+                />
+                </div>
+              )}
+
+              {!termo && (
                 <div className="atalho-vip">
                 <SeloPasse />
                 <details className="rotas-prontas atalho">
@@ -926,6 +947,8 @@ export function AppMapa() {
             favorito={favoritos.has(selecionado.id)}
             onAlternarFavorito={() => favoritosStore.definir(selecionado.id, !favoritos.has(selecionado.id))}
             onAbrirMissao={(id) => abrirMissao(id)}
+            naRota={naMinhaRota.has(selecionado.id)}
+            onAlternarRota={() => minhaRotaStore.definir(selecionado.id, !naMinhaRota.has(selecionado.id))}
           />
         )
       )}

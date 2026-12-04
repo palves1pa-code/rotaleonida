@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Check, ExternalLink, Share2, Star, X } from "lucide-react";
+import { Check, ExternalLink, Route, RouteOff, Share2, Star, X } from "lucide-react";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Missao } from "@/lib/missoes-cliente";
 import { urlFotoRaro, useFichaRaro } from "@/lib/raros";
@@ -23,6 +23,9 @@ interface Props {
   onAbrirMissao?(id: string): void;
   favorito?: boolean;
   onAlternarFavorito?(): void;
+  /** Está na "Minha rota" (recurso do Passe) */
+  naRota?: boolean;
+  onAlternarRota?(): void;
 }
 
 export function linkMapsReal(p: { realNome: string | null; realEndereco: string | null }) {
@@ -30,7 +33,7 @@ export function linkMapsReal(p: { realNome: string | null; realEndereco: string 
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
-export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao, favorito = false, onAlternarFavorito }: Props) {
+export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao, favorito = false, onAlternarFavorito, naRota = false, onAlternarRota }: Props) {
   const t = useT();
   const idioma = useIdioma();
   const cat = CATEGORIA_POR_ID[p.categoria];
@@ -182,6 +185,17 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
             aria-label={favorito ? t("Remover dos favoritos") : t("Favoritar")}
           >
             <Star size={18} fill={favorito ? "currentColor" : "none"} />
+          </button>
+        )}
+        {onAlternarRota && (
+          <button
+            className={`icone-btn btn-minha-rota ${naRota ? "ligado" : ""}`}
+            onClick={onAlternarRota}
+            aria-pressed={naRota}
+            aria-label={naRota ? t("Tirar da minha rota") : t("Adicionar à minha rota")}
+            title={naRota ? t("Tirar da minha rota") : t("Adicionar à minha rota")}
+          >
+            {naRota ? <RouteOff size={18} /> : <Route size={18} />}
           </button>
         )}
         <button className="icone-btn" onClick={compartilhar} aria-label={t("Compartilhar")}>

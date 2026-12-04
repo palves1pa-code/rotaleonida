@@ -1300,3 +1300,7 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .rl-chip__num { opacity: .65; font-size: .85em; margin-left: .25em; font-variant-numeric: tabular-nums; }
 .filtro-condado { gap: 6px; }
 .filtro-condado .rl-chip { min-height: 34px; padding: 4px 10px; font-size: 13px; }
+.btn-minha-rota.ligado { color: var(--rl-manga, #FFC145); border-color: currentColor !important; }
+.minha-rota__item { display: flex; align-items: center; gap: 6px; }
+.minha-rota__abrir { flex: 1; display: flex; align-items: center; gap: 8px; text-align: left; background: none; border: 0; color: inherit; padding: 6px 0; cursor: pointer; }
+.minha-rota__abrir small { display: block; opacity: .6; font-size: 12px; }

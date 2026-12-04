@@ -49,8 +49,10 @@ export class LocalStorageProgresso implements ProgressoStore {
     this.carregar();
     if (this.atual.has(id) === achado) return;
     const favorito = this.CHAVE.includes("favoritos");
-    if (passe.barrar(favorito ? "favoritos" : "progresso")) return;
-    if (achado) evento(favorito ? "favorito_marcado" : "progresso_marcado", { tipo: id.split(":")[0].includes("-") ? "local" : id.split(":")[0] });
+    const rota = this.CHAVE.includes("minha-rota");
+    if (passe.barrar(rota ? "rota" : favorito ? "favoritos" : "progresso")) return;
+    if (achado && rota) evento("minha_rota_adicionado");
+    else if (achado) evento(favorito ? "favorito_marcado" : "progresso_marcado", { tipo: id.split(":")[0].includes("-") ? "local" : id.split(":")[0] });
     const novo = new Set(this.atual);
     if (achado) novo.add(id);
     else novo.delete(id);
