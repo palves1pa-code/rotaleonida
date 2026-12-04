@@ -12,6 +12,11 @@ export const CARTOES: Dicionario = {
   "Ranking dos carros raros": { en: "Rare car ranking", es: "Ranking de autos raros" },
   "Mapa sem internet": { en: "Offline map", es: "Mapa sin internet" },
   "Ver o que vem no Passe": { en: "See what the Pass includes", es: "Ver qué incluye el Pase" },
+  "Seu progresso fica salvo só neste aparelho. Com o Passe, ele vai para a nuvem e vale em qualquer aparelho.": {
+    en: "Your progress is saved on this device only. With the Pass, it goes to the cloud and works on any device.",
+    es: "Tu progreso se guarda solo en este dispositivo. Con el Pase, va a la nube y sirve en cualquier dispositivo.",
+  },
+  "Salvar na nuvem com o Passe": { en: "Save to the cloud with the Pass", es: "Guardar en la nube con el Pase" },
   // ---- Comuns ----
   "Fechar": { en: "Close", es: "Cerrar" },
   "Fonte:": { en: "Source:", es: "Fuente:" },
@@ -193,7 +198,7 @@ export const CARTOES: Dicionario = {
   "Você já usou os {n} pinos grátis": { en: "You've used your {n} free pins", es: "Ya usaste tus {n} pines gratis" },
   "Mapa sem internet é do Passe Leonida": { en: "Offline map is part of Passe Leonida", es: "El mapa sin internet es del Passe Leonida" },
   "Isso faz parte do Passe Leonida": { en: "This is part of Passe Leonida", es: "Esto es parte del Passe Leonida" },
-  "Salvar progresso é do Passe Leonida": { en: "Saving progress is part of Passe Leonida", es: "Guardar el progreso es del Passe Leonida" },
+  "Salvar o progresso na nuvem é do Passe Leonida": { en: "Cloud-saved progress is part of Passe Leonida", es: "Guardar el progreso en la nube es del Passe Leonida" },
   "Favoritos são do Passe Leonida": { en: "Favorites are part of Passe Leonida", es: "Los favoritos son del Passe Leonida" },
   "O ranking dos carros é do Passe Leonida": { en: "The car ranking is part of Passe Leonida", es: "El ranking de autos es del Passe Leonida" },
   "As armas lendárias são do Passe Leonida": { en: "Legendary weapons are part of Passe Leonida", es: "Las armas legendarias son del Passe Leonida" },

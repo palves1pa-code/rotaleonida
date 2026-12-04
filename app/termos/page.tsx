@@ -32,7 +32,7 @@ export default function Termos() {
       <h2>Passe Leonida</h2>
       <p>
         O Passe Leonida é um pagamento único de <b>{preco}</b> no Brasil (ou <b>US$ {PRECO_USD.toFixed(2)}</b> fora do Brasil) que libera, na sua conta Google, os recursos marcados com o
-        selo “Passe”, entre eles: salvar o progresso (locais achados, missões, conquistas e favoritos), traçar rotas no mapa,
+        selo “Passe”, entre eles: salvar o progresso na nuvem para usar em qualquer aparelho (locais achados, missões, conquistas e favoritos), traçar rotas no mapa,
         o ranking dos carros raros, as armas lendárias, pinos ilimitados e o mapa sem internet. Não é assinatura: não há
         cobrança recorrente.
       </p>

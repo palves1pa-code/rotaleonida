@@ -53,6 +53,9 @@ function lerBloqueado() {
   return (PASSE_ATIVO || lerPrevia()) && !temPasse();
 }
 
+/** Progresso na nuvem é do Passe: true quando tem o Passe (ou o bloqueio está desligado) */
+export const podeUsarNuvem = () => !lerBloqueado();
+
 /** true quando o visitante NÃO tem o passe e o bloqueio (ou a prévia) está ligado */
 export function useBloqueado() {
   return useSyncExternalStore(assinar, lerBloqueado, () => false);

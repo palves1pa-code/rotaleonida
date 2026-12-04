@@ -12,7 +12,7 @@ import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
 import { evento } from "./eventos";
 import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
 import { favoritos, minhaRota, progresso } from "./progresso";
-import { definirPasse, passe } from "./passe";
+import { definirPasse, passe, podeUsarNuvem } from "./passe";
 import type { Regiao } from "./passe-preco";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -30,7 +30,7 @@ function supabase() {
 export const loginDisponivel = () => Boolean(URL_SUPABASE && CHAVE_PUBLICA);
 
 // ---- estado observável (para o botão de conta) ----
-type Estado = { usuario: User | null; status: "desligado" | "sincronizando" | "ok" | "erro" };
+type Estado = { usuario: User | null; status: "desligado" | "sincronizando" | "ok" | "erro" | "local" };
 let estado: Estado = { usuario: null, status: "desligado" };
 const ouvintes = new Set<() => void>();
 const mudar = (e: Partial<Estado>) => {
@@ -126,7 +126,7 @@ let timer: ReturnType<typeof setTimeout> | null = null;
 function agendarEnvio() {
   const sb = supabase();
   const uid = estado.usuario?.id;
-  if (!sb || !uid || aplicando) return;
+  if (!sb || !uid || aplicando || !podeUsarNuvem()) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(async () => {
     try {
@@ -147,22 +147,33 @@ async function conferirPasse(sb: SupabaseClient, uid: string) {
   return !error && data?.status === "ativo";
 }
 
+/** Passe liberado com a conta aberta: começa a salvar o progresso na nuvem na hora */
+function passeAtivado() {
+  definirPasse(true);
+  const sb = supabase();
+  if (sb && estado.usuario && estado.status === "local") aoEntrar(sb, estado.usuario);
+}
+
 async function aoEntrar(sb: SupabaseClient, usuario: User) {
   mudar({ usuario, status: "sincronizando" });
-  conferirPasse(sb, usuario.id)
-    .catch(() => false)
-    .then((tem) => {
-      // Voltou do login pelo botão "Liberar meu Passe": segue direto para o pagamento
-      let queriaComprar = false;
-      let regiaoPedida: Regiao | undefined;
-      try {
-        const v = sessionStorage.getItem(CHAVE_COMPRA);
-        queriaComprar = Boolean(v);
-        regiaoPedida = v === "br" || v === "int" ? v : undefined;
-        sessionStorage.removeItem(CHAVE_COMPRA);
-      } catch {}
-      if (queriaComprar && !tem) comprarPasse(regiaoPedida);
-    });
+  const tem = await conferirPasse(sb, usuario.id).catch(() => false);
+  // Voltou do login pelo botão "Liberar meu Passe": segue direto para o pagamento
+  let queriaComprar = false;
+  let regiaoPedida: Regiao | undefined;
+  try {
+    const v = sessionStorage.getItem(CHAVE_COMPRA);
+    queriaComprar = Boolean(v);
+    regiaoPedida = v === "br" || v === "int" ? v : undefined;
+    sessionStorage.removeItem(CHAVE_COMPRA);
+  } catch {}
+  if (queriaComprar && !tem) comprarPasse(regiaoPedida);
+  // Sem o Passe, o progresso fica só no aparelho
+  if (!podeUsarNuvem()) {
+    desassinar.forEach((f) => f());
+    desassinar = [];
+    mudar({ status: "local" });
+    return;
+  }
   const chaveAparelho = `rotaleonida:sincronizado:${usuario.id}`;
   try {
     const nuvem = await baixar(sb, usuario.id);
@@ -267,7 +278,7 @@ export async function comprarPasse(regiao?: Regiao): Promise<ResultadoCompra> {
     });
     const j = (await r.json().catch(() => ({}))) as { url?: string; jaTem?: boolean; erro?: string };
     if (j.jaTem) {
-      definirPasse(true);
+      passeAtivado();
       passe.fechar();
       return "ja-tem";
     }
@@ -293,7 +304,7 @@ export async function confirmarPasse(pagamento: string | null): Promise<{ ativo:
     });
     const j = (await r.json()) as { ativo?: boolean; status?: string };
     if (j.ativo) {
-      definirPasse(true);
+      passeAtivado();
       evento("passe_comprado");
     }
     return { ativo: Boolean(j.ativo), status: j.status };
@@ -308,7 +319,10 @@ export async function jaComprei() {
   const uid = estado.usuario?.id;
   if (sb && uid) {
     const tem = await conferirPasse(sb, uid).catch(() => false);
-    if (tem) passe.fechar();
+    if (tem) {
+      passe.fechar();
+      passeAtivado();
+    }
     return tem;
   }
   await entrarComGoogle();

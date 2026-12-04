@@ -31,7 +31,8 @@ export default function Privacidade() {
       <ul>
         <li>nome, e-mail e foto da conta Google, para identificar você e mostrar sua conta no site;</li>
         <li>
-          seu progresso no mapa: locais achados, missões concluídas, favoritos, pinos, arsenais e o capítulo do anti-spoiler.
+          se você tem o Passe Leonida, seu progresso no mapa: locais achados, missões concluídas, favoritos, pinos, arsenais e o
+          capítulo do anti-spoiler. Sem o Passe, o progresso fica só no seu aparelho e não é enviado para nós.
         </li>
       </ul>
       <p>

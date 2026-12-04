@@ -17,7 +17,7 @@ const TITULO: Record<MotivoPasse, string> = {
   pinos: "Você já usou os {n} pinos grátis",
   offline: "Mapa sem internet é do Passe Leonida",
   atalho: "Isso faz parte do Passe Leonida",
-  progresso: "Salvar progresso é do Passe Leonida",
+  progresso: "Salvar o progresso na nuvem é do Passe Leonida",
   favoritos: "Favoritos são do Passe Leonida",
   ranking: "O ranking dos carros é do Passe Leonida",
   lendarias: "As armas lendárias são do Passe Leonida",

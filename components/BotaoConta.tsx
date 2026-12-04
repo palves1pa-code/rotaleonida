@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CloudOff, LogOut, RefreshCw, Trash2, UserRound } from "lucide-react";
+import { CloudOff, Crown, LogOut, RefreshCw, Smartphone, Trash2, UserRound } from "lucide-react";
+import { passe, useBloqueado } from "@/lib/passe";
 import { apagarDadosDaNuvem, entrarComGoogle, iniciarConta, loginDisponivel, sair, useConta } from "@/lib/nuvem";
 import { useT } from "@/lib/idioma";
 
@@ -47,6 +48,10 @@ export function BotaoConta() {
               <>
                 <CloudOff size={14} aria-hidden /> {t("Não deu para sincronizar agora. Seu progresso segue salvo no aparelho.")}
               </>
+            ) : status === "local" ? (
+              <>
+                <Smartphone size={14} aria-hidden /> {t("Seu progresso fica salvo só neste aparelho. Com o Passe, ele vai para a nuvem e vale em qualquer aparelho.")}
+              </>
             ) : status === "sincronizando" ? (
               <>
                 <RefreshCw size={14} aria-hidden /> {t("Sincronizando…")}
@@ -55,6 +60,18 @@ export function BotaoConta() {
               t("Progresso salvo na nuvem: achados, missões, favoritos, pinos e arsenais.")
             )}
           </p>
+          {status === "local" && (
+            <button
+              className="btn btn-principal"
+              role="menuitem"
+              onClick={() => {
+                setAberto(false);
+                passe.abrir("progresso");
+              }}
+            >
+              <Crown size={16} aria-hidden /> {t("Salvar na nuvem com o Passe")}
+            </button>
+          )}
           <button className="chip" role="menuitem" onClick={() => sair().then(() => setAberto(false))}>
             <LogOut size={16} aria-hidden /> {t("Sair")}
           </button>
@@ -83,7 +100,9 @@ export function BotaoConta() {
 export function ConviteConta() {
   const { usuario } = useConta();
   const t = useT();
-  if (!loginDisponivel() || usuario) return null;
+  const bloqueado = useBloqueado();
+  // sem o Passe o progresso não vai para a nuvem: o cartão do Passe já faz o convite
+  if (!loginDisponivel() || usuario || bloqueado) return null;
   return (
     <p className="convite-conta">
       <button className="link-convite" onClick={() => entrarComGoogle()}>
