@@ -14,11 +14,21 @@ const nextConfig: NextConfig = {
       lazer: "atracoes",
       "servicos-publicos": "governo",
     };
-    return Object.entries(mapa).map(([de, para]) => ({
-      source: `/categoria/${de}`,
-      destination: `/categoria/${para}`,
-      permanent: true,
-    }));
+    return [
+      // Endereço antigo -> domínio próprio (o Google transfere a relevância com o 301).
+      // /api fica de fora: webhooks (Stripe, Mercado Pago) não seguem redirecionamento.
+      {
+        source: "/:caminho((?!api/).*)",
+        has: [{ type: "host" as const, value: "rotaleonida.vercel.app" }],
+        destination: "https://rotaleonida.com/:caminho",
+        permanent: true,
+      },
+      ...Object.entries(mapa).map(([de, para]) => ({
+        source: `/categoria/${de}`,
+        destination: `/categoria/${para}`,
+        permanent: true,
+      })),
+    ];
   },
   async headers() {
     return [

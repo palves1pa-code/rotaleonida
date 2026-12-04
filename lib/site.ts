@@ -1,9 +1,14 @@
+/** Domínio oficial (registrado em 12/2026) */
+export const DOMINIO = "https://rotaleonida.com";
+
 export const SITE = {
   nome: "Rota Leonida",
   descricao:
     "Mapa interativo de Leonida em português: hotéis, lojas, restaurantes, pontos turísticos e o lugar real na Flórida de cada um. Marque o que já achou.",
+  // Domínio próprio em produção; prévias da Vercel usam o próprio endereço
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_ENV === "production" ? DOMINIO : null) ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
