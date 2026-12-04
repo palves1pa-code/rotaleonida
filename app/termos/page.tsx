@@ -39,7 +39,7 @@ export default function Termos() {
       <ul>
         <li>
           <b>Pagamento:</b> no Brasil, feito no Mercado Pago, por Pix ou cartão. Fora do Brasil, feito na Stripe, em dólar, com
-          cartão internacional, Apple Pay ou Google Pay; impostos locais, quando houver, já estão incluídos no preço. O Passe é
+          cartão internacional, Apple Pay ou Google Pay. O Passe é
           liberado assim que o pagamento é confirmado.
         </li>
         <li>

@@ -1,10 +1,11 @@
 import "server-only";
-// Passe Leonida para quem está fora do Brasil: Stripe Checkout em dólar, com imposto automático (Stripe Tax).
+// Passe Leonida para quem está fora do Brasil: Stripe Checkout em dólar.
 // Variáveis (cadastradas na Vercel, nunca no código):
 //   STRIPE_SECRET_KEY       chave secreta (sk_live_... em produção, sk_test_... em teste)
 //   STRIPE_WEBHOOK_SECRET   segredo do webhook (whsec_...) do endpoint /api/passe/stripe
 //   STRIPE_PRICE_ID         (opcional) preço cadastrado no painel da Stripe; sem ele, usa PRECO_USD
-//   STRIPE_IMPOSTO          (opcional) "0" desliga o cálculo automático de imposto
+//   STRIPE_IMPOSTO          (opcional) "1" liga o imposto automático (Stripe Tax). Desligado por padrão:
+//                           o Stripe Tax não aceita contas do Brasil (testado em 12/2026)
 //   STRIPE_FATURA           (opcional) "1" gera fatura (Invoicing) para cada compra
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { PRECO_USD } from "@/lib/passe-preco";
@@ -88,7 +89,7 @@ export async function criarCheckoutStripe(user: { id: string; email?: string | n
     ...(process.env.STRIPE_FATURA === "1" ? { invoice_creation: { enabled: true } } : {}),
   };
   const chave = `passe-${user.id}-${Math.floor(Date.now() / 60000)}`;
-  if (process.env.STRIPE_IMPOSTO !== "0") {
+  if (process.env.STRIPE_IMPOSTO === "1") {
     try {
       const s = await stripe<Sessao>("/checkout/sessions", { ...base, automatic_tax: { enabled: true } }, chave + "-imposto");
       return s.url!;
