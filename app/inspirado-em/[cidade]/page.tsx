@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd, trilha } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { Comparativo } from "@/components/Comparativo";
 import { Pagina } from "@/components/Pagina";
@@ -30,6 +31,7 @@ export default async function CidadeReal({ params }: Props) {
   const lista = ordenarParaVitrine(c.pontos);
   return (
     <Pagina>
+      <JsonLd dados={trilha([["Prédios reais da Flórida", "/inspirado-em"], [c.nome]])} />
       <p className="migalhas">
         <Link href="/inspirado-em">Prédios reais da Flórida</Link> › {c.nome}
       </p>

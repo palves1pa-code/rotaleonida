@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd, trilha } from "@/components/JsonLd";
 import { temItem, urlItem } from "@/lib/itens";
 import { notFound } from "next/navigation";
 import { Map } from "lucide-react";
@@ -38,6 +39,7 @@ export default async function PaginaCategoria({ params }: Props) {
 
   return (
     <Pagina>
+      <JsonLd dados={trilha([["Categorias", "/categorias"], [c.nome]])} />
       <p className="migalhas">
         <Link href="/categorias">Categorias</Link> › {c.nome}
       </p>

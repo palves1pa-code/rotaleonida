@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd, trilha } from "@/components/JsonLd";
 import { notFound } from "next/navigation";
 import { ExternalLink, Map } from "lucide-react";
 import { IconeCategoria } from "@/components/IconeCategoria";
@@ -69,6 +70,7 @@ export default async function PaginaLocal({ params }: Props) {
   return (
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd dados={trilha([["Categorias", "/categorias"], [cat.nome, `/categoria/${cat.id}`], [p.nome ?? cat.singular]])} />
       <p className="migalhas">
         <Link href="/categorias">Categorias</Link> › <Link href={`/categoria/${cat.id}`}>{cat.nome}</Link> › {p.nome}
       </p>
