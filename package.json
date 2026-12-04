@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
+    "indexnow": "node scripts/indexnow.mjs",
     "dados:baixar": "node scripts/fetch-landmarks.mjs",
     "dados:gerar": "node scripts/build-pontos.mjs && node scripts/build-itens-en.mjs && node scripts/build-rotulos.mjs && node scripts/build-missoes.mjs && node scripts/build-gangues.mjs"
   },
