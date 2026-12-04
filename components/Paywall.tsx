@@ -1,7 +1,8 @@
 "use client";
 // Tela do Passe Leonida. "Liberar meu Passe" exige login e leva ao checkout do Mercado Pago.
 import { useEffect, useState } from "react";
-import { Check, Cloud, Crown, Infinity, Lock, RotateCcw, ShieldCheck, X, Zap } from "lucide-react";
+import { Car, Check, ChevronRight, Cloud, Crown, Infinity, Lock, RotateCcw, Route, ShieldCheck, WifiOff, X, Zap } from "lucide-react";
+import { evento } from "@/lib/eventos";
 import { MARCA } from "@/lib/marca";
 import { formatarNumero } from "@/lib/texto";
 import { passe, useBloqueado, useMotivoPasse, usePrevia, useTemPasse, PINOS_GRATIS, type MotivoPasse } from "@/lib/passe";
@@ -210,5 +211,50 @@ export function SeloPasse() {
     <span className="passe-mini" aria-label={t("Recurso do Passe Leonida")}>
       <Lock size={11} strokeWidth={3} aria-hidden /> Passe
     </span>
+  );
+}
+
+/** Cartão do Passe no topo do painel: mostra o que o Passe faz e o preço, abre a tela de compra */
+export function CartaoPasse() {
+  const t = useT();
+  const regiao = useRegiaoPasse();
+  const preco = regiao.regiao === "int" ? `US$ ${PRECO_USD.toFixed(2)}` : `R$ ${PRECO_PASSE.toFixed(2).replace(".", ",")}`;
+  const itens = [
+    [Route, "Rotas prontas no mapa"],
+    [Cloud, "Progresso salvo na conta"],
+    [Car, "Ranking dos carros raros"],
+    [WifiOff, "Mapa sem internet"],
+  ] as const;
+  return (
+    <button
+      type="button"
+      className="cartao-passe"
+      onClick={() => {
+        evento("passe_cartao_painel");
+        passe.abrir("completo");
+      }}
+    >
+      <span className="cartao-passe__topo">
+        <span className="cartao-passe__selo">
+          <Crown size={14} aria-hidden /> Passe Leonida
+        </span>
+        <span className="cartao-passe__preco">
+          {preco} <small>{t("uma vez")}</small>
+        </span>
+      </span>
+      <b className="cartao-passe__titulo">
+        {t("Zere Leonida")} <em>{t("sem rodar à toa")}</em>
+      </b>
+      <span className="cartao-passe__lista">
+        {itens.map(([Icone, txt]) => (
+          <span key={txt}>
+            <Icone size={15} aria-hidden /> {t(txt)}
+          </span>
+        ))}
+      </span>
+      <span className="cartao-passe__cta">
+        {t("Ver o que vem no Passe")} <ChevronRight size={16} aria-hidden />
+      </span>
+    </button>
   );
 }

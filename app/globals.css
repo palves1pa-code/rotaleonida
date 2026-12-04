@@ -1408,3 +1408,86 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 }
 .passe-moeda { display: block; margin: var(--rl-space-2) auto 0; background: none; border: 0; color: var(--rl-text-muted); font-size: var(--rl-text-sm); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .passe-moeda:hover { color: var(--rl-text); }
+
+/* ================= Painel: topo fixo, filtros compactos e cartão do Passe ================= */
+.menu-fixo { position: sticky; top: 0; z-index: 6; background: var(--rl-bg); }
+.menu-fixo::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; pointer-events: none; background: linear-gradient(var(--rl-bg), transparent); opacity: 0; transition: opacity 0.2s; }
+.menu-fixo.compacto::after { opacity: 1; }
+.menu-fixo__corpo { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 12px; }
+.menu-fixo__corpo > * { margin: 0; }
+.menu-fixo .rl-sidebar__header { transition: height 0.25s ease; background-position: center 38%; }
+.menu-fixo .rl-sidebar__header .rl-logo { transition: height 0.25s ease, bottom 0.25s ease; }
+.menu-fixo.compacto .rl-sidebar__header { height: 72px; }
+.menu-fixo.compacto .rl-sidebar__header .rl-logo { height: 38px; bottom: 12px; }
+.menu-fixo.compacto .menu-contador { display: none; }
+.menu-fixo.compacto .rl-tab { height: 42px; }
+.menu-conteudo { padding-top: 6px; }
+.trilho-grupos { top: var(--menu-fixo-h, 0px); }
+.grupo { scroll-margin-top: calc(var(--menu-fixo-h, 0px) + 12px); }
+@media (max-width: 899px) {
+  .menu-fixo__corpo { padding: 4px 16px 10px; }
+  .rl-tab { height: 44px; font-size: 14px; }
+}
+
+/* filtros: segmento + linha com condado e gangues */
+.filtros-barra { display: flex; flex-direction: column; gap: 8px; }
+.segmento { display: flex; padding: 3px; gap: 2px; border-radius: 12px; background: var(--rl-surface); box-shadow: inset 0 0 0 1px var(--rl-border); }
+.segmento button {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; min-width: 0;
+  border: 0; border-radius: 9px; background: none; color: var(--rl-text-muted); font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap;
+}
+.segmento button:last-child { flex: 0 0 44px; }
+.segmento button:hover { color: var(--rl-text); }
+.segmento button[aria-pressed="true"] { background: var(--rl-grad-neon-curto); color: var(--rl-noite); font-weight: 600; }
+.filtros-linha { display: flex; gap: 8px; }
+.seletor-condado {
+  position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px;
+  border-radius: 10px; background: var(--rl-surface); box-shadow: inset 0 0 0 1px var(--rl-border); color: var(--rl-text-muted); cursor: pointer;
+}
+.seletor-condado select {
+  flex: 1; min-width: 0; height: 100%; appearance: none; -webkit-appearance: none; border: 0; background: none; outline: none;
+  color: var(--rl-text); font: inherit; font-size: 14px; cursor: pointer;
+}
+.seletor-condado select option { background: var(--rl-bg); color: var(--rl-text); }
+.seletor-condado:focus-within { box-shadow: inset 0 0 0 1.5px var(--rl-rosa); }
+.chip-mini {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--rl-surface); box-shadow: inset 0 0 0 1px var(--rl-border); color: var(--rl-text-muted); font: inherit; font-size: 14px;
+}
+.chip-mini[aria-pressed="true"] { background: var(--rl-grad-neon-curto); color: var(--rl-noite); font-weight: 600; box-shadow: none; }
+.categorias-cabeca { display: flex; align-items: center; gap: 4px; margin-bottom: 10px; }
+.categorias-cabeca .rl-section-title { flex: 1; margin: 0; }
+.link-mini { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border: 0; background: none; color: var(--rl-text-muted); font: inherit; font-size: 13px; cursor: pointer; border-radius: 6px; }
+.link-mini:hover:not(:disabled) { color: var(--rl-text); background: var(--rl-surface); }
+.link-mini:disabled { opacity: 0.4; cursor: default; }
+
+/* cartão do Passe no painel */
+.cartao-passe {
+  position: relative; display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 14px 16px; text-align: left; cursor: pointer;
+  border: 1.5px solid transparent; border-radius: var(--rl-radius-card, 16px); color: #fff; overflow: hidden;
+  background: radial-gradient(120% 140% at 100% 0%, rgb(255 79 139 / .28), transparent 55%), var(--rl-grad-placa) padding-box, var(--rl-grad-neon) border-box;
+  box-shadow: var(--rl-borda-placa), 0 8px 24px rgb(0 0 0 / .35);
+  font: inherit;
+}
+.cartao-passe:hover, .cartao-passe:focus-visible { filter: brightness(1.08); }
+.cartao-passe__topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cartao-passe__selo { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: rgb(0 0 0 / .28); color: var(--rl-manga); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.cartao-passe__preco { font-family: var(--rl-font-display); font-weight: 800; font-size: 20px; line-height: 1; white-space: nowrap; }
+.cartao-passe__preco small { font-family: var(--rl-font-body); font-weight: 500; font-size: 12px; opacity: .8; }
+.cartao-passe__titulo { font-family: var(--rl-font-display); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 19px; line-height: 1.1; letter-spacing: .01em; }
+.cartao-passe__titulo em { color: var(--rl-manga); }
+.cartao-passe__lista { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 13px; line-height: 1.25; color: rgb(255 255 255 / .92); }
+.cartao-passe__lista span { display: flex; align-items: flex-start; gap: 6px; }
+.cartao-passe__lista svg { flex: none; margin-top: 1px; color: var(--rl-manga); }
+.cartao-passe__cta {
+  display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 4px; height: 40px; border-radius: 999px;
+  background: var(--rl-manga); color: #1a1020; font-family: var(--rl-font-display); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 15px; letter-spacing: .03em;
+}
+@media (max-width: 899px) {
+  .cartao-passe { padding: 12px 14px; gap: 6px; }
+  .cartao-passe__titulo { font-size: 17px; }
+  .cartao-passe__lista { font-size: 12.5px; gap: 4px 8px; }
+  .cartao-passe__cta { height: 38px; font-size: 14px; }
+  .trilho-grupos { box-shadow: 0 6px 12px var(--rl-bg); }
+}
+@media (max-width: 360px) { .cartao-passe__lista { grid-template-columns: 1fr; } }

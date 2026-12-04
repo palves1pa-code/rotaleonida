@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
+import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, ChevronDown, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -34,7 +34,7 @@ import { BotaoConta, ConviteConta } from "./BotaoConta";
 import { IconeCategoria } from "./IconeCategoria";
 import { GanharDinheiro } from "./painel/GanharDinheiro";
 import { AtalhoColecao } from "./painel/AtalhoColecao";
-import { SeloPasse } from "./Paywall";
+import { CartaoPasse, SeloPasse } from "./Paywall";
 import { PINOS_GRATIS, passe, useBloqueado } from "@/lib/passe";
 import { evento } from "@/lib/eventos";
 import { intencoesDaBusca, respostaFaq } from "@/lib/intencoes";
@@ -95,6 +95,18 @@ export function AppMapa() {
   const [busca, setBusca] = useState("");
   const [selId, setSelId] = useState<string | null>(null);
   const [painelAberto, setPainelAberto] = useState(false);
+  const [compacto, setCompacto] = useState(false);
+  // altura do topo fixo do painel: o trilho de grupos gruda logo abaixo dele
+  const corpoRef = useRef<HTMLDivElement>(null);
+  const fixoRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const fixo = fixoRef.current;
+    const corpo = corpoRef.current;
+    if (!fixo || !corpo || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => corpo.style.setProperty("--menu-fixo-h", `${fixo.offsetHeight}px`));
+    ro.observe(fixo);
+    return () => ro.disconnect();
+  }, []);
   const achados = useAchados();
   const favoritos = useFavoritos();
   const naMinhaRota = useMinhaRota();
@@ -559,12 +571,13 @@ export function AppMapa() {
           <ChevronUp size={18} className="painel-seta" aria-hidden />
         </button>
 
-        <div className="painel-corpo">
+        <div className="painel-corpo" ref={corpoRef} onScroll={(e) => setCompacto(e.currentTarget.scrollTop > 24)}>
+          <div className={`menu-fixo${compacto ? " compacto" : ""}`} ref={fixoRef}>
           <div className="rl-sidebar__header menu-cabecalho">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="rl-logo" src={MARCA.logoEscuro} alt="Rota Leonida" width={230} height={48} />
           </div>
-          <div className="menu-conteudo">
+          <div className="menu-fixo__corpo">
           <div className="busca rl-search busca-menu">
             <Search size={18} aria-hidden />
             <input
@@ -606,6 +619,10 @@ export function AppMapa() {
               <BookOpen size={17} aria-hidden /> {t("História")}
             </button>
           </div>
+          </div>
+          </div>
+          <div className="menu-conteudo">
+          {bloqueado && aba !== "historia" && <CartaoPasse />}
 
           {aba === "real" ? (
             <section className="painel-real">
@@ -616,12 +633,17 @@ export function AppMapa() {
                   { n: formatarNumero(filtrados.length) },
                 )}
               </p>
-              <div className="filtros" role="group" aria-label={t("Mostrar")}>
+              <div className="segmento" role="group" aria-label={t("Mostrar")}>
                 {MODOS.map((m) => (
-                  <button key={m.id} aria-pressed={modo === m.id} className="rl-chip" onClick={() => setModo(m.id)}>
+                  <button
+                    key={m.id}
+                    aria-pressed={modo === m.id}
+                    onClick={() => setModo(m.id)}
+                    aria-label={m.id === "favoritos" ? t(m.nome) : undefined}
+                    title={m.id === "favoritos" ? t(m.nome) : undefined}
+                  >
                     {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
-                    {m.id === "favoritos" && <Star size={16} aria-hidden />}
-                    {t(m.nome)}
+                    {m.id === "favoritos" ? <Star size={15} aria-hidden /> : t(m.nome)}
                   </button>
                 ))}
               </div>
@@ -786,40 +808,50 @@ export function AppMapa() {
             <PainelHistoria dados={dadosMissoes} concluidas={achados} onAbrirMissao={(id) => { abrirMissao(id); setPainelAberto(false); }} />
           ) : (
             <>
-              <div className="filtros" role="group" aria-label={t("Mostrar")}>
-                {MODOS.map((m) => (
-                  <button key={m.id} aria-pressed={modo === m.id} className="rl-chip" onClick={() => setModo(m.id)}>
-                    {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
-                    {m.id === "favoritos" && <Star size={16} aria-hidden />}
-                    {t(m.nome)}
-                  </button>
-                ))}
-              </div>
-              {condados.length > 1 && (
-                <div className="filtros filtro-condado" role="group" aria-label={t("Condado")}>
-                  <MapPinned size={16} aria-hidden className="filtro-condado__icone" />
-                  <button className="rl-chip" aria-pressed={!condado} onClick={() => setCondado(null)}>
-                    {t("Todos os condados")}
-                  </button>
-                  {condados.map(([c, n]) => (
-                    <button key={c} className="rl-chip" aria-pressed={condado === c} onClick={() => setCondado(condado === c ? null : c)}>
-                      {c.replace(/ County$/, "")} <span className="rl-chip__num">{formatarNumero(n)}</span>
+              <div className="filtros-barra">
+                <div className="segmento" role="group" aria-label={t("Mostrar")}>
+                  {MODOS.map((m) => (
+                    <button
+                      key={m.id}
+                      aria-pressed={modo === m.id}
+                      onClick={() => setModo(m.id)}
+                      aria-label={m.id === "favoritos" ? t(m.nome) : undefined}
+                      title={m.id === "favoritos" ? t(m.nome) : undefined}
+                    >
+                      {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
+                      {m.id === "favoritos" ? <Star size={15} aria-hidden /> : t(m.nome)}
                     </button>
                   ))}
                 </div>
-              )}
+                <div className="filtros-linha">
+                  {condados.length > 1 && (
+                    <label className="seletor-condado">
+                      <MapPinned size={15} aria-hidden />
+                      <select value={condado ?? ""} onChange={(e) => setCondado(e.target.value || null)} aria-label={t("Condado")}>
+                        <option value="">{t("Todos os condados")}</option>
+                        {condados.map(([c, n]) => (
+                          <option key={c} value={c}>
+                            {c.replace(/ County$/, "")} ({formatarNumero(n)})
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown size={15} aria-hidden />
+                    </label>
+                  )}
+                  <button className="chip-mini" aria-pressed={mostrarGangues} onClick={() => setMostrarGangues((v) => !v)}>
+                    <Skull size={15} aria-hidden /> {t("Gangues")}
+                  </button>
+                </div>
+              </div>
               {!termo && (
                 <section className="categorias">
-                  <h2 className="rl-section-title">{t("O que mostrar")}</h2>
-                  <div className="filtros acoes-mapa">
-                    <button className="rl-chip" onClick={() => setAtivas(new Set())} disabled={ativas.size === 0}>
-                      <EyeOff size={18} aria-hidden /> {t("Limpar mapa")}
+                  <div className="categorias-cabeca">
+                    <h2 className="rl-section-title">{t("O que mostrar")}</h2>
+                    <button className="link-mini" onClick={() => setAtivas(new Set([...TODAS].filter((c) => !ehCuriosidade(c))))}>
+                      <Eye size={14} aria-hidden /> {t("Tudo")}
                     </button>
-                    <button className="rl-chip" onClick={() => setAtivas(new Set([...TODAS].filter((c) => !ehCuriosidade(c))))}>
-                      <Eye size={18} aria-hidden /> {t("Mostrar tudo")}
-                    </button>
-                    <button className="rl-chip" aria-pressed={mostrarGangues} onClick={() => setMostrarGangues((v) => !v)}>
-                      <Skull size={18} aria-hidden /> {t("Territórios de gangues")}
+                    <button className="link-mini" onClick={() => setAtivas(new Set())} disabled={ativas.size === 0}>
+                      <EyeOff size={14} aria-hidden /> {t("Limpar")}
                     </button>
                   </div>
                   {ativas.size === 0 && <p className="dica">{t("Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.")}</p>}

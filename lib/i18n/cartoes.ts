@@ -3,6 +3,15 @@ import { AVISO_LEGAL } from "../marca";
 
 /** Cartões do mapa (ponto, missão, pino, gangue), boas-vindas, conta e Passe */
 export const CARTOES: Dicionario = {
+  // ---- Cartão do Passe no painel e filtros compactos ----
+  "Gangues": { en: "Gangs", es: "Pandillas" },
+  "Tudo": { en: "All", es: "Todo" },
+  "uma vez": { en: "one-time", es: "una vez" },
+  "Rotas prontas no mapa": { en: "Ready-made routes on the map", es: "Rutas listas en el mapa" },
+  "Progresso salvo na conta": { en: "Progress saved to your account", es: "Progreso guardado en tu cuenta" },
+  "Ranking dos carros raros": { en: "Rare car ranking", es: "Ranking de autos raros" },
+  "Mapa sem internet": { en: "Offline map", es: "Mapa sin internet" },
+  "Ver o que vem no Passe": { en: "See what the Pass includes", es: "Ver qué incluye el Pase" },
   // ---- Comuns ----
   "Fechar": { en: "Close", es: "Cerrar" },
   "Fonte:": { en: "Source:", es: "Fuente:" },
