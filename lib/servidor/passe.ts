@@ -10,8 +10,10 @@ import { PRECO_PASSE } from "@/lib/passe-preco";
 
 const MP = "https://api.mercadopago.com";
 
+export const bancoConfigurado = () => Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL);
+/** Mercado Pago (Brasil) pronto para cobrar */
 export function configurado() {
-  return Boolean(process.env.MP_ACCESS_TOKEN && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.NEXT_PUBLIC_SUPABASE_URL);
+  return Boolean(process.env.MP_ACCESS_TOKEN) && bancoConfigurado();
 }
 
 function admin() {
@@ -92,36 +94,48 @@ export async function processarPagamento(id: string, donoEsperado?: string) {
   const p: Pagamento = await mp(`/v1/payments/${encodeURIComponent(id)}`);
   const userId = p.external_reference;
   if (!userId || (donoEsperado && userId !== donoEsperado)) return { status: p.status, ativo: false };
-  const db = admin();
-  await db.from("pagamentos").upsert({
-    pagamento_id: String(p.id),
-    user_id: userId,
-    status: p.status,
-    valor: p.transaction_amount,
-    metodo: p.payment_type_id ?? null,
-    atualizado_em: new Date().toISOString(),
-  });
+  await registrarPagamento({ pagamentoId: String(p.id), userId, status: p.status, valor: p.transaction_amount, metodo: p.payment_type_id ?? null, moeda: "BRL" });
   if (p.status === "approved" && p.transaction_amount >= PRECO_PASSE - 0.01) {
-    await db.from("passes").upsert({
-      user_id: userId,
-      status: "ativo",
-      pagamento_id: String(p.id),
-      valor: p.transaction_amount,
-      metodo: p.payment_type_id ?? null,
-      pago_em: p.date_approved ?? new Date().toISOString(),
-      atualizado_em: new Date().toISOString(),
-    });
+    await ativarPasse({ userId, pagamentoId: String(p.id), valor: p.transaction_amount, metodo: p.payment_type_id ?? null, moeda: "BRL", pagoEm: p.date_approved ?? new Date().toISOString() });
     return { status: p.status, ativo: true };
   }
-  if (p.status === "refunded" || p.status === "charged_back") {
-    // Só desliga se o passe veio deste pagamento
-    await db
-      .from("passes")
-      .update({ status: "reembolsado", atualizado_em: new Date().toISOString() })
-      .eq("user_id", userId)
-      .eq("pagamento_id", String(p.id));
-  }
+  if (p.status === "refunded" || p.status === "charged_back") await marcarReembolso(String(p.id), p.status);
   return { status: p.status, ativo: false };
+}
+
+// ---- gravação comum aos dois provedores (Mercado Pago e Stripe) ----
+type Registro = { pagamentoId: string; userId: string; status: string; valor: number; metodo: string | null; moeda: string };
+
+export async function registrarPagamento(r: Registro) {
+  await admin().from("pagamentos").upsert({
+    pagamento_id: r.pagamentoId,
+    user_id: r.userId,
+    status: r.status,
+    valor: r.valor,
+    metodo: r.metodo,
+    moeda: r.moeda,
+    atualizado_em: new Date().toISOString(),
+  });
+}
+
+export async function ativarPasse(r: Omit<Registro, "status"> & { pagoEm: string }) {
+  await admin().from("passes").upsert({
+    user_id: r.userId,
+    status: "ativo",
+    pagamento_id: r.pagamentoId,
+    valor: r.valor,
+    metodo: r.metodo,
+    moeda: r.moeda,
+    pago_em: r.pagoEm,
+    atualizado_em: new Date().toISOString(),
+  });
+}
+
+/** Reembolso ou contestação: desliga o Passe só se ele veio deste pagamento */
+export async function marcarReembolso(pagamentoId: string, status: string) {
+  const db = admin();
+  await db.from("pagamentos").update({ status, atualizado_em: new Date().toISOString() }).eq("pagamento_id", pagamentoId);
+  await db.from("passes").update({ status: "reembolsado", atualizado_em: new Date().toISOString() }).eq("pagamento_id", pagamentoId);
 }
 
 /** Confere a assinatura do aviso do Mercado Pago (se MP_WEBHOOK_SECRET estiver definido) */

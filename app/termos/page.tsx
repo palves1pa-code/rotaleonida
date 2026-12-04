@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Pagina } from "@/components/Pagina";
 import { CONTATO } from "@/lib/site";
 import { AVISO_LEGAL } from "@/lib/marca";
-import { PRECO_PASSE } from "@/lib/passe-preco";
+import { PRECO_PASSE, PRECO_USD } from "@/lib/passe-preco";
 
 export const metadata: Metadata = {
   title: "Termos de uso",
@@ -31,15 +31,16 @@ export default function Termos() {
 
       <h2>Passe Leonida</h2>
       <p>
-        O Passe Leonida é um pagamento único de <b>{preco}</b> que libera, na sua conta Google, os recursos marcados com o
+        O Passe Leonida é um pagamento único de <b>{preco}</b> no Brasil (ou <b>US$ {PRECO_USD.toFixed(2)}</b> fora do Brasil) que libera, na sua conta Google, os recursos marcados com o
         selo “Passe”, entre eles: salvar o progresso (locais achados, missões, conquistas e favoritos), traçar rotas no mapa,
         o ranking dos carros raros, as armas lendárias, pinos ilimitados e o mapa sem internet. Não é assinatura: não há
         cobrança recorrente.
       </p>
       <ul>
         <li>
-          <b>Pagamento:</b> feito no Mercado Pago, por Pix ou cartão. O Passe é liberado assim que o Mercado Pago confirma o
-          pagamento.
+          <b>Pagamento:</b> no Brasil, feito no Mercado Pago, por Pix ou cartão. Fora do Brasil, feito na Stripe, em dólar, com
+          cartão internacional, Apple Pay ou Google Pay; impostos locais, quando houver, já estão incluídos no preço. O Passe é
+          liberado assim que o pagamento é confirmado.
         </li>
         <li>
           <b>“Para sempre”:</b> o Passe vale enquanto a Rota Leonida estiver no ar, incluindo os recursos do Passe que forem
@@ -48,7 +49,7 @@ export default function Termos() {
         <li>
           <b>7 dias para desistir:</b> se não gostar, peça o reembolso em até 7 dias depois da compra escrevendo para{" "}
           <a href={`mailto:${CONTATO}`}>{CONTATO}</a> com o e-mail da conta Google usada. Devolvemos o valor integral pelo
-          Mercado Pago e o Passe é desativado.
+          mesmo meio de pagamento (Mercado Pago ou Stripe) e o Passe é desativado.
         </li>
         <li>
           <b>Uso pessoal:</b> o Passe é da conta que comprou e não pode ser revendido ou compartilhado.

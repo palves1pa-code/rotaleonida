@@ -269,4 +269,9 @@ export const CARTOES: Dicionario = {
     en: "Hi! I bought the Passe Leonida but it wasn't unlocked. I'll send the receipt and the e-mail I used to sign in.",
     es: "¡Hola! Compré el Passe Leonida y no se desbloqueó. Voy a enviar el comprobante y el e-mail que usé para entrar.",
   },
+  "No Brasil? Pagar em reais, com Pix": { en: "In Brazil? Pay in reais with Pix", es: "¿En Brasil? Paga en reales con Pix" },
+  "Fora do Brasil? Pagar em dólar, com cartão internacional": {
+    en: "Outside Brazil? Pay in US dollars by card",
+    es: "¿Fuera de Brasil? Paga en dólares con tarjeta internacional",
+  },
 };

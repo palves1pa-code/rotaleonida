@@ -6,7 +6,8 @@ import { MARCA } from "@/lib/marca";
 import { formatarNumero } from "@/lib/texto";
 import { passe, useBloqueado, useMotivoPasse, usePrevia, useTemPasse, PINOS_GRATIS, type MotivoPasse } from "@/lib/passe";
 import { comprarPasse, jaComprei, useConta } from "@/lib/nuvem";
-import { PRECO_CHEIO, PRECO_PASSE } from "@/lib/passe-preco";
+import { PRECO_CHEIO, PRECO_PASSE, PRECO_USD, PRECO_USD_CHEIO } from "@/lib/passe-preco";
+import { useRegiaoPasse } from "@/lib/passe-regiao";
 import { useT } from "@/lib/idioma";
 import { BotaoSuporte } from "./passe/BotaoSuporte";
 
@@ -48,12 +49,13 @@ export function Paywall({ locais, carros, lendarias }: Props) {
   const conta = useConta();
   const [ocupado, setOcupado] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
+  const regiao = useRegiaoPasse();
   useEffect(() => setAviso(null), [motivo]);
   if (!motivo) return null;
   const comprar = async () => {
     setOcupado(true);
     setAviso(null);
-    const r = await comprarPasse();
+    const r = await comprarPasse(regiao.regiao);
     if (r === "erro") setAviso(t("Não deu para abrir o pagamento agora. Tente de novo em instantes."));
     if (r === "indisponivel") setAviso(t("O pagamento ainda não está disponível. Volte em breve."));
     if (r !== "redirecionando" && r !== "login") setOcupado(false);
@@ -65,6 +67,9 @@ export function Paywall({ locais, carros, lendarias }: Props) {
     setOcupado(false);
   };
   const real = (v: number) => `R$ ${v.toFixed(2).replace(".", ",")}`;
+  const dolar = (v: number) => `US$ ${v.toFixed(2)}`;
+  const int = regiao.regiao === "int";
+  const outra = int ? "br" : "int";
 
   return (
     <div className="passe-fundo" role="dialog" aria-modal="true" aria-labelledby="passe-titulo" onClick={passe.fechar}>
@@ -121,7 +126,15 @@ export function Paywall({ locais, carros, lendarias }: Props) {
             <div>
               <small>{t("Pagamento único")}</small>
               <p>
-                <s>{real(PRECO_CHEIO)}</s> <b>{real(PRECO_PASSE)}</b>
+                {int ? (
+                  <>
+                    <s>{dolar(PRECO_USD_CHEIO)}</s> <b>{dolar(PRECO_USD)}</b>
+                  </>
+                ) : (
+                  <>
+                    <s>{real(PRECO_CHEIO)}</s> <b>{real(PRECO_PASSE)}</b>
+                  </>
+                )}
               </p>
               <small>{t("preço de lançamento")}</small>
             </div>
@@ -132,6 +145,11 @@ export function Paywall({ locais, carros, lendarias }: Props) {
           <button className="btn btn-principal passe-cta" onClick={comprar} disabled={ocupado}>
             <Crown size={18} aria-hidden /> {ocupado ? t("Abrindo o pagamento…") : t("Liberar meu Passe")}
           </button>
+          {regiao.disponiveis.includes(outra) && (
+            <button type="button" className="passe-moeda" onClick={() => regiao.escolher(outra)}>
+              {int ? t("No Brasil? Pagar em reais, com Pix") : t("Fora do Brasil? Pagar em dólar, com cartão internacional")}
+            </button>
+          )}
           {!conta.usuario && <p className="passe-nota">{t("Você entra com o Google antes de pagar: o Passe fica na sua conta e vale em qualquer aparelho.")}</p>}
           {aviso && (
             <p className="passe-nota passe-nota--aviso" role="alert">

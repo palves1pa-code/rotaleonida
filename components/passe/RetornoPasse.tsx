@@ -1,5 +1,5 @@
 "use client";
-// Volta do Mercado Pago: confere o pagamento e mostra se o Passe foi liberado.
+// Volta do checkout (Mercado Pago ou Stripe): confere o pagamento e mostra se o Passe foi liberado.
 // Pix pode ficar "pendente" alguns instantes: conferimos de novo a cada 5 s por 2 minutos.
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -19,7 +19,8 @@ export function RetornoPasse() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    const pagamento = q.get("payment_id") ?? q.get("collection_id");
+    // Mercado Pago volta com payment_id/collection_id; Stripe, com a sessão (cs_...)
+    const pagamento = q.get("payment_id") ?? q.get("collection_id") ?? q.get("sessao");
     const resultado = q.get("resultado");
     let tentativas = 0;
     let parar = false;
@@ -34,7 +35,7 @@ export function RetornoPasse() {
         return;
       }
       if (r.ativo) return setFase("ativo");
-      if (resultado === "falhou" || r.status === "rejected" || r.status === "cancelled") return setFase("falhou");
+      if (resultado === "falhou" || resultado === "cancelado" || r.status === "rejected" || r.status === "cancelled") return setFase("falhou");
       setFase("pendente");
       if (++tentativas < 28) timer = setTimeout(conferir, 5000);
     };

@@ -1406,3 +1406,5 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
   .tabela-dica tbody th { grid-column: 1 / -1; font-size: var(--rl-text-md); }
   .tabela-dica td::before { content: attr(data-rotulo); display: block; font-size: var(--rl-text-xs); color: var(--rl-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
 }
+.passe-moeda { display: block; margin: var(--rl-space-2) auto 0; background: none; border: 0; color: var(--rl-text-muted); font-size: var(--rl-text-sm); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.passe-moeda:hover { color: var(--rl-text); }

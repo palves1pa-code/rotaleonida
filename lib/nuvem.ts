@@ -13,6 +13,7 @@ import { evento } from "./eventos";
 import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
 import { favoritos, minhaRota, progresso } from "./progresso";
 import { definirPasse, passe } from "./passe";
+import type { Regiao } from "./passe-preco";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const CHAVE_PUBLICA = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -153,11 +154,14 @@ async function aoEntrar(sb: SupabaseClient, usuario: User) {
     .then((tem) => {
       // Voltou do login pelo botão "Liberar meu Passe": segue direto para o pagamento
       let queriaComprar = false;
+      let regiaoPedida: Regiao | undefined;
       try {
-        queriaComprar = sessionStorage.getItem(CHAVE_COMPRA) === "1";
+        const v = sessionStorage.getItem(CHAVE_COMPRA);
+        queriaComprar = Boolean(v);
+        regiaoPedida = v === "br" || v === "int" ? v : undefined;
         sessionStorage.removeItem(CHAVE_COMPRA);
       } catch {}
-      if (queriaComprar && !tem) comprarPasse();
+      if (queriaComprar && !tem) comprarPasse(regiaoPedida);
     });
   const chaveAparelho = `rotaleonida:sincronizado:${usuario.id}`;
   try {
@@ -234,7 +238,7 @@ export async function sair() {
   await supabase()?.auth.signOut();
 }
 
-// ---- Passe Leonida (pagamento pelo Mercado Pago, ver app/api/passe) ----
+// ---- Passe Leonida (Mercado Pago no Brasil, Stripe fora; ver app/api/passe) ----
 const CHAVE_COMPRA = "rotaleonida:comprar-apos-login";
 
 export async function token() {
@@ -244,19 +248,23 @@ export async function token() {
 
 export type ResultadoCompra = "redirecionando" | "login" | "ja-tem" | "erro" | "indisponivel";
 
-/** Botão "Liberar meu Passe": exige login (o Passe fica na conta) e manda para o checkout do Mercado Pago */
-export async function comprarPasse(): Promise<ResultadoCompra> {
-  evento("passe_compra_iniciada");
+/** Botão "Liberar meu Passe": exige login (o Passe fica na conta) e manda para o checkout (Mercado Pago no Brasil, Stripe fora) */
+export async function comprarPasse(regiao?: Regiao): Promise<ResultadoCompra> {
+  evento("passe_compra_iniciada", regiao ? { regiao } : undefined);
   const tk = await token();
   if (!tk) {
     try {
-      sessionStorage.setItem(CHAVE_COMPRA, "1");
+      sessionStorage.setItem(CHAVE_COMPRA, regiao ?? "1");
     } catch {}
     await entrarComGoogle();
     return "login";
   }
   try {
-    const r = await fetch("/api/passe/checkout", { method: "POST", headers: { Authorization: `Bearer ${tk}` } });
+    const r = await fetch("/api/passe/checkout", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ regiao }),
+    });
     const j = (await r.json().catch(() => ({}))) as { url?: string; jaTem?: boolean; erro?: string };
     if (j.jaTem) {
       definirPasse(true);
