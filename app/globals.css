@@ -1383,3 +1383,26 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .item-navegacao a { max-width: 48%; }
 .item-perto small { color: var(--rl-text-muted); }
 .troca-idioma { font-size: var(--rl-text-sm); }
+
+/* ---------- Dicas (landing pages) ---------- */
+.tabela-rolagem { overflow-x: auto; margin: var(--rl-space-3) 0 var(--rl-space-5); }
+.tabela-dica { width: 100%; border-collapse: collapse; font-size: var(--rl-text-sm); }
+.tabela-dica th, .tabela-dica td { text-align: left; padding: var(--rl-space-2) var(--rl-space-3); border-bottom: 1px solid var(--rl-border); vertical-align: top; }
+.tabela-dica thead th { color: var(--rl-text-muted); font-weight: var(--rl-weight-label); text-transform: uppercase; font-size: var(--rl-text-xs); letter-spacing: 0.06em; white-space: nowrap; }
+.tabela-dica tbody th { font-weight: var(--rl-weight-label); }
+.tabela-dica td:nth-child(2) { white-space: nowrap; }
+.faq-curta { display: grid; gap: var(--rl-space-3); margin: var(--rl-space-3) 0 var(--rl-space-5); }
+.faq-curta dt { font-weight: var(--rl-weight-label); }
+.faq-curta dd { margin: 2px 0 0; color: var(--rl-text-muted); }
+.lista-dicas { list-style: none; padding: 0; display: grid; gap: var(--rl-space-3); }
+.lista-dicas a { display: flex; flex-direction: column; gap: 4px; padding: var(--rl-space-3) var(--rl-space-4); border: 1px solid var(--rl-border); border-radius: var(--rl-radius-chip); background: var(--rl-surface); text-decoration: none; color: var(--rl-text); }
+.lista-dicas a:hover { border-color: var(--rl-text-muted); }
+.lista-dicas small { color: var(--rl-text-muted); }
+@media (max-width: 600px) {
+  .tabela-dica thead { display: none; }
+  .tabela-dica, .tabela-dica tbody, .tabela-dica tr { display: block; }
+  .tabela-dica tr { padding: var(--rl-space-3) 0; border-bottom: 1px solid var(--rl-border); display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--rl-space-3); }
+  .tabela-dica th, .tabela-dica td { border: 0; padding: 0; white-space: normal !important; }
+  .tabela-dica tbody th { grid-column: 1 / -1; font-size: var(--rl-text-md); }
+  .tabela-dica td::before { content: attr(data-rotulo); display: block; font-size: var(--rl-text-xs); color: var(--rl-text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+}

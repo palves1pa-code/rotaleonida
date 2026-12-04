@@ -4,6 +4,7 @@ import { cidadesReais, pontosComPagina, pontosDaCategoria } from "@/lib/dados";
 import { SITE } from "@/lib/site";
 import { CATEGORIAS_GUIA } from "@/lib/guias";
 import { REGIOES } from "@/lib/regioes";
+import { DICAS, urlDica } from "@/lib/dicas";
 import { ITENS, itemRico, urlItem, urlItemEn } from "@/lib/itens";
 import { GRUPOS, PECAS, grupoListaTudo, pecasDoGrupo, tiposDoGrupo, urlPeca, urlTipo } from "@/lib/roupas";
 
@@ -20,6 +21,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return [
         { url: languages["pt-BR"], changeFrequency: "weekly" as const, priority: 0.7, alternates: { languages } },
         { url: languages.en, changeFrequency: "weekly" as const, priority: 0.7, alternates: { languages } },
+      ];
+    }),
+    { url: u("/dicas"), changeFrequency: "weekly", priority: 0.8, alternates: { languages: { en: u("/en/tips") } } },
+    { url: u("/en/tips"), changeFrequency: "weekly", priority: 0.8, alternates: { languages: { "pt-BR": u("/dicas") } } },
+    ...DICAS.flatMap((d) => {
+      const languages = { "pt-BR": u(urlDica(d, "pt")), en: u(urlDica(d, "en")) };
+      return [
+        { url: languages["pt-BR"], changeFrequency: "weekly" as const, priority: 0.8, alternates: { languages } },
+        { url: languages.en, changeFrequency: "weekly" as const, priority: 0.8, alternates: { languages } },
       ];
     }),
     ...ITENS.filter(itemRico).flatMap((p) => {

@@ -15,6 +15,7 @@ const RECURSOS = [
 const GUIAS = [
   { href: "/arsenal", nome: "Arsenal" },
   { href: "/categorias", nome: "Categorias" },
+  { href: "/dicas", nome: "Dicas" },
   { href: "/guias", nome: "Checklists" },
   { href: "/inspirado-em", nome: "Jogo × Real" },
   { href: "/regioes", nome: "Regiões" },
@@ -28,7 +29,7 @@ const ANTES = [
 const DEPOIS = [{ href: "/sobre", nome: "Sobre" }];
 
 // Páginas filhas que acendem o item do menu
-const PAI: Record<string, string> = { "/regiao": "/regioes", "/categoria": "/categorias", "/local": "/categorias", "/guia": "/guias", "/onde-fica": "/guias" };
+const PAI: Record<string, string> = { "/regiao": "/regioes", "/categoria": "/categorias", "/local": "/categorias", "/guia": "/guias", "/onde-fica": "/guias", "/dicas": "/dicas" };
 
 function Guias({ ativo }: { ativo: string }) {
   const [aberto, setAberto] = useState(false);

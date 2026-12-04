@@ -7,6 +7,7 @@ import { IdiomaDaPagina } from "./IdiomaDaPagina";
 const NAV = [
   { href: "/en", nome: "Home" },
   { href: "/en/guides", nome: "Checklists" },
+  { href: "/en/tips", nome: "Guides" },
 ];
 
 export const AVISO_EN =
