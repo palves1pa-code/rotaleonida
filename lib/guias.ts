@@ -14,7 +14,8 @@ export type SecaoGuia = { titulo: string; itens: ItemGuia[] };
 export const CATEGORIAS_GUIA: Categoria[] = CATEGORIAS.filter(
   (c) => {
     const lista = PONTOS.filter((p) => p.categoria === c.id);
-    return c.grupo !== "lugares" && lista.length > 0 && lista.every((p) => p.fonte === "mapgenie");
+    const doGuia = lista.filter((p) => p.fonte === "mapgenie").length;
+    return c.grupo !== "lugares" && lista.length > 0 && doGuia / lista.length >= 0.8;
   },
 );
 
