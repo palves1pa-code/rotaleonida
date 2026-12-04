@@ -61,7 +61,10 @@ const MODOS: { id: Modo; nome: string }[] = [
 const TODAS = new Set(CATEGORIAS.map((c) => c.id));
 const PADRAO = new Set(CATEGORIAS.filter((c) => !c.ocultaPorPadrao).map((c) => c.id));
 const CHAVE_FILTROS = "rotaleonida:filtros:v2";
-type Aba = "mapa" | "real" | "historia";
+type Aba = "mapa" | "rotas" | "real" | "historia";
+/** "Lugares de Leonida" (prédios, casas, natureza...) é curiosidade: só aparece na aba Vida real */
+const GRUPO_CURIOSIDADE = "lugares";
+const ehCuriosidade = (c: CategoriaId) => CATEGORIA_POR_ID[c]?.grupo === GRUPO_CURIOSIDADE;
 
 export function AppMapa() {
   const [pontos, setPontos] = useState<PontoCliente[] | null>(null);
@@ -162,7 +165,7 @@ export function AppMapa() {
       if (salvo?.modo) setModo(salvo.modo);
       if (typeof salvo?.condado === "string") setCondado(salvo.condado);
       if (Array.isArray(salvo?.ativas)) setAtivas(new Set(salvo.ativas.filter((c: CategoriaId) => TODAS.has(c))));
-      if (salvo?.aba === "historia" || salvo?.aba === "real") setAba(salvo.aba);
+      if (salvo?.aba === "historia" || salvo?.aba === "real" || salvo?.aba === "rotas") setAba(salvo.aba);
     } catch {}
     const q = new URLSearchParams(window.location.search);
     const cat = q.get("categoria") as CategoriaId | null;
@@ -205,6 +208,10 @@ export function AppMapa() {
   }, [pontos, selecionado]);
 
   const termo = normalizar(buscaAdiada);
+  // buscou algo estando em Rotas/História: volta para Lugares, onde aparecem os resultados
+  useEffect(() => {
+    if (termo) setAba((a) => (a === "rotas" || a === "historia" ? "mapa" : a));
+  }, [termo]);
   // Condados com contagem (para os chips) e pontos do condado escolhido
   const condados = useMemo(() => {
     const n = new Map<string, number>();
@@ -220,7 +227,9 @@ export function AppMapa() {
     const palavras = termo.split(/\s+/).filter(Boolean);
     return pontosCondado.filter(
       (p) =>
-        (aba === "real" ? !!(p.realNome || p.fotoReal) : ativas.has(p.categoria)) &&
+        (aba === "real"
+          ? !!(p.realNome || p.fotoReal) || (ehCuriosidade(p.categoria) && ativas.has(p.categoria))
+          : ativas.has(p.categoria) && !ehCuriosidade(p.categoria)) &&
         (modo === "todos" ||
           (modo === "favoritos" ? favoritos.has(p.id) : (modo === "achados") === achados.has(p.id))) &&
         palavras.every((w) => p.busca.includes(w)),
@@ -384,7 +393,7 @@ export function AppMapa() {
         </div>
         {tela.suportado && (
           <button
-            className={`icone-btn topo-sobre ${tela.ativo ? "ligado" : ""}`}
+            className={`icone-btn topo-sobre topo-tela ${tela.ativo ? "ligado" : ""}`}
             onClick={() => {
               setAviso(
                 tela.ativo
@@ -587,6 +596,9 @@ export function AppMapa() {
             <button role="tab" aria-selected={aba === "mapa"} className="rl-tab" onClick={() => setAba("mapa")}>
               <IconeMapa size={17} aria-hidden /> {t("Lugares")}
             </button>
+            <button role="tab" aria-selected={aba === "rotas"} className="rl-tab" onClick={() => setAba("rotas")}>
+              <Route size={17} aria-hidden /> {t("Rotas")}
+            </button>
             <button role="tab" aria-selected={aba === "real"} className="rl-tab" onClick={() => setAba("real")}>
               <Globe2 size={17} aria-hidden /> {t("Vida real")}
             </button>
@@ -618,37 +630,23 @@ export function AppMapa() {
                   {t("Ver a lista completa Jogo × Real")}
                 </Link>
               </p>
+              <h2 className="rl-section-title">{t("Curiosidades do mapa")}</h2>
+              <p className="dica">{t("Prédios, casas, natureza e outros lugares de Leonida. Ligue os que quiser ver no mapa.")}</p>
+              <PainelCategorias
+                pontos={(pontosCondado ?? []).filter((p) => ehCuriosidade(p.categoria))}
+                ativas={ativas}
+                setAtivas={setAtivas}
+                achados={achados}
+                onSelecionarPonto={(id) => {
+                  setMissaoId(null);
+                  selecionar(id, true);
+                }}
+              />
             </section>
-          ) : aba === "historia" ? (
-            <PainelHistoria dados={dadosMissoes} concluidas={achados} onAbrirMissao={(id) => { abrirMissao(id); setPainelAberto(false); }} />
-          ) : (
-            <>
-              <div className="filtros" role="group" aria-label={t("Mostrar")}>
-                {MODOS.map((m) => (
-                  <button key={m.id} aria-pressed={modo === m.id} className="rl-chip" onClick={() => setModo(m.id)}>
-                    {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
-                    {m.id === "favoritos" && <Star size={16} aria-hidden />}
-                    {t(m.nome)}
-                  </button>
-                ))}
-              </div>
-              {condados.length > 1 && (
-                <div className="filtros filtro-condado" role="group" aria-label={t("Condado")}>
-                  <MapPinned size={16} aria-hidden className="filtro-condado__icone" />
-                  <button className="rl-chip" aria-pressed={!condado} onClick={() => setCondado(null)}>
-                    {t("Todos os condados")}
-                  </button>
-                  {condados.map(([c, n]) => (
-                    <button key={c} className="rl-chip" aria-pressed={condado === c} onClick={() => setCondado(condado === c ? null : c)}>
-                      {c.replace(/ County$/, "")} <span className="rl-chip__num">{formatarNumero(n)}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-              <ConviteConta />
-
-              {!termo && <h2 className="rl-section-title">{t("Atalhos")}</h2>}
-              {!termo && (
+          ) : aba === "rotas" ? (
+            <section className="painel-rotas">
+              <p className="dica">{t("Rotas prontas, colecionáveis e a sua própria rota. O mapa liga os pontos numa ordem sugerida.")}</p>
+              {(
                 <div className="atalho-vip atalho-destaque">
                   <span className="atalho-novo">{t("Novo")}</span>
                   <AtalhoColecao
@@ -668,7 +666,7 @@ export function AppMapa() {
                   />
                 </div>
               )}
-              {!termo && (
+              {(
                 <div className="atalho-vip atalho-destaque">
                   <span className="atalho-novo">{t("Novo")}</span>
                   <AtalhoColecao
@@ -687,7 +685,7 @@ export function AppMapa() {
                   />
                 </div>
               )}
-              {!termo && (
+              {(
                 <div className="atalho-vip">
                 <SeloPasse />
                 <GanharDinheiro
@@ -699,7 +697,7 @@ export function AppMapa() {
                 </div>
               )}
 
-              {!termo && (
+              {(
                 <div
                   className="atalho-vip"
                   onClickCapture={(e) => {
@@ -722,7 +720,7 @@ export function AppMapa() {
                 </div>
               )}
 
-              {!termo && (
+              {(
                 <div className="atalho-vip" onClickCapture={(e) => {
                   if ((e.target as HTMLElement).closest("summary") && passe.barrar("rota")) {
                     e.preventDefault();
@@ -741,7 +739,7 @@ export function AppMapa() {
                 </div>
               )}
 
-              {!termo && (
+              {(
                 <div className="atalho-vip">
                 <SeloPasse />
                 <details className="rotas-prontas atalho">
@@ -780,6 +778,76 @@ export function AppMapa() {
                 </div>
               )}
 
+            </section>
+          ) : aba === "historia" ? (
+            <PainelHistoria dados={dadosMissoes} concluidas={achados} onAbrirMissao={(id) => { abrirMissao(id); setPainelAberto(false); }} />
+          ) : (
+            <>
+              <div className="filtros" role="group" aria-label={t("Mostrar")}>
+                {MODOS.map((m) => (
+                  <button key={m.id} aria-pressed={modo === m.id} className="rl-chip" onClick={() => setModo(m.id)}>
+                    {m.id === "achados" && <span className="rl-chip__dot-achado" aria-hidden />}
+                    {m.id === "favoritos" && <Star size={16} aria-hidden />}
+                    {t(m.nome)}
+                  </button>
+                ))}
+              </div>
+              {condados.length > 1 && (
+                <div className="filtros filtro-condado" role="group" aria-label={t("Condado")}>
+                  <MapPinned size={16} aria-hidden className="filtro-condado__icone" />
+                  <button className="rl-chip" aria-pressed={!condado} onClick={() => setCondado(null)}>
+                    {t("Todos os condados")}
+                  </button>
+                  {condados.map(([c, n]) => (
+                    <button key={c} className="rl-chip" aria-pressed={condado === c} onClick={() => setCondado(condado === c ? null : c)}>
+                      {c.replace(/ County$/, "")} <span className="rl-chip__num">{formatarNumero(n)}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {!termo && (
+                <section className="categorias">
+                  <h2 className="rl-section-title">{t("O que mostrar")}</h2>
+                  <div className="filtros acoes-mapa">
+                    <button className="rl-chip" onClick={() => setAtivas(new Set())} disabled={ativas.size === 0}>
+                      <EyeOff size={18} aria-hidden /> {t("Limpar mapa")}
+                    </button>
+                    <button className="rl-chip" onClick={() => setAtivas(new Set([...TODAS].filter((c) => !ehCuriosidade(c))))}>
+                      <Eye size={18} aria-hidden /> {t("Mostrar tudo")}
+                    </button>
+                    <button className="rl-chip" aria-pressed={mostrarGangues} onClick={() => setMostrarGangues((v) => !v)}>
+                      <Skull size={18} aria-hidden /> {t("Territórios de gangues")}
+                    </button>
+                  </div>
+                  {ativas.size === 0 && <p className="dica">{t("Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.")}</p>}
+                  <PainelCategorias
+                    pontos={(pontosCondado ?? []).filter((p) => !ehCuriosidade(p.categoria))}
+                    ativas={ativas}
+                    setAtivas={setAtivas}
+                    achados={achados}
+                    onSelecionarPonto={(id) => {
+                      setMissaoId(null);
+                      selecionar(id, true);
+                    }}
+                    onRota={(cat) =>
+                      tracarRota(
+                        t(CATEGORIA_POR_ID[cat].nome),
+                        (pontos ?? []).filter((p) => p.categoria === cat),
+                      )
+                    }
+                  />
+                  {totalAchados > 0 && (
+                    <button
+                      className="link-perigo"
+                      onClick={() => confirm(t("Apagar todo o progresso salvo neste aparelho?")) && progresso.limpar()}
+                    >
+                      {t("Zerar meu progresso")}
+                    </button>
+                  )}
+                </section>
+              )}
+
+              {!termo && <ConviteConta />}
               {listaPinos.length > 0 && !termo && (
                 <section className="meus-pinos">
                   <h2>{t("Meus pinos")}</h2>
@@ -846,47 +914,7 @@ export function AppMapa() {
                   </ul>
                   {filtrados.length > resultados.length && <p className="dica">{t("Refine a busca para ver mais.")}</p>}
                 </section>
-              ) : (
-                <section className="categorias">
-                  <h2 className="rl-section-title">{t("O que mostrar")}</h2>
-                  <div className="filtros acoes-mapa">
-                    <button className="rl-chip" onClick={() => setAtivas(new Set())} disabled={ativas.size === 0}>
-                      <EyeOff size={18} aria-hidden /> {t("Limpar mapa")}
-                    </button>
-                    <button className="rl-chip" onClick={() => setAtivas(new Set(TODAS))} disabled={ativas.size === TODAS.size}>
-                      <Eye size={18} aria-hidden /> {t("Mostrar tudo")}
-                    </button>
-                    <button className="rl-chip" aria-pressed={mostrarGangues} onClick={() => setMostrarGangues((v) => !v)}>
-                      <Skull size={18} aria-hidden /> {t("Territórios de gangues")}
-                    </button>
-                  </div>
-                  {ativas.size === 0 && <p className="dica">{t("Mapa limpo. Toque nas categorias abaixo para mostrar só o que quiser.")}</p>}
-                  <PainelCategorias
-                    pontos={pontosCondado ?? []}
-                    ativas={ativas}
-                    setAtivas={setAtivas}
-                    achados={achados}
-                    onSelecionarPonto={(id) => {
-                      setMissaoId(null);
-                      selecionar(id, true);
-                    }}
-                    onRota={(cat) =>
-                      tracarRota(
-                        t(CATEGORIA_POR_ID[cat].nome),
-                        (pontos ?? []).filter((p) => p.categoria === cat),
-                      )
-                    }
-                  />
-                  {totalAchados > 0 && (
-                    <button
-                      className="link-perigo"
-                      onClick={() => confirm(t("Apagar todo o progresso salvo neste aparelho?")) && progresso.limpar()}
-                    >
-                      {t("Zerar meu progresso")}
-                    </button>
-                  )}
-                </section>
-              )}
+              ) : null}
             </>
           )}
 

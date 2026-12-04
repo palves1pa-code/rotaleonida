@@ -1468,7 +1468,7 @@
     ],
     "oQueFazer": null,
     "fonteOQueFazer": null,
-    "ocultaPorPadrao": false
+    "ocultaPorPadrao": true
    },
    {
     "id": "natureza",
@@ -1497,7 +1497,7 @@
     ],
     "oQueFazer": null,
     "fonteOQueFazer": null,
-    "ocultaPorPadrao": false
+    "ocultaPorPadrao": true
    },
    {
     "id": "residencial",
@@ -1526,7 +1526,7 @@
     ],
     "oQueFazer": null,
     "fonteOQueFazer": null,
-    "ocultaPorPadrao": false
+    "ocultaPorPadrao": true
    },
    {
     "id": "escritorios",
@@ -1548,7 +1548,7 @@
     ],
     "oQueFazer": null,
     "fonteOQueFazer": null,
-    "ocultaPorPadrao": false
+    "ocultaPorPadrao": true
    },
    {
     "id": "industria",
@@ -1580,7 +1580,7 @@
     ],
     "oQueFazer": null,
     "fonteOQueFazer": null,
-    "ocultaPorPadrao": false
+    "ocultaPorPadrao": true
    },
    {
     "id": "edificios",
