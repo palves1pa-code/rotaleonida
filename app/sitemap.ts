@@ -4,15 +4,31 @@ import { cidadesReais, pontosComPagina, pontosDaCategoria } from "@/lib/dados";
 import { SITE } from "@/lib/site";
 import { CATEGORIAS_GUIA } from "@/lib/guias";
 import { REGIOES } from "@/lib/regioes";
+import { ITENS, itemRico, urlItem, urlItemEn } from "@/lib/itens";
 import { GRUPOS, PECAS, grupoListaTudo, pecasDoGrupo, tiposDoGrupo, urlPeca, urlTipo } from "@/lib/roupas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`;
   return [
-    { url: u("/"), changeFrequency: "weekly", priority: 1 },
+    { url: u("/"), changeFrequency: "weekly", priority: 1, alternates: { languages: { en: u("/en") } } },
+    { url: u("/en"), changeFrequency: "weekly", priority: 0.9, alternates: { languages: { "pt-BR": u("/") } } },
     { url: u("/categorias"), changeFrequency: "weekly", priority: 0.8 },
-    { url: u("/guias"), changeFrequency: "weekly", priority: 0.8 },
-    ...CATEGORIAS_GUIA.map((c) => ({ url: u(`/guia/${c.id}`), changeFrequency: "weekly" as const, priority: 0.7 })),
+    { url: u("/guias"), changeFrequency: "weekly", priority: 0.8, alternates: { languages: { en: u("/en/guides") } } },
+    { url: u("/en/guides"), changeFrequency: "weekly", priority: 0.8, alternates: { languages: { "pt-BR": u("/guias") } } },
+    ...CATEGORIAS_GUIA.flatMap((c) => {
+      const languages = { "pt-BR": u(`/guia/${c.id}`), en: u(`/en/guide/${c.id}`) };
+      return [
+        { url: languages["pt-BR"], changeFrequency: "weekly" as const, priority: 0.7, alternates: { languages } },
+        { url: languages.en, changeFrequency: "weekly" as const, priority: 0.7, alternates: { languages } },
+      ];
+    }),
+    ...ITENS.filter(itemRico).flatMap((p) => {
+      const languages = { "pt-BR": u(urlItem(p)), en: u(urlItemEn(p)) };
+      return [
+        { url: languages["pt-BR"], changeFrequency: "monthly" as const, priority: 0.5, alternates: { languages } },
+        { url: languages.en, changeFrequency: "monthly" as const, priority: 0.5, alternates: { languages } },
+      ];
+    }),
     { url: u("/sobre"), changeFrequency: "monthly", priority: 0.3 },
     { url: u("/conquistas"), changeFrequency: "weekly", priority: 0.7 },
     { url: u("/easter-eggs"), changeFrequency: "weekly", priority: 0.6 },

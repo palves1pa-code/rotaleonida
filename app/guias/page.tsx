@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Pagina } from "@/components/Pagina";
+import { JsonLd, listaDeItens, trilha } from "@/components/JsonLd";
 import { IconeCategoria } from "@/components/IconeCategoria";
 import { CATEGORIAS_GUIA, grupoDoGuia, guiaDaCategoria } from "@/lib/guias";
 import { formatarNumero } from "@/lib/texto";
@@ -8,7 +9,7 @@ import { formatarNumero } from "@/lib/texto";
 export const metadata: Metadata = {
   title: "Guias em checklist do GTA 6: colecionáveis e atividades",
   description: "Checklists de colecionáveis e atividades de Leonida: cartas, meteoritos, flamingos, dobrões, saltos, cofres, corridas e mais. Marque o que achou e abra no mapa.",
-  alternates: { canonical: "/guias" },
+  alternates: { canonical: "/guias", languages: { "pt-BR": "/guias", en: "/en/guides" } },
 };
 
 export default function Guias() {
@@ -20,6 +21,12 @@ export default function Guias() {
   }
   return (
     <Pagina>
+      <JsonLd
+        dados={[
+          trilha([["Rota Leonida", "/"], ["Guias"]]),
+          listaDeItens("Guias em checklist do GTA 6", CATEGORIAS_GUIA.map((c) => ({ nome: c.nome, url: `/guia/${c.id}` }))),
+        ]}
+      />
       <span className="rotulo-placa">Guias</span>
       <h1>Guias em checklist</h1>
       <p>Cada guia lista onde fica cada item. Marque o que já achou (o progresso é o mesmo do mapa) e toque em “Ver no mapa” para ir direto ao ponto.</p>

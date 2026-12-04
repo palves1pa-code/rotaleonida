@@ -1371,3 +1371,15 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .guias-lista small { display: block; color: var(--rl-text-muted); font-size: 12px; }
 @media (max-width: 600px) { .guia-lista li { flex-direction: column; } .guia-mapa { align-self: flex-end; } }
 .guias-chip { justify-self: start; }
+
+/* ---------- Página de item (/onde-fica e /en/location) ---------- */
+.item-acoes { display: flex; flex-wrap: wrap; gap: var(--rl-space-3); margin: var(--rl-space-4) 0; }
+.item-acoes .btn { flex: 1 1 200px; }
+.item-fotos { display: grid; gap: var(--rl-space-3); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: var(--rl-space-4) 0; }
+.item-fotos img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rl-radius-chip); display: block; }
+.item-onde { font-size: var(--rl-text-lg); line-height: 1.5; border-left: 3px solid var(--rl-manga); padding-left: var(--rl-space-4); margin: var(--rl-space-4) 0; }
+.item-texto-livre { white-space: pre-line; }
+.item-navegacao { display: flex; justify-content: space-between; gap: var(--rl-space-3); margin: var(--rl-space-6) 0 var(--rl-space-4); flex-wrap: wrap; }
+.item-navegacao a { max-width: 48%; }
+.item-perto small { color: var(--rl-text-muted); }
+.troca-idioma { font-size: var(--rl-text-sm); }

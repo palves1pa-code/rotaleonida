@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { temItem, urlItem } from "@/lib/itens";
 import { notFound } from "next/navigation";
 import { Map } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
@@ -64,7 +65,7 @@ export default async function PaginaCategoria({ params }: Props) {
           <ul className="lista-locais">
             {lista.map((p) => (
               <li key={p.id}>
-                <Link href={p.temPagina ? `/local/${p.slug}` : `/?p=${p.slug}`}>{p.nome}</Link>
+                <Link href={p.temPagina ? `/local/${p.slug}` : temItem(p) ? urlItem(p) : `/?p=${p.slug}`}>{p.nome}</Link>
                 {p.bairro && <small> · {p.bairro}</small>}
               </li>
             ))}

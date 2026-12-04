@@ -383,4 +383,15 @@ export const DADOS: Dicionario = {
   "Mesas com adversários para jogar sinuca.": { en: "Tables with opponents to play pool.", es: "Mesas con rivales para jugar al billar." },
   "Campos de golfe e minigolfe.": { en: "Golf and minigolf courses.", es: "Campos de golf y minigolf." },
   "Garagens que dá para comprar, com preço e vagas.": { en: "Garages you can buy, with price and spots.", es: "Garajes que se pueden comprar, con precio y plazas." },
+  "Carta colecionável": { en: "Trading card", es: "Carta coleccionable" },
+  "Cartas de times e séries de Leonida, escondidas em casas, lojas e esconderijos. A ficha mostra a coleção e onde a carta fica.": {
+    en: "Cards from Leonida teams and series, hidden in houses, shops and hideouts. The details show the collection and where the card is.",
+    es: "Cartas de equipos y series de Leonida, escondidas en casas, tiendas y escondites. La ficha muestra la colección y dónde está la carta.",
+  },
+  "Easter eggs e curiosidades": { en: "Easter eggs and curiosities", es: "Easter eggs y curiosidades" },
+  "Easter egg": { en: "Easter egg", es: "Easter egg" },
+  "Lugares escondidos e referências para encontrar e escanear com o celular do personagem.": {
+    en: "Hidden places and references to find and scan with your character's phone.",
+    es: "Lugares escondidos y referencias para encontrar y escanear con el celular del personaje.",
+  },
 };

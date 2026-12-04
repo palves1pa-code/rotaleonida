@@ -43,6 +43,8 @@ function ler(): Idioma {
 }
 function aplicarNoDocumento(i: Idioma) {
   try {
+    // Só o mapa (/) é traduzido na tela; as páginas de conteúdo mantêm o idioma do próprio texto
+    if (window.location.pathname !== "/") return;
     document.documentElement.lang = i === "pt" ? "pt-BR" : i;
   } catch {}
 }

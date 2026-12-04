@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Map } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
+import { JsonLd, listaDeItens, trilha } from "@/components/JsonLd";
 import { ChecklistGuia } from "@/components/guia/ChecklistGuia";
 import { CATEGORIAS_GUIA, guiaDaCategoria } from "@/lib/guias";
 import { formatarNumero } from "@/lib/texto";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${c.nome} do GTA 6: checklist com os ${formatarNumero(total)} locais`,
     description: `Guia em checklist de ${c.nome.toLowerCase()} em Leonida: onde fica cada um, marque o que já achou e abra no mapa interativo.`,
-    alternates: { canonical: `/guia/${c.id}` },
+    alternates: { canonical: `/guia/${c.id}`, languages: { "pt-BR": `/guia/${c.id}`, en: `/en/guide/${c.id}` } },
   };
 }
 
@@ -29,8 +30,15 @@ export default async function PaginaGuia({ params }: Props) {
   const c = CATEGORIAS_GUIA.find((x) => x.id === slug);
   if (!c) notFound();
   const { total, secoes } = guiaDaCategoria(c.id);
+  const itens = secoes.flatMap((s) => s.itens).filter((i) => i.url);
   return (
     <Pagina>
+      <JsonLd
+        dados={[
+          trilha([["Guias", "/guias"], [c.nome]]),
+          listaDeItens(`${c.nome} do GTA 6`, itens.map((i) => ({ nome: i.nome, url: i.url! }))),
+        ]}
+      />
       <p className="migalhas">
         <Link href="/guias">Guias</Link> › {c.nome}
       </p>
@@ -54,6 +62,11 @@ export default async function PaginaGuia({ params }: Props) {
           , traduzido pela Rota Leonida.
         </p>
       )}
+      <p className="troca-idioma">
+        <Link href={`/en/guide/${c.id}`} hrefLang="en">
+          Read in English
+        </Link>
+      </p>
     </Pagina>
   );
 }
