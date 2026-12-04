@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned } from "lucide-react";
+import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -13,9 +13,10 @@ import { ordenarRota } from "@/lib/rotas";
 import roteiros from "@/data/roteiros.json";
 import dadosArmas from "@/data/armas.json";
 import { capituloPeloProgresso, definirCapitulo, proximaMissao, TERMINEI, useCapitulo, useSemSpoiler, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
-import { decodificar, localPonto, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
+import { decodificar, localPonto, pontosSugeridos, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { favoritos as favoritosStore, minhaRota as minhaRotaStore, progresso, useAchados, useFavoritos, useMinhaRota } from "@/lib/progresso";
 import { AtalhoMinhaRota } from "@/components/painel/AtalhoMinhaRota";
+import { SugerirLocal, type PedidoSugestao } from "@/components/SugerirLocal";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
@@ -97,6 +98,8 @@ export function AppMapa() {
   const listaPinos = usePinos();
   const [pinoId, setPinoId] = useState<string | null>(null);
   const [modoPino, setModoPino] = useState(false);
+  const [modoSugestao, setModoSugestao] = useState(false);
+  const [pedidoSugestao, setPedidoSugestao] = useState<PedidoSugestao | null>(null);
   // Pino de arma vindo do Arsenal (/arsenal -> /?marcar=arma:<id>)
   const [armaParaMarcar, setArmaParaMarcar] = useState<{ id: string; nome: string } | null>(null);
   useEffect(() => {
@@ -140,7 +143,15 @@ export function AppMapa() {
   useEffect(() => {
     fetch(urlDados("pontos.min.json"))
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((json) => setPontos(decodificar(json)))
+      .then(async (json) => {
+        const base = decodificar(json);
+        setPontos(base);
+        // locais sugeridos pela comunidade e aprovados (não trava o mapa se falhar)
+        const sug = await fetch("/api/sugestoes")
+          .then((r) => (r.ok ? r.json() : { locais: [] }))
+          .catch(() => ({ locais: [] }));
+        if (sug.locais?.length) setPontos([...base, ...pontosSugeridos(sug.locais)]);
+      })
       .catch(() => setErro(true));
     fetch(urlDados("missoes.json"))
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
@@ -436,7 +447,7 @@ export function AppMapa() {
           favoritos={favoritos}
           pinos={listaPinos}
           onSelecionarPino={(id) => abrirPino(id)}
-          modoPino={modoPino}
+          modoPino={modoPino || modoSugestao}
           rota={paradas.map((p) => ({ lngLat: p.lngLat, feito: achados.has(p.id) }))}
           mostrarGangues={mostrarGangues}
           onSelecionarGangue={(id) => {
@@ -446,6 +457,10 @@ export function AppMapa() {
             setGangueId(id);
           }}
           onCliqueMapa={(lngLat) => {
+            if (modoSugestao) {
+              setModoSugestao(false);
+              return setPedidoSugestao({ tipo: "novo", lngLat });
+            }
             const novo = armaParaMarcar
               ? pinosStore.criar(lngLat, { nome: armaParaMarcar.nome, armaId: armaParaMarcar.id })
               : pinosStore.criar(lngLat);
@@ -461,6 +476,7 @@ export function AppMapa() {
           onClick={() => {
             if (bloqueado && !modoPino && listaPinos.length >= PINOS_GRATIS) return passe.abrir("pinos");
             setModoPino((v) => !v);
+            setModoSugestao(false);
             setArmaParaMarcar(null);
           }}
           aria-pressed={modoPino}
@@ -469,6 +485,20 @@ export function AppMapa() {
         >
           {modoPino ? <X size={20} /> : <MapPinPlus size={20} />}
         </button>
+        <button
+          className={`botao-pino botao-sugerir ${modoSugestao ? "ativo" : ""}`}
+          onClick={() => {
+            setModoPino(false);
+            setModoSugestao((v) => !v);
+          }}
+          aria-pressed={modoSugestao}
+          aria-label={modoSugestao ? t("Cancelar sugestão") : t("Sugerir local")}
+          title={modoSugestao ? t("Toque no mapa onde fica o local") : t("Sugerir local")}
+        >
+          {modoSugestao ? <X size={20} /> : <MessageSquarePlus size={20} />}
+        </button>
+        {modoSugestao && <div className="aviso-modo">{t("Toque no mapa onde fica o local")}</div>}
+        {pedidoSugestao && <SugerirLocal pedido={pedidoSugestao} onFechar={() => setPedidoSugestao(null)} />}
         {modoPino && (
           <div className="aviso-modo">
             {armaParaMarcar ? t("Toque onde está: {nome}", { nome: armaParaMarcar.nome }) : t("Toque no mapa onde quer o pino")}
@@ -949,6 +979,7 @@ export function AppMapa() {
             onAbrirMissao={(id) => abrirMissao(id)}
             naRota={naMinhaRota.has(selecionado.id)}
             onAlternarRota={() => minhaRotaStore.definir(selecionado.id, !naMinhaRota.has(selecionado.id))}
+            onReportar={() => setPedidoSugestao({ tipo: "erro", pontoId: selecionado.id, nomePonto: tituloPonto(selecionado), lngLat: selecionado.lngLat })}
           />
         )
       )}

@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Crown, RefreshCw } from "lucide-react";
 import { entrarComGoogle, token, useConta } from "@/lib/nuvem";
+import { ModeracaoSugestoes } from "./ModeracaoSugestoes";
 
 type Usuario = {
   id: string;
@@ -39,6 +40,8 @@ export function PainelAdmin() {
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [ocupado, setOcupado] = useState<string | null>(null);
+  const [aba, setAba] = useState<"usuarios" | "sugestoes">("usuarios");
+  const [pendentesSug, setPendentesSug] = useState<number | null>(null);
 
   const carregar = useCallback(async () => {
     setErro(null);
@@ -113,6 +116,17 @@ export function PainelAdmin() {
       <h1>Painel</h1>
       {erro && <p className="passe-nota--aviso">{erro}</p>}
       {usuarios && (
+        <div className="admin-abas" role="tablist">
+          <button role="tab" className={`chip ${aba === "usuarios" ? "ativo" : ""}`} aria-selected={aba === "usuarios"} onClick={() => setAba("usuarios")}>
+            Usuários
+          </button>
+          <button role="tab" className={`chip ${aba === "sugestoes" ? "ativo" : ""}`} aria-selected={aba === "sugestoes"} onClick={() => setAba("sugestoes")}>
+            Sugestões{pendentesSug ? ` (${pendentesSug} novas)` : ""}
+          </button>
+        </div>
+      )}
+      {usuarios && aba === "sugestoes" && <ModeracaoSugestoes onPendentes={setPendentesSug} />}
+      {usuarios && aba === "usuarios" && (
         <>
           <div className="admin-cards">
             <div className="admin-card">

@@ -1304,3 +1304,28 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .minha-rota__item { display: flex; align-items: center; gap: 6px; }
 .minha-rota__abrir { flex: 1; display: flex; align-items: center; gap: 8px; text-align: left; background: none; border: 0; color: inherit; padding: 6px 0; cursor: pointer; }
 .minha-rota__abrir small { display: block; opacity: .6; font-size: 12px; }
+
+/* Sugerir local / reportar erro */
+.sugestao-caixa { position: relative; width: min(480px, 100%); padding: var(--rl-space-5); }
+.sugestao-caixa h2 { margin: 0 0 var(--rl-space-2); font-family: var(--rl-font-display, inherit); }
+.sugestao-caixa form { display: grid; gap: var(--rl-space-3); }
+.sugestao-caixa label { display: grid; gap: 6px; font-size: var(--rl-text-sm, 14px); color: var(--rl-text-muted); }
+.sugestao-caixa input, .sugestao-caixa select, .sugestao-caixa textarea {
+  font: inherit; color: var(--rl-text); background: var(--rl-bg); border: 1px solid var(--rl-border);
+  border-radius: 10px; padding: 10px 12px; width: 100%;
+}
+.sugestao-caixa .erro { color: var(--rl-rosa); margin: 0; }
+.sugestao-fechar { position: absolute; right: 10px; top: 10px; }
+.sugestao-isca { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.sugestao-ok { display: grid; gap: var(--rl-space-3); }
+.botao-sugerir { top: calc(var(--rl-app-topo) + 128px); }
+.cartao-sugerir { background: none; border: 0; padding: 0; color: var(--rl-text-muted); text-decoration: underline; cursor: pointer; font-size: var(--rl-text-xs); }
+.admin-abas { display: flex; gap: 8px; margin: 0 0 var(--rl-space-4); }
+.admin-sugestoes__lista { list-style: none; padding: 0; margin: var(--rl-space-3) 0; display: grid; gap: var(--rl-space-3); }
+.admin-sugestao { border: 1px solid var(--rl-border); border-radius: 12px; padding: var(--rl-space-3); background: var(--rl-surface); }
+.admin-sugestao--recusada { opacity: .6; }
+.admin-sugestao__topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.admin-sugestao__topo small { color: var(--rl-text-muted); }
+.admin-sugestao p { margin: var(--rl-space-2) 0; white-space: pre-wrap; }
+.admin-sugestao__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.admin-sugestao__acoes small { color: var(--rl-text-muted); }

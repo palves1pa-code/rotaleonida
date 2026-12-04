@@ -26,6 +26,8 @@ interface Props {
   /** Está na "Minha rota" (recurso do Passe) */
   naRota?: boolean;
   onAlternarRota?(): void;
+  /** Abre o formulário "Algo errado aqui?" */
+  onReportar?(): void;
 }
 
 export function linkMapsReal(p: { realNome: string | null; realEndereco: string | null }) {
@@ -33,7 +35,7 @@ export function linkMapsReal(p: { realNome: string | null; realEndereco: string 
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
-export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao, favorito = false, onAlternarFavorito, naRota = false, onAlternarRota }: Props) {
+export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao, favorito = false, onAlternarFavorito, naRota = false, onAlternarRota, onReportar }: Props) {
   const t = useT();
   const idioma = useIdioma();
   const cat = CATEGORIA_POR_ID[p.categoria];
@@ -203,6 +205,11 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
         </button>
       </div>
       {copiado && <p className="dica">{t("Link copiado!")}</p>}
+      {onReportar && (
+        <p className="cartao-rodape">
+          <button className="cartao-sugerir" onClick={onReportar}>{t("Algo errado aqui? Avise a gente")}</button>
+        </p>
+      )}
       {p.categoria === "armas" && (
         <p>
           <Link href="/arsenal" className="chip chip-mini">

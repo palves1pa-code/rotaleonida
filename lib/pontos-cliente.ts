@@ -71,3 +71,33 @@ export const nomeCondado = (c: string | null, idioma: Idioma = "pt") =>
 export function localPonto(p: { bairro: string | null; regiao: string | null }) {
   return [...new Set([p.bairro, p.regiao].filter(Boolean))].join(", ") || "Leonida";
 }
+
+/** Locais sugeridos pela comunidade e aprovados no /admin (GET /api/sugestoes) */
+export type LocalSugerido = { id: string; nome: string | null; categoria: string | null; descricao: string; lng: number; lat: number };
+export function pontosSugeridos(locais: LocalSugerido[]): PontoCliente[] {
+  const ids = new Set(CATEGORIAS.map((c) => c.id));
+  return locais
+    .filter((l) => Number.isFinite(l.lng) && Number.isFinite(l.lat))
+    .map((l) => ({
+      id: `sg-${l.id}`,
+      slug: `sugerido-${l.id.slice(0, 8)}`,
+      nome: l.nome,
+      bairro: null,
+      regiao: null,
+      condado: null,
+      categoria: l.categoria && ids.has(l.categoria) ? l.categoria : "pontos-turisticos",
+      lngLat: [l.lng, l.lat] as [number, number],
+      realNome: null,
+      realEndereco: null,
+      interior: false,
+      demolido: false,
+      fechado: false,
+      naoConfirmado: true,
+      temPagina: false,
+      fotoJogo: false,
+      fotoReal: false,
+      premium: false,
+      colecao: null,
+      busca: normalizar([l.nome, l.descricao].filter(Boolean).join(" | ")),
+    }));
+}
