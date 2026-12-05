@@ -25,37 +25,37 @@ export function CarrosFilme() {
         </p>
       </div>
       <ul className="looks-filme__lista">
-        {CARROS_FILME.map((c) => (
-          <li key={c.id} className="look-card">
-            {fotosDoItem(c.pontos[0])[0] ? (
-              <img className="look-card__foto" src={fotosDoItem(c.pontos[0])[0]} alt={c.pontos[0].nome ?? c.lembra.pt} width={800} height={450} loading="lazy" decoding="async" />
-            ) : (
-              <span className="look-card__emoji" aria-hidden>
-                {EMOJI.get(c.id)}
-              </span>
-            )}
-            <small className="look-card__filme">
-              {EMOJI.get(c.id)} {c.grupo === "filme" ? "Lembra" : "Versão do jogo de"}
-            </small>
-            <b className="look-card__nome">{c.lembra.pt}</b>
-            <span className="look-card__desc">
-              {c.pontos.map((p, i) => (
-                <span key={p.slug}>
-                  {i > 0 && " · "}
+        {CARROS_FILME.flatMap((c) =>
+          c.pontos.map((p, n) => {
+            const foto = fotosDoItem(p)[0];
+            return (
+              <li key={p.slug} className="look-card">
+                {foto ? (
+                  <img className="look-card__foto" src={foto} alt={p.nome ?? c.lembra.pt} width={800} height={450} loading="lazy" decoding="async" />
+                ) : (
+                  <span className="look-card__emoji" aria-hidden>
+                    {EMOJI.get(c.id)}
+                  </span>
+                )}
+                <small className="look-card__filme">
+                  {EMOJI.get(c.id)} {c.grupo === "filme" ? "Lembra" : "Versão do jogo de"}
+                </small>
+                <b className="look-card__nome">
+                  {c.lembra.pt}
+                  {c.pontos.length > 1 && ` · ${n + 1} de ${c.pontos.length}`}
+                </b>
+                <span className="look-card__desc">
                   <Link href={urlItem(p)}>{p.nome}</Link>{" "}
                   <small>({[...new Set([p.bairro, p.regiao].filter(Boolean))].join(", ") || "Leonida"})</small>
                 </span>
-              ))}
-            </span>
-            <Link className="btn look-card__btn" href={c.pontos.length > 1 ? `/?rota=${c.pontos.map((p) => p.slug).join(",")}&titulo=${encodeURIComponent(c.lembra.pt)}` : `/?p=${c.pontos[0].slug}`}>
-              {c.pontos.length > 1 ? "Rota no mapa" : "Ver no mapa"}
-            </Link>
-          </li>
-        ))}
+                <Link className="btn look-card__btn" href={`/?p=${p.slug}`}>
+                  Ver no mapa
+                </Link>
+              </li>
+            );
+          }),
+        )}
       </ul>
-      <p className="fonte-dados">
-        Lista completa e perguntas: <Link href="/dicas/carros-de-filme-gta-6">carros de filme no GTA 6</Link>.
-      </p>
     </section>
   );
 }
