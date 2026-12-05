@@ -159,6 +159,18 @@ export const MAPA: Dicionario = {
   },
 
   // Rotas prontas (data/roteiros.json)
+  "Encontro do casal": { en: "Date night", es: "Cita en pareja" },
+  "Uma noite a dois em Vice City: pontos turísticos, bares e boates.": { en: "A night for two in Vice City: landmarks, bars and clubs.", es: "Una noche para dos en Vice City: puntos turísticos, bares y discotecas." },
+  "Treino e foco": { en: "Training and focus", es: "Entrenamiento y enfoque" },
+  "Meditação e estandes de tiro para afiar a mira e a cabeça.": { en: "Meditation spots and shooting ranges to sharpen your aim and mind.", es: "Meditación y campos de tiro para afinar la puntería y la mente." },
+  "Dia de praia em Vice Beach": { en: "Beach day in Vice Beach", es: "Día de playa en Vice Beach" },
+  "Marinas e lanchonetes da orla de Vice Beach.": { en: "Vice Beach's waterfront marinas and snack bars.", es: "Marinas y cafeterías del paseo de Vice Beach." },
+  "Fliperama e sinuca em Vice City": { en: "Arcades and pool in Vice City", es: "Recreativas y billar en Vice City" },
+  "Fliperamas e mesas de sinuca de Vice City.": { en: "Vice City's arcades and pool tables.", es: "Recreativas y mesas de billar de Vice City." },
+  "Pescaria por Leonida": { en: "Fishing across Leonida", es: "Pesca por Leonida" },
+  "Todos os pontos de pesca do mapa.": { en: "Every fishing spot on the map.", es: "Todos los puntos de pesca del mapa." },
+  "Corridas de rua": { en: "Street races", es: "Carreras callejeras" },
+  "As corridas mapeadas, de Ambrosia ao autódromo.": { en: "The mapped races, from Ambrosia to the raceway.", es: "Las carreras del mapa, de Ambrosia al autódromo." },
   "Assaltos a casas de penhores": { en: "Pawn shop robberies", es: "Asaltos a casas de empeño" },
   "Todas as casas de penhores mapeadas. Dá para achar a combinação do cofre ou explodi-lo.": {
     en: "Every mapped pawn shop. You can find the safe combination or blow it open.",
