@@ -69,6 +69,31 @@ const tabelaCarros = (lista: Ponto[], i: Idioma): Secao => ({
   ),
 });
 
+
+// ---------- carros de filme ----------
+type CarroFilme = { id: string; grupo: "filme" | "real"; lembra: Record<Idioma, string>; pontos: Ponto[] };
+const porSlug = (slug: string) => PONTOS.find((p) => p.slug === slug && temItem(p));
+const carro = (id: string, grupo: CarroFilme["grupo"], pt: string, en: string, ...slugs: string[]): CarroFilme => ({
+  id,
+  grupo,
+  lembra: { pt, en },
+  pontos: slugs.map(porSlug).filter((p): p is Ponto => Boolean(p)),
+});
+/** Semelhança é leitura nossa; localização e acesso vêm dos dados do mapa */
+const CARROS_FILME: CarroFilme[] = [
+  carro("christine", "filme", "Christine (Christine, o Carro Assassino)", "Christine (Christine)", "albany-driveshaft-devanity-mount-leonida"),
+  carro("caca-fantasmas", "filme", "Ecto-1 (Caça-Fantasmas)", "Ecto-1 (Ghostbusters)", "declasse-ghosts-exposed-parkland-capri"),
+  carro("sobrenatural", "filme", "Impala do Dean (Sobrenatural)", "Dean's Impala (Supernatural)", "declasse-marthas-vamos-north-cape"),
+  carro("cobra", "filme", "Shelby Cobra Daytona (Ford vs Ferrari)", "Shelby Cobra Daytona (Ford v Ferrari)",
+    "untowable-64-mamba-gt-1-south-gellhorn-hills", "untowable-64-mamba-gt-2-ambrosia", "untowable-64-mamba-gt-3-north-cape", "untowable-64-mamba-gt-4-north-ambrosia"),
+  carro("bugatti", "real", "Bugatti Divo", "Bugatti Divo", "truffade-andrew-nodes-thrax-starfish-island"),
+  carro("senna", "real", "McLaren Senna", "McLaren Senna", "progen-royal-ruby-emerus-rialto-islands"),
+  carro("diablo", "real", "Lamborghini Diablo", "Lamborghini Diablo", "pegassi-96-infernus-crosstown"),
+  carro("urus", "real", "Lamborghini Urus", "Lamborghini Urus", "pegassi-charred-toros-la-perle"),
+  carro("porsche", "real", "Porsche 911 clássico", "Classic Porsche 911", "pfister-class-act-comet-starfish-island"),
+  carro("corvette", "real", "Corvette C8 de polícia", "Police Corvette C8", "invetero-enforcer-coquette-capri"),
+].filter((c) => c.pontos.length);
+
 // ---------- as páginas ----------
 export const DICAS: Dica[] = [
   {
@@ -314,6 +339,50 @@ export const DICAS: Dica[] = [
       return [
         [L(i, "O GTA 6 se passa em qual lugar real?", "Where is GTA 6 set in real life?"), L(i, "Leonida é baseada na Flórida, e Vice City em Miami.", "Leonida is based on Florida, and Vice City on Miami.")],
         [L(i, "Quantos lugares do GTA 6 têm equivalente real identificado?", "How many GTA 6 places have an identified real counterpart?"), L(i, `${n} lugares no mapa.`, `${n} places on the map.`)],
+      ];
+    },
+  },
+  {
+    slug: "carros-de-filme-gta-6",
+    slugEn: "movie-cars-gta-6",
+    titulo: { pt: "Carros de filme no GTA 6: Christine, Caça-Fantasmas e onde achar cada um", en: "Movie cars in GTA 6: Christine, Ghostbusters and where to find each one" },
+    descricao: {
+      pt: "Os carros do GTA 6 que lembram carros famosos de filmes e séries, e os supercarros reais que o jogo recriou, com o lugar exato no mapa e o que precisa para pegar.",
+      en: "GTA 6 cars that look like famous movie and TV cars, plus the real supercars the game recreated, with their exact map location and what you need to take them.",
+    },
+    intro: {
+      pt: "Carros de Leonida que lembram clássicos do cinema e da TV, e os supercarros da vida real que ganharam versão no jogo. A semelhança é a nossa leitura de fã: os nomes do jogo são outros. Toque em um carro para ver onde fica.",
+      en: "Leonida cars that look like movie and TV classics, plus the real-world supercars that got an in-game version. The resemblance is our fan reading: the in-game names are different. Tap a car to see where it is.",
+    },
+    secoes: (i) => {
+      const filme = CARROS_FILME.filter((c) => c.grupo === "filme");
+      const reais = CARROS_FILME.filter((c) => c.grupo === "real");
+      const tabela = (lista: CarroFilme[]) => ({
+        colunas: [L(i, "No jogo", "In the game"), L(i, "Lembra", "Looks like"), L(i, "Acesso", "Access"), L(i, "Onde", "Where")],
+        linhas: lista.flatMap((c) => c.pontos.map((p) => linha(p, i, [L(i, c.lembra.pt, c.lembra.en), (i === "en" ? campo(p, "Access") : campoPt(p, "Acesso")) ?? "—", lugar(p)]))),
+      });
+      const todos = CARROS_FILME.flatMap((c) => c.pontos);
+      return [
+        {
+          ...tabela(filme),
+          titulo: L(i, "Carros de filme e série", "Movie and TV cars"),
+          texto: L(i, "Carros que lembram veículos famosos do cinema e da TV.", "Cars that look like famous movie and TV vehicles."),
+        },
+        {
+          ...tabela(reais),
+          titulo: L(i, "Supercarros da vida real", "Real-life supercars"),
+          texto: L(i, "A versão do jogo de carros que existem de verdade.", "The game's version of cars that really exist."),
+          rota: { titulo: L(i, "Rota por todos os carros desta página", "Route through every car on this page"), url: rota(L(i, "Carros de filme", "Movie cars"), todos, i) },
+        },
+      ];
+    },
+    faq: (i) => {
+      const ch = CARROS_FILME.find((c) => c.id === "christine")!.pontos[0];
+      const gb = CARROS_FILME.find((c) => c.id === "caca-fantasmas")!.pontos[0];
+      return [
+        [L(i, "Tem a Christine no GTA 6?", "Is Christine in GTA 6?"), L(i, `O ${nome(ch, i)} lembra a Christine. Fica em ${lugar(ch)}.`, `The ${nome(ch, i)} looks like Christine. It is in ${lugar(ch)}.`)],
+        [L(i, "Tem carro dos Caça-Fantasmas no GTA 6?", "Is there a Ghostbusters car in GTA 6?"), L(i, `O ${nome(gb, i)}, uma perua pintada de caçador de fantasmas, fica em ${lugar(gb)}.`, `The ${nome(gb, i)}, a station wagon painted like a ghost hunter's, is in ${lugar(gb)}.`)],
+        [L(i, "Esses carros são oficiais dos filmes?", "Are these the official movie cars?"), L(i, "Não. São carros do jogo que lembram os originais; a ligação com cada filme é a nossa leitura de fã.", "No. They are in-game cars that resemble the originals; the link to each movie is our fan reading.")],
       ];
     },
   },
