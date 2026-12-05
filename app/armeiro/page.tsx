@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
+import { Comparador } from "@/components/montador/Comparador";
 import { Montador } from "@/components/montador/Montador";
 import { configArmeiro } from "@/lib/montador";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaArmeiro() {
+  const config = configArmeiro();
   return (
     <Pagina>
       <span className="rotulo-placa">Em breve · Passe Leonida</span>
@@ -24,7 +26,8 @@ export default function PaginaArmeiro() {
         Prévia: as 20 armas com atributos do jogo publicados pelo GTATracker (dano, alcance, precisão e manuseio, de 0 a 10).
         Preço das armas ainda a confirmar. Os acessórios e seus preços são <b>exemplo</b> enquanto coletamos os do jogo.
       </p>
-      <Montador config={configArmeiro()} recurso="armeiro" somarBase rotuloPecas="Acessórios" />
+      <Montador config={config} recurso="armeiro" somarBase rotuloPecas="Acessórios" />
+      <Comparador bases={config.bases} atributos={config.atributos} tipo="arma" fonte="GTATracker" />
       <p className="fonte-dados">
         Armas, ficha e atributos (escala de 0 a 10):{" "}
         <a href="https://gtatracker.gg/vi/db/weapons" target="_blank" rel="noopener noreferrer">

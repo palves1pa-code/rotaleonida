@@ -1637,3 +1637,26 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .tabela-dica__foto { display: block; width: 160px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 6px; background: rgba(255, 255, 255, 0.06); }
 @media (max-width: 760px) { .tabela-dica__foto { width: 100%; max-width: 420px; } }
 .looks-filme__filtros { margin: 0 0 12px; }
+
+/* Comparador (Oficina e Armeiro) */
+.comparador { margin: var(--rl-space-4, 24px) 0; padding: 18px; border-radius: var(--rl-radius-card); background: var(--rl-grad-card); border: 1px solid rgba(255,255,255,.12); }
+.comparador__seletores { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.comparador__seletor { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 2px solid; border-radius: var(--rl-radius-chip); background: rgba(23,18,29,.7); }
+.comparador__seletor span { font-weight: 800; }
+.comparador__seletor select { flex: 1; min-width: 0; background: transparent; color: inherit; border: 0; font: inherit; padding: 6px 0; }
+.comparador__seletor select option { color: #111; }
+.comparador__colunas { display: grid; gap: 10px; margin-bottom: 14px; }
+.comparador__coluna { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: var(--rl-radius-card); background: rgba(23,18,29,.72); border: 1px solid rgba(255,255,255,.1); border-top: 4px solid; min-width: 0; }
+.comparador__foto { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: rgba(255,255,255,.06); }
+.comparador__foto--icone { display: grid; place-items: center; color: var(--rl-text-muted); overflow: hidden; padding: 6px; }
+.comparador__foto--icone .silhueta-arma { width: 100% !important; max-width: 150px; height: auto; aspect-ratio: 120 / 48; }
+.comparador__nome { font-size: .98rem; line-height: 1.2; overflow-wrap: anywhere; }
+.comparador__trofeu { color: var(--rl-manga); vertical-align: -2px; }
+.comparador__coluna small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
+.comparador__coluna .chip { align-self: flex-start; max-width: 100%; white-space: normal; height: auto; line-height: 1.25; padding-top: 4px; padding-bottom: 4px; }
+.comparador__stats { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.comparador__atributo { display: block; font-size: 13px; color: var(--rl-text-muted); margin-bottom: 4px; }
+.comparador__linha { display: grid; grid-template-columns: 1fr 44px; gap: 8px; align-items: center; margin-top: 4px; }
+.comparador__linha b { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+.comparador__vence { color: #4CC38A; }
+.comparador__vence::after { content: " ▲"; font-size: 10px; }

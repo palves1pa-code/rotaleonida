@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
 import { CarrosFilme } from "@/components/oficina/CarrosFilme";
+import { Comparador } from "@/components/montador/Comparador";
 import { Montador } from "@/components/montador/Montador";
 import { configOficina } from "@/lib/montador";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function PaginaOficina() {
+  const config = configOficina();
   return (
     <Pagina>
       <span className="rotulo-placa">Em breve · Passe Leonida</span>
@@ -27,7 +29,8 @@ export default function PaginaOficina() {
         As peças e seus preços são <b>exemplo</b> enquanto coletamos os do jogo.
       </p>
       <CarrosFilme />
-      <Montador config={configOficina()} recurso="oficina" somarBase={false} rotuloPecas="Peças" />
+      <Montador config={config} recurso="oficina" somarBase={false} rotuloPecas="Peças" />
+      <Comparador bases={config.bases} atributos={config.atributos} tipo="carro" fonte="GTATracker" />
       <p className="fonte-dados">
         Carros raros, fotos, fichas e onde achar:{" "}
         <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">
