@@ -126,7 +126,7 @@ export function AtalhoLooksFilme({ pontos, onRota, onSelecionar }: Props) {
   };
   return (
     <details className="atalho atalho-colecao">
-      <Cabeca Icone={Shirt} titulo={t("Looks de filme")} sub={t("Rota pelas lojas de cada look · {n} looks", { n: looks.looks.length })} />
+      <Cabeca Icone={Shirt} titulo={t("Looks prontos")} sub={t("Jason e Lucia: rota pelas lojas de cada look · {n} looks", { n: looks.looks.length })} />
       <div className="atalho-colecao__acoes">
         <Link className="chip" href="/outfit">
           <Shirt size={14} aria-hidden /> {t("Abrir o montador de outfit")}
@@ -142,7 +142,7 @@ export function AtalhoLooksFilme({ pontos, onRota, onSelecionar }: Props) {
               <span className="rotas-botoes__txt">
                 <b>{l.nome}</b>
                 <small>
-                  {t("Inspirado em {filme}", { filme: l.inspirado })} · {carregando === l.id ? t("Calculando lojas…") : t("{n} peças", { n: l.pecas.length })}
+                  {l.quem === "J" ? "Jason" : "Lucia"} · {l.tipo === "filme" ? t("Inspirado em {filme}", { filme: l.inspirado }) : t(l.inspirado)} · {carregando === l.id ? t("Calculando lojas…") : t("{n} peças", { n: l.pecas.length })}
                 </small>
               </span>
               <ChevronRight size={18} aria-hidden className="rotas-botoes__seta" />

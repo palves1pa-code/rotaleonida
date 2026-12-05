@@ -83,6 +83,11 @@ export const MAPA: Dicionario = {
   "{n} peças": { en: "{n} pieces", es: "{n} prendas" },
   "Look": { en: "Look", es: "Look" },
   "O look também fica salvo no montador de outfit, com o preço de cada peça.": { en: "The look is also saved in the outfit builder, with each piece's price.", es: "El look también queda guardado en el creador de outfits, con el precio de cada prenda." },
+  "Looks prontos": { en: "Ready-made looks", es: "Looks listos" },
+  "Jason e Lucia: rota pelas lojas de cada look · {n} looks": { en: "Jason and Lucia: route through the stores of each look · {n} looks", es: "Jason y Lucia: ruta por las tiendas de cada look · {n} looks" },
+  "Assalto": { en: "Heist", es: "Atraco" },
+  "Balada": { en: "Night out", es: "Fiesta" },
+  "Praia": { en: "Beach", es: "Playa" },
   "Rotas prontas": { en: "Ready-made routes", es: "Rutas listas" },
   "Pegue tudo numa ordem sugerida": { en: "Grab everything in a suggested order", es: "Consigue todo en un orden sugerido" },
   "Ordem sugerida a partir do centro do mapa, ligando os pontos em linha reta (não segue as ruas). Só entram os que você ainda não achou.":

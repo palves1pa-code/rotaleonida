@@ -71,7 +71,7 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
     const exclusiva = escolhidos.find((i) => i.quem);
     if (exclusiva?.quem) setQuem(exclusiva.quem);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dados]);
+  }, [dados, atual.nome]);
 
   const lista = useMemo(() => {
     if (!dados) return [];

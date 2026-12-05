@@ -1,5 +1,5 @@
 {
-  "_sobre": "Looks prontos do Jason inspirados em personagens de filmes e séries. Montados só com peças do jogo (catálogo GTAFits), o mais parecido possível. Sem imagens dos filmes.",
+  "_sobre": "Looks prontos do Jason e da Lucia: inspirados em filmes e séries (tipo filme) ou por ocasião (tipo ocasiao). Montados só com peças do jogo (catálogo GTAFits), o mais parecido possível. Sem imagens dos filmes.",
   "looks": [
     {
       "id": "duble-de-hollywood",
@@ -14,7 +14,9 @@
         "classic-aviators-silver-and-brown",
         "short-slick-back"
       ],
-      "emoji": "🌺"
+      "emoji": "🌺",
+      "quem": "J",
+      "tipo": "filme"
     },
     {
       "id": "detetive-de-miami",
@@ -30,7 +32,9 @@
         "tousled-quiff",
         "designer-stubble"
       ],
-      "emoji": "🕶️"
+      "emoji": "🕶️",
+      "quem": "J",
+      "tipo": "filme"
     },
     {
       "id": "rei-de-miami",
@@ -44,7 +48,9 @@
         "horsebit-loafers-black-suede",
         "short-slick-back"
       ],
-      "emoji": "🌴"
+      "emoji": "🌴",
+      "quem": "J",
+      "tipo": "filme"
     },
     {
       "id": "assalto-mascara-de-hoquei",
@@ -59,7 +65,9 @@
         "hockey-mask-white-and-red-spikes",
         "short-slick-back"
       ],
-      "emoji": "🏒"
+      "emoji": "🏒",
+      "quem": "J",
+      "tipo": "filme"
     },
     {
       "id": "matador-de-cinza",
@@ -74,7 +82,9 @@
         "crew-cut",
         "short-stubble"
       ],
-      "emoji": "🚕"
+      "emoji": "🚕",
+      "quem": "J",
+      "tipo": "filme"
     },
     {
       "id": "professor-de-quimica",
@@ -90,7 +100,135 @@
         "induction-cut",
         "square-goatee"
       ],
-      "emoji": "⚗️"
+      "emoji": "⚗️",
+      "quem": "J",
+      "tipo": "filme"
+    },
+    {
+      "id": "fugitiva-na-estrada",
+      "nome": "Fugitiva na estrada",
+      "quem": "L",
+      "tipo": "filme",
+      "inspirado": "Thelma & Louise",
+      "emoji": "🚙",
+      "descricao": "Camiseta branca surrada, jeans bootcut, bota caubói, lenço no cabelo e óculos gatinho.",
+      "pecas": [
+        "pre-loved-t-shirt-worn-white",
+        "second-hand-bootcut-jeans-faded-dark-indigo",
+        "stitch-detail-cowboy-boots-snakeskin-and-brown-leather",
+        "adorn-bandana-pastel-pink-paisley",
+        "cat-eye-shades-tortoiseshell-and-black",
+        "long-wavy-side-part"
+      ]
+    },
+    {
+      "id": "rainha-de-miami",
+      "nome": "Rainha de Miami",
+      "quem": "L",
+      "tipo": "filme",
+      "inspirado": "Scarface",
+      "emoji": "💎",
+      "descricao": "Vestido azul-gelo com fenda, salto fino brilhante, brinco de pedra e cabelo chanel liso.",
+      "pecas": [
+        "scoop-neck-side-slit-dress-icy-blue",
+        "ankle-strap-stilettos-silver-diamante",
+        "drop-earrings-yellow-topaz",
+        "straight-bob"
+      ]
+    },
+    {
+      "id": "ferias-de-primavera",
+      "nome": "Férias de primavera",
+      "quem": "L",
+      "tipo": "filme",
+      "inspirado": "Spring Breakers",
+      "emoji": "🦄",
+      "descricao": "Biquíni fúcsia com glitter, chinelo, óculos espelhado e máscara de esqui colorida.",
+      "pecas": [
+        "cross-strap-bikini-top-fuchsia-glitter",
+        "tied-thong-bikini-bottoms-fuchsia-glitter",
+        "skinny-thong-flip-flops-pastel-blue",
+        "cat-eye-shades-white-mirrored",
+        "1-hole-ski-mask-yellow-smile",
+        "high-ponytail-and-loose-strands"
+      ]
+    },
+    {
+      "id": "noite-do-twist",
+      "nome": "Noite do twist",
+      "quem": "L",
+      "tipo": "filme",
+      "inspirado": "Pulp Fiction",
+      "emoji": "💃",
+      "descricao": "Blusa branca, calça preta de alfaiataria, scarpin preto e chanel liso.",
+      "pecas": [
+        "halterneck-crop-top-white",
+        "linen-dress-pants-black",
+        "pointed-toe-court-shoes-black-lace",
+        "straight-bob"
+      ]
+    },
+    {
+      "id": "assalto-discreto",
+      "nome": "Assalto discreto",
+      "quem": "J",
+      "tipo": "ocasiao",
+      "inspirado": "Assalto",
+      "emoji": "🥷",
+      "descricao": "Tudo preto e sem marca: moletom com capuz, cargo, bota tática e máscara de esqui.",
+      "pecas": [
+        "strapz-crime-city-hoodie-black",
+        "slim-classic-cargos-black-contrast-stitch",
+        "lightweight-tactical-boots-black",
+        "1-hole-ski-mask-black-rib-knit"
+      ]
+    },
+    {
+      "id": "balada-jason",
+      "nome": "Noite em Vice Beach",
+      "quem": "J",
+      "tipo": "ocasiao",
+      "inspirado": "Balada",
+      "emoji": "🪩",
+      "descricao": "Camisa cubana de seda preta, calça de linho, mocassim e cabelo para trás.",
+      "pecas": [
+        "cuban-shirt-black-silk",
+        "loose-linen-pants-black",
+        "horsebit-loafers-black-suede",
+        "short-slick-back"
+      ]
+    },
+    {
+      "id": "dia-de-praia",
+      "nome": "Dia de praia",
+      "quem": "L",
+      "tipo": "ocasiao",
+      "inspirado": "Praia",
+      "emoji": "🏖️",
+      "descricao": "Biquíni floral coral, viseira de palha, chinelo, óculos gatinho e ondas praianas.",
+      "pecas": [
+        "balcony-bikini-top-coral-floral",
+        "tie-side-bikini-bottoms-coral-floral",
+        "beach-visor-natural-straw",
+        "basic-slides-white-and-cinnamon",
+        "cat-eye-shades-clear-walnut-and-brown",
+        "beachy-waves"
+      ]
+    },
+    {
+      "id": "balada-lucia",
+      "nome": "Noite de glitter",
+      "quem": "L",
+      "tipo": "ocasiao",
+      "inspirado": "Balada",
+      "emoji": "✨",
+      "descricao": "Minivestido de tricô dourado, salto dourado, brinco de pedra e ondas anos 90.",
+      "pecas": [
+        "knit-mini-dress-gold-glitter",
+        "twisted-strap-stilettos-pale-gold",
+        "drop-earrings-yellow-topaz",
+        "90s-beachy-waves"
+      ]
     }
   ]
 }

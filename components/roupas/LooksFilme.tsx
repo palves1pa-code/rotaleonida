@@ -1,45 +1,33 @@
-// Looks de filme prontos: um toque carrega as peças no montador de outfit, com preço, lojas e rota.
+// Looks prontos (de filme e por ocasião): um toque carrega as peças no montador de outfit, com preço, lojas e rota.
 import dados from "@/data/looks-filme.json";
 import { pecaPorSlug } from "@/lib/roupas";
-import { formatarNumero } from "@/lib/texto";
-import { BotaoLook } from "./BotaoLook";
+import { LooksLista, type LookCartao } from "./LooksLista";
 
-type Look = { id: string; nome: string; inspirado: string; descricao: string; pecas: string[] };
+type Look = { id: string; nome: string; quem: "J" | "L"; tipo: string; inspirado: string; emoji: string; descricao: string; pecas: string[] };
 
 export function LooksFilme({ naPaginaOutfit = false }: { naPaginaOutfit?: boolean }) {
-  const looks = (dados.looks as Look[]).map((l) => {
+  const looks: LookCartao[] = (dados.looks as Look[]).map((l) => {
     const pecas = l.pecas.map(pecaPorSlug).filter((p) => p !== null);
-    const lojas = new Set(pecas.flatMap((p) => p.lojas.slice(0, 1).map((x) => x.nome)));
-    return { ...l, pecas, total: pecas.reduce((s, p) => s + (p.preco ?? 0), 0), lojas: lojas.size };
+    return {
+      id: l.id,
+      nome: l.nome,
+      quem: l.quem,
+      filme: l.tipo === "filme",
+      inspirado: l.inspirado,
+      emoji: l.emoji,
+      descricao: l.descricao,
+      slugs: pecas.map((p) => p.slug),
+      fotos: pecas.filter((p) => p.foto).slice(0, 4).map((p) => p.foto!),
+      total: pecas.reduce((s, p) => s + (p.preco ?? 0), 0),
+    };
   });
   return (
     <section className="looks-filme" aria-labelledby="looks-filme-titulo">
       <div className="looks-filme__topo">
-        <h2 id="looks-filme-titulo">Looks de filme</h2>
-        <p>Prontos para o Jason, montados com peças do jogo, o mais parecido possível. Toque para carregar e traçar a rota das lojas.</p>
+        <h2 id="looks-filme-titulo">Looks prontos</h2>
+        <p>Do Jason e da Lucia, de filme ou por ocasião, montados com peças do jogo, o mais parecido possível. Toque para carregar e traçar a rota das lojas.</p>
       </div>
-      <ul className="looks-filme__lista">
-        {looks.map((l) => (
-          <li key={l.id} className="look-card">
-            <span className="look-card__fotos" aria-hidden>
-              {l.pecas
-                .filter((p) => p.foto)
-                .slice(0, 4)
-                .map((p) => (
-                  <img key={p.slug} src={`/pecas/g/${p.foto}.webp`} alt="" width={56} height={56} loading="lazy" decoding="async" />
-                ))}
-            </span>
-            <small className="look-card__filme">Inspirado em {l.inspirado}</small>
-            <b className="look-card__nome">{l.nome}</b>
-            <span className="look-card__desc">{l.descricao}</span>
-            <span className="look-card__meta">
-              <span>{l.pecas.length} peças</span>
-              <span className="peca-preco">${formatarNumero(l.total)}</span>
-            </span>
-            <BotaoLook nome={l.nome} pecas={l.pecas.map((p) => p.slug)} naPaginaOutfit={naPaginaOutfit} />
-          </li>
-        ))}
-      </ul>
+      <LooksLista looks={looks} naPaginaOutfit={naPaginaOutfit} />
     </section>
   );
 }

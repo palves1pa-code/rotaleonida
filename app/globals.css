@@ -1636,3 +1636,4 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .look-card__foto { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: rgba(255, 255, 255, 0.06); margin-bottom: 4px; }
 .tabela-dica__foto { display: block; width: 160px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 6px; background: rgba(255, 255, 255, 0.06); }
 @media (max-width: 760px) { .tabela-dica__foto { width: 100%; max-width: 420px; } }
+.looks-filme__filtros { margin: 0 0 12px; }
