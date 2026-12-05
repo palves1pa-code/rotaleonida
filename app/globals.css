@@ -1512,3 +1512,65 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .cartao-passe__selo { color: var(--rl-manga); }
 /* topo das páginas: placa compacta maior (mínimo 120 px de largura) */
 .pagina-topo .logo-cabecalho { height: 52px; margin: -4px 0; }
+
+/* ---------- Ajuda do jogo (perguntas frequentes): abas em cima, tópicos à esquerda, texto à direita ---------- */
+.ajuda-jogo {
+  position: relative; margin: var(--rl-space-5) 0 var(--rl-space-6); padding: var(--rl-space-4);
+  border-radius: var(--rl-radius-card); overflow: hidden;
+  background: radial-gradient(120% 90% at 100% 100%, rgba(255, 61, 154, 0.22), transparent 60%), var(--rl-grad-card);
+  box-shadow: var(--rl-glow-neon), var(--rl-sombra);
+}
+.ajuda-jogo__topo { display: flex; align-items: baseline; justify-content: space-between; gap: var(--rl-space-3); flex-wrap: wrap; }
+.ajuda-jogo__topo h2 {
+  margin: 0; font-family: var(--rl-font-display); font-weight: var(--rl-weight-display);
+  text-transform: uppercase; font-size: var(--rl-text-xl); letter-spacing: 0.04em;
+}
+.ajuda-jogo__onde {
+  font-family: var(--rl-font-display); font-weight: var(--rl-weight-label); font-size: var(--rl-text-xs);
+  letter-spacing: var(--rl-tracking-rotulo); text-transform: uppercase; color: var(--rl-manga);
+}
+.ajuda-jogo__abas {
+  display: flex; align-items: center; gap: var(--rl-space-1); margin: var(--rl-space-3) 0 var(--rl-space-4);
+  overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+}
+.ajuda-jogo__abas::-webkit-scrollbar { display: none; }
+.ajuda-jogo__aba, .ajuda-jogo__tecla {
+  flex: none; min-height: 34px; padding: 4px var(--rl-space-3); border: 1px solid var(--rl-border);
+  border-radius: 6px; background: rgba(23, 18, 29, 0.55); color: var(--rl-text-muted);
+  font-family: var(--rl-font-display); font-weight: var(--rl-weight-label); text-transform: uppercase;
+  font-size: var(--rl-text-sm); letter-spacing: 0.04em; white-space: nowrap;
+}
+.ajuda-jogo__tecla { padding: 4px var(--rl-space-2); color: var(--rl-text); box-shadow: var(--rl-borda-placa); background: transparent; }
+.ajuda-jogo__aba[aria-selected="true"] { background: var(--rl-branco); color: var(--rl-noite); border-color: transparent; }
+.ajuda-jogo__aba:disabled { opacity: 0.4; cursor: not-allowed; }
+.ajuda-jogo__corpo { display: grid; grid-template-columns: minmax(220px, 0.9fr) 1.3fr; gap: var(--rl-space-5); }
+.ajuda-jogo__lista h3 {
+  margin: var(--rl-space-3) 0 var(--rl-space-1); font-family: var(--rl-font-display); font-weight: var(--rl-weight-display);
+  text-transform: uppercase; font-size: var(--rl-text-md); letter-spacing: 0.04em; color: var(--rl-pessego);
+}
+.ajuda-jogo__lista > div:first-child h3 { margin-top: 0; }
+.ajuda-jogo__lista ul { list-style: none; margin: 0; padding: 0; }
+.ajuda-jogo__lista button {
+  display: block; width: 100%; text-align: left; min-height: 40px; padding: var(--rl-space-2) var(--rl-space-3);
+  border: 0; border-bottom: 1px solid var(--rl-border); background: transparent; color: var(--rl-text);
+}
+.ajuda-jogo__lista button:hover { background: rgba(255, 255, 255, 0.06); }
+.ajuda-jogo__lista button[aria-current="true"] {
+  background: linear-gradient(90deg, var(--rl-branco) 70%, rgba(247, 247, 242, 0.55));
+  color: var(--rl-noite); font-weight: var(--rl-weight-label); border-radius: 4px;
+}
+.ajuda-jogo__detalhe { scroll-margin-top: var(--rl-space-7); }
+.ajuda-jogo__detalhe h3 {
+  margin: 0 0 var(--rl-space-3); padding-bottom: var(--rl-space-2); border-bottom: 2px solid transparent;
+  border-image: var(--rl-grad-neon) 1; font-family: var(--rl-font-display); font-weight: var(--rl-weight-display);
+  text-transform: uppercase; font-size: var(--rl-text-lg); letter-spacing: 0.04em;
+}
+.ajuda-jogo__detalhe p { margin: 0 0 var(--rl-space-3); color: var(--rl-text-muted); }
+.ajuda-jogo__dica b { color: var(--rl-manga); }
+.ajuda-jogo__detalhe .filtros { margin: var(--rl-space-3) 0 0; }
+.ajuda-jogo__nota { margin: var(--rl-space-4) 0 0; font-size: var(--rl-text-xs); color: var(--rl-text-faint); }
+@media (max-width: 760px) {
+  .ajuda-jogo { padding: var(--rl-space-3); }
+  .ajuda-jogo__corpo { grid-template-columns: 1fr; gap: var(--rl-space-4); }
+  .ajuda-jogo__detalhe { padding-top: var(--rl-space-3); border-top: 1px solid var(--rl-border); }
+}

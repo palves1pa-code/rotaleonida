@@ -1,0 +1,222 @@
+{
+  "_sobre": "Resumo, com as nossas palavras, de telas do menu Ajuda do GTA 6 (Pausa > Ajuda), que é público dentro do jogo. Só entram as telas que já lemos; o resto das abas é acrescentado conforme formos lendo.",
+  "abas": [
+    {
+      "id": "basicos",
+      "nome": "Aspectos básicos",
+      "grupos": [
+        {
+          "nome": "Saúde",
+          "itens": [
+            {
+              "id": "exercicios-forca",
+              "titulo": "Exercícios de Força",
+              "texto": [
+                "Treinar força aumenta a barra de Saúde de forma permanente e deixa o personagem mais musculoso.",
+                "O melhor lugar é a academia: supino, crucifixo, levantamento terra e outros aparelhos.",
+                "O aplicativo Fitness, no celular, mostra seus treinos, o porte físico e o progresso. Se você perder a janela de treino muitas vezes, pode cair um nível."
+              ]
+            }
+          ]
+        },
+        {
+          "nome": "Fôlego",
+          "itens": [
+            {
+              "id": "recuperacao-folego",
+              "titulo": "Recuperação de Fôlego",
+              "texto": [
+                "A barra de Fôlego fica no canto superior esquerdo da tela. Ela gasta quando você corre rápido ou faz esforço e volta inteira quando você descansa.",
+                "Alguns alimentos e bebidas, como barra de proteína e refrigerante, recuperam o Fôlego mais rápido ou aumentam a barra por um tempo. Dormir na casa segura também melhora a capacidade."
+              ],
+              "dica": "Não deixe o Fôlego zerar: o personagem fica cansado demais para algumas ações por alguns instantes."
+            }
+          ]
+        },
+        {
+          "nome": "Foco",
+          "itens": [
+            {
+              "id": "treinamento-foco",
+              "titulo": "Treinamento de Foco",
+              "texto": [
+                "A barra de Foco cresce de forma permanente com atividades que pedem concentração: estande de tiro, golfe, sinuca e pesca."
+              ],
+              "dica": "Dependendo do seu Perfil Criminal, derrubar inimigos sem matar ou acertar tiros na cabeça também enche o Foco.",
+              "links": [
+                { "texto": "Estandes de tiro no mapa", "href": "/?categoria=estandes-tiro" },
+                { "texto": "Golfe", "href": "/?categoria=golfe" },
+                { "texto": "Sinuca", "href": "/?categoria=sinuca" },
+                { "texto": "Pesca", "href": "/?categoria=pesca" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jason-lucia",
+      "nome": "Jason e Lucia",
+      "grupos": [
+        {
+          "nome": "Perfil criminal",
+          "itens": [
+            {
+              "id": "perfis-criminais",
+              "titulo": "Os 5 perfis criminais",
+              "texto": [
+                "Jason e Lucia têm, cada um, um Perfil Criminal que muda conforme o jeito de agir. Do mais calmo ao mais violento: Profissional, Hostil, Brutal, Psicopata e Irremediável.",
+                "Agir em legítima defesa não piora o perfil."
+              ]
+            },
+            {
+              "id": "perfil-brutal",
+              "titulo": "Brutal",
+              "texto": [
+                "É o perfil de quem ataca policiais e civis sem distinção e não usa opções não letais.",
+                "Matar policiais e atacar civis que estão fugindo empurram o perfil para Brutal. Legítima defesa não conta.",
+                "Com violência extrema, Brutal vira Psicopata. Para voltar a Hostil, evite violência desnecessária e faça só o que a missão pede."
+              ]
+            },
+            {
+              "id": "perfil-psicopata",
+              "titulo": "Psicopata",
+              "texto": [
+                "É o perfil de violência extrema: matar civis indefesos com frequência, matar muitos policiais e matar animais domésticos.",
+                "Psicopata é o último degrau antes de Irremediável. Um ícone avisa quando você chega perto do limite: é a hora de mudar o jeito de jogar."
+              ]
+            },
+            {
+              "id": "perfil-irremediavel",
+              "titulo": "Irremediável",
+              "texto": [
+                "Se o personagem passa muito tempo agindo com violência excessiva, vira Irremediável, e esse perfil é permanente.",
+                "Ele tem efeito de longo prazo para Jason e para Lucia."
+              ]
+            }
+          ]
+        },
+        {
+          "nome": "Relacionamento",
+          "itens": [
+            {
+              "id": "niveis-relacionamento",
+              "titulo": "Níveis de relacionamento",
+              "texto": [
+                "O relacionamento do casal muda com as escolhas, as atitudes e o tempo que os dois passam juntos. Você acompanha no menu Jason e Lucia.",
+                "São 4 níveis, do melhor para o pior: Pegando fogo (4/4), Apaixonados (3/4), Parceiros no crime (2/4) e Sem gás (1/4)."
+              ]
+            },
+            {
+              "id": "negligenciar-relacionamento",
+              "titulo": "O que derruba o relacionamento",
+              "texto": [
+                "O relacionamento cai quando um deixa o outro de lado ou o trata mal.",
+                "Exemplos: ignorar ligações e mensagens, passar muito tempo separados e abandonar o parceiro quando vocês estão juntos."
+              ],
+              "dica": "Pequenos gestos de carinho e respeito ajudam o relacionamento a subir com o tempo."
+            }
+          ]
+        },
+        {
+          "nome": "Trabalhar juntos",
+          "itens": [
+            {
+              "id": "separar-se",
+              "titulo": "Separar-se",
+              "texto": [
+                "Com o parceiro por perto, segure o direcional para se separar a qualquer momento e seguir sozinho.",
+                "Depois de um roubo em dupla, se o parceiro estiver com mercadoria roubada (com ele ou no porta-malas do carro dele), ele vende tudo quando vocês se separam. Sem você junto, a venda pode render menos."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventario",
+      "nome": "Inventário",
+      "grupos": [
+        {
+          "nome": "Armas",
+          "itens": [
+            {
+              "id": "armas-nao-suas",
+              "titulo": "Armas que não são suas",
+              "texto": [
+                "Armas que inimigos deixam cair ou que você acha pelo mundo não passam a ser suas e não aceitam modificação.",
+                "Se você perder uma delas, ela não volta. Elas também somem quando você morre ou é preso."
+              ],
+              "dica": "Dá para guardar algumas dessas armas no porta-malas do seu carro.",
+              "links": [{ "texto": "Arsenal: armas e acessórios", "href": "/arsenal" }]
+            }
+          ]
+        },
+        {
+          "nome": "Itens e roupas",
+          "itens": [
+            {
+              "id": "acessorios",
+              "titulo": "Acessórios",
+              "texto": [
+                "Máscaras, chapéus, bonés e óculos ficam no guarda-roupa. Você põe e tira pelo Inventário.",
+                "Cabem até três de cada tipo de acessório no porta-malas do seu veículo pessoal, para trocar na rua.",
+                "Depois de um crime, troque os acessórios para a polícia não reconhecer você. Troque todos os que estiver usando, não só um."
+              ],
+              "links": [{ "texto": "Montar um visual", "href": "/outfit" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veiculos",
+      "nome": "Veículos",
+      "grupos": [
+        {
+          "nome": "Ícones de veículos",
+          "itens": [
+            {
+              "id": "veiculos-apreendidos",
+              "titulo": "Veículos apreendidos",
+              "texto": [
+                "Se você morrer ou for preso usando o seu veículo pessoal, ele pode ser apreendido.",
+                "A seção Pessoal do mapa do jogo mostra onde ele está guardado. As bolsas que estavam no porta-malas podem se perder ou ficar trancadas numa viatura ali perto."
+              ],
+              "dica": "Dá para tentar roubar o carro de volta do pátio, com as bolsas de espólio, mas saia antes que a polícia identifique você."
+            }
+          ]
+        },
+        {
+          "nome": "Roubos de veículo",
+          "itens": [
+            {
+              "id": "pay-n-spray",
+              "titulo": "Pay 'n' Spray",
+              "texto": [
+                "No Pay 'n' Spray você repinta o carro, conserta os danos e zera a Pressão do veículo.",
+                "Depois de liberar o serviço, dá para vender ali qualquer carro roubado ou pagar uma taxa para registrá-lo como seu veículo pessoal."
+              ],
+              "dica": "Despiste a polícia antes de ir: com a polícia ainda vendo você, não dá para entrar.",
+              "links": [{ "texto": "Pay 'n' Spray no mapa", "href": "/?categoria=pintura" }]
+            },
+            {
+              "id": "slim-jim",
+              "titulo": "Slim Jim",
+              "texto": [
+                "O Slim Jim abre carros sem disparar o alarme.",
+                "Tente a maçaneta de um carro estacionado. Se estiver trancado, escolha o Slim Jim e use o analógico para achar o ponto certo de forçar a fechadura."
+              ],
+              "dica": "Demora mais do que quebrar o vidro, mas não estraga o carro e chama menos atenção.",
+              "links": [{ "texto": "Carros raros para roubar", "href": "/dicas/carros-raros-gta-6" }]
+            }
+          ]
+        }
+      ]
+    },
+    { "id": "pressao", "nome": "Pressão e nível de procurado", "grupos": [] },
+    { "id": "combate", "nome": "Combate e movimento", "grupos": [] },
+    { "id": "dinheiro", "nome": "Dinheiro", "grupos": [] },
+    { "id": "exploracao", "nome": "Exploração", "grupos": [] }
+  ]
+}

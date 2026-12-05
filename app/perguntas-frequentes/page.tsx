@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Pagina } from "@/components/Pagina";
 import faq from "@/data/faq.json";
+import ajuda from "@/data/ajuda-jogo.json";
+import { AjudaJogo } from "@/components/AjudaJogo";
 import { SITE } from "@/lib/site";
 
 type Pergunta = {
@@ -13,11 +15,16 @@ type Pergunta = {
 };
 const temas = faq.temas as { id: string; nome: string; perguntas: Pergunta[] }[];
 const respondidas = temas.flatMap((t) => t.perguntas).filter((p) => p.resposta);
+const topicosAjuda = ajuda.abas.flatMap((a) => a.grupos.flatMap((g) => g.itens)) as {
+  titulo: string;
+  texto: string[];
+  dica?: string;
+}[];
 
 export const metadata: Metadata = {
   title: "Perguntas frequentes do GTA 6: dinheiro, carros, armas, polícia e missões",
   description:
-    "As dúvidas mais comuns de quem está jogando GTA 6, respondidas com fonte: banco, registrar carro, silenciador, polícia, cabelo, missões e mais.",
+    "As dúvidas mais comuns de quem está jogando GTA 6, respondidas com fonte, e o menu Ajuda do jogo resumido: relacionamento, perfil criminal, treino, Pay 'n' Spray e mais.",
   alternates: { canonical: "/perguntas-frequentes" },
 };
 
@@ -26,11 +33,18 @@ export default function PerguntasFrequentes() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     url: `${SITE.url}/perguntas-frequentes`,
-    mainEntity: respondidas.map((p) => ({
-      "@type": "Question",
-      name: p.pergunta,
-      acceptedAnswer: { "@type": "Answer", text: p.resposta },
-    })),
+    mainEntity: [
+      ...respondidas.map((p) => ({
+        "@type": "Question",
+        name: p.pergunta,
+        acceptedAnswer: { "@type": "Answer", text: p.resposta },
+      })),
+      ...topicosAjuda.map((t) => ({
+        "@type": "Question",
+        name: `${t.titulo} no GTA 6: como funciona?`,
+        acceptedAnswer: { "@type": "Answer", text: [...t.texto, t.dica ? `Dica: ${t.dica}` : ""].join(" ").trim() },
+      })),
+    ],
   };
   return (
     <Pagina>
@@ -41,6 +55,8 @@ export default function PerguntasFrequentes() {
         As dúvidas que mais aparecem entre os jogadores, respondidas só com o que nossas fontes confirmam. Quando ainda não
         há fonte confiável, a pergunta fica marcada como <b>ainda sem resposta confirmada</b>, em vez de chute.
       </p>
+      <AjudaJogo />
+
       <nav className="filtros" aria-label="Temas">
         {temas.map((t) => (
           <a key={t.id} className="chip chip-mini" href={`#${t.id}`}>
