@@ -6,6 +6,7 @@ import { PONTOS } from "./dados";
 import { CATEGORIAS_GUIA } from "./guias";
 import { emIngles, fichaDoItem, fichaEn, nomeCategoriaEn, temItem, urlItem, urlItemEn } from "./itens";
 import type { Ponto } from "./tipos";
+import carrosFilme from "@/data/carros-filme.json";
 
 export type Idioma = "pt" | "en";
 export type Linha = { nome: string; url: string | null; celulas: string[] };
@@ -73,26 +74,10 @@ const tabelaCarros = (lista: Ponto[], i: Idioma): Secao => ({
 // ---------- carros de filme ----------
 type CarroFilme = { id: string; grupo: "filme" | "real"; lembra: Record<Idioma, string>; pontos: Ponto[] };
 const porSlug = (slug: string) => PONTOS.find((p) => p.slug === slug && temItem(p));
-const carro = (id: string, grupo: CarroFilme["grupo"], pt: string, en: string, ...slugs: string[]): CarroFilme => ({
-  id,
-  grupo,
-  lembra: { pt, en },
-  pontos: slugs.map(porSlug).filter((p): p is Ponto => Boolean(p)),
-});
-/** Semelhança é leitura nossa; localização e acesso vêm dos dados do mapa */
-const CARROS_FILME: CarroFilme[] = [
-  carro("christine", "filme", "Christine (Christine, o Carro Assassino)", "Christine (Christine)", "albany-driveshaft-devanity-mount-leonida"),
-  carro("caca-fantasmas", "filme", "Ecto-1 (Caça-Fantasmas)", "Ecto-1 (Ghostbusters)", "declasse-ghosts-exposed-parkland-capri"),
-  carro("sobrenatural", "filme", "Impala do Dean (Sobrenatural)", "Dean's Impala (Supernatural)", "declasse-marthas-vamos-north-cape"),
-  carro("cobra", "filme", "Shelby Cobra Daytona (Ford vs Ferrari)", "Shelby Cobra Daytona (Ford v Ferrari)",
-    "untowable-64-mamba-gt-1-south-gellhorn-hills", "untowable-64-mamba-gt-2-ambrosia", "untowable-64-mamba-gt-3-north-cape", "untowable-64-mamba-gt-4-north-ambrosia"),
-  carro("bugatti", "real", "Bugatti Divo", "Bugatti Divo", "truffade-andrew-nodes-thrax-starfish-island"),
-  carro("senna", "real", "McLaren Senna", "McLaren Senna", "progen-royal-ruby-emerus-rialto-islands"),
-  carro("diablo", "real", "Lamborghini Diablo", "Lamborghini Diablo", "pegassi-96-infernus-crosstown"),
-  carro("urus", "real", "Lamborghini Urus", "Lamborghini Urus", "pegassi-charred-toros-la-perle"),
-  carro("porsche", "real", "Porsche 911 clássico", "Classic Porsche 911", "pfister-class-act-comet-starfish-island"),
-  carro("corvette", "real", "Corvette C8 de polícia", "Police Corvette C8", "invetero-enforcer-coquette-capri"),
-].filter((c) => c.pontos.length);
+/** Semelhança é leitura nossa; localização e acesso vêm dos dados do mapa (data/carros-filme.json, também usado na Oficina e na aba Rotas) */
+export const CARROS_FILME: CarroFilme[] = (carrosFilme as { id: string; grupo: CarroFilme["grupo"]; lembra: Record<Idioma, string>; slugs: string[] }[])
+  .map((c) => ({ id: c.id, grupo: c.grupo, lembra: c.lembra, pontos: c.slugs.map(porSlug).filter((p): p is Ponto => Boolean(p)) }))
+  .filter((c) => c.pontos.length);
 
 // ---------- as páginas ----------
 export const DICAS: Dica[] = [

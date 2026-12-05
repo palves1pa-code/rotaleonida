@@ -11,6 +11,7 @@ import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada }
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
 import { ordenarRota } from "@/lib/rotas";
 import roteiros from "@/data/roteiros.json";
+import { AtalhoCarrosFilme, AtalhoLooksFilme } from "./painel/AtalhosFilme";
 import dadosArmas from "@/data/armas.json";
 import { capituloPeloProgresso, definirCapitulo, proximaMissao, TERMINEI, useCapitulo, useSemSpoiler, type DadosMissoes, type Missao } from "@/lib/missoes-cliente";
 import { decodificar, localPonto, pontosSugeridos, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
@@ -672,6 +673,20 @@ export function AppMapa() {
               <Link href="/guias" className="chip guias-chip">
                 <ListChecks size={16} aria-hidden /> {t("Guias em checklist: colecionáveis e atividades")}
               </Link>
+              <div className="atalho-vip atalho-destaque">
+                <span className="atalho-novo">{t("Novo")}</span>
+                <AtalhoCarrosFilme pontos={pontos ?? []} onRota={tracarRota} onSelecionar={(id) => {
+                    setMissaoId(null);
+                    selecionar(id, true);
+                  }} />
+              </div>
+              <div className="atalho-vip atalho-destaque">
+                <span className="atalho-novo">{t("Novo")}</span>
+                <AtalhoLooksFilme pontos={pontos ?? []} onRota={tracarRota} onSelecionar={(id) => {
+                    setMissaoId(null);
+                    selecionar(id, true);
+                  }} />
+              </div>
               {(
                 <div className="atalho-vip atalho-destaque">
                   <span className="atalho-novo">{t("Novo")}</span>
@@ -784,17 +799,23 @@ export function AppMapa() {
                       "Ordem sugerida a partir do centro do mapa, ligando os pontos em linha reta (não segue as ruas). Só entram os que você ainda não achou.",
                     )}
                   </p>
-                  <ul>
+                  <ul className="rotas-botoes">
                     {roteiros.map((r) => {
                       const lista = roteiroPontos(r);
                       const faltam = lista.filter((p) => !achados.has(p.id)).length;
                       return (
                         <li key={r.id}>
                           <button disabled={faltam < 2} onClick={() => tracarRota(t(r.nome), lista)}>
-                            <b>{t(r.nome)}</b>
-                            <small>
-                              {t(r.descricao)} {t("{n} paradas.", { n: faltam })}
-                            </small>
+                            <span className="rotas-botoes__emoji" aria-hidden>
+                              {r.emoji}
+                            </span>
+                            <span className="rotas-botoes__txt">
+                              <b>{t(r.nome)}</b>
+                              <small>
+                                {t(r.descricao)} {t("{n} paradas.", { n: faltam })}
+                              </small>
+                            </span>
+                            <ChevronRight size={18} aria-hidden className="rotas-botoes__seta" />
                           </button>
                         </li>
                       );

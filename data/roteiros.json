@@ -1,8 +1,8 @@
 [
-  { "id": "penhores", "nome": "Assaltos a casas de penhores", "descricao": "Todas as casas de penhores mapeadas. Dá para achar a combinação do cofre ou explodi-lo.", "categorias": ["penhores"], "regiao": null },
-  { "id": "turisticos", "nome": "Tour pelos pontos turísticos", "descricao": "Os marcos de Leonida, de ponta a ponta.", "categorias": ["pontos-turisticos"], "regiao": null },
-  { "id": "armas-oficinas", "nome": "Armas e oficinas", "descricao": "Lojas de armas, oficinas e Pay 'n' Spray.", "categorias": ["armas", "oficinas", "pintura"], "regiao": null },
-  { "id": "visual-vice-city", "nome": "Visual novo em Vice City", "descricao": "Barbearias, estúdios de tatuagem e lojas de roupa de Vice City.", "categorias": ["barbearias", "tatuagem", "roupas"], "regiao": "Vice City" },
-  { "id": "noite-vice-beach", "nome": "Noite em Vice Beach", "descricao": "Bares e boates de Vice Beach.", "categorias": ["bares", "boates"], "regiao": "Vice Beach" },
-  { "id": "hoteis-vice-beach", "nome": "Hotéis de Vice Beach", "descricao": "Os hotéis da orla, inspirados em Miami Beach.", "categorias": ["hoteis"], "regiao": "Vice Beach" }
+  {"id": "penhores", "nome": "Assaltos a casas de penhores", "descricao": "Todas as casas de penhores mapeadas. Dá para achar a combinação do cofre ou explodi-lo.", "categorias": ["penhores"], "regiao": null, "emoji": "💰"},
+  {"id": "turisticos", "nome": "Tour pelos pontos turísticos", "descricao": "Os marcos de Leonida, de ponta a ponta.", "categorias": ["pontos-turisticos"], "regiao": null, "emoji": "📸"},
+  {"id": "armas-oficinas", "nome": "Armas e oficinas", "descricao": "Lojas de armas, oficinas e Pay 'n' Spray.", "categorias": ["armas", "oficinas", "pintura"], "regiao": null, "emoji": "🔧"},
+  {"id": "visual-vice-city", "nome": "Visual novo em Vice City", "descricao": "Barbearias, estúdios de tatuagem e lojas de roupa de Vice City.", "categorias": ["barbearias", "tatuagem", "roupas"], "regiao": "Vice City", "emoji": "💈"},
+  {"id": "noite-vice-beach", "nome": "Noite em Vice Beach", "descricao": "Bares e boates de Vice Beach.", "categorias": ["bares", "boates"], "regiao": "Vice Beach", "emoji": "🍸"},
+  {"id": "hoteis-vice-beach", "nome": "Hotéis de Vice Beach", "descricao": "Os hotéis da orla, inspirados em Miami Beach.", "categorias": ["hoteis"], "regiao": "Vice Beach", "emoji": "🏨"}
 ]

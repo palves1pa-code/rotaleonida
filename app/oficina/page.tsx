@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
+import { CarrosFilme } from "@/components/oficina/CarrosFilme";
 import { Montador } from "@/components/montador/Montador";
 import { configOficina } from "@/lib/montador";
 
@@ -25,6 +26,7 @@ export default function PaginaOficina() {
         resistência (de 0 a 10) e o tipo de oficina. Os que também estão no nosso mapa trazem foto, valor de venda e onde achar.
         As peças e seus preços são <b>exemplo</b> enquanto coletamos os do jogo.
       </p>
+      <CarrosFilme />
       <Montador config={configOficina()} recurso="oficina" somarBase={false} rotuloPecas="Peças" />
       <p className="fonte-dados">
         Carros raros, fotos, fichas e onde achar:{" "}

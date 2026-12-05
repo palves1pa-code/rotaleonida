@@ -1,0 +1,12 @@
+[
+  { "id": "christine", "grupo": "filme", "emoji": "🔴", "lembra": { "pt": "Christine (Christine, o Carro Assassino)", "en": "Christine (Christine)" }, "slugs": ["albany-driveshaft-devanity-mount-leonida"] },
+  { "id": "caca-fantasmas", "grupo": "filme", "emoji": "👻", "lembra": { "pt": "Ecto-1 (Caça-Fantasmas)", "en": "Ecto-1 (Ghostbusters)" }, "slugs": ["declasse-ghosts-exposed-parkland-capri"] },
+  { "id": "sobrenatural", "grupo": "filme", "emoji": "🖤", "lembra": { "pt": "Impala do Dean (Sobrenatural)", "en": "Dean's Impala (Supernatural)" }, "slugs": ["declasse-marthas-vamos-north-cape"] },
+  { "id": "cobra", "grupo": "filme", "emoji": "🏁", "lembra": { "pt": "Shelby Cobra Daytona (Ford vs Ferrari)", "en": "Shelby Cobra Daytona (Ford v Ferrari)" }, "slugs": ["untowable-64-mamba-gt-1-south-gellhorn-hills", "untowable-64-mamba-gt-2-ambrosia", "untowable-64-mamba-gt-3-north-cape", "untowable-64-mamba-gt-4-north-ambrosia"] },
+  { "id": "bugatti", "grupo": "real", "emoji": "🏎️", "lembra": { "pt": "Bugatti Divo", "en": "Bugatti Divo" }, "slugs": ["truffade-andrew-nodes-thrax-starfish-island"] },
+  { "id": "senna", "grupo": "real", "emoji": "🏎️", "lembra": { "pt": "McLaren Senna", "en": "McLaren Senna" }, "slugs": ["progen-royal-ruby-emerus-rialto-islands"] },
+  { "id": "diablo", "grupo": "real", "emoji": "🐂", "lembra": { "pt": "Lamborghini Diablo", "en": "Lamborghini Diablo" }, "slugs": ["pegassi-96-infernus-crosstown"] },
+  { "id": "urus", "grupo": "real", "emoji": "🐂", "lembra": { "pt": "Lamborghini Urus", "en": "Lamborghini Urus" }, "slugs": ["pegassi-charred-toros-la-perle"] },
+  { "id": "porsche", "grupo": "real", "emoji": "🚗", "lembra": { "pt": "Porsche 911 clássico", "en": "Classic Porsche 911" }, "slugs": ["pfister-class-act-comet-starfish-island"] },
+  { "id": "corvette", "grupo": "real", "emoji": "🚓", "lembra": { "pt": "Corvette C8 de polícia", "en": "Police Corvette C8" }, "slugs": ["invetero-enforcer-coquette-capri"] }
+]

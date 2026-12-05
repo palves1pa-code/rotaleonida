@@ -6,42 +6,91 @@
       "nome": "Dublê de Hollywood",
       "inspirado": "Era uma Vez em… Hollywood",
       "descricao": "Camisa havaiana amarela aberta sobre camiseta branca, jeans, mocassim e aviador.",
-      "pecas": ["hawaiian-shirt-yellow-tropical-huts", "heat-basic-t-shirt-white-heather-melange", "regular-fit-jeans-indigo", "horsebit-loafers-brown-suede", "classic-aviators-silver-and-brown", "short-slick-back"]
+      "pecas": [
+        "hawaiian-shirt-yellow-tropical-huts",
+        "heat-basic-t-shirt-white-heather-melange",
+        "regular-fit-jeans-indigo",
+        "horsebit-loafers-brown-suede",
+        "classic-aviators-silver-and-brown",
+        "short-slick-back"
+      ],
+      "emoji": "🌺"
     },
     {
       "id": "detetive-de-miami",
       "nome": "Detetive de Miami",
       "inspirado": "Miami Vice",
       "descricao": "Blazer e calça azul-pastel, camiseta branca por baixo, alpargata sem meia e barba por fazer.",
-      "pecas": ["single-breasted-blazer-pastel-blue", "relaxed-pressed-crease-pants-pastel-blue", "basic-jersey-t-shirt-white-heather-melange", "espadrilles-cool-gray-canvas", "browline-shades-black", "tousled-quiff", "designer-stubble"]
+      "pecas": [
+        "single-breasted-blazer-pastel-blue",
+        "relaxed-pressed-crease-pants-pastel-blue",
+        "basic-jersey-t-shirt-white-heather-melange",
+        "espadrilles-cool-gray-canvas",
+        "browline-shades-black",
+        "tousled-quiff",
+        "designer-stubble"
+      ],
+      "emoji": "🕶️"
     },
     {
       "id": "rei-de-miami",
       "nome": "Rei de Miami",
       "inspirado": "Scarface",
       "descricao": "Terno claro acetinado, camisa preta aberta, mocassim e cabelo para trás.",
-      "pecas": ["single-breasted-blazer-oyster-satin", "relaxed-pressed-crease-pants-oyster-satin", "slim-fit-long-sleeve-shirt-black-satin", "horsebit-loafers-black-suede", "short-slick-back"]
+      "pecas": [
+        "single-breasted-blazer-oyster-satin",
+        "relaxed-pressed-crease-pants-oyster-satin",
+        "slim-fit-long-sleeve-shirt-black-satin",
+        "horsebit-loafers-black-suede",
+        "short-slick-back"
+      ],
+      "emoji": "🌴"
     },
     {
       "id": "assalto-mascara-de-hoquei",
       "nome": "Assalto de terno",
       "inspirado": "Fogo contra Fogo (Heat)",
       "descricao": "Terno preto, camisa branca, bota e máscara de hóquei para o assalto.",
-      "pecas": ["single-breasted-blazer-black", "relaxed-pressed-crease-pants-black", "slim-fit-long-sleeve-shirt-white", "leather-work-boots-black", "hockey-mask-white-and-red-spikes", "short-slick-back"]
+      "pecas": [
+        "single-breasted-blazer-black",
+        "relaxed-pressed-crease-pants-black",
+        "slim-fit-long-sleeve-shirt-white",
+        "leather-work-boots-black",
+        "hockey-mask-white-and-red-spikes",
+        "short-slick-back"
+      ],
+      "emoji": "🏒"
     },
     {
       "id": "matador-de-cinza",
       "nome": "Matador de cinza",
       "inspirado": "Colateral",
       "descricao": "Terno cinza risca de giz, camisa branca, bota preta, cabelo curtíssimo e barba rala.",
-      "pecas": ["peaked-lapel-blazer-pewter-pinstripe", "loose-linen-pants-pewter-pinstripe", "slim-fit-long-sleeve-shirt-white", "chelsea-boots-black-leather", "crew-cut", "short-stubble"]
+      "pecas": [
+        "peaked-lapel-blazer-pewter-pinstripe",
+        "loose-linen-pants-pewter-pinstripe",
+        "slim-fit-long-sleeve-shirt-white",
+        "chelsea-boots-black-leather",
+        "crew-cut",
+        "short-stubble"
+      ],
+      "emoji": "🚕"
     },
     {
       "id": "professor-de-quimica",
       "nome": "Professor de química",
       "inspirado": "Breaking Bad",
       "descricao": "Jaqueta bege, camisa xadrez, calça cáqui, bota de camurça, cabeça raspada e cavanhaque.",
-      "pecas": ["retro-zipped-windbreaker-taupe-u-s-army", "worn-checked-shirt-off-white-and-ocher", "weathered-utility-pants-tan", "moc-toe-boots-tan-leather", "browline-shades-tortoiseshell-and-brown", "induction-cut", "square-goatee"]
+      "pecas": [
+        "retro-zipped-windbreaker-taupe-u-s-army",
+        "worn-checked-shirt-off-white-and-ocher",
+        "weathered-utility-pants-tan",
+        "moc-toe-boots-tan-leather",
+        "browline-shades-tortoiseshell-and-brown",
+        "induction-cut",
+        "square-goatee"
+      ],
+      "emoji": "⚗️"
     }
   ]
 }

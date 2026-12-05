@@ -1613,3 +1613,23 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 
   .look-card { scroll-snap-align: start; }
 }
+
+/* Botões de rota com emoji (Rotas prontas, Carros e Looks de filme) */
+.rotas-botoes { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.rotas-botoes li button {
+  width: 100%; display: flex; flex-direction: row; align-items: center; gap: 12px; text-align: left;
+  padding: 10px 12px; border-radius: var(--rl-radius-card);
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+  color: inherit; cursor: pointer; transition: background .15s, border-color .15s, transform .1s;
+}
+.rotas-botoes li button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); border-color: var(--rl-neon-rosa); }
+.rotas-botoes li button:active:not(:disabled) { transform: scale(0.98); }
+.rotas-botoes li button:disabled { opacity: 0.5; cursor: default; }
+.rotas-botoes__emoji {
+  flex: 0 0 40px; height: 40px; display: grid; place-items: center; font-size: 1.35rem;
+  border-radius: 12px; background: rgba(23, 18, 29, 0.8); border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.rotas-botoes__txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rotas-botoes__txt small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
+.rotas-botoes__seta { flex: 0 0 auto; color: var(--rl-manga); }
+.look-card__emoji { font-size: 1.8rem; line-height: 1; }
