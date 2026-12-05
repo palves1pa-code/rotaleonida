@@ -15,11 +15,8 @@ type Pergunta = {
 };
 const temas = faq.temas as { id: string; nome: string; perguntas: Pergunta[] }[];
 const respondidas = temas.flatMap((t) => t.perguntas).filter((p) => p.resposta);
-const topicosAjuda = ajuda.abas.flatMap((a) => a.grupos.flatMap((g) => g.itens)) as {
-  titulo: string;
-  texto: string[];
-  dica?: string;
-}[];
+type TopicoAjuda = { titulo: string; texto: string[]; dica?: string };
+const topicosAjuda = (ajuda.abas as { grupos: { itens: TopicoAjuda[] }[] }[]).flatMap((a) => a.grupos.flatMap((g) => g.itens));
 
 export const metadata: Metadata = {
   title: "Perguntas frequentes do GTA 6: dinheiro, carros, armas, polícia e missões",

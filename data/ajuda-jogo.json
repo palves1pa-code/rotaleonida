@@ -1,222 +1,1426 @@
 {
-  "_sobre": "Resumo, com as nossas palavras, de telas do menu Ajuda do GTA 6 (Pausa > Ajuda), que é público dentro do jogo. Só entram as telas que já lemos; o resto das abas é acrescentado conforme formos lendo.",
-  "abas": [
+ "_sobre": "Resumo, com as nossas palavras, das telas do menu Ajuda do GTA 6 (Pausa > Ajuda), que é público dentro do jogo. Tópicos que só dizem 'continue a história' ou que não lemos ficaram de fora.",
+ "abas": [
+  {
+   "id": "basicos",
+   "nome": "Aspectos básicos",
+   "grupos": [
     {
-      "id": "basicos",
-      "nome": "Aspectos básicos",
-      "grupos": [
-        {
-          "nome": "Saúde",
-          "itens": [
-            {
-              "id": "exercicios-forca",
-              "titulo": "Exercícios de Força",
-              "texto": [
-                "Treinar força aumenta a barra de Saúde de forma permanente e deixa o personagem mais musculoso.",
-                "O melhor lugar é a academia: supino, crucifixo, levantamento terra e outros aparelhos.",
-                "O aplicativo Fitness, no celular, mostra seus treinos, o porte físico e o progresso. Se você perder a janela de treino muitas vezes, pode cair um nível."
-              ]
-            }
-          ]
-        },
-        {
-          "nome": "Fôlego",
-          "itens": [
-            {
-              "id": "recuperacao-folego",
-              "titulo": "Recuperação de Fôlego",
-              "texto": [
-                "A barra de Fôlego fica no canto superior esquerdo da tela. Ela gasta quando você corre rápido ou faz esforço e volta inteira quando você descansa.",
-                "Alguns alimentos e bebidas, como barra de proteína e refrigerante, recuperam o Fôlego mais rápido ou aumentam a barra por um tempo. Dormir na casa segura também melhora a capacidade."
-              ],
-              "dica": "Não deixe o Fôlego zerar: o personagem fica cansado demais para algumas ações por alguns instantes."
-            }
-          ]
-        },
-        {
-          "nome": "Foco",
-          "itens": [
-            {
-              "id": "treinamento-foco",
-              "titulo": "Treinamento de Foco",
-              "texto": [
-                "A barra de Foco cresce de forma permanente com atividades que pedem concentração: estande de tiro, golfe, sinuca e pesca."
-              ],
-              "dica": "Dependendo do seu Perfil Criminal, derrubar inimigos sem matar ou acertar tiros na cabeça também enche o Foco.",
-              "links": [
-                { "texto": "Estandes de tiro no mapa", "href": "/?categoria=estandes-tiro" },
-                { "texto": "Golfe", "href": "/?categoria=golfe" },
-                { "texto": "Sinuca", "href": "/?categoria=sinuca" },
-                { "texto": "Pesca", "href": "/?categoria=pesca" }
-              ]
-            }
-          ]
-        }
-      ]
+     "nome": "Navegação",
+     "itens": [
+      {
+       "id": "encontrar-destinos",
+       "titulo": "Encontrar e definir destinos",
+       "texto": [
+        "Abra o mapa pelo touchpad e aperte X sobre um ponto para marcá-lo como destino.",
+        "Também dá para marcar um destino sem abrir o mapa: segure o direcional e aperte R3 olhando para um marcador no mundo (navegação rápida)."
+       ],
+       "dica": "Só existe um destino por vez, mas você pode espalhar vários marcadores no mapa para lembrar de lugares úteis."
+      },
+      {
+       "id": "usar-celular",
+       "titulo": "Usar o celular",
+       "texto": [
+        "O celular abre pelo direcional.",
+        "O app Lembretes guarda notificações e ligações que você perdeu. Contatos e WhatUp servem para falar com as pessoas. Notícias e Snapmatic mostram o que está acontecendo em Leonida."
+       ],
+       "dica": "Cada aplicativo tem funções próprias, e outros vão sendo liberados com o tempo."
+      },
+      {
+       "id": "pessoas-oportunidades",
+       "titulo": "Pessoas e oportunidades",
+       "texto": [
+        "Preste atenção no que acontece em volta: barulhos estranhos, brigas e acidentes podem virar oportunidades.",
+        "Para interagir com alguém, segure L2 olhando para a pessoa. Dentro de um veículo, use o direcional.",
+        "O Foco (L3 + R3) deixa o tempo mais lento, destaca itens próximos e mostra de onde vêm ruídos."
+       ],
+       "dica": "Segure L2 e aperte R3 para inspecionar algo de perto."
+      }
+     ]
     },
     {
-      "id": "jason-lucia",
-      "nome": "Jason e Lucia",
-      "grupos": [
+     "nome": "Saúde",
+     "itens": [
+      {
+       "id": "recuperacao-saude",
+       "titulo": "Recuperação de Saúde",
+       "texto": [
+        "A barra de Saúde fica no canto superior esquerdo. Ela cai quando você se machuca e volta só em parte com o tempo.",
+        "Para encher de vez: Zombix (vendido em mercados e achado pelo mapa), certas comidas e bebidas, ou dormir na casa segura."
+       ],
+       "dica": "Ande sempre com alguns Zombix no Inventário.",
+       "links": [
         {
-          "nome": "Perfil criminal",
-          "itens": [
-            {
-              "id": "perfis-criminais",
-              "titulo": "Os 5 perfis criminais",
-              "texto": [
-                "Jason e Lucia têm, cada um, um Perfil Criminal que muda conforme o jeito de agir. Do mais calmo ao mais violento: Profissional, Hostil, Brutal, Psicopata e Irremediável.",
-                "Agir em legítima defesa não piora o perfil."
-              ]
-            },
-            {
-              "id": "perfil-brutal",
-              "titulo": "Brutal",
-              "texto": [
-                "É o perfil de quem ataca policiais e civis sem distinção e não usa opções não letais.",
-                "Matar policiais e atacar civis que estão fugindo empurram o perfil para Brutal. Legítima defesa não conta.",
-                "Com violência extrema, Brutal vira Psicopata. Para voltar a Hostil, evite violência desnecessária e faça só o que a missão pede."
-              ]
-            },
-            {
-              "id": "perfil-psicopata",
-              "titulo": "Psicopata",
-              "texto": [
-                "É o perfil de violência extrema: matar civis indefesos com frequência, matar muitos policiais e matar animais domésticos.",
-                "Psicopata é o último degrau antes de Irremediável. Um ícone avisa quando você chega perto do limite: é a hora de mudar o jeito de jogar."
-              ]
-            },
-            {
-              "id": "perfil-irremediavel",
-              "titulo": "Irremediável",
-              "texto": [
-                "Se o personagem passa muito tempo agindo com violência excessiva, vira Irremediável, e esse perfil é permanente.",
-                "Ele tem efeito de longo prazo para Jason e para Lucia."
-              ]
-            }
-          ]
-        },
-        {
-          "nome": "Relacionamento",
-          "itens": [
-            {
-              "id": "niveis-relacionamento",
-              "titulo": "Níveis de relacionamento",
-              "texto": [
-                "O relacionamento do casal muda com as escolhas, as atitudes e o tempo que os dois passam juntos. Você acompanha no menu Jason e Lucia.",
-                "São 4 níveis, do melhor para o pior: Pegando fogo (4/4), Apaixonados (3/4), Parceiros no crime (2/4) e Sem gás (1/4)."
-              ]
-            },
-            {
-              "id": "negligenciar-relacionamento",
-              "titulo": "O que derruba o relacionamento",
-              "texto": [
-                "O relacionamento cai quando um deixa o outro de lado ou o trata mal.",
-                "Exemplos: ignorar ligações e mensagens, passar muito tempo separados e abandonar o parceiro quando vocês estão juntos."
-              ],
-              "dica": "Pequenos gestos de carinho e respeito ajudam o relacionamento a subir com o tempo."
-            }
-          ]
-        },
-        {
-          "nome": "Trabalhar juntos",
-          "itens": [
-            {
-              "id": "separar-se",
-              "titulo": "Separar-se",
-              "texto": [
-                "Com o parceiro por perto, segure o direcional para se separar a qualquer momento e seguir sozinho.",
-                "Depois de um roubo em dupla, se o parceiro estiver com mercadoria roubada (com ele ou no porta-malas do carro dele), ele vende tudo quando vocês se separam. Sem você junto, a venda pode render menos."
-              ]
-            }
-          ]
+         "texto": "Mercados no mapa",
+         "href": "/?categoria=mercados"
         }
-      ]
+       ]
+      },
+      {
+       "id": "melhoria-saude",
+       "titulo": "Melhoria temporária de Saúde",
+       "texto": [
+        "Comidas e bebidas podem recuperar e também aumentar a barra de Saúde por um tempo.",
+        "O aumento dura até você morrer ou começar uma nova sessão."
+       ],
+       "dica": "A adrenalina deixa todos os atributos no máximo por pouco tempo, recupera Saúde e reduz o dano que você leva."
+      },
+      {
+       "id": "exercicios-forca",
+       "titulo": "Exercícios de Força",
+       "texto": [
+        "Treinar força aumenta a barra de Saúde de forma permanente e deixa o personagem mais musculoso.",
+        "O melhor lugar é a academia: supino, crucifixo, levantamento terra e outros aparelhos.",
+        "O app Fitness mostra seus treinos, o porte físico e o progresso. Se você perder a janela de treino muitas vezes, pode cair um nível."
+       ],
+       "dica": "Descanse bem antes de treinar: Fôlego baixo atrapalha o treino."
+      },
+      {
+       "id": "colete-balistico",
+       "titulo": "Colete balístico",
+       "texto": [
+        "Coletes são vendidos na Ammu-Nation e protegem de tiros e explosões até quebrarem.",
+        "Para trocar de colete andando, segure L1 e aperte R1. Selecione o colete e aperte X para vestir ou tirar."
+       ],
+       "dica": "Coletes extras comprados na Ammu-Nation podem ficar no porta-malas.",
+       "links": [
+        {
+         "texto": "Lojas de armas",
+         "href": "/?categoria=armas"
+        }
+       ]
+      }
+     ]
     },
     {
-      "id": "inventario",
-      "nome": "Inventário",
-      "grupos": [
-        {
-          "nome": "Armas",
-          "itens": [
-            {
-              "id": "armas-nao-suas",
-              "titulo": "Armas que não são suas",
-              "texto": [
-                "Armas que inimigos deixam cair ou que você acha pelo mundo não passam a ser suas e não aceitam modificação.",
-                "Se você perder uma delas, ela não volta. Elas também somem quando você morre ou é preso."
-              ],
-              "dica": "Dá para guardar algumas dessas armas no porta-malas do seu carro.",
-              "links": [{ "texto": "Arsenal: armas e acessórios", "href": "/arsenal" }]
-            }
-          ]
-        },
-        {
-          "nome": "Itens e roupas",
-          "itens": [
-            {
-              "id": "acessorios",
-              "titulo": "Acessórios",
-              "texto": [
-                "Máscaras, chapéus, bonés e óculos ficam no guarda-roupa. Você põe e tira pelo Inventário.",
-                "Cabem até três de cada tipo de acessório no porta-malas do seu veículo pessoal, para trocar na rua.",
-                "Depois de um crime, troque os acessórios para a polícia não reconhecer você. Troque todos os que estiver usando, não só um."
-              ],
-              "links": [{ "texto": "Montar um visual", "href": "/outfit" }]
-            }
-          ]
-        }
-      ]
+     "nome": "Fôlego",
+     "itens": [
+      {
+       "id": "recuperacao-folego",
+       "titulo": "Recuperação de Fôlego",
+       "texto": [
+        "A barra de Fôlego fica no canto superior esquerdo. Ela gasta quando você corre rápido ou faz esforço e volta inteira quando você descansa.",
+        "Barra de proteína e refrigerante recuperam o Fôlego mais rápido ou aumentam a barra por um tempo. Dormir na casa segura também ajuda."
+       ],
+       "dica": "Não deixe o Fôlego zerar: o personagem fica cansado demais para algumas ações por alguns instantes."
+      },
+      {
+       "id": "melhoria-folego",
+       "titulo": "Melhoria temporária de Fôlego",
+       "texto": [
+        "Comidas e bebidas podem recuperar e aumentar o Fôlego por um tempo, até você morrer ou começar uma nova sessão."
+       ],
+       "dica": "A adrenalina também recupera o Fôlego e reduz o gasto por um tempo."
+      },
+      {
+       "id": "exercicios-cardio",
+       "titulo": "Exercícios de Cárdio",
+       "texto": [
+        "Cárdio aumenta o Fôlego de forma permanente e queima calorias, ajudando a perder peso.",
+        "Na academia: esteira, bicicleta e saco de pancada. O app Fitness acompanha tudo, e faltar à janela de treino muitas vezes pode derrubar um nível."
+       ],
+       "dica": "Descanse antes de treinar."
+      }
+     ]
     },
     {
-      "id": "veiculos",
-      "nome": "Veículos",
-      "grupos": [
+     "nome": "Foco",
+     "itens": [
+      {
+       "id": "recuperacao-foco",
+       "titulo": "Recuperação de Foco",
+       "texto": [
+        "O Foco de Combate gasta a barra de Foco, que volta sozinha com o tempo.",
+        "Café e chá recuperam o Foco mais rápido ou aumentam a barra."
+       ],
+       "dica": "Usar o Foco fora de combate, só para vasculhar o ambiente, não gasta a barra."
+      },
+      {
+       "id": "treinamento-foco",
+       "titulo": "Treinamento de Foco",
+       "texto": [
+        "A barra de Foco cresce de forma permanente com atividades que pedem concentração: estande de tiro, golfe, sinuca e pesca."
+       ],
+       "dica": "Dependendo do Perfil Criminal, derrubar inimigos sem matar ou acertar tiros na cabeça também enche o Foco.",
+       "links": [
         {
-          "nome": "Ícones de veículos",
-          "itens": [
-            {
-              "id": "veiculos-apreendidos",
-              "titulo": "Veículos apreendidos",
-              "texto": [
-                "Se você morrer ou for preso usando o seu veículo pessoal, ele pode ser apreendido.",
-                "A seção Pessoal do mapa do jogo mostra onde ele está guardado. As bolsas que estavam no porta-malas podem se perder ou ficar trancadas numa viatura ali perto."
-              ],
-              "dica": "Dá para tentar roubar o carro de volta do pátio, com as bolsas de espólio, mas saia antes que a polícia identifique você."
-            }
-          ]
+         "texto": "Estandes de tiro",
+         "href": "/?categoria=estandes-tiro"
         },
         {
-          "nome": "Roubos de veículo",
-          "itens": [
-            {
-              "id": "pay-n-spray",
-              "titulo": "Pay 'n' Spray",
-              "texto": [
-                "No Pay 'n' Spray você repinta o carro, conserta os danos e zera a Pressão do veículo.",
-                "Depois de liberar o serviço, dá para vender ali qualquer carro roubado ou pagar uma taxa para registrá-lo como seu veículo pessoal."
-              ],
-              "dica": "Despiste a polícia antes de ir: com a polícia ainda vendo você, não dá para entrar.",
-              "links": [{ "texto": "Pay 'n' Spray no mapa", "href": "/?categoria=pintura" }]
-            },
-            {
-              "id": "slim-jim",
-              "titulo": "Slim Jim",
-              "texto": [
-                "O Slim Jim abre carros sem disparar o alarme.",
-                "Tente a maçaneta de um carro estacionado. Se estiver trancado, escolha o Slim Jim e use o analógico para achar o ponto certo de forçar a fechadura."
-              ],
-              "dica": "Demora mais do que quebrar o vidro, mas não estraga o carro e chama menos atenção.",
-              "links": [{ "texto": "Carros raros para roubar", "href": "/dicas/carros-raros-gta-6" }]
-            }
-          ]
+         "texto": "Golfe",
+         "href": "/?categoria=golfe"
+        },
+        {
+         "texto": "Sinuca",
+         "href": "/?categoria=sinuca"
+        },
+        {
+         "texto": "Pesca",
+         "href": "/?categoria=pesca"
         }
-      ]
+       ]
+      }
+     ]
     },
-    { "id": "pressao", "nome": "Pressão e nível de procurado", "grupos": [] },
-    { "id": "combate", "nome": "Combate e movimento", "grupos": [] },
-    { "id": "dinheiro", "nome": "Dinheiro", "grupos": [] },
-    { "id": "exploracao", "nome": "Exploração", "grupos": [] }
-  ]
+    {
+     "nome": "Bem-estar",
+     "itens": [
+      {
+       "id": "fitness-fisico",
+       "titulo": "Fitness e físico",
+       "texto": [
+        "O corpo de Jason e Lucia muda conforme o condicionamento e as calorias que eles consomem.",
+        "Cárdio com alimentação equilibrada deixa mais magro; Força aumenta a massa muscular. Comer demais sem treinar engorda e tira a definição."
+       ],
+       "dica": "O app Fitness mostra as calorias e o porte físico."
+      },
+      {
+       "id": "sono-recuperacao",
+       "titulo": "Sono e recuperação",
+       "texto": [
+        "Dormir na casa segura passa o tempo, recupera Saúde e Foco e melhora o Fôlego por um tempo."
+       ],
+       "dica": "Durma um pouco antes e depois de treinar: ajuda o Fôlego e a recuperação."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jason-lucia",
+   "nome": "Jason e Lucia",
+   "grupos": [
+    {
+     "nome": "Perfil criminal",
+     "itens": [
+      {
+       "id": "acompanhar-perfis",
+       "titulo": "Acompanhar perfis criminais",
+       "texto": [
+        "O jeito de agir de Jason e Lucia vira um Perfil Criminal, que você vê no menu Jason e Lucia ou rapidinho no HUD segurando o direcional.",
+        "São 5, do mais calmo ao mais violento: Profissional, Hostil, Brutal, Psicopata e Irremediável."
+       ],
+       "dica": "Os perfis mudam com o tempo e podem ter efeito de longo prazo."
+      },
+      {
+       "id": "influenciar-perfis",
+       "titulo": "Influenciar perfis criminais",
+       "texto": [
+        "Cumprir objetivos sem violência leva ao Profissional. Violência extrema empurra para Brutal ou até Psicopata.",
+        "Agir em legítima defesa não piora o perfil, e ameaçar alguém também não conta."
+       ],
+       "dica": "Cada um tem o seu perfil, mas um influencia o outro quando estão juntos."
+      },
+      {
+       "id": "perfil-profissional",
+       "titulo": "Profissional",
+       "texto": [
+        "Comete crimes de forma limpa, sem mortes nem agressões desnecessárias, fazendo só o necessário.",
+        "Para manter: evite violência, a não ser que esteja em perigo, e não seja visto em certos crimes."
+       ],
+       "dica": "Nesse perfil, agir com calma e incapacitar sem matar enche o Foco."
+      },
+      {
+       "id": "perfil-hostil",
+       "titulo": "Hostil",
+       "texto": [
+        "Usa a força para conseguir o que quer e não hesita em matar inimigos, mesmo sendo visto.",
+        "Para voltar a Profissional: evite violência e destrua o mínimo possível. Machucar civis ou matar policiais leva a Brutal."
+       ],
+       "dica": "Nesse perfil, agir com calma e incapacitar sem matar enche o Foco."
+      },
+      {
+       "id": "perfil-brutal",
+       "titulo": "Brutal",
+       "texto": [
+        "Ataca policiais e civis sem distinção e ignora opções não letais.",
+        "Matar policiais e atacar civis que fogem empurram para cá. Com violência extrema, vira Psicopata. Para voltar a Hostil, faça só o que a missão pede."
+       ],
+       "dica": "Nesse perfil, tiros na cabeça enchem o Foco."
+      },
+      {
+       "id": "perfil-psicopata",
+       "titulo": "Psicopata",
+       "texto": [
+        "Violência extrema: matar civis indefesos com frequência, muitos policiais e animais domésticos.",
+        "É o último degrau antes de Irremediável. Um ícone avisa quando você chega perto do limite. Para voltar a Profissional, use táticas não letais, como atirar só para incapacitar."
+       ],
+       "dica": "Nesse perfil, tiros na cabeça também enchem o Foco."
+      },
+      {
+       "id": "perfil-irremediavel",
+       "titulo": "Irremediável",
+       "texto": [
+        "Quem passa muito tempo agindo com violência excessiva vira Irremediável, e esse perfil é permanente.",
+        "Ele tem efeito de longo prazo para Jason e para Lucia."
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Relacionamento",
+     "itens": [
+      {
+       "id": "niveis-relacionamento",
+       "titulo": "Níveis de relacionamento",
+       "texto": [
+        "O relacionamento do casal muda com as escolhas, as atitudes e o tempo juntos. Você acompanha no menu Jason e Lucia.",
+        "São 4 níveis, do melhor para o pior: Pegando fogo (4/4), Apaixonados (3/4), Parceiros no crime (2/4) e Sem gás (1/4)."
+       ]
+      },
+      {
+       "id": "cultivar-relacionamento",
+       "titulo": "Como subir o relacionamento",
+       "texto": [
+        "Passe tempo com o parceiro, preste atenção nele e demonstre carinho.",
+        "Pequenos gestos contam: cumprimentar ao se encontrarem, pagar uma bebida, andar de mãos dadas.",
+        "Também sobe com certas tarefas, roubos em dupla e esportes e lazer em casal."
+       ],
+       "dica": "Os dois precisam contribuir: alterne entre Jason e Lucia.",
+       "links": [
+        {
+         "texto": "Boates",
+         "href": "/?categoria=boates"
+        },
+        {
+         "texto": "Bares",
+         "href": "/?categoria=bares"
+        },
+        {
+         "texto": "Sinuca",
+         "href": "/?categoria=sinuca"
+        },
+        {
+         "texto": "Golfe",
+         "href": "/?categoria=golfe"
+        },
+        {
+         "texto": "Basquete",
+         "href": "/?categoria=basquete"
+        },
+        {
+         "texto": "Fliperamas",
+         "href": "/?categoria=fliperamas"
+        }
+       ]
+      },
+      {
+       "id": "negligenciar-relacionamento",
+       "titulo": "O que derruba o relacionamento",
+       "texto": [
+        "O relacionamento cai quando um deixa o outro de lado ou o trata mal.",
+        "Exemplos: ignorar ligações e mensagens, passar muito tempo separados e abandonar o parceiro quando vocês estão juntos."
+       ],
+       "dica": "Pequenos gestos de carinho e respeito ajudam a subir com o tempo."
+      }
+     ]
+    },
+    {
+     "nome": "Trabalhar juntos",
+     "itens": [
+      {
+       "id": "separar-se",
+       "titulo": "Separar-se",
+       "texto": [
+        "Com o parceiro por perto, segure o direcional para se separar a qualquer momento e seguir sozinho.",
+        "Depois de um roubo em dupla, se o parceiro estiver com mercadoria roubada (com ele ou no porta-malas do carro dele), ele vende tudo quando vocês se separam. Sem você junto, a venda pode render menos."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inventario",
+   "nome": "Inventário",
+   "grupos": [
+    {
+     "nome": "Inventário principal",
+     "itens": [
+      {
+       "id": "inventario-itens",
+       "titulo": "Itens e roupas",
+       "texto": [
+        "Segure L1 para abrir o Inventário e aperte R1 para ver os itens: tudo o que você carrega, como cigarros, acessórios e equipamentos.",
+        "Aperte X para pôr ou tirar um acessório. O direcional muda o estilo de algumas peças."
+       ],
+       "dica": "Trocar os acessórios ajuda a polícia a não reconhecer você."
+      },
+      {
+       "id": "porta-malas",
+       "titulo": "Porta-malas",
+       "texto": [
+        "O porta-malas do seu veículo pessoal guarda itens, troca as armas do Inventário e serve para trocar de roupa.",
+        "No porta-malas de um carro que não é seu dá só para levar coisas: não dá para mexer no Inventário nem trocar de roupa."
+       ],
+       "dica": "Bolsas de espólio no porta-malas podem se perder se você não fugir da polícia depois de um assalto."
+      },
+      {
+       "id": "bolsas-espolios",
+       "titulo": "Bolsas de espólios",
+       "texto": [
+        "O que você pega num roubo vai para uma bolsa de espólios.",
+        "Guarde as bolsas no porta-malas antes de seguir para o local de entrega. O valor e o conteúdo aparecem no Inventário."
+       ],
+       "dica": "Perdeu a bolsa ou morreu num lugar vazio? Confira no mapa: ela pode ainda estar lá."
+      }
+     ]
+    },
+    {
+     "nome": "Armas",
+     "itens": [
+      {
+       "id": "suas-armas",
+       "titulo": "Suas armas",
+       "texto": [
+        "Armas compradas na Ammu-Nation valem para Jason e para Lucia, e cada um modifica e equipa as suas.",
+        "Se você largar ou perder uma, ela volta no porta-malas ou num armário de armas."
+       ],
+       "dica": "Quanto mais você compra, mais a Ammu-Nation amplia o estoque.",
+       "links": [
+        {
+         "texto": "Arsenal: armas e acessórios",
+         "href": "/arsenal"
+        },
+        {
+         "texto": "Lojas de armas",
+         "href": "/?categoria=armas"
+        }
+       ]
+      },
+      {
+       "id": "armas-nao-suas",
+       "titulo": "Armas que não são suas",
+       "texto": [
+        "Armas que inimigos deixam cair ou que você acha pelo mundo não passam a ser suas e não aceitam modificação.",
+        "Se você perder uma delas, ela não volta. Elas também somem quando você morre ou é preso."
+       ],
+       "dica": "Algumas dessas armas cabem no porta-malas."
+      },
+      {
+       "id": "variantes-notaveis",
+       "titulo": "Variantes de armas notáveis",
+       "texto": [
+        "São armas personalizadas achadas explorando. Não aceitam modificação.",
+        "Pegou uma, ela fica liberada para sempre para os dois. Um armário de armas troca entre as suas armas e as variantes encontradas."
+       ],
+       "dica": "Veja quais já achou em Progresso > Armas.",
+       "links": [
+        {
+         "texto": "Variantes únicas no mapa",
+         "href": "/?categoria=armas-unicas"
+        }
+       ]
+      },
+      {
+       "id": "comprar-armas",
+       "titulo": "Comprar armas",
+       "texto": [
+        "Armas, equipamentos e modificações estão em qualquer Ammu-Nation.",
+        "Os donos notam quando você compra bastante e ampliam o estoque, liberando itens mais avançados."
+       ],
+       "dica": "Lojas maiores têm mais variedade e visuais exclusivos.",
+       "links": [
+        {
+         "texto": "Lojas de armas",
+         "href": "/?categoria=armas"
+        }
+       ]
+      },
+      {
+       "id": "guardar-armas",
+       "titulo": "Guardar armas",
+       "texto": [
+        "A maioria das Ammu-Nations tem um armário de armas para recuperar armas, organizar o Inventário e escolher variantes."
+       ],
+       "dica": "Dá para mover armas para o porta-malas do seu carro e ter acesso rápido."
+      },
+      {
+       "id": "estatisticas-arma",
+       "titulo": "Estatísticas de arma",
+       "texto": [
+        "A Ammu-Nation instala peças que melhoram as armas: empunhaduras, carregadores, miras e outras.",
+        "Supressor e lanterna tática você põe e tira no Inventário; o resto só na loja. Segure L1 para ver as estatísticas."
+       ],
+       "dica": "Com uma arma na mão, segure L1 perto de outra arma no chão para comparar as duas."
+      },
+      {
+       "id": "equipamentos-municao",
+       "titulo": "Equipamentos e munição",
+       "texto": [
+        "A Ammu-Nation vende coletes, munição e explosivos.",
+        "Munição e explosivos comprados vão para o porta-malas do seu carro. Pegar de lá recarrega a arma equipada e os explosivos."
+       ],
+       "dica": "Deixe equipamento extra no porta-malas antes de um serviço."
+      }
+     ]
+    },
+    {
+     "nome": "Itens e roupas",
+     "itens": [
+      {
+       "id": "trajes",
+       "titulo": "Trajes",
+       "texto": [
+        "No guarda-roupa você cria e salva até 10 trajes.",
+        "Até 5 trajes cabem no porta-malas do seu carro para trocar na rua. Trocar de roupa ajuda a polícia a não reconhecer você."
+       ],
+       "dica": "Sem troca de roupa e com a polícia atrás? Dá para roubar um traje numa loja de roupas.",
+       "links": [
+        {
+         "texto": "Montar um visual",
+         "href": "/outfit"
+        }
+       ]
+      },
+      {
+       "id": "acessorios",
+       "titulo": "Acessórios",
+       "texto": [
+        "Máscaras, chapéus, bonés e óculos ficam no guarda-roupa. Você põe e tira pelo Inventário.",
+        "Cabem até três de cada tipo no porta-malas do seu carro.",
+        "Depois de um crime, troque todos os acessórios que estiver usando, não só um, para a polícia não reconhecer você."
+       ],
+       "dica": "Salve no guarda-roupa os acessórios que achar, para não perder ao trocar de roupa.",
+       "links": [
+        {
+         "texto": "Montar um visual",
+         "href": "/outfit"
+        }
+       ]
+      },
+      {
+       "id": "lojas-roupas",
+       "titulo": "Lojas de roupas",
+       "texto": [
+        "As lojas têm peças diferentes para Jason e para Lucia: entre com cada um para ver.",
+        "As lojas que você descobre ficam no índice do mapa, de brechós a roupa social."
+       ],
+       "dica": "O que você compra vai para o guarda-roupa de quem comprou.",
+       "links": [
+        {
+         "texto": "Lojas de roupas",
+         "href": "/?categoria=roupas"
+        },
+        {
+         "texto": "Roupas e lojas",
+         "href": "/roupas"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "veiculos",
+   "nome": "Veículos",
+   "grupos": [
+    {
+     "nome": "Ícones de veículos",
+     "itens": [
+      {
+       "id": "veiculos-pessoais",
+       "titulo": "Veículos pessoais",
+       "texto": [
+        "São os carros registrados em seu nome. Jason e Lucia podem ter um cada.",
+        "Sempre dá para recuperá-los se forem perdidos ou destruídos. O porta-malas deles mexe no Inventário, troca roupa e guarda bolsas de espólios."
+       ],
+       "dica": "O seu veículo pessoal está sempre marcado no mapa, na seção Pessoal."
+      },
+      {
+       "id": "veiculos-nao-seus",
+       "titulo": "Veículos que não são seus",
+       "texto": [
+        "O último que você dirigiu fica marcado no mapa. Se for perdido ou destruído, não volta, e o porta-malas esvazia se você morrer ou for preso.",
+        "Alguns são veículos distintos, com peças especiais que se perdem se forem trocadas numa oficina."
+       ],
+       "dica": "Ao arrombar um porta-malas, segure quadrado para esvaziá-lo e guardar suas coisas."
+      },
+      {
+       "id": "veiculos-destruidos",
+       "titulo": "Veículos destruídos",
+       "texto": [
+        "Com dano demais, o veículo é destruído e não anda mais. O seu pessoal pode ser recuperado; os outros, não.",
+        "Ligue para o Joey pelo app Contatos para consertar ou entregar o seu carro."
+       ],
+       "dica": "Capotou? Chegue perto e segure quadrado para desvirar."
+      },
+      {
+       "id": "veiculos-apreendidos",
+       "titulo": "Veículos apreendidos",
+       "texto": [
+        "Se você morrer ou for preso usando o seu veículo pessoal, ele pode ser apreendido.",
+        "A seção Pessoal do mapa mostra onde ele está. As bolsas do porta-malas podem se perder ou ficar trancadas numa viatura ali perto."
+       ],
+       "dica": "Dá para tentar roubar o carro de volta do pátio, com as bolsas, mas saia antes que a polícia identifique você."
+      }
+     ]
+    },
+    {
+     "nome": "Especificações de veículos",
+     "itens": [
+      {
+       "id": "escanear-veiculos",
+       "titulo": "Escanear e inspecionar veículos",
+       "texto": [
+        "Segure o direcional para abrir o WAiNK e segure R1 para escanear um carro: aparecem estatísticas, estado e segurança, como alarme e rastreador.",
+        "No capô de um carro que você já dirigiu, aperte L1 para ver o motor."
+       ],
+       "dica": "Dirigindo, segure o direcional para ver os dados do carro."
+      },
+      {
+       "id": "rastreadores-padrao",
+       "titulo": "Rastreadores padrão",
+       "texto": [
+        "Carro com rastreador não aceita modificação até ser registrado como seu.",
+        "Depois de liberar o serviço, leve ao Pay 'n' Spray para registrar ou vender."
+       ],
+       "dica": "Escaneie com o WAiNK para saber se o carro tem rastreador.",
+       "links": [
+        {
+         "texto": "Carros raros",
+         "href": "/dicas/carros-raros-gta-6"
+        }
+       ]
+      },
+      {
+       "id": "rastreadores-avancados",
+       "titulo": "Rastreadores avançados",
+       "texto": [
+        "Comuns em carros caros: avisam a polícia quando o carro é roubado e passam a localização, a não ser que você ande em alta velocidade.",
+        "Também impedem modificações até o carro ser registrado no Pay 'n' Spray."
+       ],
+       "dica": "Escaneie antes de roubar.",
+       "links": [
+        {
+         "texto": "Carros raros",
+         "href": "/dicas/carros-raros-gta-6"
+        }
+       ]
+      },
+      {
+       "id": "dano-motor",
+       "titulo": "Dano no motor",
+       "texto": [
+        "Batidas danificam o motor, em quatro estados: bom, moderado, crítico e destruído.",
+        "Para consertar: Pay 'n' Spray ou oficina."
+       ],
+       "dica": "Postos de gasolina fazem pequenos consertos.",
+       "links": [
+        {
+         "texto": "Oficinas",
+         "href": "/?categoria=oficinas"
+        },
+        {
+         "texto": "Postos",
+         "href": "/?categoria=postos"
+        }
+       ]
+      },
+      {
+       "id": "combustivel",
+       "titulo": "Combustível",
+       "texto": [
+        "Um aviso aparece no HUD quando o tanque está baixo."
+       ],
+       "dica": "Abasteça num posto. Carro elétrico carrega numa estação de recarga.",
+       "links": [
+        {
+         "texto": "Postos",
+         "href": "/?categoria=postos"
+        }
+       ]
+      },
+      {
+       "id": "oficinas",
+       "titulo": "Oficinas",
+       "texto": [
+        "Oficinas mudam o desempenho e a aparência do carro.",
+        "Dirigindo, a oficina especializada no seu tipo de veículo aparece no mapa. Elas também vendem kits profissionais, um pacote de modificações e visual."
+       ],
+       "dica": "Cada oficina tem modificações diferentes: vale explorar.",
+       "links": [
+        {
+         "texto": "Oficinas",
+         "href": "/?categoria=oficinas"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Roubos de veículo",
+     "itens": [
+      {
+       "id": "pay-n-spray",
+       "titulo": "Pay 'n' Spray",
+       "texto": [
+        "Repinta o carro, conserta os danos e zera a Pressão do veículo.",
+        "Depois de liberar o serviço, dá para vender ali qualquer carro roubado ou pagar uma taxa para registrá-lo como seu."
+       ],
+       "dica": "Despiste a polícia antes: com a polícia vendo você, não dá para entrar.",
+       "links": [
+        {
+         "texto": "Pay 'n' Spray no mapa",
+         "href": "/?categoria=pintura"
+        }
+       ]
+      },
+      {
+       "id": "ligacao-direta",
+       "titulo": "Ligação direta",
+       "texto": [
+        "Arrombou um carro trancado? Faça ligação direta: junte os dois analógicos nos pontos certos para fechar os semicírculos."
+       ],
+       "dica": "Carro sem chave não aceita ligação direta: precisa de ferramenta própria."
+      },
+      {
+       "id": "slim-jim",
+       "titulo": "Slim Jim",
+       "texto": [
+        "O Slim Jim abre carros sem disparar o alarme.",
+        "Tente a maçaneta. Se estiver trancado, escolha o Slim Jim e use o analógico para achar o ponto certo da fechadura."
+       ],
+       "dica": "Demora mais do que quebrar o vidro, mas não estraga o carro e chama menos atenção."
+      }
+     ]
+    },
+    {
+     "nome": "Dicas para dirigir",
+     "itens": [
+      {
+       "id": "radio-funcoes",
+       "titulo": "Funções de rádio e veículos",
+       "texto": [
+        "Dentro do carro, segure o direcional para abrir o rádio. Faróis, janelas e outras funções ficam no direcional com o analógico direito."
+       ],
+       "dica": "Fones de ouvido, vendidos em lojas de eletrônicos, deixam ouvir rádio a pé.",
+       "links": [
+        {
+         "texto": "Lojas de eletrônicos",
+         "href": "/?categoria=eletronicos"
+        }
+       ]
+      },
+      {
+       "id": "cavalo-de-pau",
+       "titulo": "Cavalo de pau",
+       "texto": [
+        "Segure X numa curva rápida para derrapar. Serve para curvas fechadas e retornos."
+       ],
+       "dica": "Funciona também em barcos e jet skis."
+      },
+      {
+       "id": "sair-veiculo",
+       "titulo": "Sair de um veículo",
+       "texto": [
+        "Segure triângulo para parar de vez antes de sair.",
+        "Aperte triângulo duas vezes para sair com o motor ligado. Em velocidade, o carro segue acelerando sozinho."
+       ],
+       "dica": "Num barco, duas vezes triângulo deixa o barco no rumo enquanto você anda pela embarcação."
+      },
+      {
+       "id": "ataque-veiculo",
+       "titulo": "Ataques corpo a corpo no veículo",
+       "texto": [
+        "Aperte quadrado para acertar alguém com a porta."
+       ],
+       "dica": "Em moto ou patinete elétrico, quadrado dá um chute."
+      },
+      {
+       "id": "empurrar-veiculo",
+       "titulo": "Empurrar veículo",
+       "texto": [
+        "Encoste na frente ou atrás do carro e use o analógico para empurrar. Segure quadrado para empurrar com mais força. Útil quando acaba o combustível."
+       ],
+       "dica": "Carro capotado: segure quadrado perto dele para desvirar."
+      }
+     ]
+    },
+    {
+     "nome": "Dicas para aeronaves",
+     "itens": [
+      {
+       "id": "pilotar-aviao",
+       "titulo": "Pilotar um avião",
+       "texto": [
+        "R2 acelera, L2 desacelera e o analógico esquerdo inclina o avião. Segure quadrado ou bola para pequenos ajustes de direção. Em aeronaves armadas, segure L1 para escolher a arma."
+       ],
+       "dica": "Ao entrar numa aeronave, você já ganha um paraquedas."
+      },
+      {
+       "id": "pousar-aviao",
+       "titulo": "Pousar um avião",
+       "texto": [
+        "Segure L2 para reduzir a velocidade e desça aos poucos com o analógico. L3 baixa o trem de pouso. Perto do chão, levante o nariz."
+       ],
+       "dica": "Escolha o ângulo de aproximação cedo e evite corrigir no fim."
+      },
+      {
+       "id": "pilotar-helicoptero",
+       "titulo": "Pilotar um helicóptero",
+       "texto": [
+        "R2 sobe e L2 desce. Quadrado e bola viram para os lados. Pouse devagar numa área plana e sem obstáculos."
+       ],
+       "dica": "Sem nenhum comando, o helicóptero fica parado no ar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pressao",
+   "nome": "Pressão e nível de procurado",
+   "grupos": [
+    {
+     "nome": "Níveis de procurado",
+     "itens": [
+      {
+       "id": "policia-acionada",
+       "titulo": "Polícia acionada",
+       "texto": [
+        "Alguém denunciou um crime e a polícia está a caminho."
+       ],
+       "dica": "É a melhor hora para escapar sem confusão: saia rápido da cena."
+      },
+      {
+       "id": "suspeito-nao-identificado",
+       "titulo": "Suspeito não identificado",
+       "texto": [
+        "O crime foi denunciado, mas a polícia ainda não sabe quem você é. Se ficar discreto, fica difícil ligar você ao crime."
+       ],
+       "dica": "Saia do local sem chamar atenção e talvez evite a perseguição."
+      },
+      {
+       "id": "em-perseguicao",
+       "titulo": "Em perseguição",
+       "texto": [
+        "A polícia está vendo você e sabe quem você é. Quanto mais grave o crime, maior o nível e mais agressiva a polícia."
+       ],
+       "dica": "Atrapalhar a polícia funciona melhor do que matar: atire nos pneus das viaturas. Helicópteros atingidos podem recuar."
+      },
+      {
+       "id": "pressao",
+       "titulo": "Pressão",
+       "texto": [
+        "Depois de despistar a polícia, a área onde você foi visto por último continua com Pressão, marcada no mapa.",
+        "Se for visto ou cometer outro crime ali, o nível de procurado volta. Saia da área ou se esconda."
+       ],
+       "dica": "Mude a aparência ou troque de veículo."
+      },
+      {
+       "id": "pressao-suspeito",
+       "titulo": "Pressão e suspeito não identificado",
+       "texto": [
+        "A polícia não tem a sua descrição, nem a do parceiro ou do carro, mas segue em alerta na área."
+       ],
+       "dica": "Fique discreto: outro crime ali e você é reconhecido."
+      }
+     ]
+    },
+    {
+     "nome": "Reconhecimento",
+     "itens": [
+      {
+       "id": "icones-pressao",
+       "titulo": "Ícones de Pressão",
+       "texto": [
+        "Mostram o que a polícia pode usar para reconhecer você: aparência, veículo, traje, arma à mostra, parceiro e imagens de câmeras de segurança.",
+        "Livre-se desses sinais para sair da Pressão mais fácil."
+       ],
+       "dica": "Manchas de sangue e bombas de tinta também entregam você."
+      },
+      {
+       "id": "aparencia",
+       "titulo": "Aparência",
+       "texto": [
+        "Se o seu rosto pode ser reconhecido, ponha ou tire um acessório pelo Inventário. Cortar o cabelo num salão ou barbearia também muda o visual."
+       ],
+       "dica": "Ponha a máscara antes do crime e tire longe da vista de todos.",
+       "links": [
+        {
+         "texto": "Barbearias",
+         "href": "/?categoria=barbearias"
+        }
+       ]
+      },
+      {
+       "id": "veiculo-reconhecido",
+       "titulo": "Veículo",
+       "texto": [
+        "Se a polícia pode reconhecer o carro, pinte rápido ou troque de veículo."
+       ],
+       "dica": "O Pay 'n' Spray pode recusar alguns carros, dependendo do rastreador.",
+       "links": [
+        {
+         "texto": "Pay 'n' Spray",
+         "href": "/?categoria=pintura"
+        }
+       ]
+      },
+      {
+       "id": "cameras-seguranca",
+       "titulo": "Câmeras de segurança",
+       "texto": [
+        "Alguns comércios têm câmeras. Se elas filmarem o crime, a polícia usa as imagens para identificar você.",
+        "A gravação comum fica no local e pode ser destruída."
+       ],
+       "dica": "Gravação salva na nuvem não pode ser destruída e dispara um alerta."
+      }
+     ]
+    },
+    {
+     "nome": "Escapar da polícia",
+     "itens": [
+      {
+       "id": "fora-de-vista",
+       "titulo": "Fique fora de vista",
+       "texto": [
+        "Às vezes se esconder é a melhor saída. A seta do jogador muda de cor quando você está escondido ou quando a polícia sabe onde você está.",
+        "Use o ambiente: escadas, portas destrancadas, mato e arbustos no interior. Num carro parado, segure bola para se abaixar."
+       ],
+       "dica": "Cães policiais farejam sem parar: se eles entrarem, continue andando."
+      },
+      {
+       "id": "continue-movimento",
+       "titulo": "Continue em movimento",
+       "texto": [
+        "Em perseguição, não pare e saia da zona de busca.",
+        "A pé, pular e escalar abre caminhos. Aperte X na hora certa para deslizar por cima de um capô. Alguns portões abrem com tiros."
+       ],
+       "dica": "É mais fácil fugir saindo do campo de visão dos policiais."
+      },
+      {
+       "id": "disparos-taticos",
+       "titulo": "Disparos táticos",
+       "texto": [
+        "Matar policiais deixa a polícia mais agressiva. Mire em partes não letais ou no colete para incapacitar.",
+        "Fogo de supressão segura a aproximação deles sem acertar ninguém."
+       ],
+       "dica": "Dirigindo, dá para atirar com a arma curta apertando R1."
+      },
+      {
+       "id": "se-fodeu",
+       "titulo": "Se fodeu e Perdeu, mané",
+       "texto": [
+        "Se você for preso ou morrer, perde o dinheiro vivo, paga uma pequena taxa no BuckMe, perde as armas que não são suas e provavelmente as bolsas de espólio.",
+        "As suas armas voltam no porta-malas do seu carro ou no armário da Ammu-Nation. Para não perder dinheiro, deposite num caixa eletrônico."
+       ],
+       "dica": "Bolsas no porta-malas também se perdem se você não fugir depois de um assalto.",
+       "links": [
+        {
+         "texto": "Caixas eletrônicos",
+         "href": "/?categoria=caixas-eletronicos"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "combate",
+   "nome": "Combate e movimento",
+   "grupos": [
+    {
+     "nome": "Combate",
+     "itens": [
+      {
+       "id": "foco-combate",
+       "titulo": "Foco de Combate",
+       "texto": [
+        "Deixa o tempo mais lento e destaca os pontos fracos dos inimigos. Tiro nas áreas vermelhas mata; nas amarelas, só incapacita.",
+        "Gasta a barra de Foco e acaba quando ela zera."
+       ],
+       "dica": "A barra volta com o tempo. Bebidas como café e chá recuperam mais rápido."
+      },
+      {
+       "id": "corpo-a-corpo",
+       "titulo": "Combate corpo a corpo",
+       "texto": [
+        "Sem arma ou com arma branca, quadrado ataca e segurar quadrado dá um golpe pesado.",
+        "Segure R2 para agarrar. Agarrando, quadrado continua os golpes e segurar quadrado deixa o oponente vulnerável."
+       ],
+       "dica": "Lutar gasta Fôlego. Sem Fôlego, os golpes ficam fracos."
+      },
+      {
+       "id": "bloquear",
+       "titulo": "Bloquear e contra-atacar",
+       "texto": [
+        "Segure X para bloquear. Aperte X um pouco antes do golpe do inimigo para contra-atacar e depois quadrado para aproveitar a brecha."
+       ],
+       "dica": "Contra-ataque é questão de tempo: observe o oponente."
+      }
+     ]
+    },
+    {
+     "nome": "Furtividade e movimento",
+     "itens": [
+      {
+       "id": "furtividade",
+       "titulo": "Furtividade",
+       "texto": [
+        "Bola agacha. Agachado e devagar você faz menos barulho e é mais difícil de ver.",
+        "Chegue por trás, segure R2 para agarrar e aperte quadrado várias vezes para derrubar sem alarde."
+       ],
+       "dica": "Percebeu que está sendo notado? Saia da linha de visão rápido."
+      },
+      {
+       "id": "enganar-inimigos",
+       "titulo": "Enganar e distrair inimigos",
+       "texto": [
+        "Pegue objetos, como garrafas, e arremesse com R2 para atrair inimigos para outro lugar.",
+        "Segure L2 olhando para um inimigo e assobie para chamá-lo."
+       ],
+       "dica": "Use o Foco (L3 + R3) para vigiar inimigos e achar objetos por perto."
+      },
+      {
+       "id": "proteger-se",
+       "titulo": "Proteger-se",
+       "texto": [
+        "R1 encosta na cobertura mais próxima. Com o analógico você espia; X passa de um canto a outro sem se expor. R1 de novo sai."
+       ],
+       "dica": "Atrás da cobertura, R2 atira e volta a se proteger."
+      },
+      {
+       "id": "saltos-sequencia",
+       "titulo": "Saltos em sequência",
+       "texto": [
+        "Aperte X logo depois de escalar algo para saltar de novo e manter o embalo."
+       ],
+       "dica": "Ajuda muito a fugir a pé."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dinheiro",
+   "nome": "Dinheiro",
+   "grupos": [
+    {
+     "nome": "Gerenciar dinheiro",
+     "itens": [
+      {
+       "id": "buckme-conta",
+       "titulo": "BuckMe: conta-corrente",
+       "texto": [
+        "O BuckMe é o app de banco do jogo: guarda dinheiro, mostra o extrato e faz e recebe pagamentos.",
+        "A conta melhora com o tempo: limite maior, benefícios e taxas menores."
+       ],
+       "dica": "Se bater o limite, os próximos pagamentos ficam pendentes até ter espaço."
+      },
+      {
+       "id": "buckme-poupanca",
+       "titulo": "BuckMe: poupança família",
+       "texto": [
+        "Dinheiro guardado para o futuro. O app mostra quanto você poupou e as metas, e quanto mais você investe, maior o retorno."
+       ],
+       "dica": "O dinheiro da poupança fica seguro, mas não dá para sacar nem gastar."
+      },
+      {
+       "id": "caixas-eletronicos",
+       "titulo": "Caixas eletrônicos",
+       "texto": [
+        "Depositam dinheiro vivo no BuckMe ou sacam.",
+        "Preso ou morto, você perde todo o dinheiro vivo. Deposite sempre."
+       ],
+       "dica": "O app BuckMe tem a função Localizar caixa eletrônico, que marca o mais próximo como destino.",
+       "links": [
+        {
+         "texto": "Caixas eletrônicos",
+         "href": "/?categoria=caixas-eletronicos"
+        }
+       ]
+      },
+      {
+       "id": "gastar-dinheiro",
+       "titulo": "Gastar dinheiro",
+       "texto": [
+        "Lojas aceitam dinheiro vivo em compras de até $1.000. Acima disso, normalmente só pelo BuckMe.",
+        "Alguns serviços são só digitais e exigem conta no BuckMe."
+       ],
+       "dica": "Antes de uma compra grande, confira o saldo do BuckMe."
+      }
+     ]
+    },
+    {
+     "nome": "Ganhar dinheiro",
+     "itens": [
+      {
+       "id": "assaltos-rua",
+       "titulo": "Assaltos de rua",
+       "texto": [
+        "Mire a arma numa pessoa e aperte triângulo para exigir os pertences. É dinheiro rápido."
+       ],
+       "dica": "Use máscara e tire longe da vista para dificultar o reconhecimento."
+      },
+      {
+       "id": "assaltos-lojas",
+       "titulo": "Assaltos",
+       "texto": [
+        "Conveniências, restaurantes e lojas de bebida têm dinheiro no caixa.",
+        "Mire no atendente e aperte quadrado para ameaçar. Mantenha a mira para ele não reagir. A seção Roubos do mapa do jogo lista os lugares."
+       ],
+       "dica": "Cuidado com as câmeras: destrua as gravações.",
+       "links": [
+        {
+         "texto": "Lojas para assaltar",
+         "href": "/?categoria=lojas-assalto"
+        }
+       ]
+      },
+      {
+       "id": "operacoes-ilegais",
+       "titulo": "Operações ilegais",
+       "texto": [
+        "Esconderijos de criminosos e gangues com muitos itens valiosos, mas bem protegidos.",
+        "Planeje e vá bem equipado. Use o Foco (L3 + R3) para estudar o lugar e achar distrações."
+       ],
+       "dica": "Depois do ataque, os criminosos somem por um tempo e depois voltam.",
+       "links": [
+        {
+         "texto": "Laboratórios",
+         "href": "/?categoria=laboratorios"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Vender mercadorias",
+     "itens": [
+      {
+       "id": "mercadorias-roubadas",
+       "titulo": "Mercadorias roubadas",
+       "texto": [
+        "Receptadores pagam preços diferentes por narcóticos, joias e cédulas marcadas.",
+        "Antes de vender, veja na seção Roubos do mapa do jogo quanto cada contato paga."
+       ],
+       "dica": "O receptador compra todo o estoque, não só o que ele valoriza mais.",
+       "links": [
+        {
+         "texto": "Casas de penhores",
+         "href": "/?categoria=penhores"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exploracao",
+   "nome": "Exploração",
+   "grupos": [
+    {
+     "nome": "Descobertas",
+     "itens": [
+      {
+       "id": "locais-waink",
+       "titulo": "Locais de WAiNK",
+       "texto": [
+        "O WAiNK conta a história de pontos de interesse, esculturas e curiosidades, e avisa quando há um por perto.",
+        "Segure o direcional e depois R1 para analisar o lugar."
+       ],
+       "dica": "O que você já analisou fica no menu Progresso.",
+       "links": [
+        {
+         "texto": "Easter eggs e curiosidades",
+         "href": "/?categoria=easter-eggs"
+        }
+       ]
+      },
+      {
+       "id": "tesouros",
+       "titulo": "Tesouros",
+       "texto": [
+        "Ficam no fundo do mar, perto de naufrágios: é preciso mergulhar.",
+        "Kenton Rees, na loja dele em Key Lento, paga comissão por tesouro e bônus se você achar o comprador certo. Ele também compra dobrões de ouro e meteoritos."
+       ],
+       "dica": "Lojas de penhores também compram.",
+       "links": [
+        {
+         "texto": "Tesouro",
+         "href": "/?categoria=tesouro"
+        },
+        {
+         "texto": "Dobrões",
+         "href": "/?categoria=dobroes"
+        },
+        {
+         "texto": "Meteoritos",
+         "href": "/?categoria=meteoritos"
+        }
+       ]
+      },
+      {
+       "id": "cartas-colecionaveis",
+       "titulo": "Cartas colecionáveis",
+       "texto": [
+        "Cartas esportivas e outras são vendidas em lojas de penhores.",
+        "Elas ficam numa caixa na casa segura até a venda. Acompanhe as coleções no menu Progresso."
+       ],
+       "dica": "O valor muda conforme a raridade e a cor da variante.",
+       "links": [
+        {
+         "texto": "Cartas no mapa",
+         "href": "/?categoria=cartas"
+        },
+        {
+         "texto": "Casas de penhores",
+         "href": "/?categoria=penhores"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Atividades",
+     "itens": [
+      {
+       "id": "corridas",
+       "titulo": "Corrida de veículos",
+       "texto": [
+        "Pistas, trilhas off-road e rachas de rua pagam prêmios.",
+        "Precisa de um veículo com o nível de corrida certo. Sem carro, os organizadores alugam um por uma taxa."
+       ],
+       "dica": "Modificações, como kits, mudam o nível de corrida.",
+       "links": [
+        {
+         "texto": "Corridas",
+         "href": "/?categoria=corridas"
+        }
+       ]
+      },
+      {
+       "id": "drones",
+       "titulo": "Drones Top Fun",
+       "texto": [
+        "Procure uma van da Top Fun para provas de tempo com drone e prêmio em dinheiro.",
+        "Passe por todos os checkpoints o mais rápido possível. R2 sobe e L2 desce."
+       ],
+       "dica": "Segure o analógico esquerdo e guie com o direito para manter o embalo.",
+       "links": [
+        {
+         "texto": "Drones",
+         "href": "/?categoria=drones"
+        }
+       ]
+      },
+      {
+       "id": "estandes-tiro",
+       "titulo": "Estandes de tiro",
+       "texto": [
+        "No Rancho e Estande de Tiro Rodgers, perto de Port Gellhorn, os alvos são parados e móveis.",
+        "No Estande de Tiro Griffin, em Balsero, há percursos táticos com tempo e tiro livre."
+       ],
+       "dica": "O Foco de Combate (L3 + R3) ajuda a alinhar os tiros.",
+       "links": [
+        {
+         "texto": "Estandes de tiro",
+         "href": "/?categoria=estandes-tiro"
+        }
+       ]
+      },
+      {
+       "id": "saltos-acrobaticos",
+       "titulo": "Saltos acrobáticos",
+       "texto": [
+        "Rampas, canteiros de obra e outros lugares para saltar. O menu Progresso conta quantos você fez.",
+        "No ar, o analógico controla o carro, e dá para mudar a velocidade da câmera ou sair dela com R3."
+       ],
+       "dica": "Cada salto tem um desafio extra, que aparece no mapa depois que você o descobre.",
+       "links": [
+        {
+         "texto": "Saltos no mapa",
+         "href": "/?categoria=saltos"
+        }
+       ]
+      },
+      {
+       "id": "base-jumps",
+       "titulo": "Base jumps",
+       "texto": [
+        "Salte de torres, penhascos e outros lugares altos. Os que você descobriu ficam no Progresso.",
+        "X abre o paraquedas. L2 ou R2 fazem curvas fechadas; o analógico acelera a descida ou freia."
+       ],
+       "dica": "Quase sempre há um paraquedas no local.",
+       "links": [
+        {
+         "texto": "Base jumps",
+         "href": "/?categoria=base-jump"
+        }
+       ]
+      },
+      {
+       "id": "acrobacias-aereas",
+       "titulo": "Acrobacias aéreas",
+       "texto": [
+        "Passar por baixo de uma ponte voando é uma Ponte Aérea. Atravessar de lado entre dois prédios altos em Vice City é um Voo de Faca."
+       ],
+       "dica": "Aviões pequenos e ágeis são melhores: manobra importa mais que velocidade.",
+       "links": [
+        {
+         "texto": "Sob pontes",
+         "href": "/?categoria=sob-pontes"
+        },
+        {
+         "texto": "Voos de faca",
+         "href": "/?categoria=voo-faca"
+        }
+       ]
+      },
+      {
+       "id": "academias",
+       "titulo": "Academias",
+       "texto": [
+        "Treinar melhora os atributos e muda o corpo. Para usar, faça a matrícula na recepção.",
+        "Há academias simples e sofisticadas. O app Fitness acompanha treinos e calorias."
+       ],
+       "dica": "Também há aparelhos, como bancos de supino, espalhados por Leonida."
+      },
+      {
+       "id": "vida-noturna",
+       "titulo": "Vida noturna",
+       "texto": [
+        "De bares simples a boates de luxo, com música e dança. Alguns têm jukebox, sinuca, fliperama e serviços particulares.",
+        "As boates descobertas ficam na seção Atividades do mapa do jogo."
+       ],
+       "dica": "Bares e restaurantes comuns ficam em Comidas e bebidas.",
+       "links": [
+        {
+         "texto": "Boates",
+         "href": "/?categoria=boates"
+        },
+        {
+         "texto": "Bares",
+         "href": "/?categoria=bares"
+        }
+       ]
+      },
+      {
+       "id": "sinuca",
+       "titulo": "Sinuca",
+       "texto": [
+        "Dá para jogar em vários lugares, como o Rusty Anchor, sozinho ou valendo dinheiro contra alguém. Pegue um taco ou desafie um adversário."
+       ],
+       "dica": "Jason e Lucia podem jogar juntos.",
+       "links": [
+        {
+         "texto": "Sinuca no mapa",
+         "href": "/?categoria=sinuca"
+        }
+       ]
+      },
+      {
+       "id": "basquete",
+       "titulo": "Basquete",
+       "texto": [
+        "Há cestas por toda Leonida. Pegue a bola, segure R2 e solte na hora certa.",
+        "Para mirar, segure L2 e solte R2 quando os dois círculos se encontrarem. Arremessando correndo, sai uma bandeja."
+       ],
+       "dica": "Não achou a bola? O Foco (L3 + R3) mostra onde ela está.",
+       "links": [
+        {
+         "texto": "Cestas no mapa",
+         "href": "/?categoria=basquete"
+        }
+       ]
+      },
+      {
+       "id": "minigolfe",
+       "titulo": "Minigolfe",
+       "texto": [
+        "Percursos de 9 ou 18 buracos em dois lugares: Minigolfe Frontier, com tema de velho oeste, no Distrito Leonard, e Minigolfe King Gator, com tema de pântano, no Distrito Kelly.",
+        "Jogue os buracos em ordem com o menor número de tacadas."
+       ],
+       "dica": "Há um minigolfe gratuito, o Minigolfe Dino.",
+       "links": [
+        {
+         "texto": "Golfe e minigolfe",
+         "href": "/?categoria=golfe"
+        }
+       ]
+      },
+      {
+       "id": "golfe",
+       "titulo": "Golfe",
+       "texto": [
+        "Dois campos: o Country Club Monte Hailes, com 18 buracos, no Distrito Leonard, e o Leaf Links, com 9 buracos, em Vice Beach.",
+        "Vá ao tee mais próximo e jogue os buracos em qualquer ordem, com o menor número de tacadas."
+       ],
+       "dica": "Os dois campos são propriedade particular.",
+       "links": [
+        {
+         "texto": "Golfe no mapa",
+         "href": "/?categoria=golfe"
+        }
+       ]
+      },
+      {
+       "id": "meditacao",
+       "titulo": "Meditação",
+       "texto": [
+        "Jason e Lucia podem meditar em certos lugares para treinar e aumentar o Foco."
+       ],
+       "dica": "Procure lugares calmos e isolados.",
+       "links": [
+        {
+         "texto": "Pontos de meditação",
+         "href": "/?categoria=meditacao"
+        }
+       ]
+      },
+      {
+       "id": "videogames",
+       "titulo": "Videogames",
+       "texto": [
+        "Há console em casa e fliperamas em bares e outros lugares.",
+        "Jogos: Bang For Your Buck (caça a animais, no fliperama), Street Trash 3: DeZombifier (tiro, no fliperama e no console), Time Jackers: Rewind (tiro de ficção científica) e Tenebrae Lux (quebra-cabeça), os dois últimos no console."
+       ],
+       "links": [
+        {
+         "texto": "Fliperamas",
+         "href": "/?categoria=fliperamas"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Pesca",
+     "itens": [
+      {
+       "id": "dicas-pesca",
+       "titulo": "Dicas de pesca",
+       "texto": [
+        "Há peixes em rios, lagos e no mar. Os melhores pontos ficam marcados no mapa depois que você os descobre.",
+        "Peixe grande morde mais ao amanhecer e ao pôr do sol. Tempo ruim atrapalha.",
+        "Use o Foco (L3 + R3) para ver onde estão os peixes e jogue a linha ali. Com o peixe fisgado, segure o analógico direito para não soltar linha, sem arrebentar."
+       ],
+       "dica": "Mexer a isca atrai os peixes.",
+       "links": [
+        {
+         "texto": "Pontos de pesca",
+         "href": "/?categoria=pesca"
+        }
+       ]
+      },
+      {
+       "id": "iscas",
+       "titulo": "Iscas",
+       "texto": [
+        "Há iscas de vários tamanhos, para água doce e salgada. Escolha a certa para cada peixe.",
+        "Algumas Ammu-Nations vendem iscas."
+       ],
+       "dica": "Cada peixe pescado registra a isca ideal no menu Progresso."
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

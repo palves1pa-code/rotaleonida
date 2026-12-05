@@ -1574,3 +1574,5 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
   .ajuda-jogo__corpo { grid-template-columns: 1fr; gap: var(--rl-space-4); }
   .ajuda-jogo__detalhe { padding-top: var(--rl-space-3); border-top: 1px solid var(--rl-border); }
 }
+.ajuda-jogo__lista { max-height: 520px; overflow-y: auto; padding-right: var(--rl-space-2); scrollbar-width: thin; }
+@media (max-width: 760px) { .ajuda-jogo__lista { max-height: 320px; } }

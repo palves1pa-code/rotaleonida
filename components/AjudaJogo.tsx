@@ -121,7 +121,7 @@ export function AjudaJogo() {
         </div>
       </div>
       <p className="ajuda-jogo__nota">
-        Resumo com as nossas palavras das telas da Ajuda que já lemos. As abas apagadas entram em breve.
+        Resumo com as nossas palavras do menu Ajuda do jogo. Tópicos que só dizem “continue a história” ficaram de fora para não dar spoiler.
       </p>
     </section>
   );
