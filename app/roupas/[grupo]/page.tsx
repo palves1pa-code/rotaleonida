@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Pagina } from "@/components/Pagina";
+import { LooksFilme } from "@/components/roupas/LooksFilme";
 import { CartaoPeca } from "@/components/roupas/CartaoPeca";
 import { GRUPOS, grupoListaTudo, grupoPorSlug, pecasDoGrupo, tiposDoGrupo, urlPeca, urlTipo } from "@/lib/roupas";
 import { SITE } from "@/lib/site";
@@ -47,6 +48,7 @@ export default async function PaginaGrupo({ params }: Props) {
       <p>
         {formatarNumero(total)} itens de {g.descricao}, com foto, preço e a loja onde comprar em Leonida.
       </p>
+      <LooksFilme />
       {grupoListaTudo(g) ? (
         <>
           {tipos.length > 1 && (

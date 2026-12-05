@@ -972,7 +972,7 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 
 /* ================= Montar outfit (/outfit) ================= */
 .conteudo:has(.outfit-app) { max-width: 1180px; }
-.outfit-app { display: grid; gap: var(--rl-space-4); margin: var(--rl-space-4) 0; }
+.outfit-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-4); margin: var(--rl-space-4) 0; }
 @media (min-width: 900px) {
   .outfit-app { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; }
   .outfit-resumo { order: 2; position: sticky; top: var(--rl-space-3); max-height: calc(100vh - 2 * var(--rl-space-3)); overflow-y: auto; }
@@ -1576,3 +1576,40 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 }
 .ajuda-jogo__lista { max-height: 520px; overflow-y: auto; padding-right: var(--rl-space-2); scrollbar-width: thin; }
 @media (max-width: 760px) { .ajuda-jogo__lista { max-height: 320px; } }
+
+/* Looks de filme (acima do montador de outfit) */
+.looks-filme {
+  margin: var(--rl-space-4, 24px) 0;
+  padding: 18px;
+  border-radius: var(--rl-radius-card);
+  background: var(--rl-grad-card);
+  border: 1px solid transparent;
+  border-image: var(--rl-borda-placa) 1;
+  box-shadow: var(--rl-glow-neon);
+}
+.looks-filme__topo h2 { margin: 0 0 4px; }
+.looks-filme__topo p { margin: 0 0 14px; color: var(--rl-text-muted); }
+.looks-filme__lista {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+.look-card {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 14px; border-radius: var(--rl-radius-card);
+  background: rgba(23, 18, 29, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.look-card__fotos { display: flex; gap: 6px; margin-bottom: 4px; }
+.look-card__fotos img { width: 48px; height: 48px; border-radius: 8px; background: rgba(255,255,255,0.06); object-fit: contain; }
+.look-card__filme { color: var(--rl-pessego); text-transform: uppercase; letter-spacing: var(--rl-tracking-rotulo); font-size: 0.72rem; }
+.look-card__nome { font-size: 1.08rem; color: var(--rl-branco); }
+.look-card__desc { color: var(--rl-text-muted); font-size: 0.9rem; flex: 1; }
+.look-card__meta { display: flex; justify-content: space-between; align-items: center; color: var(--rl-text-faint); font-size: 0.85rem; }
+.look-card__btn { width: 100%; justify-content: center; margin-top: 4px; }
+@media (max-width: 760px) {
+  .looks-filme { padding: 14px; min-width: 0; max-width: 100%; }
+  .looks-filme__lista { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .look-card { flex: 0 0 78%; min-width: 0; }
+
+  .look-card { scroll-snap-align: start; }
+}

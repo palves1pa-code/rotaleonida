@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Pagina } from "@/components/Pagina";
 import { OutfitApp } from "@/components/roupas/OutfitApp";
+import { LooksFilme } from "@/components/roupas/LooksFilme";
 import { GRUPOS } from "@/lib/roupas";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function PaginaOutfit() {
         Escolha as peças do Jason ou da Lucia. A gente soma quanto custa, mostra o menor número de lojas onde comprar tudo e
         traça a rota no mapa. Seu outfit fica salvo neste aparelho e pode ser compartilhado por link.
       </p>
+      <LooksFilme naPaginaOutfit />
       <OutfitApp grupos={GRUPOS.map(({ tag, slug, nome }) => ({ tag, slug, nome }))} />
       <p className="fonte-dados">
         Peças, fotos, preços e lojas:{" "}

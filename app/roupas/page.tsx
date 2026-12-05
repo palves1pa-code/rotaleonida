@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
+import { LooksFilme } from "@/components/roupas/LooksFilme";
 import { CatalogoRoupas } from "@/components/roupas/CatalogoRoupas";
 import { GRUPOS, PECAS, pecasDoGrupo } from "@/lib/roupas";
 import { formatarNumero } from "@/lib/texto";
@@ -40,6 +41,8 @@ export default function PaginaRoupas() {
           </Link>
         ))}
       </nav>
+
+      <LooksFilme />
 
       <p>
         <Link href="/outfit" className="btn btn-principal">
