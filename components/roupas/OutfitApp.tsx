@@ -2,7 +2,8 @@
 // Montador de outfit: escolher peças, ver o custo total, as lojas a visitar e traçar a rota no mapa.
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Map as IconeMapa, Plus, Route, Search, Shirt, Trash2, X } from "lucide-react";
+import { Check, Copy, ImageDown, Map as IconeMapa, Plus, Route, Search, Shirt, Trash2, X } from "lucide-react";
+import { evento } from "@/lib/eventos";
 import { linkOutfit, lerLink, outfit, substituidas, useOutfit } from "@/lib/outfit";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import { urlDados } from "@/lib/versao";
@@ -115,6 +116,30 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
         ? `/?p=${visitas.paradas[0].loja.slug}`
         : null;
 
+  const [gerando, setGerando] = useState(false);
+  /** Imagem do outfit: no celular abre o menu de compartilhar; no computador baixa o arquivo */
+  const compartilharImagem = async () => {
+    setGerando(true);
+    evento("outfit_imagem");
+    try {
+      const r = await fetch(`/outfit/cartao?n=${encodeURIComponent(atual.nome)}&p=${atual.pecas.map(encodeURIComponent).join(",")}`);
+      const blob = await r.blob();
+      const nomeArq = `${atual.nome.replace(/[^\p{L}\p{N}]+/gu, "-").toLowerCase() || "outfit"}-rota-leonida.png`;
+      const arquivo = new File([blob], nomeArq, { type: "image/png" });
+      if (navigator.canShare?.({ files: [arquivo] })) {
+        await navigator.share({ files: [arquivo], text: `${atual.nome} no GTA 6: ${linkOutfit(atual)}` }).catch(() => {});
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = nomeArq;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+    } finally {
+      setGerando(false);
+    }
+  };
+
   const copiar = async () => {
     try {
       await navigator.clipboard.writeText(linkOutfit(atual));
@@ -177,8 +202,11 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
                   {visitas.paradas.length >= 2 ? "Traçar rota no mapa" : "Ver a loja no mapa"}
                 </Link>
               )}
+              <button className="btn" onClick={compartilharImagem} disabled={gerando}>
+                <ImageDown size={18} aria-hidden /> {gerando ? "Gerando imagem…" : "Imagem para postar"}
+              </button>
               <button className="btn" onClick={copiar}>
-                {copiado ? <Check size={18} aria-hidden /> : <Copy size={18} aria-hidden />} {copiado ? "Link copiado" : "Compartilhar"}
+                {copiado ? <Check size={18} aria-hidden /> : <Copy size={18} aria-hidden />} {copiado ? "Link copiado" : "Copiar link"}
               </button>
               <button className="btn" onClick={() => outfit.limpar()}>
                 <Trash2 size={18} aria-hidden /> Limpar
