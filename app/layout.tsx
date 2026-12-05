@@ -4,6 +4,8 @@ import "@/public/brand/tokens/tokens.css";
 import "@/public/brand/tokens/components.css";
 import { COR, MARCA } from "@/lib/marca";
 import { Rastreio } from "@/components/Rastreio";
+import { Novidades } from "@/components/ajuda/Novidades";
+import { Tutorial } from "@/components/ajuda/Tutorial";
 import { FaixaPrevia, Paywall } from "@/components/Paywall";
 import { PONTOS } from "@/lib/dados";
 import { SITE } from "@/lib/site";
@@ -72,6 +74,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           lendarias={PONTOS.filter((p) => p.categoria === "armas-unicas").length}
         />
         <FaixaPrevia />
+        <Novidades />
+        <Tutorial />
         <Rastreio />
       </body>
     </html>

@@ -1,0 +1,28 @@
+{
+  "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão).",
+  "versoes": [
+    {
+      "versao": "2.4",
+      "data": "2026-12-05",
+      "titulo": "Looks e carros de filme, rotas novas e comparador",
+      "itens": [
+        { "emoji": "🎬", "texto": "Looks prontos inspirados em filmes e por ocasião, que carregam direto no montador de outfit", "qtd": 14, "rotulo": "looks", "link": "/outfit" },
+        { "emoji": "🚗", "texto": "Carros de filme com foto na Oficina e rota pelos pontos de cada um", "qtd": 13, "rotulo": "carros", "link": "/oficina" },
+        { "emoji": "🗺️", "texto": "Rotas prontas novas: encontro do casal, treino e foco, praia, fliperama, pescaria e corridas", "qtd": 6, "rotulo": "rotas", "link": "/?aba=rotas" },
+        { "emoji": "⚖️", "texto": "Comparador lado a lado de até 3 carros (Oficina) ou 3 armas (Armeiro)", "qtd": 2, "rotulo": "comparadores", "link": "/oficina" },
+        { "emoji": "📸", "texto": "Imagem do seu outfit para postar, com peças, total e lojas", "qtd": 1, "rotulo": "recurso", "link": "/outfit" },
+        { "emoji": "🎮", "texto": "Ajuda do jogo: tópicos do menu de ajuda resumidos em português, nas 8 abas", "qtd": 106, "rotulo": "tópicos", "link": "/perguntas-frequentes#ajuda-do-jogo" },
+        { "emoji": "❓", "texto": "Tutorial em cada página: toque no ? no topo para ver o passo a passo", "qtd": 1, "rotulo": "recurso" }
+      ]
+    },
+    {
+      "versao": "2.3",
+      "data": "2026-12-04",
+      "titulo": "Visual novo e painel mais rápido",
+      "itens": [
+        { "emoji": "🌴", "texto": "Identidade nova, rosa de Vice City, com logo, ícones e cabeçalho novos", "qtd": 1, "rotulo": "visual" },
+        { "emoji": "🧭", "texto": "Painel com topo fixo que encolhe ao rolar e filtros numa barra compacta", "qtd": 1, "rotulo": "recurso", "link": "/" }
+      ]
+    }
+  ]
+}

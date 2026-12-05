@@ -17,6 +17,7 @@ import { capituloPeloProgresso, definirCapitulo, proximaMissao, TERMINEI, useCap
 import { decodificar, localPonto, pontosSugeridos, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { favoritos as favoritosStore, minhaRota as minhaRotaStore, progresso, useAchados, useFavoritos, useMinhaRota } from "@/lib/progresso";
 import { AtalhoMinhaRota } from "@/components/painel/AtalhoMinhaRota";
+import { BotaoTutorial } from "@/components/ajuda/BotaoTutorial";
 import { SugerirLocal, type PedidoSugestao } from "@/components/SugerirLocal";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
@@ -183,6 +184,11 @@ export function AppMapa() {
     const q = new URLSearchParams(window.location.search);
     const cat = q.get("categoria") as CategoriaId | null;
     if (cat && TODAS.has(cat)) setAtivas(new Set([cat]));
+    const abaUrl = q.get("aba");
+    if (abaUrl === "mapa" || abaUrl === "rotas" || abaUrl === "real" || abaUrl === "historia") {
+      setAba(abaUrl);
+      setPainelAberto(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -450,6 +456,7 @@ export function AppMapa() {
         </div>
         <SeletorIdioma />
         <BotaoConta />
+        <BotaoTutorial />
         <Link href="/sobre" className="icone-btn topo-sobre" aria-label={t("Sobre o projeto")}>
           <Info size={20} />
         </Link>

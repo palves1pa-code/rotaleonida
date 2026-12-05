@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ];
     }),
     { url: u("/sobre"), changeFrequency: "monthly", priority: 0.3 },
+    { url: u("/novidades"), changeFrequency: "weekly", priority: 0.4 },
     { url: u("/conquistas"), changeFrequency: "weekly", priority: 0.7 },
     { url: u("/easter-eggs"), changeFrequency: "weekly", priority: 0.6 },
     { url: u("/privacidade"), changeFrequency: "yearly", priority: 0.1 },

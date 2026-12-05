@@ -4,6 +4,7 @@ import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
 import { BotaoConta } from "./BotaoConta";
 import { NavTopo } from "./NavTopo";
+import { BotaoTutorial } from "./ajuda/BotaoTutorial";
 
 export function Pagina({ children }: { children: React.ReactNode }) {
   return (
@@ -14,6 +15,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
           <LogoCabecalho />
         </Link>
         <NavTopo />
+        <BotaoTutorial />
         <BotaoConta />
       </header>
       <main className="conteudo">{children}</main>
@@ -25,7 +27,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
         </p>
         <p style={{ marginTop: "var(--rl-space-5)" }}>{CREDITO_MAPA}</p>
         <p>
-          <Link href="/sobre">Sobre e créditos</Link> · <Link href="/privacidade">Política de Privacidade</Link> · <Link href="/termos">Termos de uso</Link>
+          <Link href="/novidades">Novidades</Link> · <Link href="/sobre">Sobre e créditos</Link> · <Link href="/privacidade">Política de Privacidade</Link> · <Link href="/termos">Termos de uso</Link>
         </p>
         <p className="aviso-legal">{AVISO_LEGAL}</p>
       </footer>
