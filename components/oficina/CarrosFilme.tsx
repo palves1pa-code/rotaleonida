@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Route } from "lucide-react";
 import { CARROS_FILME } from "@/lib/dicas";
-import { urlItem } from "@/lib/itens";
+import { fotosDoItem, urlItem } from "@/lib/itens";
 import dados from "@/data/carros-filme.json";
 
 const EMOJI = new Map(dados.map((c) => [c.id, c.emoji]));
@@ -27,10 +27,16 @@ export function CarrosFilme() {
       <ul className="looks-filme__lista">
         {CARROS_FILME.map((c) => (
           <li key={c.id} className="look-card">
-            <span className="look-card__emoji" aria-hidden>
-              {EMOJI.get(c.id)}
-            </span>
-            <small className="look-card__filme">{c.grupo === "filme" ? "Lembra" : "Versão do jogo de"}</small>
+            {fotosDoItem(c.pontos[0])[0] ? (
+              <img className="look-card__foto" src={fotosDoItem(c.pontos[0])[0]} alt={c.pontos[0].nome ?? c.lembra.pt} width={800} height={450} loading="lazy" decoding="async" />
+            ) : (
+              <span className="look-card__emoji" aria-hidden>
+                {EMOJI.get(c.id)}
+              </span>
+            )}
+            <small className="look-card__filme">
+              {EMOJI.get(c.id)} {c.grupo === "filme" ? "Lembra" : "Versão do jogo de"}
+            </small>
             <b className="look-card__nome">{c.lembra.pt}</b>
             <span className="look-card__desc">
               {c.pontos.map((p, i) => (

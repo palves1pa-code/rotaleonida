@@ -4,12 +4,12 @@ import "server-only";
 import { GRUPO_POR_ID } from "./categorias";
 import { PONTOS } from "./dados";
 import { CATEGORIAS_GUIA } from "./guias";
-import { emIngles, fichaDoItem, fichaEn, nomeCategoriaEn, temItem, urlItem, urlItemEn } from "./itens";
+import { emIngles, fichaDoItem, fotosDoItem, fichaEn, nomeCategoriaEn, temItem, urlItem, urlItemEn } from "./itens";
 import type { Ponto } from "./tipos";
 import carrosFilme from "@/data/carros-filme.json";
 
 export type Idioma = "pt" | "en";
-export type Linha = { nome: string; url: string | null; celulas: string[] };
+export type Linha = { nome: string; url: string | null; celulas: string[]; foto?: string | null };
 export type Secao = {
   titulo: string;
   texto?: string;
@@ -45,7 +45,7 @@ const url = (p: Ponto, i: Idioma) => (i === "en" ? urlItemEn(p) : urlItem(p));
 const lugar = (p: Ponto) => [...new Set([p.bairro, p.regiao].filter(Boolean))].join(", ") || "Leonida";
 const rota = (titulo: string, lista: Ponto[], i: Idioma) =>
   `/?rota=${lista.map((p) => p.slug).join(",")}&titulo=${encodeURIComponent(titulo)}${i === "en" ? "&lang=en" : ""}`;
-const linha = (p: Ponto, i: Idioma, celulas: string[]): Linha => ({ nome: nome(p, i), url: url(p, i), celulas });
+const linha = (p: Ponto, i: Idioma, celulas: string[]): Linha => ({ nome: nome(p, i), url: url(p, i), celulas, foto: fotosDoItem(p)[0] ?? null });
 const L = (i: Idioma, pt: string, en: string) => (i === "en" ? en : pt);
 
 const CARROS = ["veiculos-raros", "veiculos-randy", "veiculos-moses"];

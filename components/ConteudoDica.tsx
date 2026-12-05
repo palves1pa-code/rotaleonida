@@ -74,7 +74,10 @@ export function ConteudoDica({ dica, idioma }: { dica: Dica; idioma: Idioma }) {
                 <tbody>
                   {s.linhas.map((l, k) => (
                     <tr key={k}>
-                      <th scope="row">{l.url ? <Link href={l.url}>{l.nome}</Link> : l.nome}</th>
+                      <th scope="row">
+                        {l.foto && <img className="tabela-dica__foto" src={l.foto} alt={l.nome} width={160} height={90} loading="lazy" decoding="async" />}
+                        {l.url ? <Link href={l.url}>{l.nome}</Link> : l.nome}
+                      </th>
                       {l.celulas.map((c, j) => (
                         <td key={j} data-rotulo={s.colunas![j + 1]}>
                           {c}
