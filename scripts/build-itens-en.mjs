@@ -8,6 +8,8 @@ const ler = async (p) => JSON.parse(await readFile(new URL(p, raiz), "utf8"));
 const itens = await ler("data/mapgenie/itens.json");
 const pontos = await ler("data/pontos.json");
 const porId = new Map(itens.map((i) => [i.id, i]));
+// correções de nome/local das armas únicas (data/armas-variantes.json); o slug continua vindo do título original
+const corrEn = new Map((await ler("data/armas-variantes.json")).variantes.filter((v) => v.mg).map((v) => [v.mg, v]));
 
 /** Categorias sem página própria: itens repetidos sem texto (ex.: 350 caixas eletrônicos) */
 export const SEM_PAGINA = new Set(["caixas-eletronicos"]);
@@ -38,10 +40,11 @@ for (const p of pontos) {
   const base = slugify(contagem.get(nome) > 1 && p.area ? `${nome} ${p.area}` : nome);
   const n = (usados.get(base) ?? 0) + 1;
   usados.set(base, n);
+  const v = corrEn.get(p.id);
   saida[p.id] = {
     slug: n === 1 ? base : `${base}-${n}`,
-    nome,
-    onde: it.campos.Location?.trim() || it.texto?.trim() || null,
+    nome: v?.nomeMapaEn ?? nome,
+    onde: v?.ondeMapaEn ?? (it.campos.Location?.trim() || it.texto?.trim() || null),
     ficha: ORDEM.filter((k, i) => ORDEM.indexOf(k) === i && it.campos[k]).map((k) => [k, lista(it.campos[k])]),
   };
 }

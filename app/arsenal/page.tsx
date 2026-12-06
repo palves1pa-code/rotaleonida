@@ -6,7 +6,7 @@ import dados from "@/data/armas.json";
 
 export const metadata: Metadata = {
   title: "Arsenal: armas do GTA 6 e montagem de loadout (beta)",
-  description: `As ${dados.armas.length} armas do GTA 6 por tipo, com montagem de arsenal, acessórios e marcação no mapa de onde cada arma está. Versão beta.`,
+  description: `As ${dados.armas.length} armas do GTA 6 por tipo, com preço, como conseguir, variantes únicas, montagem de arsenal e marcação no mapa de onde cada arma está. Versão beta.`,
   alternates: { canonical: "/arsenal" },
 };
 
@@ -20,9 +20,10 @@ export default function PaginaArsenal() {
         arma pelo mapa? Use <b>Marcar no mapa</b> para guardar onde ela está.
       </p>
       <p className="aviso-dados">
-        Em desenvolvimento: ainda não temos atributos (dano, alcance, cadência) nem a lista de acessórios de cada arma. A
-        lista de armas é da comunidade e pode mudar. Os locais que você marca ficam salvos só no seu aparelho. Onde comprar:{" "}
-        <Link href="/?categoria=armas">lojas de armas no mapa</Link>.
+        Em desenvolvimento: preço e forma de conseguir vêm de uma só fonte (GTABase) na maioria das armas, e ainda não temos
+        a lista de acessórios de cada arma. Armas marcadas &quot;a confirmar&quot; podem não existir no jogo final. Atributos
+        (dano, alcance, precisão, manuseio) estão no <Link href="/armeiro">Armeiro</Link>. Os locais que você marca ficam
+        salvos só no seu aparelho. Onde comprar: <Link href="/?categoria=armas">lojas de armas no mapa</Link>.
       </p>
       <ArsenalApp />
       <p className="fonte-dados">
@@ -30,7 +31,11 @@ export default function PaginaArsenal() {
         <a href={dados.fonteUrl} target="_blank" rel="noopener noreferrer">
           GTA Wiki
         </a>{" "}
-        (CC BY-SA), nomes de tipos e de armas genéricas traduzidos. Silhuetas: arte própria da Rota Leonida, genéricas por
+        (CC BY-SA), nomes de tipos e de armas genéricas traduzidos. Preço na loja, como conseguir e variantes:{" "}
+        <a href="https://www.gtabase.com/gta-6/weapons/" target="_blank" rel="noopener noreferrer">
+          GTABase
+        </a>{" "}
+        (uso autorizado). Local das variantes no mapa: Map Genie (uso autorizado). Silhuetas: arte própria da Rota Leonida, genéricas por
         tipo (não representam o modelo exato do jogo).
       </p>
     </Pagina>

@@ -23,17 +23,24 @@ export default function PaginaArmeiro() {
         comprar cada peça. Depois é só traçar a rota no mapa.
       </p>
       <p className="dica">
-        Prévia: as 20 armas com atributos do jogo publicados pelo GTATracker (dano, alcance, precisão e manuseio, de 0 a 10).
-        Preço das armas ainda a confirmar. Os acessórios e seus preços são <b>exemplo</b> enquanto coletamos os do jogo.
+        Prévia: {config.bases.length} armas com atributos do jogo (dano, alcance, precisão e manuseio, de 0 a 10) e preço na
+        loja segundo o GTABase. Nas 20 armas que o GTATracker publica, os números das duas fontes batem; nas demais, só o
+        GTABase tem o dado. Nenhuma fonte publica os acessórios do jogo: os da lista e seus preços são{" "}
+        <b>preço estimado</b>, só para ter ideia do total.
       </p>
       <Montador config={config} recurso="armeiro" somarBase rotuloPecas="Acessórios" />
-      <Comparador bases={config.bases} atributos={config.atributos} tipo="arma" fonte="GTATracker" />
+      <Comparador bases={config.bases} atributos={config.atributos} tipo="arma" fonte="GTABase e do GTATracker" />
       <p className="fonte-dados">
-        Armas, ficha e atributos (escala de 0 a 10):{" "}
+        Preço, como obter, ficha e atributos (escala de 0 a 10):{" "}
+        <a href="https://www.gtabase.com/gta-6/weapons/" target="_blank" rel="noopener noreferrer">
+          GTABase <ExternalLink size={12} aria-hidden />
+        </a>{" "}
+        e{" "}
         <a href="https://gtatracker.gg/vi/db/weapons" target="_blank" rel="noopener noreferrer">
           GTATracker <ExternalLink size={12} aria-hidden />
         </a>{" "}
-        (uso autorizado), ainda não conferidos por nós. Silhuetas: arte da Rota Leonida.
+        (uso autorizado), ainda não conferidos por nós. Preço das armas com uma só fonte. Tipo de cada arma: GTA Wiki (CC
+        BY-SA). Silhuetas: arte da Rota Leonida.
       </p>
     </Pagina>
   );

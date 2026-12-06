@@ -1,6 +1,24 @@
 {
- "_fonte": "GTA Wiki (Fandom), 'Weapons in GTA VI/table', CC BY-SA 3.0. Lista anterior ao lançamento; pode conter imprecisões (por isso a página é beta).",
+ "_fonte": "Lista: GTA Wiki (Fandom), CC BY-SA 3.0 (subpágina Weapons in GTA VI/table e página atual, dados extraídos do jogo). Preço na loja, como obter, carregador, \"inspirada em\", se aceita modificação e atributos: GTABase.com (uso autorizado pelo dono do site; preço com uma só fonte = precoFonteUnica). Atributos conferidos com o GTATracker.gg (uso autorizado) nas 20 armas que ele publica; as demais têm só o GTABase (atributosFonteUnica). Textos em português escritos por nós.",
  "fonteUrl": "https://gta.fandom.com/wiki/Weapons_in_GTA_VI",
+ "fontes": [
+  {
+   "nome": "GTA Wiki",
+   "url": "https://gta.fandom.com/wiki/Weapons_in_GTA_VI",
+   "licenca": "CC BY-SA 3.0"
+  },
+  {
+   "nome": "GTABase",
+   "url": "https://www.gtabase.com/gta-6/weapons/",
+   "licenca": "uso autorizado"
+  },
+  {
+   "nome": "GTATracker",
+   "url": "https://gtatracker.gg/vi/db/weapons",
+   "licenca": "uso autorizado"
+  }
+ ],
+ "escalaAtributos": "0 a 10, como nas fontes (o Armeiro converte para 0 a 100)",
  "tipos": [
   {
    "id": "corpo-a-corpo",
@@ -64,471 +82,1365 @@
    "nome": "Taco de beisebol",
    "original": "Baseball Bat",
    "tipo": "corpo-a-corpo",
-   "silhueta": "contundente"
+   "silhueta": "contundente",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "baton",
    "nome": "Cassetete",
    "original": "Baton",
    "tipo": "corpo-a-corpo",
-   "silhueta": "contundente"
+   "silhueta": "contundente",
+   "preco": 160,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
   },
   {
    "id": "brass-knuckles",
    "nome": "Soqueira",
    "original": "Brass Knuckles",
    "tipo": "corpo-a-corpo",
-   "silhueta": "contundente"
+   "silhueta": "contundente",
+   "preco": 95,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "obrigatoria100": true
   },
   {
    "id": "bushcraft-knife",
    "nome": "Faca bushcraft",
    "original": "Bushcraft Knife",
    "tipo": "corpo-a-corpo",
-   "silhueta": "corpo-a-corpo"
+   "silhueta": "corpo-a-corpo",
+   "preco": 230,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
   },
   {
    "id": "combat-knife",
    "nome": "Faca de combate",
    "original": "Combat Knife",
    "tipo": "corpo-a-corpo",
-   "silhueta": "corpo-a-corpo"
+   "silhueta": "corpo-a-corpo",
+   "preco": 285,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
   },
   {
    "id": "crowbar",
    "nome": "Pé de cabra",
    "original": "Crowbar",
    "tipo": "corpo-a-corpo",
-   "silhueta": "contundente"
+   "silhueta": "contundente",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao"
   },
   {
    "id": "diving-knife",
    "nome": "Faca de mergulho",
    "original": "Diving Knife",
    "tipo": "corpo-a-corpo",
-   "silhueta": "corpo-a-corpo"
+   "silhueta": "corpo-a-corpo",
+   "preco": 300,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
   },
   {
    "id": "edc-knife",
    "nome": "Canivete EDC",
    "original": "EDC Knife",
    "tipo": "corpo-a-corpo",
-   "silhueta": "corpo-a-corpo"
+   "silhueta": "corpo-a-corpo",
+   "preco": 275,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
   },
   {
    "id": "hammer",
    "nome": "Martelo",
    "original": "Hammer",
    "tipo": "corpo-a-corpo",
-   "silhueta": "contundente"
+   "silhueta": "contundente",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "golf-club",
    "nome": "Taco de golfe",
    "original": "Golf Club",
    "tipo": "corpo-a-corpo",
-   "silhueta": "contundente"
+   "silhueta": "contundente",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "hunting-knife",
    "nome": "Faca de caça",
    "original": "Hunting Knife",
    "tipo": "corpo-a-corpo",
-   "silhueta": "corpo-a-corpo"
+   "silhueta": "corpo-a-corpo",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "sim"
   },
   {
    "id": "pipe-wrench",
    "nome": "Chave de cano",
    "original": "Pipe Wrench",
    "tipo": "corpo-a-corpo",
-   "silhueta": "contundente"
+   "silhueta": "contundente",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "pool-cue",
    "nome": "Taco de sinuca",
    "original": "Pool Cue",
    "tipo": "corpo-a-corpo",
-   "silhueta": "contundente"
+   "silhueta": "contundente",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "survival-knife",
    "nome": "Faca de sobrevivência",
    "original": "Survival Knife",
    "tipo": "corpo-a-corpo",
-   "silhueta": "corpo-a-corpo"
+   "silhueta": "corpo-a-corpo",
+   "preco": 315,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
   },
   {
    "id": "switchblade",
    "nome": "Canivete automático",
    "original": "Switchblade",
    "tipo": "corpo-a-corpo",
-   "silhueta": "corpo-a-corpo"
+   "silhueta": "corpo-a-corpo",
+   "preco": 290,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "so-pintura",
+   "obrigatoria100": true
+  },
+  {
+   "id": "wrench",
+   "nome": "Chave inglesa",
+   "original": "Wrench",
+   "tipo": "corpo-a-corpo",
+   "silhueta": "contundente",
+   "status": "a-confirmar",
+   "nota": "Só aparece na lista da GTA Wiki tirada dos arquivos do jogo, separada da chave de cano. Uso como arma ainda não confirmado.",
+   "preco": null,
+   "comoObter": null
+  },
+  {
+   "id": "heavy-duty-blade",
+   "nome": "Facão",
+   "original": "Heavy-Duty Blade (Machete)",
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo",
+   "descricao": "Lâmina pesada, tipo machete.",
+   "preco": null,
+   "comoObter": "Não é vendido: aparece solto pelo mapa, por exemplo nos fardos de feno a leste de Port Gellhorn, numa casa abandonada ao lado do Manatee Motel (sudoeste de Hamlet) e num barco encalhado a leste de Emerald Springs.",
+   "modificavel": "nao",
+   "obrigatoria100": true
+  },
+  {
+   "id": "knife",
+   "nome": "Faca",
+   "original": "Hawk & Little Knife",
+   "tipo": "corpo-a-corpo",
+   "silhueta": "corpo-a-corpo",
+   "descricao": "A faca básica, da Hawk & Little.",
+   "fabricante": "Hawk & Little",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "coil-shocker",
    "nome": "Coil Shocker",
    "original": "Coil Shocker",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "descricao": "Arma de choque (taser).",
+   "fabricante": "Coil",
+   "preco": null,
+   "comoObter": null,
+   "inspiradaEm": "Axon Enterprise TASER model, inspired by the TASER 7, TASER 10, and TASER X26/26P"
   },
   {
    "id": "duke-1922",
    "nome": "Duke 1922",
    "original": "Duke 1922",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "fabricante": "Duke Arms",
+   "preco": 1050,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 8,
+   "inspiradaEm": "M1911 Variant",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 4.8,
+    "manuseio": 8.0,
+    "alcance": 4.6
+   },
+   "obrigatoria100": true
   },
   {
    "id": "fairview-kalinga-50",
    "nome": "Fairview Kalinga .50",
    "original": "Fairview Kalinga .50",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "fabricante": "Fairview",
+   "preco": 3100,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 7,
+   "inspiradaEm": "FK BRNO / Desert Eagle hybrid",
+   "atributos": {
+    "dano": 7.0,
+    "precisao": 4.0,
+    "manuseio": 7.8,
+    "alcance": 5.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "flare-gun",
-   "nome": "Pistola sinalizadora",
-   "original": "Flare Gun",
-   "tipo": "pistolas"
+   "nome": "Arras Flasher",
+   "original": "Arras Flasher (Flare Gun)",
+   "tipo": "lancadores",
+   "silhueta": "pistolas",
+   "descricao": "Pistola sinalizadora.",
+   "status": "a-confirmar",
+   "nota": "Só a GTA Wiki lista (dados extraídos do jogo, entre os lançadores). GTABase e GTATracker não listam.",
+   "preco": null,
+   "comoObter": null
   },
   {
    "id": "girardi-es9",
    "nome": "Girardi ES9",
    "original": "Girardi ES9",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "fabricante": "Girardi",
+   "preco": 700,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 15,
+   "inspiradaEm": "Beretta 92FS",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.2,
+    "manuseio": 8.4,
+    "alcance": 4.4
+   },
+   "obrigatoria100": true
   },
   {
    "id": "girardi-es18",
    "nome": "Girardi ES18",
    "original": "Girardi ES18",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "fabricante": "Girardi",
+   "preco": 1550,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "Beretta 92FS (modified as a Beretta 93R)",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.4,
+    "manuseio": 8.2,
+    "alcance": 4.8
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "klose-k17",
    "nome": "Klose K17",
    "original": "Klose K17",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "fabricante": "Klose",
+   "preco": 975,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 17,
+   "inspiradaEm": "Glock / SIG-Sauer P320 Pistol",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.2,
+    "manuseio": 8.5,
+    "alcance": 3.8
+   },
+   "obrigatoria100": true
   },
   {
    "id": "klose-k17-mcd",
    "nome": "Klose K17 MCD",
    "original": "Klose K17 MCD",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "fabricante": "Klose",
+   "preco": 1700,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 24,
+   "inspiradaEm": "Glock 17 (full-auto conversion)",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 3.2,
+    "manuseio": 8.0,
+    "alcance": 4.2
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "schlamm-drx",
    "nome": "Schlamm DRX",
    "original": "Schlamm DRX",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "fabricante": "Schlamm",
+   "preco": 2100,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 17,
+   "inspiradaEm": "Smith & Wesson M&P 2.0",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.2,
+    "manuseio": 8.2,
+    "alcance": 4.2
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "scorpio-nipper-38",
    "nome": "Scorpio Nipper .38",
    "original": "Scorpio Nipper .38",
-   "tipo": "pistolas"
+   "tipo": "pistolas",
+   "fabricante": "Scorpio",
+   "preco": 550,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 8,
+   "inspiradaEm": "Taurus PT 938 & Bersa Firestorm 380",
+   "atributos": {
+    "dano": 2.8,
+    "precisao": 3.0,
+    "manuseio": 9.0,
+    "alcance": 3.0
+   },
+   "obrigatoria100": true
   },
   {
    "id": "duke-mustang-357",
    "nome": "Duke Mustang .357",
    "original": "Duke Mustang .357",
-   "tipo": "revolveres"
+   "tipo": "revolveres",
+   "fabricante": "Duke Arms",
+   "preco": 1800,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 6,
+   "inspiradaEm": "Colt Python (.357 Magnum)",
+   "atributos": {
+    "dano": 5.7,
+    "precisao": 4.5,
+    "manuseio": 8.0,
+    "alcance": 5.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "hawk-little-38",
    "nome": "Hawk & Little .38",
    "original": "Hawk & Little .38",
-   "tipo": "revolveres"
+   "tipo": "revolveres",
+   "fabricante": "Hawk & Little",
+   "preco": 1075,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 6,
+   "inspiradaEm": "Smith & Wesson Model 10",
+   "atributos": {
+    "dano": 2.5,
+    "precisao": 5.0,
+    "manuseio": 8.6,
+    "alcance": 4.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "hawk-little-morgan",
    "nome": "Hawk & Little Morgan",
-   "original": "Hawk & Little Morgan",
-   "tipo": "revolveres"
+   "original": "Hawk & Little Morgan Revolver",
+   "tipo": "revolveres",
+   "fabricante": "Hawk & Little",
+   "preco": null,
+   "comoObter": "Bônus da Ultimate Edition: aparece nas lojas de armas para quem tem essa edição.",
+   "modificavel": "sim",
+   "carregador": 6,
+   "inspiradaEm": "Smith & Wesson Model 629 Classic",
+   "atributos": {
+    "dano": 5.7,
+    "precisao": 5.4,
+    "manuseio": 7.8,
+    "alcance": 6.0
+   },
+   "obrigatoria100": true
   },
   {
    "id": "scorpio-akulus",
    "nome": "Scorpio Akulus",
    "original": "Scorpio Akulus",
-   "tipo": "revolveres"
+   "tipo": "revolveres",
+   "fabricante": "Scorpio",
+   "preco": 3000,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 6,
+   "inspiradaEm": "Taurus Raging Hunter",
+   "atributos": {
+    "dano": 7.0,
+    "precisao": 4.2,
+    "manuseio": 7.6,
+    "alcance": 6.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "wortham-wcr1",
    "nome": "Wortham WCR1",
    "original": "Wortham WCR1",
-   "tipo": "revolveres"
+   "tipo": "revolveres",
+   "fabricante": "Wortham",
+   "preco": 600,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Smith & Wesson Model 642",
+   "atributos": {
+    "dano": 2.2,
+    "precisao": 3.8,
+    "manuseio": 9.0,
+    "alcance": 4.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "fortune-son-gorse-425",
    "nome": "Fortune & Son Gorse 425",
    "original": "Fortune & Son Gorse 425",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Fortune & Son",
+   "preco": 850,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Remington 870 (short barrel)",
+   "atributos": {
+    "dano": 7.5,
+    "precisao": 3.8,
+    "manuseio": 6.2,
+    "alcance": 2.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "fortune-son-moreland-850",
    "nome": "Fortune & Son Moreland 850",
    "original": "Fortune & Son Moreland 850",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Fortune & Son",
+   "preco": 700,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Remington 870",
+   "atributos": {
+    "dano": 7.5,
+    "precisao": 4.2,
+    "manuseio": 5.6,
+    "alcance": 2.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "girardi-az1200",
    "nome": "Girardi AZ1200",
    "original": "Girardi AZ1200",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Girardi",
+   "preco": 2300,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Beretta A391 Xtrema 2",
+   "atributos": {
+    "dano": 7.4,
+    "precisao": 4.5,
+    "manuseio": 5.8,
+    "alcance": 2.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "girardi-super400",
    "nome": "Girardi Super400",
    "original": "Girardi Super400",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Girardi",
+   "preco": 2825,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 7,
+   "inspiradaEm": "Benelli M4 Super 90",
+   "atributos": {
+    "dano": 7.4,
+    "precisao": 4.2,
+    "manuseio": 5.3,
+    "alcance": 2.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "girardi-verro",
    "nome": "Girardi Verro",
    "original": "Girardi Verro",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Girardi",
+   "preco": 2700,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Beretta A391 (short barrel, no stock)",
+   "atributos": {
+    "dano": 7.4,
+    "precisao": 3.9,
+    "manuseio": 6.5,
+    "alcance": 2.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "goodwin-comshot-12",
    "nome": "Goodwin Comshot 12",
    "original": "Goodwin Comshot 12",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Goodwin",
+   "preco": 3825,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 7,
+   "inspiradaEm": "Franchi SPAS-12",
+   "atributos": {
+    "dano": 7.7,
+    "precisao": 4.2,
+    "manuseio": 4.0,
+    "alcance": 2.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "kozlov-kvga-12",
    "nome": "Kozlov KVGA-12",
    "original": "Kozlov KVGA-12",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Kozlov",
+   "preco": 3650,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 8,
+   "inspiradaEm": "Saiga 12K",
+   "atributos": {
+    "dano": 7.2,
+    "precisao": 4.5,
+    "manuseio": 5.1,
+    "alcance": 2.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "mason-keen-longshot",
    "nome": "Mason & Keen Longshot",
    "original": "Mason & Keen Longshot",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Mason & Keen",
+   "preco": 1425,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 2,
+   "inspiradaEm": "Beretta DT11",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 4.1,
+    "manuseio": 5.0,
+    "alcance": 2.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "mason-keen-shortstraw",
    "nome": "Mason & Keen Shortstraw",
    "original": "Mason & Keen Shortstraw",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Mason & Keen",
+   "preco": 1625,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 2,
+   "inspiradaEm": "Beretta DT11 (sawed-off)",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 3.6,
+    "manuseio": 6.4,
+    "alcance": 2.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "shrewsbury-drifter",
    "nome": "Shrewsbury Drifter",
    "original": "Shrewsbury Drifter",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Shrewsbury",
+   "preco": 1150,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 2,
+   "inspiradaEm": "Stoeger/IGA Longfowler",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 4.1,
+    "manuseio": 5.0,
+    "alcance": 2.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "shrewsbury-hobo",
    "nome": "Shrewsbury Hobo",
    "original": "Shrewsbury Hobo",
-   "tipo": "espingardas"
+   "tipo": "espingardas",
+   "fabricante": "Shrewsbury",
+   "preco": 1325,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 2,
+   "inspiradaEm": "Side-by-side double-barreled shotgun (sawed-off)",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 3.6,
+    "manuseio": 6.4,
+    "alcance": 2.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "adb-pd-90",
    "nome": "ADB PD-90",
    "original": "ADB PD-90",
-   "tipo": "submetralhadoras"
+   "tipo": "submetralhadoras",
+   "fabricante": "ADB",
+   "preco": 3350,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "FN P90 TR",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.8,
+    "manuseio": 6.6,
+    "alcance": 4.2
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "bzi-vatra",
    "nome": "BZI Vatra",
    "original": "BZI Vatra",
-   "tipo": "submetralhadoras"
+   "tipo": "submetralhadoras",
+   "fabricante": "BZI",
+   "preco": 1200,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 20,
+   "inspiradaEm": "Scorpion Mini-SMG",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.8,
+    "manuseio": 6.5,
+    "alcance": 4.0
+   },
+   "obrigatoria100": true
   },
   {
    "id": "deever-tech-dsg",
    "nome": "Deever Tech DSG",
    "original": "Deever Tech DSG",
-   "tipo": "submetralhadoras"
+   "tipo": "submetralhadoras",
+   "fabricante": "Deever Tech",
+   "preco": 1350,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "Brügger & Thomet MP9",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.2,
+    "manuseio": 6.9,
+    "alcance": 4.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "schlamm-dw-9",
    "nome": "Schlamm DW-9",
    "original": "Schlamm DW-9",
-   "tipo": "submetralhadoras"
+   "tipo": "submetralhadoras",
+   "fabricante": "Schlamm",
+   "preco": 1750,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "Brügger & Thomet APC9 K PRO",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.5,
+    "manuseio": 6.8,
+    "alcance": 4.0
+   },
+   "obrigatoria100": true
   },
   {
    "id": "vom-feuer-vf5",
    "nome": "Vom Feuer VF5",
    "original": "Vom Feuer VF5",
-   "tipo": "submetralhadoras"
+   "tipo": "submetralhadoras",
+   "fabricante": "Vom Feuer",
+   "preco": 2325,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "MP5",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.0,
+    "manuseio": 6.7,
+    "alcance": 4.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "vom-feuer-vf5c",
    "nome": "Vom Feuer VF5C",
    "original": "Vom Feuer VF5C",
-   "tipo": "submetralhadoras"
+   "tipo": "submetralhadoras",
+   "fabricante": "Vom Feuer",
+   "preco": 2600,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "Century Arms AP5-M",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.0,
+    "manuseio": 6.9,
+    "alcance": 4.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "wortham-w-10",
    "nome": "Wortham W-10",
    "original": "Wortham W-10",
-   "tipo": "submetralhadoras"
+   "tipo": "submetralhadoras",
+   "fabricante": "Wortham",
+   "preco": 825,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 20,
+   "inspiradaEm": "Ingram MAC-11",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.2,
+    "manuseio": 7.5,
+    "alcance": 3.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "zhang-wu-type-9",
    "nome": "Zhang Wu Type 9",
    "original": "Zhang Wu Type 9",
-   "tipo": "submetralhadoras"
+   "tipo": "submetralhadoras",
+   "fabricante": "Zhang Wu",
+   "preco": 1100,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 10,
+   "inspiradaEm": "Intratec TEC-DC9",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.8,
+    "manuseio": 7.8,
+    "alcance": 3.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "adb-fra",
    "nome": "ADB FRA",
    "original": "ADB FRA",
-   "tipo": "fuzis-assalto"
+   "tipo": "fuzis-assalto",
+   "fabricante": "ADB",
+   "preco": 2900,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 20,
+   "inspiradaEm": "FN FAL",
+   "atributos": {
+    "dano": 5.8,
+    "precisao": 5.0,
+    "manuseio": 5.3,
+    "alcance": 6.9
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "duke-556",
    "nome": "Duke 556",
-   "original": "Duke 556",
-   "tipo": "fuzis-assalto"
+   "original": "Duke Arms 556",
+   "tipo": "fuzis-assalto",
+   "fabricante": "Duke Arms",
+   "preco": 1450,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "M16 A1 and M16 A2 military rifles",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.0,
+    "manuseio": 5.8,
+    "alcance": 6.2
+   },
+   "obrigatoria100": true
   },
   {
    "id": "hillinger-heathen",
    "nome": "Hillinger Heathen",
    "original": "Hillinger Heathen",
-   "tipo": "fuzis-assalto"
+   "tipo": "fuzis-assalto",
+   "fabricante": "Hillinger",
+   "preco": 2450,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "Springfield Armory Hellion",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.2,
+    "manuseio": 5.8,
+    "alcance": 6.2
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "kozlov-hind",
    "nome": "Kozlov Hind",
    "original": "Kozlov Hind",
-   "tipo": "fuzis-assalto"
+   "tipo": "fuzis-assalto",
+   "fabricante": "Kozlov",
+   "preco": 1700,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "Micro Draco",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 4.5,
+    "manuseio": 6.1,
+    "alcance": 4.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "kozlov-kz-59",
    "nome": "Kozlov KZ-59",
    "original": "Kozlov KZ-59",
-   "tipo": "fuzis-assalto"
+   "tipo": "fuzis-assalto",
+   "fabricante": "Kozlov",
+   "preco": 1250,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "AK-47",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 5.2,
+    "manuseio": 5.2,
+    "alcance": 6.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "vom-feuer-vf-g1",
    "nome": "Vom Feuer VF-G1",
    "original": "Vom Feuer VF-G1",
-   "tipo": "fuzis-assalto"
+   "tipo": "fuzis-assalto",
+   "fabricante": "Vom Feuer",
+   "preco": 3700,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 30,
+   "inspiradaEm": "AR-15, Remington R5 RGP, HK416",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.2,
+    "manuseio": 5.8,
+    "alcance": 6.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "hawk-little-mediator",
    "nome": "Hawk & Little Mediator",
    "original": "Hawk & Little Mediator",
-   "tipo": "fuzis-taticos"
+   "tipo": "fuzis-taticos",
+   "fabricante": "Hawk & Little",
+   "preco": 900,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 17,
+   "inspiradaEm": "Ruger PC Carbine",
+   "atributos": {
+    "dano": 4.8,
+    "precisao": 7.8,
+    "manuseio": 5.6,
+    "alcance": 7.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "hillinger-m306",
    "nome": "Hillinger M306",
    "original": "Hillinger M306",
-   "tipo": "fuzis-taticos"
+   "tipo": "fuzis-taticos",
+   "fabricante": "Hillinger",
+   "preco": 2375,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 20,
+   "inspiradaEm": "M14 / Springfield Armory M1A",
+   "atributos": {
+    "dano": 6.2,
+    "precisao": 7.5,
+    "manuseio": 4.8,
+    "alcance": 7.5
+   },
+   "obrigatoria100": true
   },
   {
    "id": "hillinger-m306-tmr",
    "nome": "Hillinger M306 TMR",
    "original": "Hillinger M306 TMR",
-   "tipo": "fuzis-taticos"
+   "tipo": "fuzis-taticos",
+   "fabricante": "Hillinger",
+   "preco": 2550,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 20,
+   "inspiradaEm": "M14 in a Sage EBR chassis",
+   "atributos": {
+    "dano": 6.2,
+    "precisao": 7.8,
+    "manuseio": 5.5,
+    "alcance": 7.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "wortham-w-14",
    "nome": "Wortham W-14",
    "original": "Wortham W-14",
-   "tipo": "fuzis-taticos"
+   "tipo": "fuzis-taticos",
+   "fabricante": "Wortham",
+   "preco": 1400,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 20,
+   "inspiradaEm": "Ruger Mini-14 GB-F",
+   "atributos": {
+    "dano": 5.8,
+    "precisao": 7.5,
+    "manuseio": 5.2,
+    "alcance": 7.2
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "wortham-w-22",
    "nome": "Wortham W-22",
    "original": "Wortham W-22",
-   "tipo": "fuzis-taticos"
+   "tipo": "fuzis-taticos",
+   "fabricante": "Wortham",
+   "preco": null,
+   "comoObter": "Vendida só nas lojas com estoque de caça. Preço a confirmar.",
+   "modificavel": "sim",
+   "carregador": 15,
+   "inspiradaEm": "Ruger 10/22",
+   "atributos": {
+    "dano": 1.5,
+    "precisao": 8.0,
+    "manuseio": 5.8,
+    "alcance": 7.0
+   },
+   "obrigatoria100": true
   },
   {
    "id": "fairview-ff-50",
    "nome": "Fairview FF-50",
    "original": "Fairview FF-50",
-   "tipo": "fuzis-precisao"
+   "tipo": "fuzis-precisao",
+   "fabricante": "Fairview",
+   "preco": 3975,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Gepard GM6 Lynx",
+   "atributos": {
+    "dano": 8.5,
+    "precisao": 7.0,
+    "manuseio": 3.5,
+    "alcance": 7.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "fairview-ff-sr",
    "nome": "Fairview FF-SR",
    "original": "Fairview FF-SR",
-   "tipo": "fuzis-precisao"
+   "tipo": "fuzis-precisao",
+   "fabricante": "Fairview",
+   "preco": 2950,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 10,
+   "inspiradaEm": "Remington MSR",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 7.5,
+    "manuseio": 3.8,
+    "alcance": 7.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "fortune-son-laird-350",
    "nome": "Fortune & Son Laird 350",
    "original": "Fortune & Son Laird 350",
-   "tipo": "fuzis-precisao"
+   "tipo": "fuzis-precisao",
+   "fabricante": "Fortune & Son",
+   "preco": 950,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Remington 700 BDL",
+   "atributos": {
+    "dano": 6.5,
+    "precisao": 8.0,
+    "manuseio": 4.5,
+    "alcance": 7.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "shrewsbury-sm-69",
    "nome": "Shrewsbury SM-69",
    "original": "Shrewsbury SM-69",
-   "tipo": "fuzis-precisao"
+   "tipo": "fuzis-precisao",
+   "fabricante": "Shrewsbury",
+   "preco": 1850,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Remington 700PSS",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 7.6,
+    "manuseio": 4.0,
+    "alcance": 7.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "shrewsbury-sms-01",
    "nome": "Shrewsbury SMS-01",
    "original": "Shrewsbury SMS-01",
-   "tipo": "fuzis-precisao"
+   "tipo": "fuzis-precisao",
+   "fabricante": "Shrewsbury",
+   "preco": 2150,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 5,
+   "inspiradaEm": "Remington 700 AICS",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 8.6,
+    "manuseio": 3.3,
+    "alcance": 8.4
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "adb-m350",
    "nome": "ADB M350",
    "original": "ADB M350",
-   "tipo": "metralhadoras"
+   "tipo": "metralhadoras",
+   "fabricante": "ADB",
+   "preco": 10000,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 100,
+   "inspiradaEm": "M249 SAW",
+   "atributos": {
+    "dano": 6.5,
+    "precisao": 3.0,
+    "manuseio": 3.2,
+    "alcance": 6.2
+   },
+   "obrigatoria100": true
   },
   {
    "id": "goodwin-lmg-6",
    "nome": "Goodwin LMG 6",
    "original": "Goodwin LMG 6",
-   "tipo": "metralhadoras"
+   "tipo": "metralhadoras",
+   "fabricante": "Goodwin",
+   "preco": null,
+   "comoObter": "Vendida nas lojas de armas. Preço a confirmar.",
+   "modificavel": "sim",
+   "carregador": 100,
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 2.8,
+    "manuseio": 2.8,
+    "alcance": 6.5
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "deever-tech-glr40",
    "nome": "Deever Tech GLR40",
    "original": "Deever Tech GLR40",
-   "tipo": "lancadores"
+   "tipo": "lancadores",
+   "fabricante": "Deever Tech",
+   "preco": null,
+   "comoObter": "Não aparece à venda nas fontes: fica numa garagem de uma vaga no pátio do Sunrise Motel, em Tequesta, atrás de uma pilha de papel higiênico.",
+   "mg": "rv-b88ce54bf7",
+   "modificavel": "sim",
+   "carregador": 6,
+   "inspiradaEm": "Milkor MGL",
+   "atributos": {
+    "dano": 9.2,
+    "precisao": 6.0,
+    "manuseio": 5.0,
+    "alcance": 4.0
+   },
+   "obrigatoria100": true
   },
   {
    "id": "hauners-h-at",
    "nome": "Hauners H-AT",
    "original": "Hauners H-AT",
-   "tipo": "lancadores"
+   "tipo": "lancadores",
+   "fabricante": "Hauners",
+   "preco": null,
+   "comoObter": "Vendida nas lojas de armas. Preço a confirmar.",
+   "modificavel": "so-pintura",
+   "carregador": 1,
+   "atributos": {
+    "dano": 9.6,
+    "precisao": 4.5,
+    "manuseio": 3.0,
+    "alcance": 8.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "hillinger-boomer",
    "nome": "Hillinger Boomer",
    "original": "Hillinger Boomer",
-   "tipo": "lancadores"
+   "tipo": "lancadores",
+   "fabricante": "Hillinger",
+   "preco": 12000,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "sim",
+   "carregador": 1,
+   "inspiradaEm": "M79 Grenade Launcher",
+   "atributos": {
+    "dano": 9.2,
+    "precisao": 5.0,
+    "manuseio": 6.0,
+    "alcance": 4.0
+   },
+   "atributosFonteUnica": true,
+   "obrigatoria100": true
   },
   {
    "id": "speargun",
-   "nome": "Arpão",
-   "original": "Speargun",
-   "tipo": "lancadores"
+   "nome": "Arras Bullhead",
+   "original": "Arras Bullhead (Speargun)",
+   "tipo": "lancadores",
+   "descricao": "Arpão de caça submarina.",
+   "fabricante": "Arras",
+   "preco": null,
+   "comoObter": null
   },
   {
    "id": "flash-grenade",
    "nome": "Granada de luz",
    "original": "Flash Grenade",
-   "tipo": "arremessaveis"
+   "tipo": "arremessaveis",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "frag-grenade",
    "nome": "Granada",
    "original": "Frag Grenade",
-   "tipo": "arremessaveis"
+   "tipo": "arremessaveis",
+   "preco": 140,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "molotov",
    "nome": "Coquetel molotov",
    "original": "Molotov",
-   "tipo": "arremessaveis"
+   "tipo": "arremessaveis",
+   "preco": null,
+   "comoObter": null,
+   "modificavel": "nao",
+   "obrigatoria100": true
   },
   {
    "id": "sticky-bomb",
    "nome": "Bomba adesiva",
    "original": "Sticky Bomb",
-   "tipo": "arremessaveis"
+   "tipo": "arremessaveis",
+   "preco": 185,
+   "precoFonteUnica": true,
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "obrigatoria100": true
   },
   {
    "id": "jerry-can",
    "nome": "Galão de gasolina",
    "original": "Jerry Can",
-   "tipo": "arremessaveis"
+   "tipo": "arremessaveis",
+   "status": "a-confirmar",
+   "nota": "Lista de antes do lançamento. Saiu da página atual da GTA Wiki e nenhuma fonte diz como conseguir.",
+   "preco": null,
+   "comoObter": null
   }
  ]
 }

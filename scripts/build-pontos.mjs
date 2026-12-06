@@ -228,6 +228,12 @@ try {
 } catch {}
 const NOMES_FIXOS = { ATM: "Caixa eletrônico", "ATM (Towable)": "Caixa eletrônico (rebocável)" };
 const nomeMG = (it) => nomesMG[it.id] ?? NOMES_FIXOS[it.titulo] ?? it.titulo;
+// Variantes de armas (data/armas-variantes.json, GTABase + Map Genie): corrigem nome e local
+// mostrados no cartão ("nomeMapa"/"ondeMapa") sem mudar o slug, que vem do nome do Map Genie.
+const dadosVariantes = await ler("data/armas-variantes.json");
+const varPorMG = new Map(dadosVariantes.variantes.filter((v) => v.mg).map((v) => [v.mg, v]));
+const nomeExibido = (it) => varPorMG.get(it.id)?.nomeMapa ?? nomeMG(it);
+const ondeMG = (it) => varPorMG.get(it.id)?.ondeMapa ?? traducoesMG[it.id] ?? null;
 const GRUPO_DA_CATEGORIA = Object.fromEntries(categorias.map((c) => [c.id, c.grupo]));
 for (const it of itensMG) {
   if (it.categoria === "lojas-armas") continue; // tratadas abaixo
@@ -240,7 +246,7 @@ for (const it of itensMG) {
     id: it.id,
     origemId: it.id,
     slug: n === 1 ? base : `${base}-${n}`,
-    nome: nomeMG(it),
+    nome: nomeExibido(it),
     rua: null,
     bairro: poligono && poligono.name !== poligono.municipality ? poligono.name : null,
     regiao: poligono?.municipality ?? poligono?.name ?? null,
@@ -252,7 +258,7 @@ for (const it of itensMG) {
     lngLat: jogoParaLngLat(x, y),
     lugarReal: null,
     status: { interior: false, demolido: false, fechado: false, naoConfirmado: false },
-    descricao: traducoesMG[it.id] || null,
+    descricao: ondeMG(it) || null,
     fotos: [],
     capitulo: null,
     spoiler: 0,
@@ -273,7 +279,7 @@ for (const it of itensMG) {
   let nFotos = 0;
   while (existsSync(new URL(`public/midia/r/${it.id}-${nFotos + 1}.webp`, raiz))) nFotos++;
   raros[it.id] = {
-    onde: traducoesMG[it.id] || null,
+    onde: ondeMG(it) || null,
     ficha,
     link: it.link,
     ...(nFotos ? { fotos: nFotos } : {}),
@@ -331,9 +337,12 @@ for (const it of lojasMG) {
     pontos.push(alvo);
   }
   const servicos = (it.campos.Features ?? "").split(/\s*-\s+/).map((x) => x.trim()).filter(Boolean);
+  const nomeLoja = it.titulo.replace(/\s+-\s+.*$/, "");
+  // ponto do gtadb sem nome ou com nome genérico ("Ammu Nation"): usa o nome da loja no jogo (o slug não muda)
+  if (!alvo.nome || /^ammu[ -]nation$/i.test(alvo.nome)) alvo.nome = nomeLoja;
   lojas[alvo.id] = {
     ponto: alvo.id,
-    nome: it.titulo.replace(/\s+-\s+.*$/, ""),
+    nome: nomeLoja,
     estoque: ESTOQUE[it.campos.Inventory] ?? it.campos.Inventory ?? null,
     servicos: servicos.map((x) => SERVICOS[x] ?? x),
     exclusivas: [],
@@ -359,7 +368,7 @@ for (const it of itensMG.filter((x) => x.categoria === "armas-unicas" && x.campo
   const p = pontos.find((x) => x.id === it.id);
   lojas[escolhida.id].exclusivas.push({
     id: it.id,
-    nome: it.titulo,
+    nome: nomeExibido(it),
     slug: p?.slug ?? null,
     preco: (it.campos.Price ?? "").replace(/\$([\d,]+)/g, (_, n) => "$" + n.replace(/,/g, ".")),
   });
@@ -455,19 +464,37 @@ if (itensMG.length) {
   );
   await mkdir(new URL("public/data/", raiz), { recursive: true });
   await writeFile(new URL("public/data/raros.json", raiz), JSON.stringify(raros));
-  // Variantes únicas para o Arsenal
-  const variantes = pontos
-    .filter((p) => p.categoria === "armas-unicas")
-    .map((p) => ({
-      id: p.id,
-      nome: p.nome,
-      slug: p.slug,
-      preco: raros[p.id].ficha.find(([k]) => k === "Preço")?.[1] ?? null,
-      onde: raros[p.id].onde,
-      traduzido: Boolean(raros[p.id].onde),
-      fotos: raros[p.id].fotos ?? 0,
-    }))
-    .sort((a, b) => a.nome.localeCompare(b.nome));
+  // Variantes únicas para o Arsenal: as do GTABase (data/armas-variantes.json), ligadas ao ponto do
+  // Map Genie quando existe (local, foto e slug), mais os pontos do Map Genie que não estão na lista.
+  const dinheiro = (n) => (n ? "$" + n.toLocaleString("de-DE") : null);
+  const pontoDe = new Map(pontos.filter((p) => p.categoria === "armas-unicas").map((p) => [p.id, p]));
+  const comPonto = new Set();
+  const variantes = dadosVariantes.variantes.map((v) => {
+    const p = v.mg ? pontoDe.get(v.mg) : null;
+    if (p) comPonto.add(p.id);
+    return {
+      id: p ? p.id : v.id,
+      nome: p ? p.nome : v.nome,
+      slug: p?.slug ?? null,
+      base: v.base,
+      obter: v.obter,
+      ...(v.perdivel ? { perdivel: true } : {}),
+      ...(v.identificacao ? { identificacao: v.identificacao } : {}),
+      preco: (p && raros[p.id].ficha.find(([k]) => k === "Preço")?.[1]) || dinheiro(v.preco),
+      ...(v.precoFontes?.length === 1 ? { precoFonteUnica: true } : {}),
+      onde: (p && raros[p.id].onde) || v.comoObter || null,
+      traduzido: Boolean((p && raros[p.id].onde) || v.comoObter),
+      fotos: p ? raros[p.id].fotos ?? 0 : 0,
+      ...(v.atributos ? { atributos: v.atributos } : {}),
+    };
+  });
+  const armaPorMG = new Map((await ler("data/armas.json")).armas.filter((a) => a.mg).map((a) => [a.mg, a.id]));
+  for (const p of pontoDe.values()) {
+    if (comPonto.has(p.id)) continue;
+    const r = raros[p.id];
+    variantes.push({ id: p.id, nome: p.nome, slug: p.slug, base: armaPorMG.get(p.id) ?? null, obter: "mundo", preco: r.ficha.find(([k]) => k === "Preço")?.[1] ?? null, onde: r.onde, traduzido: Boolean(r.onde), fotos: r.fotos ?? 0 });
+  }
+  variantes.sort((a, b) => a.nome.localeCompare(b.nome));
   await writeFile(new URL("public/data/variantes.json", raiz), JSON.stringify(variantes));
   console.log(`Map Genie: ${itensMG.length} itens (${Object.keys(traducoesMG).length} com tradução)`);
 }

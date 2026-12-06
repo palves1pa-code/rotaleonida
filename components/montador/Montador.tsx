@@ -37,7 +37,7 @@ function Imagem({ base, grande = false }: { base: Base; grande?: boolean }) {
 }
 
 export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
-  const { bases, atributos, slots, lojas, fonteAtributos } = config;
+  const { bases, atributos, slots, lojas, fonteAtributos, seloPecas = "exemplo" } = config;
   const [baseId, setBaseId] = useState(bases[0]?.id);
   const [escolhas, setEscolhas] = useState<Record<string, string>>({});
   const [aberto, setAberto] = useState<string | null>(slots[0]?.id ?? null);
@@ -135,7 +135,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
           <h3 className="montador-sub">
             Atributos{" "}
             {fonteAtributos ? (
-              <span className="selo-exemplo selo-fonte" title="Números do jogo segundo o GTATracker, ainda não conferidos por nós">
+              <span className="selo-exemplo selo-fonte" title={`Números do jogo segundo ${fonteAtributos}, ainda não conferidos por nós`}>
                 {fonteAtributos} · 0 a 10
               </span>
             ) : (
@@ -167,7 +167,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
 
         <section className="montador-slots" aria-label={rotuloPecas}>
           <h3 className="montador-sub">
-            {rotuloPecas} <span className="selo-exemplo">exemplo</span>
+            {rotuloPecas} <span className="selo-exemplo">{seloPecas}</span>
           </h3>
           {slots.map((s) => {
             const atual = escolhas[s.id] ? opcaoPorId.get(escolhas[s.id]) : null;
@@ -226,7 +226,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
             {!escolhidas.length && <li className="dica">Escolha {rotuloPecas.toLowerCase()} ao lado.</li>}
           </ul>
           <p className="outfit-total">
-            <span>Total</span>
+            <span>{seloPecas === "exemplo" ? "Total" : `Total (${rotuloPecas.toLowerCase()} com ${seloPecas})`}</span>
             <b>{$(total)}</b>
           </p>
           {paradas.length > 0 && (

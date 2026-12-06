@@ -1,9 +1,12 @@
 // Dados das prévias do Armeiro e da Oficina (servidor).
-// Atributos (0 a 10): GTATracker.gg (uso autorizado; só os que eles marcam como vistos no jogo), não verificados por nós.
+// Armas: data/armas.json (preço, como obter e atributos do GTABase, uso autorizado; atributos conferidos com o
+// GTATracker.gg nas 20 armas que ele publica). Calibre e modo de disparo: GTATracker.
+// Atributos dos carros (0 a 10): GTATracker.gg (uso autorizado), não verificados por nós.
 // Foto, valor, ficha e onde achar dos carros raros: Map Genie (uso autorizado). Lojas: o nosso mapa.
-// Exemplo: acessórios, peças e seus preços. Entram valores reais quando forem coletados.
+// Exemplo: acessórios, peças e seus preços (nenhuma fonte publica os do jogo). Nas armas aparecem como "preço estimado".
 import raros from "@/public/data/raros.json";
 import gtt from "@/data/gtatracker-previa.json";
+import dadosArmas from "@/data/armas.json";
 import { PONTOS } from "./dados";
 
 export interface Atributo {
@@ -42,6 +45,8 @@ export interface Loja {
 export interface ConfigMontador {
   /** de onde vêm os atributos (aparece no selo); sem isso, o selo diz "exemplo" */
   fonteAtributos?: string;
+  /** texto do selo das peças e dos preços delas (padrão: "exemplo") */
+  seloPecas?: string;
   bases: Base[];
   atributos: Atributo[];
   slots: Slot[];
@@ -77,48 +82,50 @@ const SLOTS_ARMA: Slot[] = [
 ];
 
 type ArmaGTT = (typeof gtt)["armas"][number];
-const TIPO_ARMA: Record<string, string> = {
-  "Assault Rifles": "Fuzil de assalto", Handguns: "Arma de mão", "Machine Guns": "Metralhadora", "Heavy Weapons": "Arma pesada",
-  Shotguns: "Espingarda", "Sniper Rifles": "Fuzil de precisão", "Thrown Weapons": "Arremessável", "Melee Weapons": "Corpo a corpo",
-};
 const MODO: Record<string, string> = { "Full Auto": "Automático", "Semi-Auto": "Semiautomático", "Bolt-Action": "Ferrolho", "Pump-Action": "Pump", "Single Shot": "Tiro único", "Burst": "Rajada" };
-function silhuetaDa(a: ArmaGTT) {
-  const d = `${a.descricao ?? ""} ${a.nome}`.toLowerCase();
-  if (a.tipo === "Assault Rifles") return "fuzis-assalto";
-  if (a.tipo === "Sniper Rifles") return "fuzis-precisao";
-  if (a.tipo === "Shotguns") return "espingardas";
-  if (a.tipo === "Heavy Weapons") return "lancadores";
-  if (a.tipo === "Machine Guns") return /belt|light machine|lmg/.test(d) ? "metralhadoras" : "submetralhadoras";
-  if (a.tipo === "Handguns") return /revolver|\.357|\.38/.test(d) ? "revolveres" : "pistolas";
-  return "corpo-a-corpo";
-}
 const de10 = (st: Record<string, number | null>, mapa: Record<string, string>) =>
   Object.fromEntries(Object.entries(mapa).map(([k, id]) => [id, Math.round((st[k] ?? 0) * 10)]));
+const TIPO: Record<string, string> = {
+  pistolas: "Pistola", revolveres: "Revólver", espingardas: "Espingarda", submetralhadoras: "Submetralhadora",
+  "fuzis-assalto": "Fuzil de assalto", "fuzis-taticos": "Fuzil tático", "fuzis-precisao": "Fuzil de precisão",
+  metralhadoras: "Metralhadora", lancadores: "Lançador", arremessaveis: "Arremessável", "corpo-a-corpo": "Corpo a corpo",
+};
+const MODIFICAVEL: Record<string, string> = { sim: "Sim", "so-pintura": "Só pintura", nao: "Não" };
 
 export function configArmeiro(): ConfigMontador {
-  const bases = gtt.armas
-    .map((a): Base => ({
-      id: a.slug,
-      nome: a.nome ?? a.slug,
-      foto: null,
-      icone: silhuetaDa(a),
-      preco: null,
-      precoRotulo: "Preço da arma: a confirmar",
-      ficha: (
-        [
-          ["Tipo", a.tipo ? TIPO_ARMA[a.tipo] ?? a.tipo : null],
-          ["Inspirada em", a.baseado],
-          ["Carregador", a.carregador],
-          ["Disparo", a.modo ? MODO[a.modo] ?? a.modo : null],
-          ["Calibre", a.calibre],
-        ] as [string, string | null][]
-      ).filter((x): x is [string, string] => !!x[1]),
-      onde: null,
-      slug: null,
-      stats: de10(a.stats, { Damage: "dano", Range: "alcance", Accuracy: "precisao", Handling: "manuseio" }),
-    }))
+  const GTT = new Map<string, ArmaGTT>(gtt.armas.map((a) => [a.slug, a]));
+  const slugMG = new Map(PONTOS.map((p) => [p.id, p.slug]));
+  const bases = dadosArmas.armas
+    .filter((a) => a.atributos)
+    .map((a): Base => {
+      const g = GTT.get(a.id);
+      return {
+        id: a.id,
+        nome: a.nome,
+        foto: null,
+        icone: a.silhueta ?? a.tipo,
+        preco: a.preco ?? null,
+        precoRotulo: a.preco ? "Preço na loja (GTABase)" : "Preço da arma: a confirmar",
+        ficha: (
+          [
+            // tipo do nosso catálogo (GTA Wiki e GTABase), igual ao do Arsenal
+            ["Tipo", TIPO[a.tipo] ?? null],
+            ["Fabricante", a.fabricante ?? null],
+            ["Inspirada em", a.inspiradaEm ?? null],
+            ["Carregador", a.carregador ? String(a.carregador) : null],
+            ["Disparo", g?.modo ? MODO[g.modo] ?? g.modo : null],
+            ["Calibre", g?.calibre ?? null],
+            ["Aceita modificação", a.modificavel ? MODIFICAVEL[a.modificavel] : null],
+            ["Fonte dos atributos", a.atributosFonteUnica ? "só GTABase" : "GTABase e GTATracker"],
+          ] as [string, string | null][]
+        ).filter((x): x is [string, string] => !!x[1]),
+        onde: a.comoObter ?? null,
+        slug: (a.mg && slugMG.get(a.mg)) || null,
+        stats: de10(a.atributos ?? {}, { dano: "dano", alcance: "alcance", precisao: "precisao", manuseio: "manuseio" }),
+      };
+    })
     .sort((a, b) => a.nome.localeCompare(b.nome));
-  return { fonteAtributos: "GTATracker", bases, atributos: ATR_ARMA, slots: SLOTS_ARMA, lojas: lojasDa("armas") };
+  return { fonteAtributos: "GTABase e GTATracker", seloPecas: "preço estimado", bases, atributos: ATR_ARMA, slots: SLOTS_ARMA, lojas: lojasDa("armas") };
 }
 
 // ---------- Oficina ----------

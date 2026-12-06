@@ -23,6 +23,33 @@ const ACESSORIOS = ["Mira", "Silenciador", "Carregador estendido", "Empunhadura"
 const ACABAMENTOS = ["Padrão", "Cor personalizada", "Gravado"];
 const SEM_ACESSORIO = new Set(["corpo-a-corpo", "arremessaveis"]);
 const ARMA = Object.fromEntries(dados.armas.map((a) => [a.id, a]));
+// como cada variante é obtida (data/armas-variantes.json, campo "obter")
+const OBTER: Record<string, string> = {
+  loja: "Vendida em loja",
+  desafio: "Desafio de estande",
+  missao: "Missão",
+  ultimate: "Ultimate Edition",
+  operacao: "Operação ilegal",
+  evento: "Evento aleatório",
+  presente: "Presente",
+  mundo: "Achada no mapa",
+  "a-confirmar": "A confirmar",
+};
+interface Variante {
+  id: string;
+  nome: string;
+  slug: string | null;
+  base: string | null;
+  obter: string;
+  perdivel?: boolean;
+  identificacao?: string;
+  preco: string | null;
+  precoFonteUnica?: boolean;
+  onde: string | null;
+  traduzido: boolean;
+  fotos?: number;
+}
+const dinheiro = (n: number) => `$${n.toLocaleString("pt-BR")}`;
 const CHAVE = "rotaleonida:arsenal:v1";
 const novo = (n: number): Arsenal => ({ id: `ars-${Date.now().toString(36)}`, nome: `Meu arsenal ${n}`, itens: [] });
 
@@ -50,7 +77,8 @@ export function ArsenalApp() {
   const [copiado, setCopiado] = useState(false);
   const [importado, setImportado] = useState(false);
   const pinos = usePinos();
-  const [variantes, setVariantes] = useState<{ id: string; nome: string; slug: string; preco: string | null; onde: string | null; traduzido: boolean; fotos?: number }[]>([]);
+  const [variantes, setVariantes] = useState<Variante[]>([]);
+  const [obter, setObter] = useState<string | null>(null);
   useEffect(() => {
     fetch(urlDados("variantes.json"))
       .then((r) => (r.ok ? r.json() : []))
@@ -108,8 +136,10 @@ export function ArsenalApp() {
 
   const termo = normalizar(busca);
   const catalogo = dados.armas.filter(
-    (a) => (!tipo || a.tipo === tipo) && (!termo || normalizar(`${a.nome} ${a.original}`).includes(termo)),
+    (a) => (!tipo || a.tipo === tipo) && (!termo || normalizar(`${a.nome} ${a.original} ${a.descricao ?? ""}`).includes(termo)),
   );
+  const contagemObter = variantes.reduce<Record<string, number>>((m, v) => ((m[v.obter] = (m[v.obter] ?? 0) + 1), m), {});
+  const listaVariantes = obter ? variantes.filter((v) => v.obter === obter) : variantes;
 
   async function compartilhar() {
     if (!atual) return;
@@ -261,39 +291,63 @@ export function ArsenalApp() {
         {copiado && <p className="dica">Link copiado!</p>}
       </section>
 
-      {/* ---- Variantes únicas (Map Genie) ---- */}
+      {/* ---- Variantes e armas únicas (GTABase + Map Genie) ---- */}
       {variantes.length > 0 && (
         <section className="arsenal-variantes">
-          <h2>Variantes únicas · onde conseguir</h2>
+          <h2>Variantes e armas únicas · como conseguir</h2>
           <p className="dica">
-            {variantes.length} versões especiais de armas, com local e preço. Fonte: Map Genie (mapgenie.io), traduzido e
-            usado com autorização.
+            {variantes.length} versões especiais de armas: vendidas em lojas, prêmios de missão e de desafio, achadas no mapa e
+            exclusivas da Ultimate Edition. Lista e forma de obter: GTABase (uso autorizado); local no mapa, foto e preço: Map
+            Genie (uso autorizado). Textos traduzidos e resumidos por nós.
           </p>
+          <div className="filtros">
+            <button className="chip chip-mini" aria-pressed={!obter} onClick={() => setObter(null)}>
+              Todas
+            </button>
+            {Object.entries(OBTER)
+              .filter(([id]) => contagemObter[id])
+              .map(([id, nome]) => (
+                <button key={id} className="chip chip-mini" aria-pressed={obter === id} onClick={() => setObter(obter === id ? null : id)}>
+                  {nome} <small>{contagemObter[id]}</small>
+                </button>
+              ))}
+          </div>
           <ul className="catalogo">
-            {variantes.map((v) => (
-              <li key={v.id} className="catalogo-item">
-                {v.fotos ? (
-                  <Link href={`/?p=${v.slug}`} className="variante-foto" aria-label={`Ver ${v.nome} no mapa`}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={urlFotoRaro(v.id)} alt="" loading="lazy" width={96} height={54} />
-                  </Link>
-                ) : (
-                  <SilhuetaArma tipo="pistola" />
-                )}
-                <span className="catalogo-nome">
-                  <b>{v.nome}</b>
-                  <small>
-                    {v.preco ? `${v.preco} · ` : ""}
-                    {v.onde}
-                  </small>
-                </span>
-                <span className="catalogo-acoes">
-                  <Link className="chip chip-mini" href={`/?p=${v.slug}`}>
-                    <MapPin size={14} aria-hidden /> Ver no mapa
-                  </Link>
-                </span>
-              </li>
-            ))}
+            {listaVariantes.map((v) => {
+              const base = v.base ? ARMA[v.base] : null;
+              return (
+                <li key={v.id} className="catalogo-item">
+                  {v.fotos && v.slug ? (
+                    <Link href={`/?p=${v.slug}`} className="variante-foto" aria-label={`Ver ${v.nome} no mapa`}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={urlFotoRaro(v.id)} alt="" loading="lazy" width={96} height={54} />
+                    </Link>
+                  ) : (
+                    <SilhuetaArma tipo={(base && (("silhueta" in base && base.silhueta) || base.tipo)) || "pistolas"} />
+                  )}
+                  <span className="catalogo-nome">
+                    <b>{v.nome}</b>
+                    <small>
+                      {OBTER[v.obter] ?? v.obter}
+                      {base ? ` · versão de ${base.nome}` : ""}
+                      {v.perdivel ? " · perdível: pegue na hora" : ""}
+                      {v.identificacao === "provavel" ? " · identificação provável" : ""}
+                    </small>
+                    <small>
+                      {v.preco ? `${v.preco}${v.precoFonteUnica ? " (uma fonte)" : ""} · ` : ""}
+                      {v.onde ?? "Como conseguir: a confirmar"}
+                    </small>
+                  </span>
+                  {v.slug && (
+                    <span className="catalogo-acoes">
+                      <Link className="chip chip-mini" href={`/?p=${v.slug}`}>
+                        <MapPin size={14} aria-hidden /> Ver no mapa
+                      </Link>
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}
@@ -327,8 +381,17 @@ export function ArsenalApp() {
                   <small>
                     {dados.tipos.find((t) => t.id === a.tipo)?.nome}
                     {a.nome !== a.original ? ` · ${a.original}` : ""}
+                    {a.descricao ? ` · ${a.descricao}` : ""}
                     {n > 0 && ` · ${n} ${n === 1 ? "local marcado" : "locais marcados"}`}
                   </small>
+                  {a.status === "a-confirmar" ? (
+                    <small>A confirmar no jogo final: {a.nota}</small>
+                  ) : (
+                    <small>
+                      {a.preco ? `${dinheiro(a.preco)} na loja · ` : ""}
+                      {a.comoObter ?? "Como conseguir: a confirmar"}
+                    </small>
+                  )}
                 </span>
                 <span className="catalogo-acoes">
                   <Link className="chip chip-mini" href={`/?marcar=arma:${a.id}`} title={`Marcar no mapa onde está: ${a.nome}`}>

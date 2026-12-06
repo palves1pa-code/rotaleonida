@@ -1,0 +1,2050 @@
+{
+ "_sobre": "Variantes e armas únicas. Lido por scripts/build-pontos.mjs, que junta com os pontos do Map Genie (campo \"mg\") e gera public/data/variantes.json. \"nomeMapa\"/\"ondeMapa\" (e as versões \"En\", lidas por scripts/build-itens-en.mjs) corrigem o nome e o local mostrados no cartão do mapa sem mudar o slug.",
+ "_fonte": "GTABase.com (uso autorizado): lista, como obter, preço, atributos (0 a 10) e carregador. Map Genie (uso autorizado): local no mapa e preço. Quando as duas dão preço, os valores batem (precoFontes). Textos em português escritos por nós.",
+ "obter": {
+  "loja": "Vendida em loja",
+  "desafio": "Prêmio de desafio de estande",
+  "missao": "Recompensa de missão",
+  "ultimate": "Ultimate Edition",
+  "operacao": "Operação ilegal",
+  "evento": "Evento aleatório",
+  "presente": "Presente de personagem",
+  "mundo": "Achada no mapa",
+  "a-confirmar": "A confirmar"
+ },
+ "variantes": [
+  {
+   "id": "assassin-nipper-38",
+   "nome": "Assassin Nipper .38 Military Pistol",
+   "base": "scorpio-nipper-38",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-de5ab0b565",
+   "atributos": {
+    "dano": 2.8,
+    "precisao": 3.5,
+    "manuseio": 8.7,
+    "alcance": 2.7
+   },
+   "carregador": 8
+  },
+  {
+   "id": "backdoor-hobo",
+   "nome": "Backdoor Hobo Double Barrel Sawed-Off",
+   "base": "shrewsbury-hobo",
+   "obter": "loja",
+   "preco": 2502,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-8099a1ab81",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 3.6,
+    "manuseio": 6.4,
+    "alcance": 2.0
+   },
+   "carregador": 2
+  },
+  {
+   "id": "bae-luxes-bat",
+   "nome": "Bae-Luxe's Bat",
+   "base": "baseball-bat",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "Recompensa da missão principal \"Cooties\", no capítulo 3."
+  },
+  {
+   "id": "basher-gorse-425",
+   "nome": "Basher Gorse 425 Stubby Shotgun",
+   "base": "fortune-son-gorse-425",
+   "obter": "loja",
+   "preco": 1790,
+   "precoFontes": [
+    "Map Genie"
+   ],
+   "mg": "rv-763e6dafaa",
+   "atributos": {
+    "dano": 7.5,
+    "precisao": 4.1,
+    "manuseio": 5.9,
+    "alcance": 2.0
+   },
+   "carregador": 5
+  },
+  {
+   "id": "black-eagle-import-kalinga",
+   "nome": "Black Eagle Import Kalinga .50 Cal Pistol",
+   "base": "fairview-kalinga-50",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-cbd3e2fe33",
+   "atributos": {
+    "dano": 7.0,
+    "precisao": 4.2,
+    "manuseio": 7.6,
+    "alcance": 5.0
+   },
+   "carregador": 7
+  },
+  {
+   "id": "black-eagle-import-m306-tmr",
+   "nome": "Black Eagle Import M306 TMR Marksman Elite Rifle",
+   "base": "hillinger-m306-tmr",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-c08d5242c2",
+   "atributos": {
+    "dano": 6.2,
+    "precisao": 9.5,
+    "manuseio": 4.1,
+    "alcance": 7.5
+   },
+   "carregador": 20
+  },
+  {
+   "id": "brainwasher-1992",
+   "nome": "Brainwasher 1922 (provável)",
+   "base": "duke-1922",
+   "obter": "missao",
+   "perdivel": true,
+   "preco": null,
+   "comoObter": "Recompensa da missão secreta \"Project Rumba\" no bunker de Big Pine: depois de eliminar o presidente Russo e sair do programa de lavagem cerebral, fica ao lado da TV. A pistola pega no laboratório durante o programa é uma 1922 comum.",
+   "mg": "rv-325bf8db78",
+   "nomeMapa": "Brainwasher 1922 (provável)",
+   "nomeMapaEn": "Brainwasher 1922 (likely)",
+   "identificacao": "provavel",
+   "ondeMapa": "Recompensa da missão secreta \"Project Rumba\" no bunker de Big Pine: depois de eliminar o presidente Russo e sair do programa de lavagem cerebral, fica ao lado da TV. A pistola pega no laboratório durante o programa é uma 1922 comum.",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 4.8,
+    "manuseio": 8.0,
+    "alcance": 4.6
+   },
+   "carregador": 8
+  },
+  {
+   "id": "brontasaurus-bat",
+   "nome": "Brontasaurus Bat Melee",
+   "base": "baseball-bat",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-bae3e83921"
+  },
+  {
+   "id": "bruiser-super400",
+   "nome": "Bruiser Super400 Heavy Shotgun",
+   "base": "girardi-super400",
+   "obter": "loja",
+   "preco": 5930,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-b6ba2537bf",
+   "atributos": {
+    "dano": 7.4,
+    "precisao": 4.2,
+    "manuseio": 5.3,
+    "alcance": 2.5
+   },
+   "carregador": 7
+  },
+  {
+   "id": "candy-suxxx-bat",
+   "nome": "Candy Suxxx Bat",
+   "base": "baseball-bat",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Na mansão de Gil Reynolds, em Peacock Estates."
+  },
+  {
+   "id": "cargo-h-l-38",
+   "nome": "Cargo H&L .38 Double Action Revolver",
+   "base": "hawk-little-38",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-eec6c764a2",
+   "atributos": {
+    "dano": 2.5,
+    "precisao": 5.0,
+    "manuseio": 8.6,
+    "alcance": 4.5
+   },
+   "carregador": 6
+  },
+  {
+   "id": "chromium-w-10",
+   "nome": "Chromium W-10 Micro SMG",
+   "base": "wortham-w-10",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-97f1ea250b",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.1,
+    "manuseio": 6.9,
+    "alcance": 3.2
+   },
+   "carregador": 50
+  },
+  {
+   "id": "chronic-vatra",
+   "nome": "Chronic Vatra Heavy SMG",
+   "base": "bzi-vatra",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-d7833de315",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.5,
+    "manuseio": 4.6,
+    "alcance": 3.6
+   },
+   "carregador": 50
+  },
+  {
+   "id": "clunker-556",
+   "nome": "Clunker 556 Carbine Rifle",
+   "base": "duke-556",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-070c63c5e1",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 5.8,
+    "manuseio": 6.8,
+    "alcance": 5.8
+   },
+   "carregador": 30
+  },
+  {
+   "id": "cockroach-xtreme-556",
+   "nome": "Cockroach Xtreme 556 Carbine Rifle",
+   "base": "duke-556",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-c5d4ae527b",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.1,
+    "manuseio": 6.1,
+    "alcance": 5.5
+   },
+   "carregador": 40
+  },
+  {
+   "id": "cold-war-556",
+   "nome": "Cold War 556 Carbine Rifle",
+   "base": "duke-556",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-b6bcf2411a",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 7.5,
+    "manuseio": 4.0,
+    "alcance": 7.3
+   },
+   "carregador": 30
+  },
+  {
+   "id": "conspiracist-type-9",
+   "nome": "Conspiracist Type 9 Machine Pistol",
+   "base": "zhang-wu-type-9",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-febe2f5825",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.0,
+    "manuseio": 5.8,
+    "alcance": 3.9
+   },
+   "carregador": 21
+  },
+  {
+   "id": "convict-kalinga-50",
+   "nome": "Convict Kalinga .50 Cal Pistol",
+   "base": "fairview-kalinga-50",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-cb33267dec",
+   "atributos": {
+    "dano": 7.0,
+    "precisao": 4.2,
+    "manuseio": 7.4,
+    "alcance": 5.0
+   },
+   "carregador": 7
+  },
+  {
+   "id": "couch-potato-mustang-357",
+   "nome": "Couch Potato Mustang .357 Magnum Revolver",
+   "base": "duke-mustang-357",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-82274b8937",
+   "atributos": {
+    "dano": 5.7,
+    "precisao": 4.5,
+    "manuseio": 8.4,
+    "alcance": 5.1
+   },
+   "carregador": 6
+  },
+  {
+   "id": "crabshack-vf5",
+   "nome": "Crabshack VF5 Military SMG",
+   "base": "vom-feuer-vf5",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-1c9ae09fa5",
+   "nomeMapa": "Crabshack VF5 Military SMG",
+   "nomeMapaEn": "Crabshack VF5 Military SMG",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.2,
+    "manuseio": 7.1,
+    "alcance": 4.5
+   },
+   "carregador": 30
+  },
+  {
+   "id": "cruel-huntsmans-sm-69",
+   "nome": "Cruel Huntsman's SM-69 Hunting Sniper Rifle",
+   "base": "shrewsbury-sm-69",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-7835ab88f5",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 9.2,
+    "manuseio": 2.3,
+    "alcance": 9.2
+   },
+   "carregador": 5
+  },
+  {
+   "id": "cursed-knife",
+   "nome": "Cursed Knife",
+   "base": "combat-knife",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Prêmio do easter egg do navio fantasma: fica num barquinho afundado perto da ponta leste da ilha Little Hardin."
+  },
+  {
+   "id": "darknite-drifter",
+   "nome": "Darknite Drifter Double Barrel Shotgun",
+   "base": "shrewsbury-drifter",
+   "obter": "loja",
+   "preco": 2420,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-642d644e66",
+   "ondeMapa": "Gellhorn Outfitters",
+   "ondeMapaEn": "Gellhorn Outfitters",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 4.7,
+    "manuseio": 4.7,
+    "alcance": 2.5
+   },
+   "carregador": 2
+  },
+  {
+   "id": "dazzler-dw-9",
+   "nome": "Dazzler DW-9 Combat SMG",
+   "base": "schlamm-dw-9",
+   "obter": "loja",
+   "preco": 3680,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-67cdae40b9",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 6.3,
+    "manuseio": 4.6,
+    "alcance": 4.2
+   },
+   "carregador": 30
+  },
+  {
+   "id": "deadringer-1992",
+   "nome": "Deadringer 1922 Heavy Pistol",
+   "base": "duke-1922",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-dc8f4cc135",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 4.8,
+    "manuseio": 8.0,
+    "alcance": 4.6
+   },
+   "carregador": 8
+  },
+  {
+   "id": "pocketblast-dsg",
+   "nome": "Deever Tech Pocketblast DSG",
+   "base": "deever-tech-dsg",
+   "obter": "desafio",
+   "preco": null,
+   "comoObter": "Vendida só no estande Griffin depois de tirar ouro em todos os desafios do Griffin.",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.2,
+    "manuseio": 5.9,
+    "alcance": 4.4
+   },
+   "carregador": 30
+  },
+  {
+   "id": "dirty-drifter",
+   "nome": "Dirty Drifter Double Barrel Shotgun",
+   "base": "shrewsbury-drifter",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-2da59d10ee",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 4.3,
+    "manuseio": 4.8,
+    "alcance": 2.5
+   },
+   "carregador": 2
+  },
+  {
+   "id": "donnies-knife",
+   "nome": "Donnie's Knife",
+   "base": "combat-knife",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Numa fazenda em Big Pine, North Mariana County."
+  },
+  {
+   "id": "double-cross-vatra",
+   "nome": "Double Cross Vatra Heavy SMG",
+   "base": "bzi-vatra",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-38610b5e29",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.8,
+    "manuseio": 6.5,
+    "alcance": 3.6
+   },
+   "carregador": 36
+  },
+  {
+   "id": "drug-mule-kz-59",
+   "nome": "Drug Mule KZ-59 Assault Rifle",
+   "base": "kozlov-kz-59",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-a60edcff1f",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 4.5,
+    "manuseio": 5.9,
+    "alcance": 6.5
+   },
+   "carregador": 30
+  },
+  {
+   "id": "brians-1992",
+   "nome": "Duke Arms Brian's 1922",
+   "base": "duke-1922",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Numa garagem em Hamlet, ao lado do carro antigo do Jason. A garagem só abre depois do fim da história principal.",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 5.1,
+    "manuseio": 8.1,
+    "alcance": 4.6
+   },
+   "carregador": 8
+  },
+  {
+   "id": "montys-1992",
+   "nome": "Duke Arms Monty's 1922",
+   "base": "duke-1922",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "No chão da sala de fotos durante a missão principal \"The Missing Link\". Se passar batido, volte depois: ela fica no quintal, junto à escada da piscina.",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 4.8,
+    "manuseio": 8.0,
+    "alcance": 4.6
+   },
+   "carregador": 8
+  },
+  {
+   "id": "rauls-1992",
+   "nome": "Duke Arms Raul's 1922",
+   "base": "duke-1922",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Na mesa do escritório do Raul, no andar de cima da garagem de planejamento de golpes em Stockyard. Aparece no capítulo 5 e continua lá depois do fim da história.",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 5.3,
+    "manuseio": 7.6,
+    "alcance": 4.9
+   },
+   "carregador": 8
+  },
+  {
+   "id": "rauls-cqb-556",
+   "nome": "Duke Arms Raul's CQB 556",
+   "base": "duke-556",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "Na missão principal \"Sunset\" (capítulo 4): antes da fuga da casa-barco do Raul, o Jason abre o armário de armas dele e leva o fuzil.",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 5.7,
+    "manuseio": 6.9,
+    "alcance": 5.6
+   },
+   "carregador": 40
+  },
+  {
+   "id": "rauls-heist-556",
+   "nome": "Duke Arms Raul's Heist 556",
+   "base": "duke-556",
+   "obter": "a-confirmar",
+   "preco": null,
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.5,
+    "manuseio": 6.5,
+    "alcance": 6.5
+   },
+   "carregador": 30
+  },
+  {
+   "id": "russos-1992",
+   "nome": "Duke Arms Russo's 1922",
+   "base": "duke-1922",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "No cofre do bunker da Sharktooth Island, na sequência secreta dos bunkers do presidente Russo. É a pistola pessoal dele.",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 4.8,
+    "manuseio": 8.0,
+    "alcance": 4.6
+   },
+   "carregador": 8
+  },
+  {
+   "id": "ejs-k17",
+   "nome": "EJ's K17 (provável)",
+   "base": "klose-k17",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Junto ao corpo do piloto de motocross EJ, perto dos trilhos de trem em Manifest Canyon, depois da missão do Billy \"Twist Wrist, Smash, Grab\".",
+   "mg": "rv-75958007d2",
+   "nomeMapa": "EJ's K17 (provável)",
+   "nomeMapaEn": "EJ's K17 (likely)",
+   "identificacao": "provavel",
+   "ondeMapa": "Junto ao corpo do piloto de motocross EJ, perto dos trilhos de trem em Manifest Canyon, depois da missão do Billy \"Twist Wrist, Smash, Grab\".",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.5,
+    "manuseio": 8.5,
+    "alcance": 3.8
+   }
+  },
+  {
+   "id": "eris-fresh-dsg",
+   "nome": "Eris Fresh DSG Tactical SMG",
+   "base": "deever-tech-dsg",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-25920dcfb0",
+   "nomeMapa": "Eris Fresh DSG Tactical SMG",
+   "nomeMapaEn": "Eris Fresh DSG Tactical SMG",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.8,
+    "manuseio": 7.3,
+    "alcance": 4.0
+   },
+   "carregador": 30
+  },
+  {
+   "id": "explorers-knife",
+   "nome": "Explorer's Knife Melee",
+   "base": "combat-knife",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-5a5666e3a8"
+  },
+  {
+   "id": "rv-1e0f9cf710",
+   "nome": "Faca única (a identificar)",
+   "base": "combat-knife",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-1e0f9cf710",
+   "identificacao": "a-identificar",
+   "nomeMapa": "Faca única (a identificar)",
+   "ondeMapa": "Faca única marcada pelo Map Genie com nome provisório. Nenhuma fonte diz ainda qual é; uma candidata é a Cursed Knife."
+  },
+  {
+   "id": "gils-kalinga-50",
+   "nome": "Fairview Gil's Kalinga .50",
+   "base": "fairview-kalinga-50",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "Dentro do cofre de treino aberto no fim da missão principal \"Safe Word\".",
+   "atributos": {
+    "dano": 7.0,
+    "precisao": 4.3,
+    "manuseio": 7.9,
+    "alcance": 5.0
+   },
+   "carregador": 7
+  },
+  {
+   "id": "island-poacher-ff-50",
+   "nome": "Fairview Island Poacher FF-50",
+   "base": "fairview-ff-50",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "Na missão secreta de Hyde Island: depois de ser apagado por um dardo tranquilizante, elimine o caçador e pegue o fuzil dele.",
+   "atributos": {
+    "dano": 8.5,
+    "precisao": 9.0,
+    "manuseio": 1.4,
+    "alcance": 8.5
+   },
+   "carregador": 5
+  },
+  {
+   "id": "final-chapter-kvga-12",
+   "nome": "Final Chapter KVGA-12",
+   "base": "kozlov-kvga-12",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-94d0d2da20",
+   "atributos": {
+    "dano": 7.2,
+    "precisao": 5.5,
+    "manuseio": 4.5,
+    "alcance": 2.1
+   },
+   "carregador": 12
+  },
+  {
+   "id": "final-chapter-shortstraw",
+   "nome": "Final Chapter Shortstraw Sporting Sawed-Off",
+   "base": "mason-keen-shortstraw",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-5dffbf2132",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 3.6,
+    "manuseio": 6.0,
+    "alcance": 2.4
+   },
+   "carregador": 2
+  },
+  {
+   "id": "fincredible-laird-350",
+   "nome": "Fincredible Laird 350 Sporting Sniper Rifle",
+   "base": "fortune-son-laird-350",
+   "obter": "loja",
+   "preco": 2000,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-60d38aa5a9",
+   "atributos": {
+    "dano": 6.5,
+    "precisao": 9.2,
+    "manuseio": 3.1,
+    "alcance": 9.4
+   },
+   "carregador": 6
+  },
+  {
+   "id": "firebreak-sm-69",
+   "nome": "Firebreak SM-69 Hunting Sniper Rifle",
+   "base": "shrewsbury-sm-69",
+   "obter": "loja",
+   "preco": 3890,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-a0ffad3b21",
+   "ondeMapa": "Rusty Willis Jr. Hunting Supplies",
+   "ondeMapaEn": "Rusty Willis Jr. Hunting Supplies",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 9.2,
+    "manuseio": 1.7,
+    "alcance": 9.8
+   },
+   "carregador": 5
+  },
+  {
+   "id": "cpd-moreland-850",
+   "nome": "Fortune & Son CPD Moreland 850",
+   "base": "fortune-son-moreland-850",
+   "obter": "missao",
+   "perdivel": true,
+   "preco": null,
+   "comoObter": "Na missão secreta \"By Invitation Only\", em Capri: fique com 1 ou 2 estrelas com a polícia de Capri, entregue-se, fuja da cela e pegue a espingarda no porta-malas de uma viatura na saída. Se sair sem ela, pode não ter outra chance.",
+   "atributos": {
+    "dano": 7.5,
+    "precisao": 4.9,
+    "manuseio": 4.9,
+    "alcance": 2.5
+   },
+   "carregador": 8
+  },
+  {
+   "id": "hunters-laird-350",
+   "nome": "Fortune & Son Hunter's Laird 350",
+   "base": "fortune-son-laird-350",
+   "obter": "evento",
+   "preco": null,
+   "comoObter": "Evento aleatório com dois caçadores no pântano de Grassrivers, a sudoeste de Hamlet: leve o ferido ao hospital e o fuzil fica com você.",
+   "atributos": {
+    "dano": 6.5,
+    "precisao": 9.6,
+    "manuseio": 3.1,
+    "alcance": 8.9
+   },
+   "carregador": 5
+  },
+  {
+   "id": "mister-mangrove-laird-350",
+   "nome": "Fortune & Son Mister Mangrove Laird 350",
+   "base": "fortune-son-laird-350",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "Recompensa de \"Help Kirk Find Mr. Mangrove\", a terceira missão Strangers & Freaks do Kirk: ele entrega o fuzil para a caçada noturna perto do Cottonmouth Lake e você fica com ele.",
+   "atributos": {
+    "dano": 6.5,
+    "precisao": 9.2,
+    "manuseio": 3.8,
+    "alcance": 8.7
+   },
+   "carregador": 5
+  },
+  {
+   "id": "rv-61d2c1e4da",
+   "nome": "Fuzil de precisão único (a identificar)",
+   "base": null,
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-61d2c1e4da",
+   "identificacao": "a-identificar",
+   "nomeMapa": "Fuzil de precisão único (a identificar)"
+  },
+  {
+   "id": "duval-signature-es9",
+   "nome": "Girardi Duval Signature ES9",
+   "base": "girardi-es9",
+   "obter": "ultimate",
+   "preco": null,
+   "comoObter": "Exclusiva da Ultimate Edition.",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.5,
+    "manuseio": 8.2,
+    "alcance": 4.7
+   },
+   "carregador": 15
+  },
+  {
+   "id": "franciscos-lmg-6",
+   "nome": "Goodwin Francisco's LMG 6",
+   "base": "goodwin-lmg-6",
+   "obter": "missao",
+   "perdivel": true,
+   "preco": null,
+   "comoObter": "No chão, ao lado do caminhão batido, na missão principal \"VCIA Takedown\" (capítulo 4). Pegue antes de terminar a parte do Jason.",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 3.9,
+    "manuseio": 2.0,
+    "alcance": 6.5
+   },
+   "carregador": 100
+  },
+  {
+   "id": "grx-556",
+   "nome": "GRX 556 Carbine Rifle",
+   "base": "duke-556",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-6c0d4e65dd",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.3,
+    "manuseio": 5.9,
+    "alcance": 5.8
+   },
+   "carregador": 40
+  },
+  {
+   "id": "guardia-brothers-fra",
+   "nome": "Guardia Brothers FRA Battle Rifle",
+   "base": "adb-fra",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-07f432567e",
+   "atributos": {
+    "dano": 5.8,
+    "precisao": 4.6,
+    "manuseio": 6.0,
+    "alcance": 6.5
+   },
+   "carregador": 30
+  },
+  {
+   "id": "guardia-brothers-vf5",
+   "nome": "Guardia Brothers VF5 Military SMG",
+   "base": "vom-feuer-vf5",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-019269de99",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 6.7,
+    "manuseio": 4.5,
+    "alcance": 4.2
+   },
+   "carregador": 40
+  },
+  {
+   "id": "gutterball-moreland-850",
+   "nome": "Gutterball Moreland 850 Pump Action Shotgun",
+   "base": "fortune-son-moreland-850",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-b0100f6dc3",
+   "atributos": {
+    "dano": 7.5,
+    "precisao": 5.7,
+    "manuseio": 3.6,
+    "alcance": 2.9
+   },
+   "carregador": 8
+  },
+  {
+   "id": "donnies-h-l-38",
+   "nome": "Hawk & Little Donnie's H&L .38",
+   "base": "hawk-little-38",
+   "obter": "missao",
+   "perdivel": true,
+   "preco": null,
+   "comoObter": "No porta-malas do carro do Donnie, em Key Lento, durante a missão \"Don Gone\" (capítulo 1). Só dá para pegar no caminho até o trailer do Donnie.",
+   "atributos": {
+    "dano": 2.5,
+    "precisao": 5.0,
+    "manuseio": 9.0,
+    "alcance": 4.1
+   },
+   "carregador": 6
+  },
+  {
+   "id": "hellspawn-comshot-12",
+   "nome": "Hellspawn Comshot 12 Combat Shotgun",
+   "base": "goodwin-comshot-12",
+   "obter": "missao",
+   "perdivel": true,
+   "preco": null,
+   "mg": "rv-932134acb0",
+   "atributos": {
+    "dano": 7.7,
+    "precisao": 4.2,
+    "manuseio": 4.0,
+    "alcance": 2.5
+   },
+   "carregador": 7
+  },
+  {
+   "id": "honky-tonk-mustang-357",
+   "nome": "Honky Tonk Mustang .357 Magnum Revolver",
+   "base": "duke-mustang-357",
+   "obter": "loja",
+   "preco": 3780,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-825da76843",
+   "atributos": {
+    "dano": 5.7,
+    "precisao": 5.0,
+    "manuseio": 7.2,
+    "alcance": 5.9
+   },
+   "carregador": 6
+  },
+  {
+   "id": "hostile-super400",
+   "nome": "Hostile Super400 Heavy Shotgun",
+   "base": "girardi-super400",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-e93652d724",
+   "atributos": {
+    "dano": 7.4,
+    "precisao": 4.3,
+    "manuseio": 5.3,
+    "alcance": 3.3
+   },
+   "carregador": 7
+  },
+  {
+   "id": "iaa-sms-01",
+   "nome": "IAA SMS-01 Advanced Sniper",
+   "base": "shrewsbury-sms-01",
+   "obter": "missao",
+   "preco": null,
+   "mg": "rv-ac11b5628e",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 8.8,
+    "manuseio": 2.8,
+    "alcance": 8.0
+   },
+   "carregador": 5
+  },
+  {
+   "id": "internal-affairs-ff-sr",
+   "nome": "Internal Affairs FF-SR Combat Sniper Rifle",
+   "base": "fairview-ff-sr",
+   "obter": "missao",
+   "preco": null,
+   "mg": "rv-a41c3f94ae",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 9.3,
+    "manuseio": 2.0,
+    "alcance": 8.7
+   },
+   "carregador": 10
+  },
+  {
+   "id": "iron-oak-wcr-1",
+   "nome": "Iron & Oak WCR1 Compact Revolver",
+   "base": "wortham-wcr1",
+   "obter": "loja",
+   "preco": 1260,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-83f83cd71d",
+   "atributos": {
+    "dano": 2.2,
+    "precisao": 4.1,
+    "manuseio": 8.8,
+    "alcance": 4.7
+   }
+  },
+  {
+   "id": "jack-sheepe-h-l-38",
+   "nome": "Jack Sheepe H&L .38 Double Action Revolver",
+   "base": "hawk-little-38",
+   "obter": "ultimate",
+   "preco": 2260,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-f6493e3c98",
+   "ondeMapa": "Biff's Gun Supply (só para quem tem a Ultimate Edition)",
+   "ondeMapaEn": "Biff's Gun Supply (Ultimate Edition only)",
+   "atributos": {
+    "dano": 2.5,
+    "precisao": 5.2,
+    "manuseio": 8.0,
+    "alcance": 4.9
+   },
+   "carregador": 6
+  },
+  {
+   "id": "kingfishers-akulus",
+   "nome": "Kingfishers Akulus Heavy Revolver",
+   "base": "scorpio-akulus",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-60e557d8c3",
+   "atributos": {
+    "dano": 7.0,
+    "precisao": 5.3,
+    "manuseio": 7.2,
+    "alcance": 6.4
+   },
+   "carregador": 6
+  },
+  {
+   "id": "kingfishers-laird-350",
+   "nome": "Kingfishers Laird 350 Sporting Sniper Rifle",
+   "base": "fortune-son-laird-350",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-45df462237",
+   "atributos": {
+    "dano": 6.5,
+    "precisao": 8.6,
+    "manuseio": 3.9,
+    "alcance": 8.4
+   },
+   "carregador": 5
+  },
+  {
+   "id": "kingfishers-w-22",
+   "nome": "Kingfishers W-22 Small Game Rifle",
+   "base": "wortham-w-22",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-98f4a42848",
+   "atributos": {
+    "dano": 1.5,
+    "precisao": 8.4,
+    "manuseio": 5.4,
+    "alcance": 6.7
+   },
+   "carregador": 15
+  },
+  {
+   "id": "kingpin-heathen",
+   "nome": "Kingpin Heathen Bullpup Rifle",
+   "base": "hillinger-heathen",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-227f4ecbb2",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.9,
+    "manuseio": 5.1,
+    "alcance": 6.6
+   },
+   "carregador": 20
+  },
+  {
+   "id": "caminos-signature-k17",
+   "nome": "Klose Caminos Signature K17",
+   "base": "klose-k17",
+   "obter": "ultimate",
+   "preco": null,
+   "comoObter": "Exclusiva da Ultimate Edition.",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.2,
+    "manuseio": 8.5,
+    "alcance": 3.8
+   }
+  },
+  {
+   "id": "dumpster-k17-mcd",
+   "nome": "Klose Dumpster K17 MCD",
+   "base": "klose-k17-mcd",
+   "obter": "presente",
+   "preco": null,
+   "comoObter": "Presente do Dumpster Lawyer, o advogado que mora numa caçamba: no terceiro encontro, entregue drogas a ele.",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 3.7,
+    "manuseio": 6.8,
+    "alcance": 4.5
+   }
+  },
+  {
+   "id": "dwnplys-k17",
+   "nome": "Klose DWNPLY's K17",
+   "base": "klose-k17",
+   "obter": "missao",
+   "perdivel": true,
+   "preco": null,
+   "comoObter": "Na missão principal \"Headliners\" (capítulo 4): depois da briga com o DWNPLY, aceite ficar quando o Dre'Quan perguntar e procure no depósito à esquerda da escada, depois da cabine do DJ.",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.5,
+    "manuseio": 8.2,
+    "alcance": 4.1
+   }
+  },
+  {
+   "id": "kolt-associates-556",
+   "nome": "Kolt & Associates 556 Carbine Rifle",
+   "base": "duke-556",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-097c6be621",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 7.5,
+    "manuseio": 5.2,
+    "alcance": 6.1
+   },
+   "carregador": 30
+  },
+  {
+   "id": "kolt-associates-vatra",
+   "nome": "Kolt & Associates Vatra Heavy SMG",
+   "base": "bzi-vatra",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-6c4786658a",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.8,
+    "manuseio": 5.3,
+    "alcance": 3.6
+   },
+   "carregador": 50
+  },
+  {
+   "id": "nightmare-kz-59",
+   "nome": "Kozlov Nightmare KZ-59",
+   "base": "kozlov-kz-59",
+   "obter": "desafio",
+   "preco": null,
+   "comoObter": "Vendida só no Rodgers Ranch depois de tirar ouro em todos os desafios do estande de lá.",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 6.3,
+    "manuseio": 4.8,
+    "alcance": 5.9
+   },
+   "carregador": 40
+  },
+  {
+   "id": "petes-kz-59",
+   "nome": "Kozlov Pete's KZ-59",
+   "base": "kozlov-kz-59",
+   "obter": "missao",
+   "perdivel": true,
+   "preco": null,
+   "comoObter": "Na mesa perto do cofre do hangar do Pete, no Sundown Private Airfield (Waning Sands), durante a missão do Pilot Pete \"The Last Mile: Passing the Torch\" (capítulo 4).",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 5.5,
+    "manuseio": 5.7,
+    "alcance": 6.1
+   },
+   "carregador": 30
+  },
+  {
+   "id": "la-polilla-negra-kz-59",
+   "nome": "La Polilla Negra KZ-59 Assault Rifle",
+   "base": "kozlov-kz-59",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-a310be6e90",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 5.2,
+    "manuseio": 5.2,
+    "alcance": 6.5
+   },
+   "carregador": 30
+  },
+  {
+   "id": "la-polilla-negra-vf-g1",
+   "nome": "La Polilla Negra VF-G1 Special Carbine",
+   "base": "vom-feuer-vf-g1",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-3ba357d710",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.2,
+    "manuseio": 6.2,
+    "alcance": 5.6
+   },
+   "carregador": 30
+  },
+  {
+   "id": "little-cuba-hind",
+   "nome": "Little Cuba Hind Compact Assault Rifle",
+   "base": "kozlov-hind",
+   "obter": "loja",
+   "preco": 3570,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-ee36b0e1e9",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 2.5,
+    "manuseio": 7.8,
+    "alcance": 4.5
+   },
+   "carregador": 40
+  },
+  {
+   "id": "little-friend-w-10",
+   "nome": "Little Friend W-10 Micro SMG",
+   "base": "wortham-w-10",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-45b0c39710",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.4,
+    "manuseio": 6.6,
+    "alcance": 3.2
+   },
+   "carregador": 50
+  },
+  {
+   "id": "lyles-h-l-38",
+   "nome": "Lyle's H&L .38 Double Action Revolver",
+   "base": "hawk-little-38",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-0391f94419",
+   "atributos": {
+    "dano": 2.5,
+    "precisao": 5.0,
+    "manuseio": 9.0,
+    "alcance": 4.1
+   },
+   "carregador": 6
+  },
+  {
+   "id": "mahi-nipper-38",
+   "nome": "Mahi Nipper .38 Compact Pistol",
+   "base": "scorpio-nipper-38",
+   "obter": "loja",
+   "preco": 1160,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-a540c66b5d",
+   "nomeMapa": "Mahi Nipper .38 Compact Pistol",
+   "ondeMapa": "Chuck's Tackle & Shot",
+   "nomeMapaEn": "Mahi Nipper .38 Compact Pistol",
+   "ondeMapaEn": "Chuck's Tackle & Shot",
+   "atributos": {
+    "dano": 2.8,
+    "precisao": 3.0,
+    "manuseio": 9.0,
+    "alcance": 3.0
+   },
+   "carregador": 8
+  },
+  {
+   "id": "marabunta-grande-kz-59",
+   "nome": "Marabunta Grande KZ-59 Assault Rifle",
+   "base": "kozlov-kz-59",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-2bc1056dc3",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 4.5,
+    "manuseio": 6.0,
+    "alcance": 6.5
+   },
+   "carregador": 30
+  },
+  {
+   "id": "marabunta-grande-type-9",
+   "nome": "Marabunta Grande Type 9 Machine Pistol",
+   "base": "zhang-wu-type-9",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-b2cb3a6842",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.5,
+    "manuseio": 6.7,
+    "alcance": 3.5
+   },
+   "carregador": 20
+  },
+  {
+   "id": "marthas-1992",
+   "nome": "Martha's 1922 Heavy Pistol",
+   "base": "duke-1922",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-5784a49b86",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 4.8,
+    "manuseio": 8.0,
+    "alcance": 4.6
+   },
+   "carregador": 8
+  },
+  {
+   "id": "mercenary-lmg-6",
+   "nome": "Mercenary LMG 6 Assault Machine Gun",
+   "base": "goodwin-lmg-6",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-7ea615096f",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 3.6,
+    "manuseio": 2.3,
+    "alcance": 6.5
+   },
+   "carregador": 100
+  },
+  {
+   "id": "money-bag-1992",
+   "nome": "Money Bag 1922 Heavy Pistol",
+   "base": "duke-1922",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-3f8cf292eb",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 4.8,
+    "manuseio": 8.0,
+    "alcance": 4.6
+   },
+   "carregador": 8
+  },
+  {
+   "id": "moneymaker-w-10",
+   "nome": "Moneymaker W-10 Micro SMG",
+   "base": "wortham-w-10",
+   "obter": "loja",
+   "preco": 1557,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-eb57a16afe",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.2,
+    "manuseio": 6.5,
+    "alcance": 3.9
+   },
+   "carregador": 50
+  },
+  {
+   "id": "mossy-mediator",
+   "nome": "Mossy Mediator Tactical Rifle",
+   "base": "hawk-little-mediator",
+   "obter": "loja",
+   "preco": 1890,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-48f63a771b",
+   "atributos": {
+    "dano": 4.8,
+    "precisao": 8.1,
+    "manuseio": 5.1,
+    "alcance": 7.0
+   },
+   "carregador": 17
+  },
+  {
+   "id": "neon-sunset-type-9",
+   "nome": "Neon Sunset Type 9 - Machine Pistol",
+   "base": "zhang-wu-type-9",
+   "obter": "loja",
+   "preco": 2310,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-1083188b36",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.3,
+    "manuseio": 6.6,
+    "alcance": 3.9
+   },
+   "carregador": 20
+  },
+  {
+   "id": "nite-raptor-k17",
+   "nome": "Nite Raptor K17 Service Pistol",
+   "base": "klose-k17",
+   "obter": "loja",
+   "preco": 2050,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-24a5dcde31",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.9,
+    "manuseio": 8.0,
+    "alcance": 4.1
+   },
+   "carregador": 17
+  },
+  {
+   "id": "nitepower-az1200",
+   "nome": "Nitepower AZ1200 - Semi-auto Shotgun",
+   "base": "girardi-az1200",
+   "obter": "loja",
+   "preco": 4830,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-c4ccced854",
+   "atributos": {
+    "dano": 7.4,
+    "precisao": 5.1,
+    "manuseio": 5.8,
+    "alcance": 2.1
+   },
+   "carregador": 5
+  },
+  {
+   "id": "ptt-youngin-k17",
+   "nome": "PTT Youngin$ K17 Service Pistol",
+   "base": "klose-k17",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-b216069204",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.5,
+    "manuseio": 7.9,
+    "alcance": 4.1
+   }
+  },
+  {
+   "id": "quarter-mile-es9",
+   "nome": "Quarter Mile ES9 Pistol",
+   "base": "girardi-es9",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-b7423d8f57",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.6,
+    "manuseio": 8.3,
+    "alcance": 4.2
+   },
+   "carregador": 15
+  },
+  {
+   "id": "redneck-w-22",
+   "nome": "Redneck W-22 Small Game Rifle",
+   "base": "wortham-w-22",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-1d04b53e46",
+   "atributos": {
+    "dano": 1.5,
+    "precisao": 8.3,
+    "manuseio": 5.6,
+    "alcance": 7.0
+   },
+   "carregador": 15
+  },
+  {
+   "id": "ride-free-h-l-38",
+   "nome": "Ride Free H&L .38 Double Action Revolver",
+   "base": "hawk-little-38",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-a1ff7efe89",
+   "atributos": {
+    "dano": 2.5,
+    "precisao": 5.3,
+    "manuseio": 8.2,
+    "alcance": 4.9
+   },
+   "carregador": 6
+  },
+  {
+   "id": "rogue-alpha-drx",
+   "nome": "Rogue Alpha DRX Tactical Pistol",
+   "base": "schlamm-drx",
+   "obter": "loja",
+   "preco": 4410,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-301ea3d7b5",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.4,
+    "manuseio": 8.0,
+    "alcance": 4.2
+   },
+   "carregador": 17
+  },
+  {
+   "id": "san4san-gorse-425",
+   "nome": "San4San Gorse 425 Stubby Shotgun",
+   "base": "fortune-son-gorse-425",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-fc467f2564",
+   "atributos": {
+    "dano": 7.5,
+    "precisao": 3.6,
+    "manuseio": 6.7,
+    "alcance": 2.0
+   },
+   "carregador": 5
+  },
+  {
+   "id": "san4san-k17",
+   "nome": "San4San K17 Service Pistol",
+   "base": "klose-k17",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-f1e0992822",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.6,
+    "manuseio": 7.8,
+    "alcance": 3.8
+   }
+  },
+  {
+   "id": "san4san-kz-59",
+   "nome": "San4San KZ-59",
+   "base": "kozlov-kz-59",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-65ced1036d",
+   "atributos": {
+    "dano": 5.4,
+    "precisao": 5.3,
+    "manuseio": 5.5,
+    "alcance": 6.5
+   },
+   "carregador": 30
+  },
+  {
+   "id": "sand-storm-es9",
+   "nome": "Sand Storm ES9 Military Pistol",
+   "base": "girardi-es9",
+   "obter": "loja",
+   "preco": 1470,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-0b54e9d219",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.2,
+    "manuseio": 8.4,
+    "alcance": 4.4
+   },
+   "carregador": 15
+  },
+  {
+   "id": "furry-dw-9",
+   "nome": "Schlamm Furry DW-9",
+   "base": "schlamm-dw-9",
+   "obter": "missao",
+   "perdivel": true,
+   "preco": null,
+   "comoObter": "Na missão secreta \"No Paws Clause\": salve a raposa Chase da polícia e, no esconderijo dos furries, escolha a arma em vez do dinheiro ($12.500). Escolhendo o dinheiro, a arma some naquele save.",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.2,
+    "manuseio": 7.1,
+    "alcance": 4.0
+   },
+   "carregador": 30
+  },
+  {
+   "id": "low-point-nipper-38",
+   "nome": "Scorpio Low Point Nipper .38",
+   "base": "scorpio-nipper-38",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Num duto de ventilação no telhado em frente à Payday Loans, em Little Cuba. Só a Lucia consegue pegar.",
+   "atributos": {
+    "dano": 2.8,
+    "precisao": 3.0,
+    "manuseio": 9.0,
+    "alcance": 3.0
+   },
+   "carregador": 8
+  },
+  {
+   "id": "scrapper-vf5c",
+   "nome": "Scrapper VF5C Compact Military SMG",
+   "base": "vom-feuer-vf5c",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-d5940e17de",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.5,
+    "manuseio": 8.2,
+    "alcance": 3.7
+   },
+   "carregador": 40
+  },
+  {
+   "id": "shack-attack-w-14",
+   "nome": "Shack Attack W-14 Combat Rifle",
+   "base": "wortham-w-14",
+   "obter": "loja",
+   "preco": 2940,
+   "precoFontes": [
+    "Map Genie"
+   ],
+   "mg": "rv-481f7312af",
+   "atributos": {
+    "dano": 5.8,
+    "precisao": 7.2,
+    "manuseio": 5.5,
+    "alcance": 6.8
+   },
+   "carregador": 30
+  },
+  {
+   "id": "shark-knife",
+   "nome": "Shark Knife - Melee",
+   "base": "combat-knife",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-fcb02490f2"
+  },
+  {
+   "id": "fib-sm-69",
+   "nome": "Shrewsbury FIB SM-69",
+   "base": "shrewsbury-sm-69",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "No alto de um arranha-céu em Vice Beach, entre dois hospitais. Só aparece depois de uma missão ligada a ela.",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 8.6,
+    "manuseio": 2.2,
+    "alcance": 8.8
+   },
+   "carregador": 6
+  },
+  {
+   "id": "gun-nut-sms-01",
+   "nome": "Shrewsbury Gun Nut SMS-01",
+   "base": "shrewsbury-sms-01",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Numa maleta na bancada da cozinha das casas \"Gun Nut\" (duas nas Keys e uma em Ambrosia). Só aparece com o dono em casa; se ele não estiver, volte mais tarde.",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 9.4,
+    "manuseio": 1.9,
+    "alcance": 9.2
+   },
+   "carregador": 10
+  },
+  {
+   "id": "killtelligence-sm-69",
+   "nome": "Shrewsbury Killtelligence SM-69",
+   "base": "shrewsbury-sm-69",
+   "obter": "presente",
+   "preco": null,
+   "comoObter": "Dada pelo Bret Vogel quando você começa as missões de caça.",
+   "atributos": {
+    "dano": 6.8,
+    "precisao": 9.2,
+    "manuseio": 1.8,
+    "alcance": 9.3
+   },
+   "carregador": 5
+  },
+  {
+   "id": "marabunta-grande-hobo",
+   "nome": "Shrewsbury Marabunta Grande Hobo",
+   "base": "shrewsbury-hobo",
+   "obter": "evento",
+   "preco": null,
+   "comoObter": "No depósito atrás da loja de penhores de Hamlet, durante o evento aleatório de resgate de refém (membros da M7 torturando o gerente).",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 3.6,
+    "manuseio": 6.4,
+    "alcance": 2.0
+   },
+   "carregador": 2
+  },
+  {
+   "id": "smuggler-gorse-425",
+   "nome": "Smuggler Gorse 425 Stubby Shotgun",
+   "base": "fortune-son-gorse-425",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-674f2e9b3b",
+   "atributos": {
+    "dano": 7.5,
+    "precisao": 3.8,
+    "manuseio": 6.2,
+    "alcance": 2.0
+   },
+   "carregador": 5
+  },
+  {
+   "id": "soldiers-combat-knife",
+   "nome": "Soldier's Combat Knife - Melee",
+   "base": "combat-knife",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-746b5e577b"
+  },
+  {
+   "id": "spangled-vatra",
+   "nome": "Spangled Vatra Heavy SMG",
+   "base": "bzi-vatra",
+   "obter": "loja",
+   "preco": 2520,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-5b5b994187",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.0,
+    "manuseio": 6.3,
+    "alcance": 4.0
+   },
+   "carregador": 20
+  },
+  {
+   "id": "star-spangled-556",
+   "nome": "Star Spangled 556 Carbine Rifle",
+   "base": "duke-556",
+   "obter": "loja",
+   "preco": 3050,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-0a038127fe",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 6.6,
+    "manuseio": 5.3,
+    "alcance": 6.2
+   },
+   "carregador": 40
+  },
+  {
+   "id": "stoner-k17-mcd",
+   "nome": "Stoner K17 MCD Automatic Pistol",
+   "base": "klose-k17-mcd",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-e6f46f3cd7",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 3.2,
+    "manuseio": 7.3,
+    "alcance": 4.2
+   }
+  },
+  {
+   "id": "swamp-bait-akulus",
+   "nome": "Swamp Bait Akulus Heavy Revolver",
+   "base": "scorpio-akulus",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-18e1e69299",
+   "atributos": {
+    "dano": 7.0,
+    "precisao": 4.2,
+    "manuseio": 7.2,
+    "alcance": 6.4
+   },
+   "carregador": 6
+  },
+  {
+   "id": "tallaloko-knife",
+   "nome": "Tallaloko Knife Melee",
+   "base": "combat-knife",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-8cdb6d8468"
+  },
+  {
+   "id": "the-guardian-es18",
+   "nome": "The Guardian ES18 Burst Pistol",
+   "base": "girardi-es18",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-c25b0180b2",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.6,
+    "manuseio": 7.7,
+    "alcance": 4.8
+   },
+   "carregador": 30
+  },
+  {
+   "id": "the-patriarch-drx",
+   "nome": "The Patriarch DRX Tactical Pistol",
+   "base": "schlamm-drx",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-0eab04a456",
+   "atributos": {
+    "dano": 4.0,
+    "precisao": 4.9,
+    "manuseio": 7.2,
+    "alcance": 4.2
+   },
+   "carregador": 21
+  },
+  {
+   "id": "the-silver-1922",
+   "nome": "The Silver 1922 Heavy Pistol",
+   "base": "duke-1922",
+   "obter": "loja",
+   "preco": 2210,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-67fc02f170",
+   "atributos": {
+    "dano": 5.5,
+    "precisao": 5.1,
+    "manuseio": 8.1,
+    "alcance": 4.6
+   },
+   "carregador": 8
+  },
+  {
+   "id": "throttler-verro",
+   "nome": "Throttler Verro Semi-Auto Stubby Shotgun",
+   "base": "girardi-verro",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-5adbe44438",
+   "atributos": {
+    "dano": 7.4,
+    "precisao": 4.2,
+    "manuseio": 6.6,
+    "alcance": 2.0
+   },
+   "carregador": 5
+  },
+  {
+   "id": "turnt-nipper-38",
+   "nome": "Turnt Nipper .38 Pistol",
+   "base": "scorpio-nipper-38",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-cf14eba3df",
+   "atributos": {
+    "dano": 2.8,
+    "precisao": 3.2,
+    "manuseio": 8.8,
+    "alcance": 3.0
+   },
+   "carregador": 8
+  },
+  {
+   "id": "twins-laird-350",
+   "nome": "Twin's Laird 350",
+   "base": "fortune-son-laird-350",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-675d5b1b8e",
+   "atributos": {
+    "dano": 6.5,
+    "precisao": 9.1,
+    "manuseio": 3.7,
+    "alcance": 8.0
+   },
+   "carregador": 5
+  },
+  {
+   "id": "unpacked-comshot-12",
+   "nome": "Unpacked Comshot 12 Combat Shotgun",
+   "base": "goodwin-comshot-12",
+   "obter": "mundo",
+   "preco": null,
+   "mg": "rv-5f2987ed48",
+   "atributos": {
+    "dano": 7.7,
+    "precisao": 4.5,
+    "manuseio": 3.7,
+    "alcance": 2.5
+   },
+   "carregador": 7
+  },
+  {
+   "id": "vice-city-heathen",
+   "nome": "Vice City Heathen Bullpup Rifle",
+   "base": "hillinger-heathen",
+   "obter": "loja",
+   "preco": 5150,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-097d742659",
+   "atributos": {
+    "dano": 5.0,
+    "precisao": 7.4,
+    "manuseio": 5.1,
+    "alcance": 6.2
+   },
+   "carregador": 20
+  },
+  {
+   "id": "midlife-crisis-vf5",
+   "nome": "Vom Feuer Midlife Crisis VF5",
+   "base": "vom-feuer-vf5",
+   "obter": "evento",
+   "preco": null,
+   "comoObter": "Numa maleta na traseira de uma van que só aparece no evento noturno do avião de drogas, numa pista de pouso em Kelly County, quando os motoqueiros Final Chapter fazem a troca. Vá à noite.",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 5.3,
+    "manuseio": 6.0,
+    "alcance": 4.5
+   },
+   "carregador": 40
+  },
+  {
+   "id": "watcher-pro-moreland-850",
+   "nome": "Watcher Pro Moreland 850 Pump Action Shotgun",
+   "base": "fortune-son-moreland-850",
+   "obter": "loja",
+   "preco": 1470,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-3e30285db8",
+   "atributos": {
+    "dano": 7.5,
+    "precisao": 4.4,
+    "manuseio": 5.0,
+    "alcance": 2.5
+   },
+   "carregador": 8
+  },
+  {
+   "id": "woodhatch-longshot",
+   "nome": "Woodhatch Longshot - Sporting Shotgun",
+   "base": "mason-keen-longshot",
+   "obter": "loja",
+   "preco": 2990,
+   "precoFontes": [
+    "Map Genie",
+    "GTABase"
+   ],
+   "mg": "rv-000a268c4c",
+   "atributos": {
+    "dano": 8.0,
+    "precisao": 4.4,
+    "manuseio": 5.0,
+    "alcance": 2.5
+   },
+   "carregador": 2
+  },
+  {
+   "id": "bae-luxs-w-10",
+   "nome": "Wortham Bae-Luxe's W-10",
+   "base": "wortham-w-10",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "Recompensa da missão principal \"Photo/Shoot\", no capítulo 4.",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.2,
+    "manuseio": 7.5,
+    "alcance": 3.5
+   },
+   "carregador": 20
+  },
+  {
+   "id": "copperheads-w-14",
+   "nome": "Wortham Copperheads W-14",
+   "base": "wortham-w-14",
+   "obter": "mundo",
+   "preco": null,
+   "comoObter": "Num contêiner amarelo cheio de artigos esportivos no porto de Millport. Para abrir é preciso a ferramenta de cortar contêineres, liberada no capítulo 3.",
+   "atributos": {
+    "dano": 5.8,
+    "precisao": 7.9,
+    "manuseio": 5.2,
+    "alcance": 6.3
+   },
+   "carregador": 20
+  },
+  {
+   "id": "roxys-w-10",
+   "nome": "Wortham Roxy's W-10",
+   "base": "wortham-w-10",
+   "obter": "missao",
+   "preco": null,
+   "comoObter": "Também vem da missão principal \"Photo/Shoot\", no capítulo 4.",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 3.2,
+    "manuseio": 7.5,
+    "alcance": 3.5
+   },
+   "carregador": 20
+  },
+  {
+   "id": "tyrones-w-10",
+   "nome": "Wortham Tyrone's W-10",
+   "base": "wortham-w-10",
+   "obter": "presente",
+   "preco": null,
+   "comoObter": "Presente do Tyrone por limpar a operação Kitty Litter: depois de \"Spin On This\", o Jason busca na casa dele em \"Collect Tyrone's Gift\".",
+   "atributos": {
+    "dano": 4.2,
+    "precisao": 4.7,
+    "manuseio": 5.4,
+    "alcance": 3.5
+   },
+   "carregador": 50
+  },
+  {
+   "id": "zodiac-nipper-38",
+   "nome": "Zodiac Nipper .38 Compact Pistol",
+   "base": "scorpio-nipper-38",
+   "obter": "operacao",
+   "preco": null,
+   "mg": "rv-900b4207c7",
+   "atributos": {
+    "dano": 2.8,
+    "precisao": 3.5,
+    "manuseio": 8.8,
+    "alcance": 3.0
+   },
+   "carregador": 8
+  }
+ ]
+}

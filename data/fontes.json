@@ -34,5 +34,14 @@
     "url": "https://gtafits.com/pt-br/items",
     "repositorio": "https://gtafits.com/pt-br/items",
     "usado": "Lista de roupas, cortes de cabelo, tatuagens e maquiagem e as lojas onde cada item é vendido, usada com autorização. Todos os direitos sobre esse conteúdo são do GTAFits"
+  },
+  {
+    "id": "gtabase",
+    "nome": "GTABase (gtabase.com)",
+    "licenca": "uso autorizado",
+    "licencaUrl": "https://www.gtabase.com/gta-6/weapons/",
+    "url": "https://www.gtabase.com/gta-6/weapons/",
+    "repositorio": "https://www.gtabase.com/gta-6/weapons/",
+    "usado": "Preço das armas na loja, como conseguir cada arma e variante única, atributos (dano, precisão, manuseio, alcance), carregador e modelo real em que cada arma se inspira, usados com autorização e resumidos em português por nós. Todos os direitos sobre esse conteúdo são do GTABase"
   }
 ]
