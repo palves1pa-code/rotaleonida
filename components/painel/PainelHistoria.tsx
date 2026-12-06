@@ -24,6 +24,11 @@ interface Props {
   onAbrirMissao(id: string): void;
 }
 
+const GRUPOS_SEC: [NonNullable<Missao["tipo"]>, string][] = [
+  ["opcional", "Opcionais da história"],
+  ["estranhos", "Strangers & Freaks e outras"],
+];
+
 const NOME_CAP = (n: number, t: T) =>
   n === 0 ? t("Prólogo") : t("Capítulo {n}", { n: ["", "I", "II", "III", "IV", "V"][n] });
 
@@ -36,12 +41,16 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
   const [reveladas, setReveladas] = useState<Set<string>>(new Set());
   const [capsAbertos, setCapsAbertos] = useState<Set<number>>(new Set());
   const [capsRevelados, setCapsRevelados] = useState<Set<number>>(new Set());
+  const [secAbertas, setSecAbertas] = useState<Set<number>>(new Set());
   if (!dados) return <p className="dica">{t("Carregando a história…")}</p>;
 
   const ordem = emOrdem(dados.principais);
   const proxima = proximaMissao(dados.principais, concluidas);
   const atual = semSpoiler ? capituloPeloProgresso(dados.principais, concluidas) : TERMINEI;
   const feitas = ordem.filter((m) => concluidas.has(m.id)).length;
+  const posicao = new Map(ordem.map((m, i) => [m.id, i]));
+  const posProxima = proxima ? (posicao.get(proxima.id) ?? -1) : Infinity;
+  const pontosSemRetorno = new Set(dados.capitulos.map((c) => c.pontoSemRetorno).filter(Boolean));
   const alternar = <T,>(set: Set<T>, v: T) => {
     const n = new Set(set);
     if (n.has(v)) n.delete(v);
@@ -58,8 +67,11 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
   const linha = (m: Missao, n: number) => {
     const feita = concluidas.has(m.id);
     const ehProxima = m.id === proxima?.id;
-    // sem spoiler: missões depois da próxima ficam ocultas até o jogador aceitar o spoiler
-    const oculta = semSpoiler && !feita && !ehProxima && !reveladas.has(m.id) && m.capitulo !== null;
+    // sem spoiler: missões principais depois da próxima ficam ocultas até o jogador aceitar o spoiler
+    // (secundárias não entram aqui: elas só aparecem dentro de capítulos já liberados)
+    const pos = posicao.get(m.id);
+    const oculta =
+      semSpoiler && pos !== undefined && pos > posProxima && !feita && !reveladas.has(m.id) && m.capitulo !== null;
     const aberta = ehProxima || abertas.has(m.id);
     if (oculta) {
       return (
@@ -87,6 +99,12 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
             <button className="missao-titulo" onClick={() => onAbrirMissao(m.id)}>
               {idioma === "pt" ? m.titulo : m.original}
             </button>
+            {m.tipo === "tarefa" && <span className="selo-tipo">{t("Tarefa")}</span>}
+            {m.perdivel && (
+              <span className="selo-tipo selo-perdivel">
+                <AlertTriangle size={12} aria-hidden /> {t("Perdível")}
+              </span>
+            )}
             {!ehProxima && (
               <button
                 className="icone-btn missao-expandir"
@@ -103,6 +121,20 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
               {idioma === "pt" && m.original !== m.titulo && <span className="titulo-original">{m.original}</span>}
               {m.edicao && <span className="selo-edicao">{m.edicao}</span>}
               {m.resumo && <p>{m.resumo}</p>}
+              {m.contato && <p className="missao-contato">{t("Contato: {nome}", { nome: m.contato })}</p>}
+              {m.escolha && (
+                <p className="selos">
+                  <span className="selo-escolha">
+                    {t("Escolha:")} {m.escolha}
+                  </span>
+                </p>
+              )}
+              {pontosSemRetorno.has(m.id) && !feita && (
+                <p className="aviso-dados">
+                  <AlertTriangle size={14} aria-hidden />{" "}
+                  {t("Ponto sem retorno: faça os perdíveis do capítulo antes de começar esta missão.")}
+                </p>
+              )}
               {(m.perdiveis?.length ?? 0) > 0 && <ListaPerdiveis itens={m.perdiveis!} />}
               {m.locais.length > 0 && (
                 <button className="missao-local" onClick={() => onAbrirMissao(m.id)}>
@@ -174,6 +206,7 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
           );
         }
         const semDetalhes = missoes.every((m) => !m.resumo);
+        const secs = dados.secundarias.filter((m) => m.capitulo === c.numero);
         const perdiveis = [...(c.perdiveis ?? []), ...missoes.filter((m) => concluidas.has(m.id) || m.id === proxima?.id).flatMap((m) => m.perdiveis ?? [])];
         return (
           <section key={c.numero} className="capitulo">
@@ -217,6 +250,29 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
               </div>
             )}
             <ul>{missoes.map((m, i) => linha(m, i + 1))}</ul>
+            {secs.length > 0 && (
+              <div className="secundarias-cap">
+                <button
+                  className="chip chip-mini"
+                  onClick={() => setSecAbertas(alternar(secAbertas, c.numero))}
+                  aria-expanded={secAbertas.has(c.numero)}
+                >
+                  {secAbertas.has(c.numero) ? <ChevronDown size={14} aria-hidden /> : <ChevronRight size={14} aria-hidden />}
+                  {t("Missões secundárias deste capítulo")} ({secs.filter((m) => concluidas.has(m.id)).length}/{secs.length})
+                </button>
+                {secAbertas.has(c.numero) &&
+                  GRUPOS_SEC.map(([tipo, rotulo]) => {
+                    const grupo = secs.filter((m) => (m.tipo ?? "estranhos") === tipo);
+                    if (!grupo.length) return null;
+                    return (
+                      <div key={tipo}>
+                        <h4 className="rotulo-placa secundarias-grupo">{t(rotulo)}</h4>
+                        <ul>{grupo.map((m, i) => linha(m, i + 1))}</ul>
+                      </div>
+                    );
+                  })}
+              </div>
+            )}
             {semSpoiler && faltam.length > 0 && c.numero === atual && (
               <button
                 className="chip chip-mini"
@@ -232,10 +288,10 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
         );
       })}
 
-      {dados.secundarias.length > 0 && (
+      {dados.secundarias.some((m) => m.capitulo === null) && (
         <section className="capitulo">
           <h3>{t("Missões secundárias")}</h3>
-          <ul>{dados.secundarias.map((m, i) => linha(m, i + 1))}</ul>
+          <ul>{dados.secundarias.filter((m) => m.capitulo === null).map((m, i) => linha(m, i + 1))}</ul>
         </section>
       )}
 
@@ -247,6 +303,21 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
       <p className="fonte-dados">
         {t("Missões e resumos:")} <a href={dados.fonte.url} target="_blank" rel="noopener noreferrer">{dados.fonte.nome}</a> ({dados.fonte.licenca}),
         {t("traduzidos e adaptados.")}
+        {(dados.fontes?.length ?? 0) > 1 && (
+          <>
+            {" "}
+            {t("Ordem, escolhas, secundárias e perdíveis conferidos em:")}{" "}
+            {dados.fontes!.slice(1).map((f, i) => (
+              <span key={f.url}>
+                {i > 0 && ", "}
+                <a href={f.url} target="_blank" rel="noopener noreferrer">
+                  {f.nome}
+                </a>
+              </span>
+            ))}
+            . {t("Resumos escritos pela Rota Leonida.")}
+          </>
+        )}
       </p>
     </div>
   );

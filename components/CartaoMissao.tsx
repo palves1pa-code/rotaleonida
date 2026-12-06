@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ExternalLink, MapPin, X } from "lucide-react";
-import type { Missao } from "@/lib/missoes-cliente";
+import { nomeFonte, type Missao } from "@/lib/missoes-cliente";
 import { useIdioma, useT } from "@/lib/idioma";
 
 interface Props {
@@ -18,13 +18,17 @@ export function CartaoMissao({ missao: m, concluida, onFechar, onAlternar, onVer
   const t = useT();
   const idioma = useIdioma();
   const tituloM = idioma === "pt" ? m.titulo : m.original;
+  const secundaria = m.capitulo === null || m.tipo === "opcional" || m.tipo === "estranhos";
+  const wiki = m.fonte.url.includes("gta.fandom.com");
   return (
     <article className="cartao" aria-label={tituloM}>
       <button className="icone-btn cartao-fechar" onClick={onFechar} aria-label={t("Fechar")}>
         <X size={20} />
       </button>
       <span className="rotulo-placa">
-        {m.capitulo === null ? t("Missão secundária") : t("Missão · {capitulo}", { capitulo: t(CAP[m.capitulo]) })}
+        {secundaria ? t("Missão secundária") : t("Missão · {capitulo}", { capitulo: t(CAP[m.capitulo!]) })}
+        {secundaria && m.capitulo !== null ? ` · ${t(CAP[m.capitulo])}` : ""}
+        {m.tipo === "tarefa" ? ` · ${t("Tarefa")}` : ""}
         {m.edicao ? ` · ${m.edicao}` : ""}
       </span>
       <h2>{tituloM}</h2>
@@ -39,6 +43,9 @@ export function CartaoMissao({ missao: m, concluida, onFechar, onAlternar, onVer
         <p className="selos">
           <span className="selo-escolha">{t("Escolha:")} {m.escolha}</span>
         </p>
+      )}
+      {m.perdivel && (
+        <p className="aviso-dados">{t("Perdível: some de vez se não for feita a tempo.")}</p>
       )}
       {m.locais.length > 0 && (
         <div className="cartao-real">
@@ -60,9 +67,17 @@ export function CartaoMissao({ missao: m, concluida, onFechar, onAlternar, onVer
       <p className="cartao-rodape">
         {t("Fonte:")}{" "}
         <a href={m.fonte.url} target="_blank" rel="noopener noreferrer">
-          GTA Wiki <ExternalLink size={11} aria-hidden />
+          {nomeFonte(m.fonte.url)} <ExternalLink size={11} aria-hidden />
         </a>{" "}
-        {t("(CC BY-SA), traduzido e adaptado.")}
+        {wiki ? t("(CC BY-SA), traduzido e adaptado.") : t("(resumo escrito pela Rota Leonida).")}
+        {m.fonte.extras?.map((u) => (
+          <span key={u}>
+            {" · "}
+            <a href={u} target="_blank" rel="noopener noreferrer">
+              {nomeFonte(u)}
+            </a>
+          </span>
+        ))}
       </p>
     </article>
   );

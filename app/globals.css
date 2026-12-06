@@ -477,6 +477,17 @@ h2 {
 }
 .selo-escolha { margin-left: 0; background: var(--rl-bg); color: var(--rl-text); border: 1px solid var(--rl-border); }
 .aviso-dados { font-size: var(--rl-text-sm); color: var(--rl-text); border-left: 3px solid var(--rl-pessego); padding-left: var(--rl-space-2); }
+.aviso-dados svg { vertical-align: -2px; color: var(--rl-manga); }
+.missao-texto .selos { margin: var(--rl-space-1) 0; }
+.missao-texto .selo-escolha { white-space: normal; }
+.missao-texto p.missao-contato { font-size: var(--rl-text-xs); }
+.selo-tipo {
+  display: inline-flex; align-items: center; gap: 3px; flex: none; padding: 1px var(--rl-space-2); border-radius: var(--rl-radius-chip);
+  font-size: var(--rl-text-xs); font-weight: var(--rl-weight-label); color: var(--rl-text-muted); border: 1px solid var(--rl-border);
+}
+.selo-perdivel { color: var(--rl-manga); border-color: var(--rl-manga); }
+.secundarias-cap { margin-top: var(--rl-space-3); }
+.secundarias-grupo { display: block; margin: var(--rl-space-3) 0 0; font-size: var(--rl-text-xs); color: var(--rl-text-muted); }
 .fonte-dados { margin-top: var(--rl-space-5); font-size: var(--rl-text-xs); color: var(--rl-text-muted); }
 
 /* ---------- Blocos do cartão ---------- */

@@ -121,6 +121,11 @@ export const CARTOES: Dicionario = {
   "Concluída!": { en: "Completed!", es: "¡Completada!" },
   "Marcar como concluída": { en: "Mark as completed", es: "Marcar como completada" },
   "(CC BY-SA), traduzido e adaptado.": { en: "(CC BY-SA), translated and adapted.", es: "(CC BY-SA), traducido y adaptado." },
+  "(resumo escrito pela Rota Leonida).": { en: "(summary written by Rota Leonida).", es: "(resumen escrito por Rota Leonida)." },
+  "Perdível: some de vez se não for feita a tempo.": {
+    en: "Missable: gone for good if not done in time.",
+    es: "Perdible: desaparece para siempre si no se hace a tiempo.",
+  },
 
   // ---- CartaoPino ----
   "Arma marcada por mim · beta": { en: "Weapon I marked · beta", es: "Arma marcada por mí · beta" },
