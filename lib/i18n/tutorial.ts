@@ -1,0 +1,205 @@
+import type { Dicionario } from "./index";
+
+/** Tutorial passo a passo (lib/tutoriais.ts) e pop-up de novidades */
+export const TUTORIAL: Dicionario = {
+  // Interface
+  "{nome} · passo {n} de {total}": { en: "{nome} · step {n} of {total}", es: "{nome} · paso {n} de {total}" },
+  "Fechar tutorial": { en: "Close tutorial", es: "Cerrar tutorial" },
+  Voltar: { en: "Back", es: "Atrás" },
+  Pular: { en: "Skip", es: "Saltar" },
+  Próximo: { en: "Next", es: "Siguiente" },
+  Entendi: { en: "Got it", es: "Entendido" },
+  "Como usar esta página": { en: "How to use this page", es: "Cómo usar esta página" },
+  "Como usar: {nome}": { en: "How to use: {nome}", es: "Cómo usar: {nome}" },
+
+  // Nomes das páginas
+  Mapa: { en: "Map", es: "Mapa" },
+  Outfit: { en: "Outfit", es: "Outfit" },
+  Roupas: { en: "Clothing", es: "Ropa" },
+  Oficina: { en: "Garage", es: "Taller" },
+  Armeiro: { en: "Gunsmith", es: "Armero" },
+  Arsenal: { en: "Arsenal", es: "Arsenal" },
+  Conquistas: { en: "Achievements", es: "Logros" },
+  Dúvidas: { en: "Help", es: "Dudas" },
+  Guias: { en: "Guides", es: "Guías" },
+
+  // Passo comum
+  "Quer ver de novo?": { en: "Want to see it again?", es: "¿Quieres verlo de nuevo?" },
+  "Toque no ? no topo a qualquer hora para rever este passo a passo.": {
+    en: "Tap the ? at the top any time to replay this walkthrough.",
+    es: "Toca el ? arriba cuando quieras para repetir este paso a paso.",
+  },
+
+  // Mapa
+  "Este é o mapa de Leonida": { en: "This is the map of Leonida", es: "Este es el mapa de Leonida" },
+  "Cada pino é um lugar do jogo: lojas, carros raros, colecionáveis, missões. Toque num pino para ver detalhes, fotos e marcar como achado.": {
+    en: "Each pin is a place in the game: shops, rare cars, collectibles, missions. Tap a pin to see details and photos and mark it as found.",
+    es: "Cada pin es un lugar del juego: tiendas, autos raros, coleccionables, misiones. Toca un pin para ver detalles y fotos y marcarlo como encontrado.",
+  },
+  "Busque qualquer coisa": { en: "Search for anything", es: "Busca lo que quieras" },
+  "Digite o nome de um lugar, bairro, item ou até uma pergunta, como “cortar cabelo” ou “pintar carro”.": {
+    en: "Type the name of a place, neighborhood, item or even a question, like “haircut” or “paint car”.",
+    es: "Escribe el nombre de un lugar, barrio, objeto o incluso una pregunta, como “cortar el pelo” o “pintar auto”.",
+  },
+  "Abra o painel": { en: "Open the panel", es: "Abre el panel" },
+  "Toque aqui (ou arraste para cima) para abrir a lista de lugares, filtros e rotas.": {
+    en: "Tap here (or swipe up) to open the list of places, filters and routes.",
+    es: "Toca aquí (o desliza hacia arriba) para abrir la lista de lugares, filtros y rutas.",
+  },
+  "Quatro abas": { en: "Four tabs", es: "Cuatro pestañas" },
+  "Lugares filtra o que aparece no mapa. Rotas tem caminhos prontos (dinheiro, carros, looks). Vida real mostra a Flórida que inspirou cada lugar. História traz as missões, sem spoiler.": {
+    en: "Places filters what shows on the map. Routes has ready-made paths (money, cars, looks). Real life shows the Florida spot behind each place. Story lists the missions, spoiler-free.",
+    es: "Lugares filtra lo que aparece en el mapa. Rutas tiene caminos listos (dinero, autos, looks). Vida real muestra la Florida que inspiró cada lugar. Historia trae las misiones, sin spoilers.",
+  },
+  "Outfit, Armeiro e Oficina": { en: "Outfit, Gunsmith and Garage", es: "Outfit, Armero y Taller" },
+  "Monte seu look com preço e lojas, veja armas e acessórios, e escolha carros com atributos e onde achar.": {
+    en: "Build your look with prices and stores, check weapons and attachments, and pick cars with stats and where to find them.",
+    es: "Arma tu look con precios y tiendas, mira armas y accesorios, y elige autos con atributos y dónde encontrarlos.",
+  },
+
+  // Outfit
+  "Monte seu outfit": { en: "Build your outfit", es: "Arma tu outfit" },
+  "Escolha Jason ou Lucia e uma peça por parte do corpo. O site soma o preço e mostra em quais lojas comprar.": {
+    en: "Pick Jason or Lucia and one item per body part. We add up the price and show which stores sell it.",
+    es: "Elige a Jason o Lucia y una prenda por parte del cuerpo. Sumamos el precio y mostramos en qué tiendas comprar.",
+  },
+  "Ou comece por um look pronto": { en: "Or start from a ready-made look", es: "O empieza con un look listo" },
+  "Looks inspirados em filmes e por ocasião. Toque em “Usar este look” e ele vai inteiro para o montador.": {
+    en: "Movie-inspired and occasion looks. Tap “Usar este look” and the whole look goes into the builder.",
+    es: "Looks inspirados en películas y por ocasión. Toca “Usar este look” y el look completo pasa al armador.",
+  },
+  "Escolha as peças": { en: "Pick your items", es: "Elige las prendas" },
+  "Busque pelo nome ou filtre por tipo. Toque numa peça para colocar no look.": {
+    en: "Search by name or filter by type. Tap an item to add it to the look.",
+    es: "Busca por nombre o filtra por tipo. Toca una prenda para ponerla en el look.",
+  },
+  "Rota, link e imagem": { en: "Route, link and image", es: "Ruta, enlace e imagen" },
+  "Com o look pronto, trace a rota pelas lojas no mapa, gere a imagem para postar ou copie o link.": {
+    en: "With your look done, plot the route through the stores on the map, make an image to post or copy the link.",
+    es: "Con el look listo, traza la ruta por las tiendas en el mapa, genera la imagen para publicar o copia el enlace.",
+  },
+
+  // Roupas
+  "Catálogo de roupas": { en: "Clothing catalog", es: "Catálogo de ropa" },
+  "Todas as peças do jogo com foto, preço e loja. Use para descobrir onde comprar aquela peça que você viu.": {
+    en: "Every item in the game with photo, price and store. Use it to find where to buy that piece you saw.",
+    es: "Todas las prendas del juego con foto, precio y tienda. Úsalo para descubrir dónde comprar esa prenda que viste.",
+  },
+  "Busque e filtre": { en: "Search and filter", es: "Busca y filtra" },
+  "Digite o nome da peça ou filtre por tipo e por personagem.": {
+    en: "Type the item name or filter by type and character.",
+    es: "Escribe el nombre de la prenda o filtra por tipo y personaje.",
+  },
+  "Looks prontos": { en: "Ready-made looks", es: "Looks listos" },
+  "Combinações inspiradas em filmes e por ocasião. Um toque leva o look inteiro para o montador de outfit.": {
+    en: "Movie-inspired and occasion combos. One tap sends the whole look to the outfit builder.",
+    es: "Combinaciones inspiradas en películas y por ocasión. Un toque lleva el look completo al armador de outfit.",
+  },
+
+  // Oficina
+  "Escolha um carro, veja atributos, valor e onde achar no mapa.": {
+    en: "Pick a car and see its stats, value and where to find it on the map.",
+    es: "Elige un auto y mira sus atributos, valor y dónde encontrarlo en el mapa.",
+  },
+  "Escolha o carro": { en: "Pick the car", es: "Elige el auto" },
+  "Toque num carro desta fileira para ver a ficha dele.": {
+    en: "Tap a car in this row to see its details.",
+    es: "Toca un auto de esta fila para ver su ficha.",
+  },
+  "Carros de filme": { en: "Movie cars", es: "Autos de película" },
+  "As versões do jogo que mais lembram carros famosos do cinema, com foto e rota por todos eles.": {
+    en: "The in-game cars that look most like famous movie cars, with photos and a route through all of them.",
+    es: "Los autos del juego que más recuerdan a autos famosos del cine, con foto y ruta por todos ellos.",
+  },
+  "Compare lado a lado": { en: "Compare side by side", es: "Compara lado a lado" },
+  "Escolha até 3 carros e veja quem ganha em cada atributo.": {
+    en: "Pick up to 3 cars and see which one wins each stat.",
+    es: "Elige hasta 3 autos y mira cuál gana en cada atributo.",
+  },
+
+  // Armeiro
+  "Escolha uma arma, veja atributos, preço e onde comprar.": {
+    en: "Pick a weapon and see its stats, price and where to buy it.",
+    es: "Elige un arma y mira sus atributos, precio y dónde comprarla.",
+  },
+  "Escolha a arma": { en: "Pick the weapon", es: "Elige el arma" },
+  "Toque numa arma desta fileira para ver a ficha dela.": {
+    en: "Tap a weapon in this row to see its details.",
+    es: "Toca un arma de esta fila para ver su ficha.",
+  },
+  "Escolha até 3 armas e veja quem ganha em cada atributo.": {
+    en: "Pick up to 3 weapons and see which one wins each stat.",
+    es: "Elige hasta 3 armas y mira cuál gana en cada atributo.",
+  },
+
+  // Arsenal
+  "Monte o que você leva consigo, no carro e no esconderijo, escolha acessórios e compartilhe com a galera.": {
+    en: "Set up what you carry, keep in the car and at the hideout, pick attachments and share it with friends.",
+    es: "Arma lo que llevas encima, en el auto y en el escondite, elige accesorios y compártelo con tus amigos.",
+  },
+  "Seu arsenal": { en: "Your arsenal", es: "Tu arsenal" },
+  "Aqui ficam as armas que você escolheu. Dá para ter mais de um arsenal e trocar no seletor.": {
+    en: "Your chosen weapons live here. You can keep more than one arsenal and switch in the selector.",
+    es: "Aquí quedan las armas que elegiste. Puedes tener más de un arsenal y cambiar en el selector.",
+  },
+  "Catálogo de armas": { en: "Weapon catalog", es: "Catálogo de armas" },
+  "Busque uma arma e toque para colocar no arsenal. Achou uma pelo mapa? Use Marcar no mapa para guardar onde ela está.": {
+    en: "Search for a weapon and tap to add it to your arsenal. Found one around the map? Use Marcar no mapa to save where it is.",
+    es: "Busca un arma y tócala para ponerla en el arsenal. ¿Encontraste una en el mapa? Usa Marcar no mapa para guardar dónde está.",
+  },
+
+  // Conquistas
+  "Rumo à platina": { en: "Road to platinum", es: "Rumbo al platino" },
+  "Todos os troféus e conquistas, com dica de como fazer cada um.": {
+    en: "Every trophy and achievement, with a tip on how to get each one.",
+    es: "Todos los trofeos y logros, con un consejo para conseguir cada uno.",
+  },
+  "Seu progresso": { en: "Your progress", es: "Tu progreso" },
+  "Toque numa conquista para marcar como feita. A barra mostra quantas faltam e os pontos.": {
+    en: "Tap an achievement to mark it done. The bar shows how many are left and the points.",
+    es: "Toca un logro para marcarlo como hecho. La barra muestra cuántos faltan y los puntos.",
+  },
+  Filtre: { en: "Filter", es: "Filtra" },
+  "Filtre por tipo ou veja só as que faltam. Dicas com spoiler ficam escondidas até você tocar.": {
+    en: "Filter by type or show only the missing ones. Spoiler tips stay hidden until you tap them.",
+    es: "Filtra por tipo o mira solo los que faltan. Los consejos con spoiler quedan ocultos hasta que los toques.",
+  },
+
+  // Dúvidas
+  "Dúvidas e ajuda do jogo": { en: "Questions and in-game help", es: "Dudas y ayuda del juego" },
+  "Respostas rápidas sobre o jogo e o menu de ajuda resumido em português.": {
+    en: "Quick answers about the game and a summary of the in-game help menu (in Portuguese).",
+    es: "Respuestas rápidas sobre el juego y el menú de ayuda resumido (en portugués).",
+  },
+  "Ajuda do jogo": { en: "In-game help", es: "Ayuda del juego" },
+  "Escolha uma aba, como no menu do jogo, e toque no tópico para ler o resumo.": {
+    en: "Pick a tab, just like in the game menu, and tap a topic to read the summary.",
+    es: "Elige una pestaña, como en el menú del juego, y toca el tema para leer el resumen.",
+  },
+  "Perguntas frequentes": { en: "FAQ", es: "Preguntas frecuentes" },
+  "Mais abaixo, as perguntas que mais aparecem, com a fonte de cada resposta.": {
+    en: "Further down, the most common questions, with the source of each answer.",
+    es: "Más abajo, las preguntas más comunes, con la fuente de cada respuesta.",
+  },
+
+  // Guias
+  "Guias em checklist": { en: "Checklist guides", es: "Guías en checklist" },
+  "Um guia por categoria: colecionáveis, carros, cartas e mais.": {
+    en: "One guide per category: collectibles, cars, cards and more.",
+    es: "Una guía por categoría: coleccionables, autos, cartas y más.",
+  },
+  "Escolha um guia": { en: "Pick a guide", es: "Elige una guía" },
+  "Toque numa categoria para ver onde fica cada item, marcar o que achou e abrir no mapa.": {
+    en: "Tap a category to see where each item is, mark what you found and open it on the map.",
+    es: "Toca una categoría para ver dónde está cada objeto, marcar lo que encontraste y abrirlo en el mapa.",
+  },
+
+  // Novidades
+  "Fechar novidades": { en: "Close what's new", es: "Cerrar novedades" },
+  "Versão {v} · {data}": { en: "Version {v} · {data}", es: "Versión {v} · {data}" },
+  "Novidades no mapa": { en: "What's new on the map", es: "Novedades en el mapa" },
+  "{n} novidades, com {total} itens incluídos.": { en: "{n} updates, {total} items added.", es: "{n} novedades, con {total} elementos incluidos." },
+  novo: { en: "new", es: "nuevo" },
+  "Ver todas as versões": { en: "See all versions", es: "Ver todas las versiones" },
+  "Bora jogar": { en: "Let's play", es: "A jugar" },
+};

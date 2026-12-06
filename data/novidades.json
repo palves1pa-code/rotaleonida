@@ -1,28 +1,164 @@
 {
-  "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão).",
+  "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
       "versao": "2.4",
       "data": "2026-12-05",
       "titulo": "Looks e carros de filme, rotas novas e comparador",
       "itens": [
-        { "emoji": "🎬", "texto": "Looks prontos inspirados em filmes e por ocasião, que carregam direto no montador de outfit", "qtd": 14, "rotulo": "looks", "link": "/outfit" },
-        { "emoji": "🚗", "texto": "Carros de filme com foto na Oficina e rota pelos pontos de cada um", "qtd": 13, "rotulo": "carros", "link": "/oficina" },
-        { "emoji": "🗺️", "texto": "Rotas prontas novas: encontro do casal, treino e foco, praia, fliperama, pescaria e corridas", "qtd": 6, "rotulo": "rotas", "link": "/?aba=rotas" },
-        { "emoji": "⚖️", "texto": "Comparador lado a lado de até 3 carros (Oficina) ou 3 armas (Armeiro)", "qtd": 2, "rotulo": "comparadores", "link": "/oficina" },
-        { "emoji": "📸", "texto": "Imagem do seu outfit para postar, com peças, total e lojas", "qtd": 1, "rotulo": "recurso", "link": "/outfit" },
-        { "emoji": "🎮", "texto": "Ajuda do jogo: tópicos do menu de ajuda resumidos em português, nas 8 abas", "qtd": 106, "rotulo": "tópicos", "link": "/perguntas-frequentes#ajuda-do-jogo" },
-        { "emoji": "❓", "texto": "Tutorial em cada página: toque no ? no topo para ver o passo a passo", "qtd": 1, "rotulo": "recurso" }
-      ]
+        {
+          "emoji": "🎬",
+          "texto": "Looks prontos inspirados em filmes e por ocasião, que carregam direto no montador de outfit",
+          "qtd": 14,
+          "rotulo": "looks",
+          "link": "/outfit",
+          "en": {
+            "texto": "Ready-made movie and occasion looks that load straight into the outfit builder",
+            "rotulo": "looks"
+          },
+          "es": {
+            "texto": "Looks listos inspirados en películas y por ocasión, que se cargan directo en el armador de outfit",
+            "rotulo": "looks"
+          }
+        },
+        {
+          "emoji": "🚗",
+          "texto": "Carros de filme com foto na Oficina e rota pelos pontos de cada um",
+          "qtd": 13,
+          "rotulo": "carros",
+          "link": "/oficina",
+          "en": {
+            "texto": "Movie cars with photos in the Garage and a route through each one's spot",
+            "rotulo": "cars"
+          },
+          "es": {
+            "texto": "Autos de película con foto en el Taller y ruta por los puntos de cada uno",
+            "rotulo": "autos"
+          }
+        },
+        {
+          "emoji": "🗺️",
+          "texto": "Rotas prontas novas: encontro do casal, treino e foco, praia, fliperama, pescaria e corridas",
+          "qtd": 6,
+          "rotulo": "rotas",
+          "link": "/?aba=rotas",
+          "en": {
+            "texto": "New ready-made routes: date night, training and focus, beach, arcade, fishing and races",
+            "rotulo": "routes"
+          },
+          "es": {
+            "texto": "Rutas listas nuevas: cita en pareja, entrenamiento y foco, playa, arcade, pesca y carreras",
+            "rotulo": "rutas"
+          }
+        },
+        {
+          "emoji": "⚖️",
+          "texto": "Comparador lado a lado de até 3 carros (Oficina) ou 3 armas (Armeiro)",
+          "qtd": 2,
+          "rotulo": "comparadores",
+          "link": "/oficina",
+          "en": {
+            "texto": "Side-by-side comparison of up to 3 cars (Garage) or 3 weapons (Gunsmith)",
+            "rotulo": "tools"
+          },
+          "es": {
+            "texto": "Comparador lado a lado de hasta 3 autos (Taller) o 3 armas (Armero)",
+            "rotulo": "comparadores"
+          }
+        },
+        {
+          "emoji": "📸",
+          "texto": "Imagem do seu outfit para postar, com peças, total e lojas",
+          "qtd": 1,
+          "rotulo": "recurso",
+          "link": "/outfit",
+          "en": {
+            "texto": "An image of your outfit to post, with items, total and stores",
+            "rotulo": "feature"
+          },
+          "es": {
+            "texto": "Imagen de tu outfit para publicar, con prendas, total y tiendas",
+            "rotulo": "función"
+          }
+        },
+        {
+          "emoji": "🎮",
+          "texto": "Ajuda do jogo: tópicos do menu de ajuda resumidos em português, nas 8 abas",
+          "qtd": 106,
+          "rotulo": "tópicos",
+          "link": "/perguntas-frequentes#ajuda-do-jogo",
+          "en": {
+            "texto": "In-game help: the help menu topics summarized, across all 8 tabs",
+            "rotulo": "topics"
+          },
+          "es": {
+            "texto": "Ayuda del juego: temas del menú de ayuda resumidos, en las 8 pestañas",
+            "rotulo": "temas"
+          }
+        },
+        {
+          "emoji": "❓",
+          "texto": "Tutorial em cada página: toque no ? no topo para ver o passo a passo",
+          "qtd": 1,
+          "rotulo": "recurso",
+          "en": {
+            "texto": "A tutorial on every page: tap the ? at the top for the walkthrough",
+            "rotulo": "feature"
+          },
+          "es": {
+            "texto": "Tutorial en cada página: toca el ? arriba para ver el paso a paso",
+            "rotulo": "función"
+          }
+        }
+      ],
+      "en": {
+        "titulo": "Movie looks and cars, new routes and a comparison tool"
+      },
+      "es": {
+        "titulo": "Looks y autos de película, rutas nuevas y comparador"
+      }
     },
     {
       "versao": "2.3",
       "data": "2026-12-04",
       "titulo": "Visual novo e painel mais rápido",
       "itens": [
-        { "emoji": "🌴", "texto": "Identidade nova, rosa de Vice City, com logo, ícones e cabeçalho novos", "qtd": 1, "rotulo": "visual" },
-        { "emoji": "🧭", "texto": "Painel com topo fixo que encolhe ao rolar e filtros numa barra compacta", "qtd": 1, "rotulo": "recurso", "link": "/" }
-      ]
+        {
+          "emoji": "🌴",
+          "texto": "Identidade nova, rosa de Vice City, com logo, ícones e cabeçalho novos",
+          "qtd": 1,
+          "rotulo": "visual",
+          "en": {
+            "texto": "New Vice City pink identity, with new logo, icons and header",
+            "rotulo": "design"
+          },
+          "es": {
+            "texto": "Identidad nueva, rosa de Vice City, con logo, íconos y encabezado nuevos",
+            "rotulo": "diseño"
+          }
+        },
+        {
+          "emoji": "🧭",
+          "texto": "Painel com topo fixo que encolhe ao rolar e filtros numa barra compacta",
+          "qtd": 1,
+          "rotulo": "recurso",
+          "link": "/",
+          "en": {
+            "texto": "Panel with a sticky header that shrinks on scroll and filters in a compact bar",
+            "rotulo": "feature"
+          },
+          "es": {
+            "texto": "Panel con encabezado fijo que se encoge al desplazar y filtros en una barra compacta",
+            "rotulo": "función"
+          }
+        }
+      ],
+      "en": {
+        "titulo": "New look and a faster panel"
+      },
+      "es": {
+        "titulo": "Nuevo diseño y panel más rápido"
+      }
     }
   ]
 }

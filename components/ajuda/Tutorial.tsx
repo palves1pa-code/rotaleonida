@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { tutorialDaRota } from "@/lib/tutoriais";
 import { evento } from "@/lib/eventos";
-import { useIdioma } from "@/lib/idioma";
+import { useT } from "@/lib/idioma";
 
 export const EVENTO_TUTORIAL = "rl:tutorial";
 const chave = (id: string) => `rotaleonida:tutorial:${id}`;
@@ -35,12 +35,12 @@ export function Tutorial() {
   const [aberto, setAberto] = useState(false);
   const [passo, setPasso] = useState(0);
   const [alvo, setAlvo] = useState<Caixa | null>(null);
-  const idioma = useIdioma();
+  const t = useT();
 
   // Abre sozinho na primeira visita à página
   useEffect(() => {
     setAberto(false);
-    if (!tutorial || idioma !== "pt") return; // textos só em português por enquanto
+    if (!tutorial) return;
     try {
       if (localStorage.getItem(chave(tutorial.id))) return;
     } catch {
@@ -65,7 +65,7 @@ export function Tutorial() {
       vivo = false;
       clearTimeout(espera);
     };
-  }, [tutorial, idioma]);
+  }, [tutorial]);
 
   // Reabre pelo botão "?"
   useEffect(() => {
@@ -161,14 +161,14 @@ export function Tutorial() {
       <div className="tutorial__caixa" style={estiloCaixa}>
         <div className="tutorial__topo">
           <span className="tutorial__passo">
-            {tutorial.nome} · passo {passo + 1} de {total}
+            {t("{nome} · passo {n} de {total}", { nome: t(tutorial.nome), n: passo + 1, total })}
           </span>
-          <button className="icone-btn" onClick={() => fechar(false)} aria-label="Fechar tutorial">
+          <button className="icone-btn" onClick={() => fechar(false)} aria-label={t("Fechar tutorial")}>
             <X size={18} />
           </button>
         </div>
-        <h2 id="tutorial-titulo">{atual.titulo}</h2>
-        <p>{atual.texto}</p>
+        <h2 id="tutorial-titulo">{t(atual.titulo)}</h2>
+        <p>{t(atual.texto)}</p>
         <div className="tutorial__pontos" aria-hidden>
           {tutorial.passos.map((_, k) => (
             <i key={k} className={k === passo ? "ativo" : ""} />
@@ -177,15 +177,15 @@ export function Tutorial() {
         <div className="tutorial__acoes">
           {passo > 0 ? (
             <button className="btn" onClick={() => setPasso(passo - 1)}>
-              <ChevronLeft size={18} aria-hidden /> Voltar
+              <ChevronLeft size={18} aria-hidden /> {t("Voltar")}
             </button>
           ) : (
             <button className="btn" onClick={() => fechar(false)}>
-              Pular
+              {t("Pular")}
             </button>
           )}
           <button className="btn btn-principal" onClick={() => (ultimo ? fechar(true) : setPasso(passo + 1))} autoFocus>
-            {ultimo ? "Entendi" : "Próximo"} {!ultimo && <ChevronRight size={18} aria-hidden />}
+            {ultimo ? t("Entendi") : t("Próximo")} {!ultimo && <ChevronRight size={18} aria-hidden />}
           </button>
         </div>
       </div>

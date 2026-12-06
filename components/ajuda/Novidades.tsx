@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Sparkles, X } from "lucide-react";
-import { ULTIMA, dataBr, totalIncluido } from "@/lib/novidades";
+import { ULTIMA, dataBr, rotuloItem, textoItem, tituloVersao, totalIncluido } from "@/lib/novidades";
 import { evento } from "@/lib/eventos";
-import { useIdioma } from "@/lib/idioma";
+import { useIdioma, useT } from "@/lib/idioma";
 import { formatarNumero } from "@/lib/texto";
 
 const CHAVE = "rotaleonida:novidades:visto";
@@ -28,9 +28,10 @@ export function Novidades() {
   const [aberto, setAberto] = useState(false);
   const botao = useRef<HTMLButtonElement>(null);
   const idioma = useIdioma();
+  const t = useT();
 
   useEffect(() => {
-    if (!ULTIMA || caminho?.startsWith("/en") || caminho?.startsWith("/admin") || caminho === "/novidades" || idioma !== "pt") return;
+    if (!ULTIMA || caminho?.startsWith("/en") || caminho?.startsWith("/admin") || caminho === "/novidades") return;
     let visto: string | null = null;
     try {
       visto = localStorage.getItem(CHAVE);
@@ -63,7 +64,7 @@ export function Novidades() {
       vivo = false;
       clearTimeout(espera);
     };
-  }, [caminho, idioma]);
+  }, [caminho]);
 
   useEffect(() => {
     if (aberto) botao.current?.focus({ preventScroll: true });
@@ -83,15 +84,15 @@ export function Novidades() {
       <div className="novidades__caixa" onClick={(e) => e.stopPropagation()}>
         <div className="novidades__topo">
           <span className="rotulo-placa">
-            <Sparkles size={14} aria-hidden /> Versão {ULTIMA.versao} · {dataBr(ULTIMA.data)}
+            <Sparkles size={14} aria-hidden /> {t("Versão {v} · {data}", { v: ULTIMA.versao, data: dataBr(ULTIMA.data, idioma) })}
           </span>
-          <button className="icone-btn" onClick={fechar} aria-label="Fechar novidades">
+          <button className="icone-btn" onClick={fechar} aria-label={t("Fechar novidades")}>
             <X size={18} />
           </button>
         </div>
-        <h2 id="novidades-titulo">Novidades no mapa</h2>
+        <h2 id="novidades-titulo">{t("Novidades no mapa")}</h2>
         <p className="novidades__resumo">
-          {ULTIMA.titulo}. <b>{ULTIMA.itens.length} novidades</b>, com <b>{formatarNumero(total)} itens</b> incluídos.
+          {tituloVersao(ULTIMA, idioma)}. <b>{t("{n} novidades, com {total} itens incluídos.", { n: ULTIMA.itens.length, total: formatarNumero(total) })}</b>
         </p>
         <ul className="novidades__lista">
           {ULTIMA.itens.map((i) => {
@@ -100,13 +101,13 @@ export function Novidades() {
                 <span className="novidades__emoji" aria-hidden>
                   {i.emoji}
                 </span>
-                <span className="novidades__txt">{i.texto}</span>
+                <span className="novidades__txt">{textoItem(i, idioma)}</span>
                 {i.qtd && i.qtd > 1 ? (
                   <span className="novidades__qtd">
-                    +{formatarNumero(i.qtd)} <small>{i.rotulo}</small>
+                    +{formatarNumero(i.qtd)} <small>{rotuloItem(i, idioma)}</small>
                   </span>
                 ) : (
-                  <span className="novidades__qtd novidades__qtd--novo">novo</span>
+                  <span className="novidades__qtd novidades__qtd--novo">{t("novo")}</span>
                 )}
               </>
             );
@@ -126,10 +127,10 @@ export function Novidades() {
         </ul>
         <div className="novidades__acoes">
           <Link className="btn" href="/novidades" onClick={fechar}>
-            Ver todas as versões
+            {t("Ver todas as versões")}
           </Link>
           <button ref={botao} className="btn btn-principal" onClick={fechar}>
-            Bora jogar
+            {t("Bora jogar")}
           </button>
         </div>
       </div>
