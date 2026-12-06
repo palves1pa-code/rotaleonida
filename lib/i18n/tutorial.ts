@@ -102,6 +102,16 @@ export const TUTORIAL: Dicionario = {
     es: "Elige un auto y mira sus atributos, valor y dónde encontrarlo en el mapa.",
   },
   "Escolha o carro": { en: "Pick the car", es: "Elige el auto" },
+  "Filtre por classe": { en: "Filter by class", es: "Filtra por clase" },
+  "Busque pelo nome ou toque numa classe (sedã, muscle, moto, Standouts...) para encurtar a lista.": {
+    en: "Search by name or tap a class (sedan, muscle, motorcycle, Standouts...) to shorten the list.",
+    es: "Busca por nombre o toca una clase (sedán, muscle, moto, Standouts...) para acortar la lista.",
+  },
+  "Catálogo de veículos": { en: "Vehicle catalog", es: "Catálogo de vehículos" },
+  "Todos os modelos e Standouts, com conjunto, valor de venda, custo de registro e região. Os que já estão no mapa têm o botão Ver no mapa.": {
+    en: "Every model and Standout, with set, sale value, registration cost and area. The ones already on the map have a See on map button.",
+    es: "Todos los modelos y Standouts, con conjunto, valor de venta, costo de registro y zona. Los que ya están en el mapa tienen el botón Ver en el mapa.",
+  },
   "Toque num carro desta fileira para ver a ficha dele.": {
     en: "Tap a car in this row to see its details.",
     es: "Toca un auto de esta fila para ver su ficha.",

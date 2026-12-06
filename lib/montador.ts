@@ -2,8 +2,11 @@
 // Atributos (0 a 10): GTATracker.gg (uso autorizado; só os que eles marcam como vistos no jogo), não verificados por nós.
 // Foto, valor, ficha e onde achar dos carros raros: Map Genie (uso autorizado). Lojas: o nosso mapa.
 // Exemplo: acessórios, peças e seus preços. Entram valores reais quando forem coletados.
+// Oficina: catálogo de data/veiculos.json (scripts/importar-veiculos.mjs): atributos do GTATracker e da GTABase
+// (uso autorizado, com crédito), Standouts e valores da GTABase. Peças e preços da Oficina são estimativas nossas.
 import raros from "@/public/data/raros.json";
 import gtt from "@/data/gtatracker-previa.json";
+import catalogo from "@/data/veiculos.json";
 import { PONTOS } from "./dados";
 
 export interface Atributo {
@@ -33,6 +36,10 @@ export interface Base {
   onde: string | null;
   slug: string | null;
   stats: Record<string, number>;
+  /** classe (filtro e grupos do comparador) */
+  grupo?: string;
+  /** versão única de um modelo (Standout) */
+  standout?: boolean;
 }
 export interface Loja {
   nome: string;
@@ -140,56 +147,80 @@ const SLOTS_CARRO: Slot[] = [
   { id: "blindagem", nome: "Blindagem", opcoes: [op("blindagem-50", "Blindagem 50%", 5200, { resistencia: 12, aceleracao: -3 }), op("blindagem-100", "Blindagem 100%", 9900, { resistencia: 22, aceleracao: -6, velocidade: -2 })] },
 ];
 
-const CLASSE: Record<string, string> = {
-  Sedans: "Sedã", Coupes: "Cupê", Sports: "Esportivo", Super: "Superesportivo", Muscle: "Muscle", "Off-Road": "Off-road", SUVs: "SUV",
-  "Pickup Trucks": "Picape", Vans: "Van", Commercial: "Comercial", Industrial: "Industrial", Utility: "Utilitário", Service: "Serviço",
-  Motorcycles: "Moto", "Sports Classics": "Clássico esportivo", Convertible: "Conversível", Hatchback: "Hatch", Minivan: "Minivan",
-};
-const OFICINA: Record<string, string> = { Tuner: "Tuner", "Off-Road": "Off-road", Luxury: "Luxo", Muscle: "Muscle", Lowrider: "Lowrider", "Hot Rod": "Hot rod" };
-const sem = (s: string) => s.normalize("NFKD").replace(/[^\w ]/g, "").toLowerCase().split(/\s+/).filter(Boolean);
+interface VeiculoCatalogo {
+  id: string;
+  nome: string;
+  classe?: string;
+  standout?: boolean;
+  conjunto?: string;
+  modelo?: string;
+  especialista?: string;
+  era?: string;
+  lugares?: number;
+  tracao?: string;
+  inspiracao?: string;
+  acesso?: string;
+  rastreador?: string;
+  registravel?: boolean;
+  venda?: number;
+  registro?: number;
+  regiao?: string;
+  stats?: Record<string, number>;
+  road?: number;
+  off?: number;
+  /** nota fora de estrada da GTABase quando diverge do GTATracker */
+  offAlt?: number;
+  fonteStats?: string;
+  pontoId?: string;
+  mapa?: string;
+}
+// veículos sem atributos de direção (barcos, aeronaves, bicicletas) ficam só no catálogo
+const FORA_DA_OFICINA = new Set(["Barco", "Avião", "Helicóptero", "Aeronave", "Bicicleta"]);
+const $ = (n: number) => `$${n.toLocaleString("pt-BR")}`;
 
 export function configOficina(): ConfigMontador {
-  // carros raros do nosso mapa (Map Genie): foto, valor, ficha e onde achar
-  const raros = PONTOS.filter((p) => ["veiculos-raros", "veiculos-randy", "veiculos-moses", "carros-wyman"].includes(p.categoria) && FICHAS[p.id]);
-  const doMapa = (nome: string) => {
-    const n = sem(nome);
-    const modelo = n.at(-1)!;
-    return raros
-      .filter((p) => {
-        const t = sem(p.nome ?? "");
-        return t[0] === n[0] && t.includes(modelo);
-      })
-      .sort((a, b) => (FICHAS[b.id].fotos ?? 0) - (FICHAS[a.id].fotos ?? 0))[0];
-  };
-  const bases = gtt.veiculos
+  const veiculos = (catalogo as unknown as { veiculos: VeiculoCatalogo[] }).veiculos;
+  const bases = veiculos
+    // modelos com atributos + Standouts que já estão no mapa (o resto dos Standouts fica no catálogo, mais leve no celular)
+    .filter((v) => v.stats && !FORA_DA_OFICINA.has(v.classe ?? "") && (!v.standout || v.mapa))
     .map((v): Base => {
-      const p = doMapa(v.nome);
-      const f = p && FICHAS[p.id];
-      const valor = f ? dinheiro(f.ficha.find(([k]) => k === "Valor de venda")?.[1]) : null;
+      const f = v.pontoId ? FICHAS[v.pontoId] : undefined;
+      const daFicha = (k: string) => f?.ficha.find(([x]) => x === k)?.[1] ?? null;
+      const valor = v.venda ?? dinheiro(daFicha("Valor de venda") ?? undefined);
+      const registro = v.registro != null ? $(v.registro) : daFicha("Custo de registro") ?? (v.registravel === false ? "Não dá" : null);
       const ficha: [string, string][] = (
         [
-          ["Classe", v.classe ? CLASSE[v.classe] ?? v.classe : null],
-          ["Oficina", v.oficina && v.oficina !== "None" ? OFICINA[v.oficina] ?? v.oficina : "Nenhuma"],
-          ["Época", v.era?.replace("s Modern", " · atual").replace("s Classic", " · clássico") ?? null],
+          ["Classe", v.classe ?? null],
+          ["Conjunto", v.conjunto ?? null],
+          ["Versão do", v.standout ? v.modelo ?? null : null],
+          ["Oficina", v.especialista ?? "Nenhuma"],
+          ["Época", v.era ?? null],
+          ["Lugares", v.lugares ? String(v.lugares) : null],
+          ["Tração", v.tracao?.replace("Tração ", "") ?? null],
+          ["Inspirado em", v.inspiracao ?? null],
           ["Nota de estrada", v.road ? String(v.road) : null],
-          ["Nota fora de estrada", v.off ? String(v.off) : null],
-          ...((f?.ficha.filter(([k]) => ["Acesso", "Alarme", "Custo de registro"].includes(k)) ?? []) as [string, string][]),
+          ["Nota fora de estrada", v.off ? (v.offAlt ? `${v.off} (GTABase: ${v.offAlt})` : String(v.off)) : null],
+          ["Custo de registro", registro],
+          ["Acesso", daFicha("Acesso") ?? v.acesso ?? null],
+          ["Rastreador", daFicha("Rastreador") ?? v.rastreador ?? null],
         ] as [string, string | null][]
       ).filter((x): x is [string, string] => !!x[1]);
       return {
-        id: v.slug,
-        nome: p?.nome ?? v.nome,
-        foto: f?.fotos && p ? `/midia/r/${p.id}-1.webp` : null,
+        id: v.id,
+        nome: v.nome,
+        foto: f?.fotos && v.pontoId ? `/midia/r/${v.pontoId}-1.webp` : null,
         icone: "carro",
         preco: valor,
         precoRotulo: "Vale na venda",
         ficha,
-        onde: f?.onde ?? null,
-        slug: p?.slug ?? null,
-        stats: de10(v.stats, { Speed: "velocidade", Acceleration: "aceleracao", "Asphalt Handling": "asfalto", "Off-Road Handling": "terra", Strength: "resistencia" }),
+        onde: f?.onde ?? (v.regiao ? `Região: ${v.regiao} (ainda sem ponto exato no mapa)` : null),
+        slug: v.mapa ?? null,
+        stats: v.stats ?? {},
+        grupo: v.classe ?? "Outros",
+        standout: !!v.standout,
       };
     })
-    // primeiro os que estão no nosso mapa (com foto e onde achar), depois pela nota de estrada
+    // primeiro os que estão no nosso mapa (com foto e onde achar), depois pela velocidade
     .sort((a, b) => Number(!!b.foto) - Number(!!a.foto) || (b.stats.velocidade ?? 0) - (a.stats.velocidade ?? 0));
-  return { fonteAtributos: "GTATracker", bases, atributos: ATR_CARRO, slots: SLOTS_CARRO, lojas: lojasDa("oficinas") };
+  return { fonteAtributos: "GTATracker e GTABase", bases, atributos: ATR_CARRO, slots: SLOTS_CARRO, lojas: lojasDa("oficinas") };
 }

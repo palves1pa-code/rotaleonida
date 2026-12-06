@@ -3,7 +3,7 @@
 // Item, foto, preço, ficha e onde achar são reais; atributos e peças são exemplo (marcados na tela).
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Bell, Car, Check, Crown, Lock, MapPin, Plus, Route, X } from "lucide-react";
+import { Bell, Car, Check, Crown, Lock, MapPin, Plus, Route, Search, Star, X } from "lucide-react";
 import { SilhuetaArma } from "@/components/arsenal/SilhuetaArma";
 import type { Base } from "@/lib/montador";
 import type { ConfigMontador, Opcao } from "@/lib/montador";
@@ -16,6 +16,8 @@ interface Props {
   /** soma o preço do item ao total (arma: sim; carro achado na rua: não) */
   somarBase: boolean;
   rotuloPecas: string;
+  /** selo ao lado das peças e preços (padrão: "exemplo") */
+  seloPecas?: string;
 }
 
 const $ = (n: number) => `$${formatarNumero(n)}`;
@@ -36,9 +38,26 @@ function Imagem({ base, grande = false }: { base: Base; grande?: boolean }) {
   );
 }
 
-export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
+export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas = "exemplo" }: Props) {
   const { bases, atributos, slots, lojas, fonteAtributos } = config;
   const [baseId, setBaseId] = useState(bases[0]?.id);
+  // filtro por classe e busca (só aparecem quando há bases com classe, como na Oficina)
+  const [grupo, setGrupo] = useState("");
+  const [busca, setBusca] = useState("");
+  const grupos = useMemo(() => {
+    const n = new Map<string, number>();
+    bases.forEach((b) => b.grupo && n.set(b.grupo, (n.get(b.grupo) ?? 0) + 1));
+    return [...n.entries()];
+  }, [bases]);
+  const visiveis = useMemo(() => {
+    const q = busca.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return bases.filter(
+      (b) =>
+        (!grupo || (grupo === "standout" ? b.standout : b.grupo === grupo)) &&
+        (!q || b.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").includes(q)),
+    );
+  }, [bases, grupo, busca]);
+  const nStandout = useMemo(() => bases.filter((b) => b.standout).length, [bases]);
   const [escolhas, setEscolhas] = useState<Record<string, string>>({});
   const [aberto, setAberto] = useState<string | null>(slots[0]?.id ?? null);
   const [avisado, setAvisado] = useState(false);
@@ -84,8 +103,32 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
 
   return (
     <div className="montador">
+      {grupos.length > 1 && (
+        <div className="montador-filtros">
+          <label className="busca montador-busca">
+            <Search size={16} aria-hidden />
+            <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar pelo nome" aria-label="Buscar pelo nome" />
+          </label>
+          <div className="filtro-tipos" role="group" aria-label="Filtrar por classe">
+            <button className="chip chip-mini" aria-pressed={!grupo} onClick={() => setGrupo("")}>
+              Todos <span className="chip-conta">{bases.length}</span>
+            </button>
+            {nStandout > 0 && (
+              <button className="chip chip-mini" aria-pressed={grupo === "standout"} onClick={() => setGrupo(grupo === "standout" ? "" : "standout")}>
+                <Star size={12} aria-hidden /> Standouts <span className="chip-conta">{nStandout}</span>
+              </button>
+            )}
+            {grupos.map(([g, n]) => (
+              <button key={g} className="chip chip-mini" aria-pressed={grupo === g} onClick={() => setGrupo(grupo === g ? "" : g)}>
+                {g} <span className="chip-conta">{n}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="montador-bases" role="listbox" aria-label="Escolher">
-        {bases.map((b) => (
+        {!visiveis.length && <p className="dica">Nada com esse nome nesta classe.</p>}
+        {visiveis.map((b) => (
           <button
             key={b.id}
             role="option"
@@ -97,7 +140,10 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
             }}
           >
             <Imagem base={b} />
-            <span>{b.nome}</span>
+            <span>
+              {b.standout && <Star size={11} className="montador-base__estrela" aria-label="Standout" />}
+              {b.nome}
+            </span>
           </button>
         ))}
       </div>
@@ -167,7 +213,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
 
         <section className="montador-slots" aria-label={rotuloPecas}>
           <h3 className="montador-sub">
-            {rotuloPecas} <span className="selo-exemplo">exemplo</span>
+            {rotuloPecas} <span className="selo-exemplo">{seloPecas}</span>
           </h3>
           {slots.map((s) => {
             const atual = escolhas[s.id] ? opcaoPorId.get(escolhas[s.id]) : null;
@@ -226,7 +272,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas }: Props) {
             {!escolhidas.length && <li className="dica">Escolha {rotuloPecas.toLowerCase()} ao lado.</li>}
           </ul>
           <p className="outfit-total">
-            <span>Total</span>
+            <span>{seloPecas === "exemplo" ? "Total" : `Total (${seloPecas})`}</span>
             <b>{$(total)}</b>
           </p>
           {paradas.length > 0 && (

@@ -34,5 +34,23 @@
     "url": "https://gtafits.com/pt-br/items",
     "repositorio": "https://gtafits.com/pt-br/items",
     "usado": "Lista de roupas, cortes de cabelo, tatuagens e maquiagem e as lojas onde cada item é vendido, usada com autorização. Todos os direitos sobre esse conteúdo são do GTAFits"
+  },
+  {
+    "id": "gtatracker",
+    "nome": "GTATracker.gg",
+    "licenca": "uso autorizado",
+    "licencaUrl": "https://gtatracker.gg/terms",
+    "url": "https://gtatracker.gg/vi/db",
+    "repositorio": "https://gtatracker.gg/vi/db/vehicles",
+    "usado": "Atributos de 0 a 10 de carros e armas usados na Oficina, no Armeiro e nos comparadores. Números não conferidos por nós"
+  },
+  {
+    "id": "gtabase",
+    "nome": "GTABase.com",
+    "licenca": "uso autorizado",
+    "licencaUrl": "https://www.gtabase.com/gta-6/vehicles/",
+    "url": "https://www.gtabase.com/gta-6/vehicles/",
+    "repositorio": "https://www.gtabase.com/gta-6/vehicles/",
+    "usado": "Fichas de veículos e Standouts: classe, marca, conjunto, lugares, tração, carro real que inspirou, atributos, valor de venda, custo de registro e região, no catálogo da Oficina. Todos os direitos sobre esse conteúdo são da GTABase"
   }
 ]
