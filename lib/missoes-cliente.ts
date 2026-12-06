@@ -21,13 +21,19 @@ export interface Missao {
   contato: string | null;
   resumo: string | null;
   locais: LocalMissao[];
+  /** Escolha da missão e o que ela muda (só com fonte) */
   escolha: string | null;
   spoiler: boolean;
-  fonte: { url: string };
+  /** url = fonte principal; extras = outras fontes consultadas */
+  fonte: { url: string; extras?: string[] };
   premium: boolean;
   edicao: string | null;
   /** O que se perde de vez se não for feito/pego durante esta missão (só com fonte) */
   perdiveis?: Perdivel[];
+  /** "tarefa" = passo curto da lista do jogo; "opcional" = missão opcional da história; "estranhos" = Strangers & Freaks */
+  tipo?: "tarefa" | "opcional" | "estranhos";
+  /** Secundária que some de vez se não for feita a tempo */
+  perdivel?: boolean;
 }
 export interface Perdivel {
   texto: string;
@@ -40,9 +46,13 @@ export interface Capitulo {
   resumo: string | null;
   /** O que se perde de vez ao sair deste capítulo (só com fonte) */
   perdiveis?: Perdivel[];
+  /** Id da missão que fecha o capítulo: depois dela, os perdíveis do capítulo somem */
+  pontoSemRetorno?: string;
 }
 export interface DadosMissoes {
   fonte: { nome: string; licenca: string; url: string };
+  /** Todas as fontes usadas (a primeira é a principal) */
+  fontes?: { nome: string; url: string; licenca?: string }[];
   capitulos: Capitulo[];
   principais: Missao[];
   secundarias: Missao[];
@@ -125,9 +135,39 @@ export const emOrdem = (principais: Missao[]) =>
     .sort((a, b) => (a.m.capitulo ?? 0) - (b.m.capitulo ?? 0) || (a.m.ordem ?? a.i) - (b.m.ordem ?? b.i) || a.i - b.i)
     .map((x) => x.m);
 
-/** Próxima missão principal ainda não concluída (null = terminou tudo) */
-export const proximaMissao = (principais: Missao[], concluidas: ReadonlySet<string>) =>
-  emOrdem(principais).find((m) => !concluidas.has(m.id)) ?? null;
+/**
+ * Próxima missão principal: a primeira não concluída depois da última marcada.
+ * Assim, uma missão nova inserida num capítulo que o jogador já passou não faz o progresso voltar.
+ * (null = terminou tudo)
+ */
+export const proximaMissao = (principais: Missao[], concluidas: ReadonlySet<string>) => {
+  const ordem = emOrdem(principais);
+  let ultima = -1;
+  ordem.forEach((m, i) => {
+    if (concluidas.has(m.id)) ultima = i;
+  });
+  return ordem.slice(ultima + 1).find((m) => !concluidas.has(m.id)) ?? null;
+};
+
+/** Nome da fonte pelo endereço (para o rodapé dos cartões) */
+export const nomeFonte = (url: string) => {
+  const host = (() => {
+    try {
+      return new URL(url).hostname.replace(/^www\./, "");
+    } catch {
+      return "";
+    }
+  })();
+  const nomes: Record<string, string> = {
+    "gta.fandom.com": "GTA Wiki",
+    "gtabase.com": "GTABase",
+    "dexerto.com": "Dexerto",
+    "fandomwire.com": "FandomWire",
+    "egamers.io": "eGamers",
+    "powerpyx.com": "PowerPyx",
+  };
+  return nomes[host] ?? host;
+};
 
 /** Capítulo em que o jogador está, deduzido das missões marcadas */
 export const capituloPeloProgresso = (principais: Missao[], concluidas: ReadonlySet<string>) =>

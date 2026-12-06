@@ -298,8 +298,11 @@ export function AppMapa() {
   const missoes = useMemo(() => {
     if (!dadosMissoes) return [];
     const proxima = proximaMissao(dadosMissoes.principais, achados);
+    const atual = capituloPeloProgresso(dadosMissoes.principais, achados);
     const ok = (m: Missao) => !semSpoiler || m.capitulo === null || achados.has(m.id) || m.id === proxima?.id;
-    return [...dadosMissoes.principais, ...dadosMissoes.secundarias].filter(ok);
+    // secundárias: aparecem quando o capítulo delas já foi liberado
+    const okSec = (m: Missao) => !semSpoiler || m.capitulo === null || achados.has(m.id) || m.capitulo <= atual;
+    return [...dadosMissoes.principais.filter(ok), ...dadosMissoes.secundarias.filter(okSec)];
   }, [dadosMissoes, semSpoiler, achados]);
   const missaoAberta: Missao | null = missaoId ? missoes.find((m) => m.id === missaoId) ?? null : null;
   const missoesDoPonto = useMemo(() => {

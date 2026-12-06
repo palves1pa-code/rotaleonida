@@ -145,6 +145,20 @@ export const PAINEL: Dicionario = {
       es: "Títulos traducidos por Rota Leonida; el nombre oficial en el juego en portugués puede ser distinto. El original en inglés aparece debajo de cada título.",
     },
   "Missões e resumos:": { en: "Missions and summaries:", es: "Misiones y resúmenes:" },
+  "Tarefa": { en: "Task", es: "Tarea" },
+  "Perdível": { en: "Missable", es: "Perdible" },
+  "Ponto sem retorno: faça os perdíveis do capítulo antes de começar esta missão.": {
+    en: "Point of no return: do this chapter's missables before starting this mission.",
+    es: "Punto sin retorno: haz los perdibles del capítulo antes de empezar esta misión.",
+  },
+  "Missões secundárias deste capítulo": { en: "Side missions in this chapter", es: "Misiones secundarias de este capítulo" },
+  "Opcionais da história": { en: "Optional story missions", es: "Opcionales de la historia" },
+  "Strangers & Freaks e outras": { en: "Strangers & Freaks and others", es: "Strangers & Freaks y otras" },
+  "Ordem, escolhas, secundárias e perdíveis conferidos em:": {
+    en: "Order, choices, side missions and missables checked against:",
+    es: "Orden, elecciones, secundarias y perdibles comprobados en:",
+  },
+  "Resumos escritos pela Rota Leonida.": { en: "Summaries written by Rota Leonida.", es: "Resúmenes escritos por Rota Leonida." },
   "traduzidos e adaptados.": { en: "translated and adapted.", es: "traducidos y adaptados." },
   // capítulos (public/data/missoes.json)
   "Capítulo I: Como no Paraíso": { en: "Chapter I: Just Like Paradise", es: "Capítulo I: Como en el Paraíso" },
@@ -159,5 +173,21 @@ export const PAINEL: Dicionario = {
   "Nas Leonida Keys, Jason trabalha para o traficante Brian Heder enquanto se prepara para a saída de Lucia da prisão.": {
     en: "In the Leonida Keys, Jason works for drug runner Brian Heder while getting ready for Lucia's release from prison.",
     es: "En los Leonida Keys, Jason trabaja para el traficante Brian Heder mientras se prepara para la salida de Lucia de prisión.",
+  },
+  "Depois da fuga de Vice City, Jason e Lucia se escondem no Starlet Motel, em Port Gellhorn. Com Jason ferido, Lucia corre atrás de remédio, trabalho e um carro enquanto os dois juntam dinheiro para se mudar.": {
+    en: "After escaping Vice City, Jason and Lucia hide out at the Starlet Motel in Port Gellhorn. With Jason hurt, Lucia hunts for medicine, work and a car while they save up to move.",
+    es: "Tras huir de Vice City, Jason y Lucia se esconden en el Starlet Motel, en Port Gellhorn. Con Jason herido, Lucia busca medicinas, trabajo y un coche mientras juntan dinero para mudarse.",
+  },
+  "De volta a Vice City, o casal faz contatos no tráfico, na música e no roubo de carros, se aproxima de Raul Bautista e prepara o roubo ao Sinfrontera National Bank.": {
+    en: "Back in Vice City, the couple build contacts in the drug trade, music and car theft, get close to Raul Bautista and plan the Sinfrontera National Bank robbery.",
+    es: "De vuelta en Vice City, la pareja hace contactos en el narcotráfico, la música y el robo de coches, se acerca a Raul Bautista y prepara el robo al Sinfrontera National Bank.",
+  },
+  "Depois do golpe no cartel, o casal se muda para o Y Hotel e procura ajuda jurídica. Os trabalhos para Raul e Dre'Quan levam a um golpe elaborado no aeroporto de Vice City e a uma disputa por um disco rígido criptografado.": {
+    en: "After the cartel heist, the couple move into the Y Hotel and look for legal help. Jobs for Raul and Dre'Quan lead to an elaborate heist at Vice City's airport and a fight over an encrypted hard drive.",
+    es: "Tras el golpe al cártel, la pareja se muda al Y Hotel y busca ayuda legal. Los trabajos para Raul y Dre'Quan llevan a un golpe elaborado en el aeropuerto de Vice City y a una disputa por un disco duro cifrado.",
+  },
+  "Na reta final, Jason e Lucia trabalham para Giorgio Gallo enquanto negociam um acordo com a Justiça. As escolhas, o relacionamento, a Poupança da Família e o Perfil Criminal decidem qual dos 8 finais acontece.": {
+    en: "In the final stretch, Jason and Lucia work for Giorgio Gallo while negotiating a deal with the law. Choices, the relationship, Family Savings and the Criminal Profile decide which of the 8 endings you get.",
+    es: "En la recta final, Jason y Lucia trabajan para Giorgio Gallo mientras negocian un acuerdo con la justicia. Las elecciones, la relación, el Ahorro Familiar y el Perfil Criminal deciden cuál de los 8 finales ocurre.",
   },
 };
