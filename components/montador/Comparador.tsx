@@ -44,14 +44,29 @@ export function Comparador({ bases, atributos, tipo, fonte }: Props) {
   const melhorGeral = escolhidos.length > 1 ? [...escolhidos].sort((a, b) => soma(b) - soma(a))[0] : null;
   const nomeTipo = tipo === "carro" ? "Carro" : "Arma";
   const vagas = Math.min(ids.length + 1, 3);
+  // com muitas opções (Oficina), a lista é agrupada por classe
+  const porGrupo = useMemo(() => {
+    if (!bases.some((b) => b.grupo)) return null;
+    const m = new Map<string, Base[]>();
+    bases.forEach((b) => {
+      const g = b.grupo ?? "Outros";
+      m.set(g, [...(m.get(g) ?? []), b]);
+    });
+    return [...m.entries()].map(([g, lista]) => [g, [...lista].sort((a, b) => a.nome.localeCompare(b.nome))] as const);
+  }, [bases]);
+  const opcao = (b: Base, k: number) => (
+    <option key={b.id} value={b.id} disabled={ids.includes(b.id) && ids[k] !== b.id}>
+      {b.standout ? `★ ${b.nome}` : b.nome}
+    </option>
+  );
 
   return (
     <section className="comparador" aria-labelledby="comparador-titulo">
       <div className="looks-filme__topo">
         <h2 id="comparador-titulo">{tipo === "carro" ? "Comparar carros" : "Comparar armas"}</h2>
         <p>
-          Escolha até 3 {tipo === "carro" ? "carros" : "armas"} e veja os atributos lado a lado, de 0 a 10. Dados do {fonte}, ainda não
-          conferidos por nós.
+          Escolha até 3 {tipo === "carro" ? "veículos" : "armas"} e veja os atributos lado a lado, de 0 a 10. Dados do {fonte}, ainda não
+          conferidos por nós.{porGrupo && " ★ = Standout (versão única de um modelo)."}
         </p>
       </div>
       <div className="comparador__seletores">
@@ -60,11 +75,13 @@ export function Comparador({ bases, atributos, tipo, fonte }: Props) {
             <span style={{ color: CORES[k] }}>{k + 1}º</span>
             <select value={ids[k] ?? ""} onChange={(e) => trocar(k, e.target.value)} aria-label={`${nomeTipo} ${k + 1}`}>
               {(k === ids.length || k >= 2) && <option value="">{k === ids.length ? "+ adicionar" : "Remover"}</option>}
-              {bases.map((b) => (
-                <option key={b.id} value={b.id} disabled={ids.includes(b.id) && ids[k] !== b.id}>
-                  {b.nome}
-                </option>
-              ))}
+              {porGrupo
+                ? porGrupo.map(([g, lista]) => (
+                    <optgroup key={g} label={g}>
+                      {lista.map((b) => opcao(b, k))}
+                    </optgroup>
+                  ))
+                : bases.map((b) => opcao(b, k))}
             </select>
           </label>
         ))}
@@ -85,8 +102,8 @@ export function Comparador({ bases, atributos, tipo, fonte }: Props) {
                   : `${b.precoRotulo}: —`}
             </small>
             {b.slug ? (
-              <Link className="chip chip-mini" href={`/?p=${b.slug}`}>
-                <MapPin size={12} aria-hidden /> {b.onde ?? "Ver no mapa"}
+              <Link className="chip chip-mini" href={`/?p=${b.slug}`} title={b.onde ?? undefined}>
+                <MapPin size={12} aria-hidden /> Ver no mapa
               </Link>
             ) : (
               b.onde && <small>{b.onde}</small>

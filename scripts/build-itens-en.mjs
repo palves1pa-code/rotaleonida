@@ -2,6 +2,7 @@
 // Texto original do Map Genie (uso autorizado, com crédito), slugs próprios em inglês.
 // Lê data/mapgenie/itens.json (fora do git) + data/pontos.json e grava data/itens-en.json.
 import { readFile, writeFile } from "node:fs/promises";
+import { corrigirNome } from "./correcoes-veiculos.mjs";
 
 const raiz = new URL("../", import.meta.url);
 const ler = async (p) => JSON.parse(await readFile(new URL(p, raiz), "utf8"));
@@ -43,8 +44,8 @@ for (const p of pontos) {
   const v = corrEn.get(p.id);
   saida[p.id] = {
     slug: n === 1 ? base : `${base}-${n}`,
-    nome: v?.nomeMapaEn ?? nome,
-    onde: v?.ondeMapaEn ?? (it.campos.Location?.trim() || it.texto?.trim() || null),
+    nome: corrigirNome(v?.nomeMapaEn ?? nome), // slug acima segue o nome original (links estáveis)
+    onde: corrigirNome(v?.ondeMapaEn ?? (it.campos.Location?.trim() || it.texto?.trim() || null)),
     ficha: ORDEM.filter((k, i) => ORDEM.indexOf(k) === i && it.campos[k]).map((k) => [k, lista(it.campos[k])]),
   };
 }

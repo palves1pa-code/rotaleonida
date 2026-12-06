@@ -11,6 +11,7 @@ import { existsSync } from "node:fs";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { jogoParaLngLat } from "./coords.mjs";
 import { area, dentro } from "./geo.mjs";
+import { corrigirNome } from "./correcoes-veiculos.mjs";
 
 const raiz = new URL("../", import.meta.url);
 const ler = async (p) => JSON.parse(await readFile(new URL(p, raiz), "utf8"));
@@ -246,7 +247,8 @@ for (const it of itensMG) {
     id: it.id,
     origemId: it.id,
     slug: n === 1 ? base : `${base}-${n}`,
-    nome: nomeExibido(it),
+    // slug vem do nome original (links estáveis); o nome exibido leva as correções de grafia
+    nome: corrigirNome(nomeExibido(it)),
     rua: null,
     bairro: poligono && poligono.name !== poligono.municipality ? poligono.name : null,
     regiao: poligono?.municipality ?? poligono?.name ?? null,
@@ -258,7 +260,7 @@ for (const it of itensMG) {
     lngLat: jogoParaLngLat(x, y),
     lugarReal: null,
     status: { interior: false, demolido: false, fechado: false, naoConfirmado: false },
-    descricao: ondeMG(it) || null,
+    descricao: corrigirNome(ondeMG(it)) || null,
     fotos: [],
     capitulo: null,
     spoiler: 0,
@@ -279,7 +281,7 @@ for (const it of itensMG) {
   let nFotos = 0;
   while (existsSync(new URL(`public/midia/r/${it.id}-${nFotos + 1}.webp`, raiz))) nFotos++;
   raros[it.id] = {
-    onde: ondeMG(it) || null,
+    onde: corrigirNome(ondeMG(it)) || null,
     ficha,
     link: it.link,
     ...(nFotos ? { fotos: nFotos } : {}),

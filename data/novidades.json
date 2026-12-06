@@ -2,6 +2,139 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "2.5",
+      "data": "2026-12-06",
+      "titulo": "História completa, armas e carros atualizados",
+      "en": {
+        "titulo": "Full story, updated weapons and cars"
+      },
+      "es": {
+        "titulo": "Historia completa, armas y autos actualizados"
+      },
+      "itens": [
+        {
+          "emoji": "📖",
+          "texto": "Missões principais em ordem, com resumo em todas, nos 5 capítulos",
+          "qtd": 41,
+          "rotulo": "missões",
+          "link": "/?aba=historia",
+          "en": {
+            "texto": "Main missions in order, all with a summary, across the 5 chapters",
+            "rotulo": "missions"
+          },
+          "es": {
+            "texto": "Misiones principales en orden, todas con resumen, en los 5 capítulos",
+            "rotulo": "misiones"
+          }
+        },
+        {
+          "emoji": "🔀",
+          "texto": "Escolhas da história, incluindo os 8 finais",
+          "qtd": 16,
+          "rotulo": "escolhas",
+          "link": "/?aba=historia",
+          "en": {
+            "texto": "Story choices, including the 8 endings",
+            "rotulo": "choices"
+          },
+          "es": {
+            "texto": "Decisiones de la historia, incluidos los 8 finales",
+            "rotulo": "decisiones"
+          }
+        },
+        {
+          "emoji": "🧭",
+          "texto": "Missões secundárias e encontros com personagens, por capítulo",
+          "qtd": 93,
+          "rotulo": "secundárias",
+          "link": "/?aba=historia",
+          "en": {
+            "texto": "Side missions and Strangers & Freaks, by chapter",
+            "rotulo": "side missions"
+          },
+          "es": {
+            "texto": "Misiones secundarias y encuentros con personajes, por capítulo",
+            "rotulo": "secundarias"
+          }
+        },
+        {
+          "emoji": "⚠️",
+          "texto": "Perdíveis por capítulo, com o ponto sem retorno de cada um",
+          "qtd": 29,
+          "rotulo": "perdíveis",
+          "link": "/?aba=historia",
+          "en": {
+            "texto": "Missables by chapter, with each chapter's point of no return",
+            "rotulo": "missables"
+          },
+          "es": {
+            "texto": "Coleccionables perdibles por capítulo, con el punto sin retorno de cada uno",
+            "rotulo": "perdibles"
+          }
+        },
+        {
+          "emoji": "🔫",
+          "texto": "Armas com preço, como obter e atributos; faca, facão e chave inglesa; nomes e lojas corrigidos",
+          "qtd": 38,
+          "rotulo": "armas com preço",
+          "link": "/armeiro",
+          "en": {
+            "texto": "Weapons with price, how to get and stats; knife, machete and wrench; names and shops fixed",
+            "rotulo": "priced weapons"
+          },
+          "es": {
+            "texto": "Armas con precio, cómo conseguirlas y atributos; cuchillo, machete y llave inglesa; nombres y tiendas corregidos",
+            "rotulo": "armas con precio"
+          }
+        },
+        {
+          "emoji": "✨",
+          "texto": "Variantes de armas novas: recompensas de missão, Ultimate Edition, desafios e achadas no mapa",
+          "qtd": 35,
+          "rotulo": "variantes",
+          "link": "/arsenal",
+          "en": {
+            "texto": "New weapon variants: mission rewards, Ultimate Edition, challenges and world finds",
+            "rotulo": "variants"
+          },
+          "es": {
+            "texto": "Variantes de armas nuevas: recompensas de misión, Ultimate Edition, desafíos y encontradas en el mapa",
+            "rotulo": "variantes"
+          }
+        },
+        {
+          "emoji": "🏎️",
+          "texto": "Carros com atributos na Oficina e no comparador, com filtro por classe e busca",
+          "qtd": 204,
+          "rotulo": "carros",
+          "link": "/oficina",
+          "en": {
+            "texto": "Cars with stats in the Garage and the comparison tool, with class filter and search",
+            "rotulo": "cars"
+          },
+          "es": {
+            "texto": "Autos con atributos en el Taller y el comparador, con filtro por clase y búsqueda",
+            "rotulo": "autos"
+          }
+        },
+        {
+          "emoji": "📚",
+          "texto": "Catálogo de veículos: carros, motos, barcos e aeronaves, com classe, valor de venda e região",
+          "qtd": 578,
+          "rotulo": "veículos",
+          "link": "/oficina",
+          "en": {
+            "texto": "Vehicle catalog: cars, bikes, boats and aircraft, with class, sale value and region",
+            "rotulo": "vehicles"
+          },
+          "es": {
+            "texto": "Catálogo de vehículos: autos, motos, barcos y aeronaves, con clase, valor de venta y región",
+            "rotulo": "vehículos"
+          }
+        }
+      ]
+    },
+    {
       "versao": "2.4",
       "data": "2026-12-05",
       "titulo": "Looks e carros de filme, rotas novas e comparador",

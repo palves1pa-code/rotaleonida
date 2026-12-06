@@ -100,12 +100,17 @@ export const TUTORIAIS: Record<string, Tutorial> = {
     ],
   },
   "/oficina": {
-    id: "oficina-v1",
+    id: "oficina-v2",
     nome: "Oficina",
     passos: [
       {
         titulo: "Oficina",
         texto: "Escolha um carro, veja atributos, valor e onde achar no mapa.",
+      },
+      {
+        titulo: "Filtre por classe",
+        texto: "Busque pelo nome ou toque numa classe (sedã, muscle, moto, Standouts...) para encurtar a lista.",
+        alvo: ".montador-filtros",
       },
       {
         titulo: "Escolha o carro",
@@ -121,6 +126,11 @@ export const TUTORIAIS: Record<string, Tutorial> = {
         titulo: "Compare lado a lado",
         texto: "Escolha até 3 carros e veja quem ganha em cada atributo.",
         alvo: ".comparador",
+      },
+      {
+        titulo: "Catálogo de veículos",
+        texto: "Todos os modelos e Standouts, com conjunto, valor de venda, custo de registro e região. Os que já estão no mapa têm o botão Ver no mapa.",
+        alvo: ".catalogo-veiculos",
       },
       AJUDA,
     ],
