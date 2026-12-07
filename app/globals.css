@@ -1748,3 +1748,5 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .tutorial__acoes { display: flex; justify-content: space-between; gap: 8px; }
 .tutorial__acoes .btn { display: inline-flex; align-items: center; gap: 4px; }
 .novidades__caixa h2#novidades-titulo { font-size: 1.6rem; letter-spacing: 0.01em; line-height: 1.1; }
+/* O topo fixo encolhe ao rolar: sem ancoragem, o navegador não desconta a diferença da rolagem (isso a zerava e o topo piscava) */
+.painel-corpo { overflow-anchor: none; }

@@ -582,7 +582,14 @@ export function AppMapa() {
           <ChevronUp size={18} className="painel-seta" aria-hidden />
         </button>
 
-        <div className="painel-corpo" ref={corpoRef} onScroll={(e) => setCompacto(e.currentTarget.scrollTop > 24)}>
+        <div className="painel-corpo" ref={corpoRef} onScroll={(e) => {
+            // Encolhe o topo só se sobrar rolagem depois de encolher (senão o conteúdo passa a caber, a rolagem volta a 0
+            // e o topo cresce de novo, piscando sem parar). Volta ao normal só bem perto do início.
+            const el = e.currentTarget;
+            const sobra = el.scrollHeight - el.clientHeight;
+            const altura = fixoRef.current?.offsetHeight ?? 0;
+            setCompacto((c) => (c ? el.scrollTop > 4 : el.scrollTop > 24 && sobra > altura + 40));
+          }}>
           <div className={`menu-fixo${compacto ? " compacto" : ""}`} ref={fixoRef}>
           {/* cena rosa com a placa já desenhada (manual v3); rolando, vira faixa com a placa compacta */}
           <div className="rl-sidebar__header menu-cabecalho" role="img" aria-label="Rota Leonida">
