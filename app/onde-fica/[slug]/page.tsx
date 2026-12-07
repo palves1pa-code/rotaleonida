@@ -27,7 +27,9 @@ import { tipoNoTitulo } from "@/lib/colecoes";
 import type { Ponto } from "@/lib/tipos";
 
 // Uma página por colecionável/atividade, gerada na primeira visita e guardada em cache (ISR).
-export const generateStaticParams = () => [];
+// Renderizada a cada pedido e guardada só no CDN (cabeçalho em next.config.ts): milhares de páginas
+// em ISR estouravam a cota de escritas da Vercel, que zera a cada deploy.
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 

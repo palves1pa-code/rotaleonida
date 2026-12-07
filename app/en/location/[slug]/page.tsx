@@ -28,7 +28,9 @@ import { tipoNoTitulo } from "@/lib/colecoes";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Ponto } from "@/lib/tipos";
 
-export const generateStaticParams = () => [];
+// Renderizada a cada pedido e guardada só no CDN (cabeçalho em next.config.ts): milhares de páginas
+// em ISR estouravam a cota de escritas da Vercel, que zera a cada deploy.
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 

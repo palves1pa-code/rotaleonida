@@ -17,7 +17,9 @@ import type { Ponto } from "@/lib/tipos";
 // Uma página estática por ponto com nome. Pontos sem nome existem só no mapa.
 // Geradas na primeira visita e guardadas em cache (ISR), em vez de no build:
 // pré-gerar milhares de páginas enchia o armazenamento de deploys da Vercel.
-export const generateStaticParams = () => [];
+// Renderizada a cada pedido e guardada só no CDN (cabeçalho em next.config.ts): milhares de páginas
+// em ISR estouravam a cota de escritas da Vercel, que zera a cada deploy.
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 

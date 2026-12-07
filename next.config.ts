@@ -49,6 +49,11 @@ const nextConfig: NextConfig = {
         source: "/data/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate, s-maxage=86400" }],
       },
+      // Páginas de item (milhares): renderizadas no servidor e guardadas no CDN por 1 dia, sem ISR
+      ...["/onde-fica/:slug", "/en/location/:slug", "/local/:slug", "/roupas/:grupo/:slug"].map((source) => ({
+        source,
+        headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=86400, stale-while-revalidate=604800" }],
+      })),
       {
         // Fotos das peças: o nome é o código da imagem, então não mudam
         source: "/pecas/:path*",
