@@ -20,8 +20,12 @@ import {
   urlItemEn,
   vizinhosDoItem,
   vizinhosNaLista,
+  emIngles,
 } from "@/lib/itens";
 import { SITE } from "@/lib/site";
+import { BlocoColecao } from "@/components/colecao/BlocoColecao";
+import { tipoNoTitulo } from "@/lib/colecoes";
+import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Ponto } from "@/lib/tipos";
 
 export const generateStaticParams = () => [];
@@ -38,6 +42,13 @@ function resumo(p: Ponto) {
   if (en.onde && !/\n/.test(en.onde)) return `${en.nome} (${tipo}) is in ${onde}. ${en.onde}`;
   return `${en.nome} (${tipo}) is in ${onde}, Leonida. See the exact spot on the interactive map and mark it as found.`;
 }
+/** Title the way people search: name, type (collection or category) and area */
+function tituloItem(p: Ponto) {
+  const nome = fichaEn(p).nome;
+  const tipo = tipoNoTitulo(p, nome, true, singularEn(p.categoria).toLowerCase());
+  const regiao = p.regiao ? ` – ${p.regiao}` : "";
+  return `${nome}${tipo ? ` (${tipo})` : ""} location in GTA 6${regiao}`;
+}
 const cortar = (t: string, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)) + "…");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -46,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const en = fichaEn(p);
   const fotos = fotosDoItem(p);
-  const titulo = `${en.nome} location in GTA 6`;
+  const titulo = tituloItem(p);
   return {
     title: titulo,
     description: cortar(resumo(p)),
@@ -82,7 +93,7 @@ export default async function PaginaItemEn({ params }: Props) {
           trilha([["Checklists", "/en/guides"], [cat, urlCat], [en.nome]]),
           {
             "@type": "WebPage",
-            name: `${en.nome} location in GTA 6`,
+            name: tituloItem(p),
             description: resumo(p),
             url: `${SITE.url}${urlItemEn(p)}`,
             inLanguage: "en",
@@ -149,6 +160,10 @@ export default async function PaginaItemEn({ params }: Props) {
           x {Math.round(p.coords.x)}, y {Math.round(p.coords.y)}
         </dd>
       </dl>
+
+      {emIngles(CATEGORIA_POR_ID[p.categoria].oQueFazer) && <p className="dica">{emIngles(CATEGORIA_POR_ID[p.categoria].oQueFazer)}</p>}
+
+      <BlocoColecao p={p} en nomeCategoria={cat} />
 
       {mesma.length > 0 && (
         <>

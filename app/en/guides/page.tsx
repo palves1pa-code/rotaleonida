@@ -38,6 +38,11 @@ export default function GuidesEn() {
         Each checklist shows where every item is. Mark what you already found (progress is shared with the map) and tap “Show on map” to
         jump straight to it.
       </p>
+      <p>
+        <Link className="chip" href="/en/collections">
+          Collections: watches, unique looks and trading card sets, with map and route
+        </Link>
+      </p>
       {[...grupos.values()].map((g) => (
         <section key={g.nome}>
           <h2>{g.nome}</h2>

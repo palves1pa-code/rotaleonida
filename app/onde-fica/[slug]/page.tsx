@@ -22,6 +22,8 @@ import {
   vizinhosNaLista,
 } from "@/lib/itens";
 import { SITE } from "@/lib/site";
+import { BlocoColecao } from "@/components/colecao/BlocoColecao";
+import { tipoNoTitulo } from "@/lib/colecoes";
 import type { Ponto } from "@/lib/tipos";
 
 // Uma página por colecionável/atividade, gerada na primeira visita e guardada em cache (ISR).
@@ -36,6 +38,13 @@ function resumo(p: Ponto) {
   if (f?.onde) return `${p.nome} (${cat.singular.toLowerCase()}) fica em ${lugar}. ${f.onde}`;
   return `${p.nome} (${cat.singular.toLowerCase()}) fica em ${lugar}, em Leonida. Veja a posição exata no mapa interativo e marque quando achar.`;
 }
+/** Título como as pessoas buscam: nome, tipo (coleção ou categoria) e região */
+function tituloItem(p: Ponto) {
+  const nome = p.nome ?? "";
+  const tipo = tipoNoTitulo(p, nome, false, CATEGORIA_POR_ID[p.categoria].singular.toLowerCase());
+  const regiao = p.regiao ? ` – ${p.regiao}` : "";
+  return `${nome}${tipo ? ` (${tipo})` : ""}: onde fica no GTA 6${regiao}`;
+}
 const cortar = (t: string, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(" ", n - 1)) + "…");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -44,12 +53,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const fotos = fotosDoItem(p);
   return {
-    title: `${p.nome}: onde fica no GTA 6`,
+    title: tituloItem(p),
     description: cortar(resumo(p)),
     alternates: { canonical: urlItem(p), languages: { "pt-BR": urlItem(p), en: urlItemEn(p) } },
     robots: itemRico(p) ? undefined : { index: false, follow: true },
     openGraph: fotos.length
-      ? { title: `${p.nome}: onde fica no GTA 6`, images: [{ url: fotos[0], width: 800, height: 450, alt: p.nome ?? "" }] }
+      ? { title: tituloItem(p), images: [{ url: fotos[0], width: 800, height: 450, alt: p.nome ?? "" }] }
       : undefined,
   };
 }
@@ -74,7 +83,7 @@ export default async function PaginaItem({ params }: Props) {
           trilha([[temGuia ? "Guias" : "Categorias", temGuia ? "/guias" : "/categorias"], [cat.nome, urlCat], [nome]]),
           {
             "@type": "WebPage",
-            name: `${nome}: onde fica no GTA 6`,
+            name: tituloItem(p),
             description: resumo(p),
             url: `${SITE.url}${urlItem(p)}`,
             inLanguage: "pt-BR",
@@ -150,6 +159,8 @@ export default async function PaginaItem({ params }: Props) {
         </dd>
       </dl>
       {cat.oQueFazer && <p className="dica">{cat.oQueFazer}</p>}
+
+      <BlocoColecao p={p} en={false} nomeCategoria={cat.nome} />
 
       {mesma.length > 0 && (
         <>

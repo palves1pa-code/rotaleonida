@@ -30,6 +30,11 @@ export default function Guias() {
       <span className="rotulo-placa">Guias</span>
       <h1>Guias em checklist</h1>
       <p>Cada guia lista onde fica cada item. Marque o que já achou (o progresso é o mesmo do mapa) e toque em “Ver no mapa” para ir direto ao ponto.</p>
+      <p>
+        <Link className="chip" href="/colecoes">
+          Coleções: relógios, visuais únicos e cartas por série, com mapa e rota
+        </Link>
+      </p>
       {[...grupos.values()].map((g) => (
         <section key={g.nome}>
           <h2>{g.nome}</h2>
