@@ -12,7 +12,7 @@ import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
 import { evento } from "./eventos";
 import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
 import { favoritos, minhaRota, progresso } from "./progresso";
-import { definirPasse, passe, podeUsarNuvem } from "./passe";
+import { definirLogado, definirPasse, passe } from "./passe";
 import type { Regiao } from "./passe-preco";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -126,7 +126,7 @@ let timer: ReturnType<typeof setTimeout> | null = null;
 function agendarEnvio() {
   const sb = supabase();
   const uid = estado.usuario?.id;
-  if (!sb || !uid || aplicando || !podeUsarNuvem()) return;
+  if (!sb || !uid || aplicando) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(async () => {
     try {
@@ -156,6 +156,7 @@ function passeAtivado() {
 
 async function aoEntrar(sb: SupabaseClient, usuario: User) {
   mudar({ usuario, status: "sincronizando" });
+  definirLogado(true);
   const tem = await conferirPasse(sb, usuario.id).catch(() => false);
   // Voltou do login pelo botão "Liberar meu Passe": segue direto para o pagamento
   let queriaComprar = false;
@@ -167,13 +168,6 @@ async function aoEntrar(sb: SupabaseClient, usuario: User) {
     sessionStorage.removeItem(CHAVE_COMPRA);
   } catch {}
   if (queriaComprar && !tem) comprarPasse(regiaoPedida);
-  // Sem o Passe, o progresso fica só no aparelho
-  if (!podeUsarNuvem()) {
-    desassinar.forEach((f) => f());
-    desassinar = [];
-    mudar({ status: "local" });
-    return;
-  }
   const chaveAparelho = `rotaleonida:sincronizado:${usuario.id}`;
   try {
     const nuvem = await baixar(sb, usuario.id);
@@ -209,6 +203,7 @@ export function iniciarConta() {
   iniciado = true;
   sb.auth.getSession().then(({ data }) => {
     if (data.session?.user) aoEntrar(sb, data.session.user);
+    else definirLogado(false);
   });
   sb.auth.onAuthStateChange((evento, sessao) => {
     if (evento === "SIGNED_IN" && sessao?.user && sessao.user.id !== estado.usuario?.id) aoEntrar(sb, sessao.user);
@@ -217,6 +212,7 @@ export function iniciarConta() {
       desassinar = [];
       mudar({ usuario: null, status: "desligado" });
       definirPasse(false);
+      definirLogado(false);
     }
   });
 }

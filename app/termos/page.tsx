@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Pagina } from "@/components/Pagina";
 import { CONTATO } from "@/lib/site";
 import { AVISO_LEGAL } from "@/lib/marca";
-import { PRECO_PASSE, PRECO_USD } from "@/lib/passe-preco";
+import { precoPasse, precoUsd } from "@/lib/passe-preco";
 
 export const metadata: Metadata = {
   title: "Termos de uso",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/termos" },
 };
 
-const preco = `R$ ${PRECO_PASSE.toFixed(2).replace(".", ",")}`;
+const preco = `R$ ${precoPasse().toFixed(2).replace(".", ",")}`;
 
 export default function Termos() {
   return (
@@ -31,10 +31,11 @@ export default function Termos() {
 
       <h2>Passe Leonida</h2>
       <p>
-        O Passe Leonida é um pagamento único de <b>{preco}</b> no Brasil (ou <b>US$ {PRECO_USD.toFixed(2)}</b> fora do Brasil) que libera, na sua conta Google, os recursos marcados com o
-        selo “Passe”, entre eles: salvar o progresso na nuvem para usar em qualquer aparelho (locais achados, missões, conquistas e favoritos), traçar rotas no mapa,
+        O Passe Leonida é um pagamento único de <b>{preco}</b> no Brasil (ou <b>US$ {precoUsd().toFixed(2)}</b> fora do Brasil) que libera, na sua conta Google, os recursos marcados com o
+        selo “Passe”, entre eles: traçar rotas no mapa,
         o ranking dos carros raros, as armas lendárias, pinos ilimitados e o mapa sem internet. Não é assinatura: não há
-        cobrança recorrente.
+        cobrança recorrente. O preço de lançamento vale até 31/12/2026; depois disso, o preço passa a ser o cheio. Salvar o
+        progresso na nuvem (locais achados, missões, conquistas e favoritos) é grátis para quem entra com a conta Google.
       </p>
       <ul>
         <li>

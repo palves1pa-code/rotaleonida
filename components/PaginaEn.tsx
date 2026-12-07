@@ -1,5 +1,6 @@
 // Moldura das páginas em inglês (/en/...): topo e rodapé em inglês, mapa abrindo em inglês.
 import Link from "next/link";
+import { BarraMapa } from "./BarraMapa";
 import { Map } from "lucide-react";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
 import { IdiomaDaPagina } from "./IdiomaDaPagina";
@@ -8,6 +9,7 @@ const NAV = [
   { href: "/en", nome: "Home" },
   { href: "/en/guides", nome: "Checklists" },
   { href: "/en/tips", nome: "Guides" },
+  { href: "/en/codes", nome: "Codes" },
 ];
 
 export const AVISO_EN =
@@ -48,6 +50,7 @@ export function PaginaEn({ children, pt }: { children: React.ReactNode; /** mesm
         </p>
         <p className="aviso-legal">{AVISO_EN}</p>
       </footer>
+      <BarraMapa en />
     </div>
   );
 }

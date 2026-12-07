@@ -1,5 +1,5 @@
 import type { ProgressoStore } from "./tipos";
-import { passe } from "../passe";
+import { conta, passe } from "../passe";
 import { evento } from "../eventos";
 
 const VAZIO: ReadonlySet<string> = new Set();
@@ -50,7 +50,7 @@ export class LocalStorageProgresso implements ProgressoStore {
     if (this.atual.has(id) === achado) return;
     const favorito = this.CHAVE.includes("favoritos");
     const rota = this.CHAVE.includes("minha-rota");
-    if (passe.barrar(rota ? "rota" : favorito ? "favoritos" : "progresso")) return;
+    if (rota ? passe.barrar("rota") : conta.exigir(favorito ? "favoritos" : "progresso")) return;
     if (achado && rota) evento("minha_rota_adicionado");
     else if (achado) evento(favorito ? "favorito_marcado" : "progresso_marcado", { tipo: id.split(":")[0].includes("-") ? "local" : id.split(":")[0] });
     const novo = new Set(this.atual);

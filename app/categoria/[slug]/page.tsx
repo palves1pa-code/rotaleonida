@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd, trilha } from "@/components/JsonLd";
-import { temItem, urlItem } from "@/lib/itens";
+import { fotosDoItem, temItem, urlItem } from "@/lib/itens";
+import { urlFoto } from "@/lib/site";
+import type { Ponto } from "@/lib/tipos";
 import { notFound } from "next/navigation";
 import { Map } from "lucide-react";
 import { Pagina } from "@/components/Pagina";
@@ -12,6 +14,13 @@ import { formatarNumero } from "@/lib/texto";
 import type { CategoriaId } from "@/lib/tipos";
 
 export const dynamicParams = false;
+
+/** Miniatura para a lista: foto do item (Map Genie) ou do local (gtadb) */
+function fotoDaLista(p: Ponto): string | null {
+  if (temItem(p)) return fotosDoItem(p)[0] ?? null;
+  const f = p.fotos?.find((x) => x.tipo === "jogo");
+  return f ? urlFoto(f.arquivo) : null;
+}
 export const generateStaticParams = () => CATEGORIAS.filter((c) => pontosDaCategoria(c.id).length > 0).map((c) => ({ slug: c.id }));
 
 type Props = { params: Promise<{ slug: string }> };
@@ -64,13 +73,26 @@ export default async function PaginaCategoria({ params }: Props) {
           <h2>
             {regiao} ({formatarNumero(lista.length)})
           </h2>
-          <ul className="lista-locais">
-            {lista.map((p) => (
-              <li key={p.id}>
-                <Link href={p.temPagina ? `/local/${p.slug}` : temItem(p) ? urlItem(p) : `/?p=${p.slug}`}>{p.nome}</Link>
-                {p.bairro && <small> · {p.bairro}</small>}
-              </li>
-            ))}
+          <ul className="lista-fotos">
+            {lista.map((p) => {
+              const foto = fotoDaLista(p);
+              return (
+                <li key={p.id}>
+                  <Link href={p.temPagina ? `/local/${p.slug}` : temItem(p) ? urlItem(p) : `/?p=${p.slug}`} prefetch={false}>
+                    {foto ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={foto} alt="" width={160} height={90} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="lista-fotos__sem" aria-hidden />
+                    )}
+                    <span>
+                      <b>{p.nome}</b>
+                      {p.bairro && <small>{p.bairro}</small>}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}

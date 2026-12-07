@@ -15,6 +15,7 @@ const RECURSOS = [
 const GUIAS = [
   { href: "/arsenal", nome: "Arsenal" },
   { href: "/categorias", nome: "Categorias" },
+  { href: "/colecoes", nome: "Coleções" },
   { href: "/dicas", nome: "Dicas" },
   { href: "/guias", nome: "Checklists" },
   { href: "/inspirado-em", nome: "Jogo × Real" },
@@ -23,6 +24,7 @@ const GUIAS = [
 ];
 /** Demais páginas, sem destaque, em ordem alfabética (o menu Guias entra entre Dúvidas e Sobre) */
 const ANTES = [
+  { href: "/codigos", nome: "Códigos" },
   { href: "/conquistas", nome: "Conquistas" },
   { href: "/perguntas-frequentes", nome: "Dúvidas" },
 ];

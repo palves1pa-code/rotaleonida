@@ -24,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: languages.en, changeFrequency: "weekly" as const, priority: 0.7, alternates: { languages } },
       ];
     }),
+    { url: u("/codigos"), changeFrequency: "weekly", priority: 0.9, alternates: { languages: { en: u("/en/codes") } } },
+    { url: u("/en/codes"), changeFrequency: "weekly", priority: 0.9, alternates: { languages: { "pt-BR": u("/codigos") } } },
     { url: u("/colecoes"), changeFrequency: "weekly", priority: 0.8, alternates: { languages: { en: u("/en/collections") } } },
     { url: u("/en/collections"), changeFrequency: "weekly", priority: 0.8, alternates: { languages: { "pt-BR": u("/colecoes") } } },
     ...COLECOES.flatMap((c) => {

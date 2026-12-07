@@ -3,12 +3,12 @@ import "server-only";
 // Variáveis (cadastradas na Vercel, nunca no código):
 //   STRIPE_SECRET_KEY       chave secreta (sk_live_... em produção, sk_test_... em teste)
 //   STRIPE_WEBHOOK_SECRET   segredo do webhook (whsec_...) do endpoint /api/passe/stripe
-//   STRIPE_PRICE_ID         (opcional) preço cadastrado no painel da Stripe; sem ele, usa PRECO_USD
+//   STRIPE_PRICE_ID         (opcional) preço cadastrado no painel da Stripe; sem ele, usa precoUsd()
 //   STRIPE_IMPOSTO          (opcional) "1" liga o imposto automático (Stripe Tax). Desligado por padrão:
 //                           o Stripe Tax não aceita contas do Brasil (testado em 12/2026)
 //   STRIPE_FATURA           (opcional) "1" gera fatura (Invoicing) para cada compra
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { PRECO_USD } from "@/lib/passe-preco";
+import { precoUsd } from "@/lib/passe-preco";
 import { ativarPasse, marcarReembolso, registrarPagamento } from "./passe";
 
 const API = "https://api.stripe.com/v1";
@@ -65,7 +65,7 @@ export async function criarCheckoutStripe(user: { id: string; email?: string | n
         quantity: 1,
         price_data: {
           currency: "usd",
-          unit_amount: Math.round(PRECO_USD * 100),
+          unit_amount: Math.round(precoUsd() * 100),
           // preço final para o comprador: o imposto, quando houver, já está dentro
           tax_behavior: "inclusive",
           product_data: {

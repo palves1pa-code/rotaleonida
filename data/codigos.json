@@ -1,0 +1,1200 @@
+{
+ "_sobre": "Códigos de cofres, portas e computadores do GTA 6. Só entram códigos escritos numa fonte; textos nossos. Levantamento de 07/12/2026.",
+ "fontes": {
+  "GR": {
+   "nome": "GameRant",
+   "url": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+  },
+  "DX": {
+   "nome": "Dexerto",
+   "url": "https://www.dexerto.com/wikis/gta-6/safe-codes-and-locations/"
+  },
+  "DXa": {
+   "nome": "Dexerto",
+   "url": "https://www.dexerto.com/wikis/gta-6/where-to-find-aunties-place/"
+  },
+  "EG": {
+   "nome": "eGamers",
+   "url": "https://egamers.io/gta-6-free-roam-safe-codes-known/"
+  },
+  "VGC": {
+   "nome": "VGC",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-safe-codes-every-safe-combination-location/"
+  },
+  "VGCl": {
+   "nome": "VGC",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-chapter-3-laptop-password-how-to-unlock-the-laptop-in-boobies-apartment/"
+  },
+  "VGCb": {
+   "nome": "VGC",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-presidents-bunker-questline-walkthrough-all-locations-codes-puzzles-and-rewards/"
+  },
+  "VGCp": {
+   "nome": "VGC",
+   "url": "https://www.videogameschronicle.com/guide/gta-6-avery-pawn-shop-safe-code-how-to-find-and-open-the-safe/"
+  },
+  "KG": {
+   "nome": "KeenGamer",
+   "url": "https://www.keengamer.com/articles/guides/gta-6-all-safe-codes-and-locations/"
+  },
+  "GG": {
+   "nome": "games.gg",
+   "url": "https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-safe-codes-list/"
+  },
+  "IBT": {
+   "nome": "IBTimes UK",
+   "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861"
+  }
+ },
+ "codigos": [
+  {
+   "grupo": "historia",
+   "alvo": "Porta do laboratório (teclado)",
+   "local": "Moonstone Boutique, Key Lento",
+   "codigo": "0420",
+   "como": "Aparece nas Notas do jogo durante a missão.",
+   "comoEn": "Shows up in the in-game Notes during the mission.",
+   "missao": "Cap. I · Lab Fees",
+   "fontes": [
+    "GR",
+    "EG",
+    "GG",
+    "IBT"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Lab door keypad",
+   "localEn": "Moonstone Boutique, Key Lento",
+   "missaoEn": "Ch. I · Lab Fees"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Brian's Lockup (porta)",
+   "local": "Brian's Lockup",
+   "codigo": "7700",
+   "como": "Aparece nas Notas do jogo.",
+   "comoEn": "Shows up in the in-game Notes.",
+   "missao": "Cap. I · Lab Fees",
+   "fontes": [
+    "GR",
+    "EG",
+    "GG",
+    "IBT"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Brian's Lockup door",
+   "localEn": "Brian's Lockup",
+   "missaoEn": "Ch. I · Lab Fees"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Galpão do '74 Declasse Vamos",
+   "local": "Grayson",
+   "codigo": "2727",
+   "como": "É o número da placa do carro.",
+   "comoEn": "It's the car's license plate number.",
+   "missao": "Cap. II · carros do Moses",
+   "fontes": [
+    "GR",
+    "GG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "'74 Declasse Vamos shed",
+   "localEn": "Grayson",
+   "missaoEn": "Ch. II · Moses' cars"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre do escritório do Frankie",
+   "local": "Delights Cabaret, Port Gellhorn",
+   "codigo": "2008",
+   "como": "A Vicki passa o código.",
+   "comoEn": "Vicki gives you the code.",
+   "missao": "Cap. II · Afternoon Delight",
+   "fontes": [
+    "GR",
+    "VGC",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Frankie's office safe",
+   "localEn": "Delights Cabaret, Port Gellhorn",
+   "missaoEn": "Ch. II · Afternoon Delight"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Portão da garagem do Raul",
+   "local": "Waxman Island",
+   "codigo": "2404",
+   "como": "Libera o Schafter V12 de fuga.",
+   "comoEn": "Unlocks the Schafter V12 getaway car.",
+   "missao": "Cap. III · First Impressions",
+   "fontes": [
+    "GR",
+    "GG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Raul's garage shutter",
+   "localEn": "Waxman Island",
+   "missaoEn": "Ch. III · First Impressions"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre dos fundos da Casa de Empeño",
+   "local": "Ocean Beach, Vice City",
+   "codigo": "1680",
+   "como": "Vem na mensagem do Yasmani no grupo.",
+   "comoEn": "Sent by Yasmani in the group chat.",
+   "missao": "Cap. III · trabalhos do Yasmani",
+   "fontes": [
+    "GR",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": "Vale no trabalho do Yasmani; roubando a loja por conta própria, o código pode ser outro.",
+   "avisoEn": "Valid for Yasmani's job; robbing the store on your own may use a different code.",
+   "alvoEn": "Casa de Empeño back-room safe",
+   "localEn": "Ocean Beach, Vice City",
+   "missaoEn": "Ch. III · Yasmani's jobs"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre da Richardson Jewelry & Diamonds",
+   "local": "Downtown, Vice City",
+   "codigo": "6815",
+   "como": "Mensagem do Yasmani.",
+   "comoEn": "Yasmani's message.",
+   "missao": "Cap. III · trabalhos do Yasmani",
+   "fontes": [
+    "GR",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": "Vale no trabalho do Yasmani.",
+   "avisoEn": "Valid for Yasmani's job.",
+   "alvoEn": "Richardson Jewelry & Diamonds safe",
+   "localEn": "Downtown, Vice City",
+   "missaoEn": "Ch. III · Yasmani's jobs"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre da Donovan Banks & Co.",
+   "local": "Peacock Bay",
+   "codigo": "0104",
+   "como": "Mensagem do Yasmani.",
+   "comoEn": "Yasmani's message.",
+   "missao": "Cap. III · trabalhos do Yasmani",
+   "fontes": [
+    "GR",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": "Vale no trabalho do Yasmani.",
+   "avisoEn": "Valid for Yasmani's job.",
+   "alvoEn": "Donovan Banks & Co. safe",
+   "localEn": "Peacock Bay",
+   "missaoEn": "Ch. III · Yasmani's jobs"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Garagem do laboratório Kitty Litter",
+   "local": "Balsero",
+   "codigo": "1999",
+   "como": "Recompensa de US$ 2.500.",
+   "comoEn": "$2,500 reward.",
+   "missao": "Cap. III · Take Out Kitty Litter",
+   "fontes": [
+    "GR",
+    "GG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Kitty Litter lab garage",
+   "localEn": "Balsero",
+   "missaoEn": "Ch. III · Take Out Kitty Litter"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre do hangar do Pilot Pete",
+   "local": "Sundown Private Airfield",
+   "codigo": "3718",
+   "como": "Fica atrás da porta vermelha.",
+   "comoEn": "Behind the red door.",
+   "missao": "Cap. IV · The Last Mile",
+   "fontes": [
+    "GR",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Pilot Pete's hangar safe",
+   "localEn": "Sundown Private Airfield",
+   "missaoEn": "Ch. IV · The Last Mile"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre da Legendary Custom Jewelry",
+   "local": "Shopping de Ocean Beach",
+   "codigo": "4207",
+   "como": "Durante a missão.",
+   "comoEn": "During the mission.",
+   "missao": "Mall Rats",
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte, que avisa que pode variar.",
+   "avisoEn": "Single source, which warns it may vary.",
+   "alvoEn": "Legendary Custom Jewelry safe",
+   "localEn": "Ocean Beach mall",
+   "missaoEn": "Mall Rats"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre da Rococo Rich (relógio Novak)",
+   "local": "Ocean Beach",
+   "codigo": "5853",
+   "como": "Mensagem do Yasmani.",
+   "comoEn": "Yasmani's message.",
+   "missao": "Trabalhos do Yasmani",
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Rococo Rich safe (Novak watch)",
+   "localEn": "Ocean Beach",
+   "missaoEn": "Yasmani's jobs"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre da ICEGEM Diamonds & Watches",
+   "local": "Downtown, Vice City",
+   "codigo": "2532",
+   "como": "Mensagem do Yasmani.",
+   "comoEn": "Yasmani's message.",
+   "missao": "Trabalhos do Yasmani",
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "ICEGEM Diamonds & Watches safe",
+   "localEn": "Downtown, Vice City",
+   "missaoEn": "Yasmani's jobs"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre da Blanc & Giroux",
+   "local": "Decor District",
+   "codigo": "1632",
+   "como": "Mensagem do Yasmani; o relógio está em 1 de 3 lojas.",
+   "comoEn": "Yasmani's message; the watch is in 1 of 3 stores.",
+   "missao": "Trabalho do relógio Crowex",
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Blanc & Giroux safe",
+   "localEn": "Decor District",
+   "missaoEn": "Crowex watch job"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre da Covgari",
+   "local": "Decor District",
+   "codigo": "0502",
+   "como": "Mensagem do Yasmani.",
+   "comoEn": "Yasmani's message.",
+   "missao": "Trabalho do relógio Crowex",
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Covgari safe",
+   "localEn": "Decor District",
+   "missaoEn": "Crowex watch job"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Cofre da Roval Jewelry",
+   "local": "Decor District",
+   "codigo": "7256",
+   "como": "Mensagem do Yasmani.",
+   "comoEn": "Yasmani's message.",
+   "missao": "Trabalho do relógio Crowex",
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Roval Jewelry safe",
+   "localEn": "Decor District",
+   "missaoEn": "Crowex watch job"
+  },
+  {
+   "grupo": "historia",
+   "alvo": "Fleeca Bank (dica do Yasmani)",
+   "local": "Ocean Beach",
+   "codigo": "9283",
+   "como": "Mensagem do Yasmani.",
+   "comoEn": "Yasmani's message.",
+   "missao": "Trabalhos do Yasmani",
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Fleeca Bank (Yasmani's tip)",
+   "localEn": "Ocean Beach",
+   "missaoEn": "Yasmani's jobs"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do escritório do Kingpin Bowling",
+   "local": "Port Gellhorn",
+   "codigo": "0300",
+   "como": "Está no mapa da parede da Brooks Boatworks.",
+   "comoEn": "On the wall map at Brooks Boatworks.",
+   "missao": "Cap. II · Kolt & Associates",
+   "fontes": [
+    "GR",
+    "DX",
+    "EG",
+    "VGC",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Kingpin Bowling back-office safe",
+   "localEn": "Port Gellhorn",
+   "missaoEn": "Ch. II · Kolt & Associates"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do escritório da Brooks Boatworks",
+   "local": "Port Gellhorn",
+   "codigo": "6823",
+   "como": "No mesmo mapa da parede.",
+   "comoEn": "On the same wall map.",
+   "missao": "Cap. II · Kolt & Associates",
+   "fontes": [
+    "GR",
+    "DX",
+    "EG",
+    "VGC",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Brooks Boatworks office safe",
+   "localEn": "Port Gellhorn",
+   "missaoEn": "Ch. II · Kolt & Associates"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do último andar do La Cascara Motel",
+   "local": "Port Gellhorn",
+   "codigo": "6969",
+   "como": "No mesmo mapa da parede.",
+   "comoEn": "On the same wall map.",
+   "missao": "Cap. II · Kolt & Associates",
+   "fontes": [
+    "GR",
+    "DX",
+    "EG",
+    "VGC",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "La Cascara Motel top-floor safe",
+   "localEn": "Port Gellhorn",
+   "missaoEn": "Ch. II · Kolt & Associates"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do escritório do Nova Auto Junkyard",
+   "local": "Hamlet",
+   "codigo": "7777",
+   "como": "Escrito na parede em frente ao cofre.",
+   "comoEn": "Written on the wall facing the safe.",
+   "missao": "Cap. II · M7",
+   "fontes": [
+    "GR",
+    "DX",
+    "EG",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Nova Auto Junkyard office safe",
+   "localEn": "Hamlet",
+   "missaoEn": "Ch. II · M7"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do galpão do cais, Sunrise RV Park",
+   "local": "Grassrivers",
+   "codigo": "6769",
+   "como": "Bloco de notas no barraco dos Kingfishers.",
+   "comoEn": "Notepad in the Kingfishers' shack.",
+   "missao": "Cap. II · Kingfishers",
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Sunrise RV Park dock warehouse safe",
+   "localEn": "Grassrivers",
+   "missaoEn": "Ch. II · Kingfishers"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do andar de cima, Palmer Fishing Warehouse",
+   "local": "Bobcat Key",
+   "codigo": "1886",
+   "como": "No computador do térreo.",
+   "comoEn": "On the ground-floor computer.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "KG"
+   ],
+   "aviso": "Uma fonte diz 1886 ou 1887.",
+   "avisoEn": "One source says 1886 or 1887.",
+   "alvoEn": "Palmer Fishing Warehouse upstairs safe",
+   "localEn": "Bobcat Key",
+   "missaoEn": null
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do laboratório Farm Fix",
+   "local": "Belville",
+   "codigo": "2121",
+   "como": "Bloco de notas no laboratório.",
+   "comoEn": "Notepad in the lab.",
+   "missao": "Cap. V",
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Farm Fix meth lab safe",
+   "localEn": "Belville",
+   "missaoEn": "Ch. V"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do clube Thirsty Wolf",
+   "local": "Belville",
+   "codigo": "1982",
+   "como": "É o ano de fundação na bandeira da gangue.",
+   "comoEn": "The founding year on the gang's flag.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Thirsty Wolf clubhouse safe",
+   "localEn": "Belville",
+   "missaoEn": null
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do comércio ilegal de tênis (Drip Drops)",
+   "local": "La Perle",
+   "codigo": "4124",
+   "como": "Bilhete no cofre dos fundos da Drip Drops.",
+   "comoEn": "Note in the back safe of Drip Drops.",
+   "missao": "Cap. III · San4San",
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": "As fontes divergem sobre qual dos cofres é: o do apartamento em frente ou o segundo cofre.",
+   "avisoEn": "Sources disagree on which safe it is: the apartment across the street or the second safe.",
+   "alvoEn": "Illegal sneaker trade safe (Drip Drops)",
+   "localEn": "La Perle",
+   "missaoEn": "Ch. III · San4San"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do escritório do Janjak's Garage",
+   "local": "La Perle",
+   "codigo": "4444",
+   "como": "Post-it na geladeira.",
+   "comoEn": "Sticky note on the fridge.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Janjak's Garage office safe",
+   "localEn": "La Perle",
+   "missaoEn": null
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre da Casa Guardia",
+   "local": "Little Cuba",
+   "codigo": "1965",
+   "como": "Mapa na Saber Shipping Facility.",
+   "comoEn": "Map at the Saber Shipping Facility.",
+   "missao": "Cap. III · irmãos Guardia",
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Casa Guardia safe",
+   "localEn": "Little Cuba",
+   "missaoEn": "Ch. III · Guardia brothers"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do escritório do Saber Shipping Yard",
+   "local": "Little Cuba",
+   "codigo": "8046",
+   "como": "No escritório.",
+   "comoEn": "In the office.",
+   "missao": "Cap. III · irmãos Guardia",
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Saber Shipping Yard office safe",
+   "localEn": "Little Cuba",
+   "missaoEn": "Ch. III · Guardia brothers"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do galpão da Saber Shipping Facility",
+   "local": "Balsero",
+   "codigo": "1122",
+   "como": "Bilhete \"Oficina\".",
+   "comoEn": "\"Oficina\" note.",
+   "missao": "Cap. III · irmãos Guardia",
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Saber Shipping Facility warehouse safe",
+   "localEn": "Balsero",
+   "missaoEn": "Ch. III · Guardia brothers"
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do esconderijo de Watson Bay",
+   "local": "Watson Bay",
+   "codigo": "1819",
+   "como": "Última linha de um e-mail no computador da cozinha.",
+   "comoEn": "Last line of an email on the kitchen computer.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Watson Bay safehouse safe",
+   "localEn": "Watson Bay",
+   "missaoEn": null
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do escritório da Leonida Carrier Warehouse",
+   "local": "Balsero",
+   "codigo": "9256",
+   "como": "Entre pela escotilha do telhado.",
+   "comoEn": "Get in through the roof hatch.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Leonida Carrier Warehouse office safe",
+   "localEn": "Balsero",
+   "missaoEn": null
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Porta do escritório, Black Eagle Warehouse",
+   "local": "Balsero",
+   "codigo": "789987",
+   "como": "Teclado da porta.",
+   "comoEn": "Door keypad.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Black Eagle Warehouse office door",
+   "localEn": "Balsero",
+   "missaoEn": null
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do escritório, Black Eagle Warehouse",
+   "local": "Balsero",
+   "codigo": "031462",
+   "como": "Dá a Kalinga .50 Black Eagle Import.",
+   "comoEn": "Gives the Black Eagle Import Kalinga .50.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Black Eagle Warehouse office safe",
+   "localEn": "Balsero",
+   "missaoEn": null
+  },
+  {
+   "grupo": "operacoes",
+   "alvo": "Cofre do escritório, Chatfield Storage & Logistics",
+   "local": "Waxman Island",
+   "codigo": "5800",
+   "como": "E-mail num laptop dentro de um contêiner.",
+   "comoEn": "Email on a laptop inside a container.",
+   "missao": null,
+   "fontes": [
+    "DX",
+    "GG",
+    "KG"
+   ],
+   "aviso": "Uma fonte avisa que pode variar.",
+   "avisoEn": "One source warns it may vary.",
+   "alvoEn": "Chatfield Storage & Logistics site office safe",
+   "localEn": "Waxman Island",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Laptop do apartamento (Cap. III)",
+   "local": "Vice City",
+   "codigo": "MuffinsQueen15",
+   "como": "Escolha Muffins, Queen e 15: a foto do cachorro, o desenho com coroa e o número no verso do desenho.",
+   "comoEn": "Pick Muffins, Queen and 15: the dog photo, the crowned drawing and the number on its back.",
+   "missao": "Cap. III · antes de The Cartel Heist",
+   "fontes": [
+    "GR",
+    "VGCl",
+    "DXa",
+    "GG"
+   ],
+   "aviso": "Perdível: some ao sair do apartamento de Ocean Beach.",
+   "avisoEn": "Missable: gone once you leave the Ocean Beach apartment.",
+   "alvoEn": "Apartment laptop (Chapter III)",
+   "localEn": "Vice City",
+   "missaoEn": "Ch. III · before The Cartel Heist"
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Garagem da Del Rio Boulevard (Growler rosa da Vanessa)",
+   "local": "La Perle, ao lado do Auntie's Place",
+   "codigo": "92665",
+   "como": "Mensagem de remetente desconhecido no laptop. Dá o Pfister Growler rosa, a garagem e um armário de armas.",
+   "comoEn": "Message from an unknown sender on the laptop. Gives the pink Pfister Growler, the garage and a weapon locker.",
+   "missao": "Depende do laptop do Cap. III",
+   "fontes": [
+    "GR",
+    "VGCl",
+    "DXa",
+    "GG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Del Rio Boulevard garage (Vanessa's pink Growler)",
+   "localEn": "La Perle, next to Auntie's Place",
+   "missaoEn": "Requires the Ch. III laptop"
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Computador do Pelican Valley Research Outpost",
+   "local": "Grassrivers",
+   "codigo": "CLEAVES",
+   "como": "Gravado no chão do quarto. Ligue o disjuntor antes.",
+   "comoEn": "Carved on the bedroom floor. Turn on the breaker first.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "EG",
+    "GG",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Pelican Valley Research Outpost computer",
+   "localEn": "Grassrivers",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre Titanvault do posto de pesquisa",
+   "local": "Pelican Valley",
+   "codigo": "0072",
+   "como": "Quebra-cabeça no computador do posto.",
+   "comoEn": "Puzzle on the outpost computer.",
+   "missao": "Depois do CLEAVES",
+   "fontes": [
+    "GR",
+    "DX",
+    "EG",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Research outpost Titanvault safe",
+   "localEn": "Pelican Valley",
+   "missaoEn": "After CLEAVES"
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Porta do cais (teclado)",
+   "local": "Pelican Valley",
+   "codigo": "0212",
+   "como": "Bilhete dentro do cofre Titanvault. Dá a Crabshack VF5 SMG.",
+   "comoEn": "Note inside the Titanvault safe. Gives the Crabshack VF5 SMG.",
+   "missao": "Depois do 0072",
+   "fontes": [
+    "GR",
+    "EG",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Dock door keypad",
+   "localEn": "Pelican Valley",
+   "missaoEn": "After 0072"
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre do trailer abandonado",
+   "local": "Cottonmouth Lake, Grassrivers",
+   "codigo": "44017",
+   "como": "Cartões-postais e fotos na parede; o cofre fica embaixo do micro-ondas.",
+   "comoEn": "Postcards and photos on the wall; the safe is under the microwave.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "EG",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Abandoned trailer safe",
+   "localEn": "Cottonmouth Lake, Grassrivers",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre de parede da lavanderia abandonada",
+   "local": "Belville",
+   "codigo": "62412",
+   "como": "Embaixo da carta colecionável; entre pelo telhado.",
+   "comoEn": "Under the trading card; get in through the roof.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Abandoned laundromat wall safe",
+   "localEn": "Belville",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre do Marbelle Hotel (térreo)",
+   "local": "Crosstown, Vice City",
+   "codigo": "955214",
+   "como": "Bilhete velho no telhado. Tem easter egg e o relógio Crowex Ambassador \"Breakfast\".",
+   "comoEn": "Old note on the roof. Has an easter egg and the Crowex Ambassador \"Breakfast\" watch.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "GG",
+    "IBT",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Marbelle Hotel safe (ground floor)",
+   "localEn": "Crosstown, Vice City",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Galpão da torre de vigia",
+   "local": "Mount Kalaga, West Lummox",
+   "codigo": "69185",
+   "como": "Post-it roxo na cabine do alto da torre.",
+   "comoEn": "Purple sticky note in the cabin at the top.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "GG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Firewatch tower shed",
+   "localEn": "Mount Kalaga, West Lummox",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Garagem da casa de festa",
+   "local": "Key Lento",
+   "codigo": "092319",
+   "como": "Data numa foto dentro da casa. Dá o Invetero Spiderweb Coquette.",
+   "comoEn": "Date on a photo inside the house. Gives the Invetero Spiderweb Coquette.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "GG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Party house garage",
+   "localEn": "Key Lento",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Garagem do pomar Father Scrumpy's",
+   "local": "Kelly County",
+   "codigo": "360782",
+   "como": "Revista no celeiro. Dá o Declasse Applesauce Bobcat.",
+   "comoEn": "Magazine in the barn. Gives the Declasse Applesauce Bobcat.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "GG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "Father Scrumpy's orchard garage",
+   "localEn": "Kelly County",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Porta do bunker do presidente",
+   "local": "Sharktooth Island",
+   "codigo": "010317",
+   "como": "Data de nascimento do Russo, numa gravação no apartamento de Jose Bermudez.",
+   "comoEn": "Russo's birth date, from a recording in Jose Bermudez's apartment.",
+   "missao": "Missão secreta (memorial Friends of Freedom)",
+   "fontes": [
+    "VGCb",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "President's bunker door",
+   "localEn": "Sharktooth Island",
+   "missaoEn": "Secret quest (Friends of Freedom memorial)"
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre do presidente, dentro do bunker",
+   "local": "Sharktooth Island",
+   "codigo": "2975",
+   "como": "Números do rádio reordenados. Dá a pistola 1922 do Russo.",
+   "comoEn": "Radio numbers reordered. Gives Russo's 1922 pistol.",
+   "missao": "Missão secreta",
+   "fontes": [
+    "VGCb",
+    "KG",
+    "GG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "President's safe, inside the bunker",
+   "localEn": "Sharktooth Island",
+   "missaoEn": "Secret quest"
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Escotilha do segundo bunker (teclado numa árvore)",
+   "local": "Big Pine, North Mariana",
+   "codigo": "085355",
+   "como": "A palavra da foto do cofre vira números de display. Dá o tanque Ridgway e o Cold War 556.",
+   "comoEn": "The word from the safe photo turned into display digits. Gives the Ridgway tank and the Cold War 556.",
+   "missao": "Missão secreta",
+   "fontes": [
+    "VGCb"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Second bunker hatch (keypad on a tree)",
+   "localEn": "Big Pine, North Mariana",
+   "missaoEn": "Secret quest"
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre do naufrágio de Belpoint (atrás de um quadro no iate)",
+   "local": "Belpoint Island",
+   "codigo": "4242",
+   "como": "No iate naufragado.",
+   "comoEn": "On the sunken yacht.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "DX",
+    "KG"
+   ],
+   "aviso": "As fontes divergem: uma diz 731997 para este cofre e 4242 para o Big Day Motel, quarto 115.",
+   "avisoEn": "Sources disagree: one gives 731997 for this safe and 4242 for the Big Day Motel, room 115.",
+   "alvoEn": "Belpoint shipwreck safe (behind a painting on the yacht)",
+   "localEn": "Belpoint Island",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre dos fundos \"Stormy\"",
+   "local": "Vice City",
+   "codigo": "7869",
+   "como": "Mensagem de Tyson Kowalski.",
+   "comoEn": "Message from Tyson Kowalski.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "KG"
+   ],
+   "aviso": null,
+   "avisoEn": null,
+   "alvoEn": "\"Stormy\" back-room safe",
+   "localEn": "Vice City",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre da Slum House",
+   "local": "Vice City",
+   "codigo": "9790",
+   "como": "Bilhete perto da porta dos fundos.",
+   "comoEn": "Note by the back door.",
+   "missao": null,
+   "fontes": [
+    "GR",
+    "KG"
+   ],
+   "aviso": "Uma fonte diz 9790 ou 6291.",
+   "avisoEn": "One source says 9790 or 6291.",
+   "alvoEn": "Slum House safe",
+   "localEn": "Vice City",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre da casa abandonada",
+   "local": "Emerald Springs",
+   "codigo": "23554",
+   "como": "Entre pelo telhado.",
+   "comoEn": "Get in through the roof.",
+   "missao": null,
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Deserted home safe",
+   "localEn": "Emerald Springs",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre da BURG Industries Facility #1 (submersa)",
+   "local": "A oeste da Mile Zero Air Station",
+   "codigo": "80085",
+   "como": "E-mails no computador.",
+   "comoEn": "Emails on the computer.",
+   "missao": null,
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "BURG Industries Facility #1 safe (underwater)",
+   "localEn": "West of Mile Zero Air Station",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre do navio Gabriella (naufrágio)",
+   "local": "Ponte do navio",
+   "codigo": "0521",
+   "como": "Na sala dos fundos.",
+   "comoEn": "In the back room.",
+   "missao": null,
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Gabriella cargo ship safe (shipwreck)",
+   "localEn": "Ship's bridge",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre do Mount Hailes Country Club",
+   "local": "Perto do Lake Leonida",
+   "codigo": "1818",
+   "como": "Bandeiras de golfe na parede.",
+   "comoEn": "Golf flags on the wall.",
+   "missao": null,
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte.",
+   "avisoEn": "Single source.",
+   "alvoEn": "Mount Hailes Country Club safe",
+   "localEn": "Near Lake Leonida",
+   "missaoEn": null
+  },
+  {
+   "grupo": "mundo",
+   "alvo": "Cofre da Royal Bay Marina",
+   "local": "Watson Bay",
+   "codigo": "0135",
+   "como": "Últimos 4 dígitos do telefone na placa.",
+   "comoEn": "Last 4 digits of the phone number on the sign.",
+   "missao": null,
+   "fontes": [
+    "KG"
+   ],
+   "aviso": "Só uma fonte, que avisa que pode variar.",
+   "avisoEn": "Single source, which warns it may vary.",
+   "alvoEn": "Royal Bay Marina safe",
+   "localEn": "Watson Bay",
+   "missaoEn": null
+  }
+ ],
+ "aleatorios": [
+  {
+   "alvo": "Lojas, joalherias, bancos e casas de penhores (roubo livre)",
+   "alvoEn": "Stores, jewelers, banks and pawn shops (free roam)",
+   "como": "O código muda a cada roubo. Aponte a arma para um funcionário e peça o código do cofre (se ele morrer ou desmaiar, você perde o código), procure bilhetes nos fundos com o Foco ou exploda o cofre com uma bomba adesiva.",
+   "comoEn": "The code changes with each robbery. Aim at an employee and ask for the safe code (if they die or pass out, you lose it), look for notes in the back room using Focus, or blow the safe with a sticky bomb.",
+   "fontes": [
+    "GR",
+    "EG",
+    "GG",
+    "KG",
+    "VGCp"
+   ]
+  },
+  {
+   "alvo": "Avery Pawn (Port Gellhorn)",
+   "alvoEn": "Avery Pawn (Port Gellhorn)",
+   "como": "Código diferente para cada jogador. Uma fonte cita um post-it verde na sala dos funcionários; outra não menciona bilhete.",
+   "comoEn": "Different code for each player. One source mentions a green sticky note in the staff room; another mentions no note.",
+   "fontes": [
+    "VGCp",
+    "KG"
+   ]
+  },
+  {
+   "alvo": "Bunker do OVNI (South Point Airfield)",
+   "alvoEn": "UFO bunker (South Point Airfield)",
+   "como": "Combinação de 1, 2, 3 e 4 em ordem que muda; a pista está nas luzes acima do teclado.",
+   "comoEn": "A shuffled combination of 1, 2, 3 and 4; the clue is in the lights above the keypad.",
+   "fontes": [
+    "GR"
+   ]
+  },
+  {
+   "alvo": "Fleeca Banks (Credit Check) e Carter Mining",
+   "alvoEn": "Fleeca Banks (Credit Check) and Carter Mining",
+   "como": "Códigos aleatórios. No Carter Mining, o código está num post-it amarelo.",
+   "comoEn": "Random codes. At Carter Mining, the code is on a yellow sticky note.",
+   "fontes": [
+    "KG"
+   ]
+  }
+ ]
+}

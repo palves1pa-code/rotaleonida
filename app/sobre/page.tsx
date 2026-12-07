@@ -25,10 +25,10 @@ export default function Sobre() {
         lugar real na Flórida que inspirou cada construção.
       </p>
       <p>
-        O mapa com todos os locais, as fotos, a história por capítulo e os guias são grátis. O{" "}
-        <Link href="/termos">Passe Leonida</Link> é um pagamento único que libera a versão completa: progresso salvo na nuvem
-        (achados, missões e favoritos em qualquer aparelho), pinos ilimitados, rotas traçadas no mapa, ranking dos carros
-        raros, armas lendárias e mapa offline. É o que mantém o projeto no ar.
+        O mapa com todos os locais, as fotos, a história por capítulo e os guias são grátis. Com uma conta grátis (login
+        com o Google), seu progresso fica salvo na nuvem: achados, missões e favoritos em qualquer aparelho. O{" "}
+        <Link href="/termos">Passe Leonida</Link> é um pagamento único que libera a versão completa: rotas traçadas no
+        mapa, pinos ilimitados, ranking dos carros raros, armas lendárias e mapa offline. É o que mantém o projeto no ar.
       </p>
 
       <h2>Aviso legal</h2>
@@ -75,9 +75,8 @@ export default function Sobre() {
 
       <h2>Seus dados</h2>
       <p>
-        Para navegar no mapa não precisa de conta. O login com o Google serve para guardar o Passe Leonida na sua conta e,
-        com o Passe, salvar seu progresso na nuvem para continuar em qualquer aparelho. Sem o Passe, o progresso fica salvo no
-        próprio aparelho.
+        Para navegar no mapa não precisa de conta. O login com o Google é grátis: salva seu progresso na nuvem para continuar em
+        qualquer aparelho e guarda o Passe Leonida, se você comprar.
       </p>
       <p>
         Com login, guardamos seu nome, e-mail e foto da conta Google, o seu progresso no mapa (locais achados, missões,

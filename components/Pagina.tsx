@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BarraMapa } from "./BarraMapa";
 import { Map } from "lucide-react";
 import { AVISO_LEGAL, CREDITO_MAPA } from "@/lib/site";
 import { LogoCabecalho } from "./marca/LogoCabecalho";
@@ -31,6 +32,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
         </p>
         <p className="aviso-legal">{AVISO_LEGAL}</p>
       </footer>
+      <BarraMapa />
     </div>
   );
 }

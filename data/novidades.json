@@ -2,6 +2,56 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "2.7",
+      "data": "2026-12-07",
+      "titulo": "Códigos de cofres e conta grátis na nuvem",
+      "en": {
+        "titulo": "Safe codes and free cloud account"
+      },
+      "es": {
+        "titulo": "Códigos de cajas fuertes y cuenta gratis en la nube"
+      },
+      "itens": [
+        {
+          "emoji": "🔐",
+          "texto": "Códigos e senhas de cofres, portas e computadores, com busca e fonte de cada um",
+          "qtd": 57,
+          "rotulo": "códigos",
+          "link": "/codigos",
+          "en": {
+            "texto": "Safe, door and computer codes and passwords, searchable, with a source for each",
+            "rotulo": "codes"
+          },
+          "es": {
+            "texto": "Códigos y contraseñas de cajas fuertes, puertas y ordenadores, con buscador y fuente de cada uno",
+            "rotulo": "códigos"
+          }
+        },
+        {
+          "emoji": "☁️",
+          "texto": "Conta grátis: entre com o Google e seu progresso fica salvo na nuvem, em qualquer aparelho",
+          "link": "/",
+          "en": {
+            "texto": "Free account: sign in with Google and your progress is saved in the cloud, on any device"
+          },
+          "es": {
+            "texto": "Cuenta gratis: entra con Google y tu progreso queda guardado en la nube, en cualquier dispositivo"
+          }
+        },
+        {
+          "emoji": "🖼️",
+          "texto": "Fotos nas listas de categoria: veículos, armas e locais",
+          "link": "/categorias",
+          "en": {
+            "texto": "Photos in the category lists: vehicles, weapons and places"
+          },
+          "es": {
+            "texto": "Fotos en las listas de categorías: vehículos, armas y lugares"
+          }
+        }
+      ]
+    },
+    {
       "versao": "2.6",
       "data": "2026-12-07",
       "titulo": "Coleções com mapa e guias de missões",

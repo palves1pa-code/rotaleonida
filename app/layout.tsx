@@ -7,6 +7,7 @@ import { Rastreio } from "@/components/Rastreio";
 import { Novidades } from "@/components/ajuda/Novidades";
 import { Tutorial } from "@/components/ajuda/Tutorial";
 import { FaixaPrevia, Paywall } from "@/components/Paywall";
+import { Gatilhos } from "@/components/conversao/Gatilhos";
 import { PONTOS } from "@/lib/dados";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           lendarias={PONTOS.filter((p) => p.categoria === "armas-unicas").length}
         />
         <FaixaPrevia />
+        <Gatilhos locais={PONTOS.length} />
         <Novidades />
         <Tutorial />
         <Rastreio />

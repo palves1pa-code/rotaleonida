@@ -53,8 +53,47 @@ function lerBloqueado() {
   return (PASSE_ATIVO || lerPrevia()) && !temPasse();
 }
 
-/** Progresso na nuvem é do Passe: true quando tem o Passe (ou o bloqueio está desligado) */
-export const podeUsarNuvem = () => !lerBloqueado();
+// ---- conta grátis (login) ----
+// Marcar achados, missões e favoritos pede só uma conta grátis (salva na nuvem). Rotas seguem no Passe.
+const CHAVE_LOGADO = "rotaleonida:logado";
+const LOGIN_LIGADO = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+export type MotivoConta = "progresso" | "favoritos" | "entrada" | "saida";
+let contaPedida: MotivoConta | null = null;
+function estaLogado() {
+  try {
+    return localStorage.getItem(CHAVE_LOGADO) === "1";
+  } catch {
+    return false;
+  }
+}
+/** Gravado pelo login (lib/nuvem.ts) */
+export function definirLogado(v: boolean) {
+  try {
+    if (v) localStorage.setItem(CHAVE_LOGADO, "1");
+    else localStorage.removeItem(CHAVE_LOGADO);
+  } catch {}
+  avisar();
+}
+export const useLogado = () => useSyncExternalStore(assinar, estaLogado, () => false);
+export const useContaPedida = () => useSyncExternalStore(assinar, () => contaPedida, () => null);
+export const conta = {
+  /** Sem login, abre o convite para criar conta. Devolve true se barrou. */
+  exigir(m: MotivoConta) {
+    if (typeof window === "undefined" || !LOGIN_LIGADO || estaLogado() || temPasse()) return false;
+    conta.pedir(m);
+    return true;
+  },
+  pedir(m: MotivoConta) {
+    evento("conta_convite_aberto", { motivo: m });
+    contaPedida = m;
+    avisar();
+  },
+  fechar() {
+    contaPedida = null;
+    avisar();
+  },
+  loginLigado: LOGIN_LIGADO,
+};
 
 /** true quando o visitante NÃO tem o passe e o bloqueio (ou a prévia) está ligado */
 export function useBloqueado() {

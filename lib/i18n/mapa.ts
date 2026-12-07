@@ -206,6 +206,7 @@ export const MAPA: Dicionario = {
   "Coleção": { en: "Collection", es: "Colección" },
   "{n} coleções. Toque numa coleção para ver as cartas dela.": { en: "{n} collections. Tap a collection to see its cards.", es: "{n} colecciones. Toca una colección para ver sus cartas." },
   "{n} coleções. Toque numa coleção para ver os itens e traçar a rota.": { en: "{n} collections. Tap a collection to see its items and plot the route.", es: "{n} colecciones. Toca una colección para ver sus objetos y trazar la ruta." },
+  "Códigos de cofres, portas e computadores": { en: "Safe, door and computer codes", es: "Códigos de cajas fuertes, puertas y ordenadores" },
   "Rota dos {n} que faltam": { en: "Route to the {n} missing", es: "Ruta de los {n} que faltan" },
   "Relógios e visuais únicos": { en: "Watches and unique looks", es: "Relojes y looks únicos" },
   "Ark Royal, Crowex, Novak Laurent, penteados e mais": { en: "Ark Royal, Crowex, Novak Laurent, hairstyles and more", es: "Ark Royal, Crowex, Novak Laurent, peinados y más" },

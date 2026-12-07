@@ -6,7 +6,7 @@ import "server-only";
 //   MP_WEBHOOK_SECRET          (opcional) assinatura secreta dos avisos do Mercado Pago
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
-import { PRECO_PASSE } from "@/lib/passe-preco";
+import { PRECO_MINIMO, precoPasse } from "@/lib/passe-preco";
 
 const MP = "https://api.mercadopago.com";
 
@@ -58,7 +58,7 @@ export async function criarCheckout(user: { id: string; email?: string | null },
           description: "Acesso vitalício aos recursos do Passe Leonida",
           quantity: 1,
           currency_id: "BRL",
-          unit_price: PRECO_PASSE,
+          unit_price: precoPasse(),
         },
       ],
       payer: user.email ? { email: user.email } : undefined,
@@ -95,7 +95,7 @@ export async function processarPagamento(id: string, donoEsperado?: string) {
   const userId = p.external_reference;
   if (!userId || (donoEsperado && userId !== donoEsperado)) return { status: p.status, ativo: false };
   await registrarPagamento({ pagamentoId: String(p.id), userId, status: p.status, valor: p.transaction_amount, metodo: p.payment_type_id ?? null, moeda: "BRL" });
-  if (p.status === "approved" && p.transaction_amount >= PRECO_PASSE - 0.01) {
+  if (p.status === "approved" && p.transaction_amount >= PRECO_MINIMO - 0.01) {
     await ativarPasse({ userId, pagamentoId: String(p.id), valor: p.transaction_amount, metodo: p.payment_type_id ?? null, moeda: "BRL", pagoEm: p.date_approved ?? new Date().toISOString() });
     return { status: p.status, ativo: true };
   }

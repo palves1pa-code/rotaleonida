@@ -7,7 +7,7 @@ import { MARCA } from "@/lib/marca";
 import { formatarNumero } from "@/lib/texto";
 import { passe, useBloqueado, useMotivoPasse, usePrevia, useTemPasse, PINOS_GRATIS, type MotivoPasse } from "@/lib/passe";
 import { comprarPasse, jaComprei, useConta } from "@/lib/nuvem";
-import { PRECO_CHEIO, PRECO_PASSE, PRECO_USD, PRECO_USD_CHEIO } from "@/lib/passe-preco";
+import { PRECO_CHEIO, PRECO_USD_CHEIO, FIM_LANCAMENTO, lancamentoAtivo, precoPasse, precoUsd } from "@/lib/passe-preco";
 import { useRegiaoPasse } from "@/lib/passe-regiao";
 import { useT } from "@/lib/idioma";
 import { BotaoSuporte } from "./passe/BotaoSuporte";
@@ -25,7 +25,7 @@ const TITULO: Record<MotivoPasse, string> = {
 };
 
 const BENEFICIOS = [
-  "Seu progresso salvo: locais achados, missões, conquistas, roupas e favoritos, em qualquer aparelho",
+  "Rotas por coleção: relógios, cartas, visuais únicos e cada categoria do mapa",
   "Rota traçada no mapa para dinheiro, carros raros, cada categoria e o seu outfit",
   "Ranking dos carros raros e onde estão as armas lendárias",
   "Pinos ilimitados e mapa offline para usar como segunda tela",
@@ -112,8 +112,8 @@ export function Paywall({ locais, carros, lendarias }: Props) {
               <small>{t("armas lendárias")}</small>
             </div>
             <div>
-              <Cloud size={22} aria-hidden />
-              <small>{t("progresso na nuvem")}</small>
+              <Route size={22} aria-hidden />
+              <small>{t("rotas prontas")}</small>
             </div>
           </div>
           <ul className="passe-lista">
@@ -129,15 +129,15 @@ export function Paywall({ locais, carros, lendarias }: Props) {
               <p>
                 {int ? (
                   <>
-                    <s>{dolar(PRECO_USD_CHEIO)}</s> <b>{dolar(PRECO_USD)}</b>
+                    {lancamentoAtivo() && <s>{dolar(PRECO_USD_CHEIO)}</s>} <b>{dolar(precoUsd())}</b>
                   </>
                 ) : (
                   <>
-                    <s>{real(PRECO_CHEIO)}</s> <b>{real(PRECO_PASSE)}</b>
+                    {lancamentoAtivo() && <s>{real(PRECO_CHEIO)}</s>} <b>{real(precoPasse())}</b>
                   </>
                 )}
               </p>
-              <small>{t("preço de lançamento")}</small>
+              <small>{lancamentoAtivo() ? <ContagemLancamento /> : t("preço normal")}</small>
             </div>
             <span className="passe-sempre">
               <Infinity size={16} aria-hidden /> {t("Seu para sempre")}
@@ -218,10 +218,10 @@ export function SeloPasse() {
 export function CartaoPasse() {
   const t = useT();
   const regiao = useRegiaoPasse();
-  const preco = regiao.regiao === "int" ? `US$ ${PRECO_USD.toFixed(2)}` : `R$ ${PRECO_PASSE.toFixed(2).replace(".", ",")}`;
+  const preco = regiao.regiao === "int" ? `US$ ${precoUsd().toFixed(2)}` : `R$ ${precoPasse().toFixed(2).replace(".", ",")}`;
   const itens = [
     [Route, "Rotas prontas no mapa"],
-    [Cloud, "Progresso salvo na conta"],
+    [Cloud, "Progresso grátis na conta"],
     [Car, "Ranking dos carros raros"],
     [WifiOff, "Mapa sem internet"],
   ] as const;
@@ -256,5 +256,26 @@ export function CartaoPasse() {
         {t("Ver o que vem no Passe")} <ChevronRight size={16} aria-hidden />
       </span>
     </button>
+  );
+}
+
+/** "preço de lançamento até 31/12 · faltam 3 dias" (prazo real, em lib/passe-preco.ts) */
+export function ContagemLancamento() {
+  const t = useT();
+  const [agora, setAgora] = useState<number | null>(null);
+  useEffect(() => {
+    setAgora(Date.now());
+    const id = setInterval(() => setAgora(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, []);
+  const resta = agora === null ? null : FIM_LANCAMENTO - agora;
+  if (resta === null || resta <= 0) return <>{t("preço de lançamento até 31/12")}</>;
+  const dias = Math.floor(resta / 86_400_000);
+  const horas = Math.floor((resta % 86_400_000) / 3_600_000);
+  return (
+    <>
+      {t("preço de lançamento até 31/12")} ·{" "}
+      <b className="contagem">{dias > 0 ? t("faltam {d} dias e {h}h", { d: dias, h: horas }) : t("acaba hoje, faltam {h}h", { h: horas })}</b>
+    </>
   );
 }
