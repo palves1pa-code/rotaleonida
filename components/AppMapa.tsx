@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Crown, Egg, Layers, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, ChevronDown, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
+import { Crown, Egg, Layers, Watch, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, ChevronDown, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -36,6 +36,7 @@ import { BotaoConta, ConviteConta } from "./BotaoConta";
 import { IconeCategoria } from "./IconeCategoria";
 import { GanharDinheiro } from "./painel/GanharDinheiro";
 import { AtalhoColecao } from "./painel/AtalhoColecao";
+import { agruparVisuais } from "@/lib/colecoes-cliente";
 import { CartaoPasse, SeloPasse } from "./Paywall";
 import { PINOS_GRATIS, passe, useBloqueado } from "@/lib/passe";
 import { evento } from "@/lib/eventos";
@@ -713,6 +714,26 @@ export function AppMapa() {
                     Icone={Layers}
                     categoria="cartas"
                     porColecao
+                    pontos={pontos ?? []}
+                    achados={achados}
+                    onMostrar={mostrarCategorias}
+                    onRota={tracarRota}
+                    onSelecionar={(id) => {
+                      setMissaoId(null);
+                      selecionar(id, true);
+                    }}
+                  />
+                </div>
+              )}
+              {(
+                <div className="atalho-vip atalho-destaque">
+                  <span className="atalho-novo">{t("Novo")}</span>
+                  <AtalhoColecao
+                    titulo={t("Relógios e visuais únicos")}
+                    sub={t("Ark Royal, Crowex, Novak Laurent, penteados e mais")}
+                    Icone={Watch}
+                    categoria="visuais-unicos"
+                    agrupar={agruparVisuais}
                     pontos={pontos ?? []}
                     achados={achados}
                     onMostrar={mostrarCategorias}

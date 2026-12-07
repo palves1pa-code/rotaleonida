@@ -7,6 +7,8 @@ import { CATEGORIAS_GUIA } from "./guias";
 import { emIngles, fichaDoItem, fotosDoItem, fichaEn, nomeCategoriaEn, temItem, urlItem, urlItemEn } from "./itens";
 import type { Ponto } from "./tipos";
 import carrosFilme from "@/data/carros-filme.json";
+import { COLECOES, GRUPOS_COLECOES, urlColecao, urlColecaoEn } from "./colecoes";
+import { CAPITULOS, PERDIVEIS_EN, PRINCIPAIS, SECUNDARIAS, missaoPorId } from "./missoes-guia";
 
 export type Idioma = "pt" | "en";
 export type Linha = { nome: string; url: string | null; celulas: string[]; foto?: string | null };
@@ -79,6 +81,13 @@ export const CARROS_FILME: CarroFilme[] = (carrosFilme as { id: string; grupo: C
   .map((c) => ({ id: c.id, grupo: c.grupo, lembra: c.lembra, pontos: c.slugs.map(porSlug).filter((p): p is Ponto => Boolean(p)) }))
   .filter((c) => c.pontos.length);
 
+// ---------- missões ----------
+const nomeCapitulo = (c: (typeof CAPITULOS)[number], i: Idioma) =>
+  i === "en" ? (c.numero === 0 ? "Prologue" : `${c.titulo.split(":")[0].replace("Capítulo", "Chapter")}: ${c.original ?? ""}`) : c.titulo;
+const nomeMissao = (m: (typeof PRINCIPAIS)[number], i: Idioma) => (i === "en" ? (m.original ?? m.titulo) : m.titulo);
+const textoPerdivel = (t: string, i: Idioma) => (i === "en" ? (PERDIVEIS_EN[t] ?? t) : t);
+const ABA_HISTORIA = (i: Idioma) => `/?aba=historia${i === "en" ? "&lang=en" : ""}`;
+
 // ---------- as páginas ----------
 export const DICAS: Dica[] = [
   {
@@ -139,6 +148,7 @@ export const DICAS: Dica[] = [
             { nome: L(i, "Laboratórios", "Labs"), url: i === "en" ? "/en/guide/laboratorios" : "/guia/laboratorios", nota: `${daCategoria("laboratorios").length}` },
             { nome: L(i, "Tesouros e naufrágios", "Treasure and shipwrecks"), url: i === "en" ? "/en/guide/tesouro" : "/guia/tesouro", nota: `${daCategoria("tesouro").length}` },
             { nome: L(i, "Dobrões de ouro", "Gold doubloons"), url: i === "en" ? "/en/guide/dobroes" : "/guia/dobroes", nota: `${daCategoria("dobroes").length}` },
+            { nome: L(i, "Dinheiro e armas que dá para perder nas missões", "Cash and weapons you can miss in missions"), url: i === "en" ? "/en/tips/gta-6-missables" : "/dicas/perdiveis-gta-6" },
           ],
         },
       ];
@@ -189,6 +199,14 @@ export const DICAS: Dica[] = [
           linhas: wyman.map((p) => linha(p, i, [lugar(p)])),
           colunas: [L(i, "Carro", "Car"), L(i, "Onde", "Where")],
           rota: { titulo: L(i, "Rota dos carros do Wyman", "Route: Wyman's cars"), url: rota("Wyman", wyman, i) },
+        },
+        {
+          titulo: L(i, "Mais sobre carros", "More about cars"),
+          links: [
+            { nome: L(i, "Carros de filme e supercarros da vida real", "Movie cars and real-life supercars"), url: i === "en" ? "/en/tips/movie-cars-gta-6" : "/dicas/carros-de-filme-gta-6" },
+            { nome: L(i, "Garagens à venda", "Garages for sale"), url: i === "en" ? "/en/tips/garages-for-sale-gta-6" : "/dicas/garagens-a-venda-gta-6" },
+            { nome: L(i, "Pfister Growler rosa da Vanessa (perdível)", "Vanessa's pink Pfister Growler (missable)"), url: i === "en" ? "/en/tips/gta-6-missables" : "/dicas/perdiveis-gta-6" },
+          ],
         },
       ];
     },
@@ -278,7 +296,12 @@ export const DICAS: Dica[] = [
           .map((c) => ({ c, n: PONTOS.filter((p) => p.categoria === c.id).length }))
           .sort((a, b) => b.n - a.n)
           .map(({ c, n }) => ({ nome: i === "en" ? nomeCategoriaEn(c.id) : c.nome, url: i === "en" ? `/en/guide/${c.id}` : `/guia/${c.id}`, nota: `${n}` })),
-      }));
+      })).concat(
+        GRUPOS_COLECOES.map((g) => ({
+          titulo: L(i, `Coleções com mapa e fotos: ${g.titulo.toLowerCase()}`, `Collections with map and photos: ${g.tituloEn.toLowerCase()}`),
+          links: g.lista.map((c) => ({ nome: i === "en" ? c.nomeEn : c.nome, url: i === "en" ? urlColecaoEn(c) : urlColecao(c), nota: `${c.itens.length}` })),
+        })),
+      );
     },
     faq: (i) => {
       const n = (id: string) => PONTOS.filter((p) => p.categoria === id).length;
@@ -368,6 +391,113 @@ export const DICAS: Dica[] = [
         [L(i, "Tem a Christine no GTA 6?", "Is Christine in GTA 6?"), L(i, `O ${nome(ch, i)} lembra a Christine. Fica em ${lugar(ch)}.`, `The ${nome(ch, i)} looks like Christine. It is in ${lugar(ch)}.`)],
         [L(i, "Tem carro dos Caça-Fantasmas no GTA 6?", "Is there a Ghostbusters car in GTA 6?"), L(i, `O ${nome(gb, i)}, uma perua pintada de caçador de fantasmas, fica em ${lugar(gb)}.`, `The ${nome(gb, i)}, a station wagon painted like a ghost hunter's, is in ${lugar(gb)}.`)],
         [L(i, "Esses carros são oficiais dos filmes?", "Are these the official movie cars?"), L(i, "Não. São carros do jogo que lembram os originais; a ligação com cada filme é a nossa leitura de fã.", "No. They are in-game cars that resemble the originals; the link to each movie is our fan reading.")],
+      ];
+    },
+  },
+  {
+    slug: "lista-de-missoes-gta-6",
+    slugEn: "gta-6-mission-list",
+    titulo: { pt: "Lista de missões do GTA 6: todas as principais, em ordem, por capítulo", en: "GTA 6 mission list: every main mission in order, by chapter" },
+    descricao: {
+      pt: `As ${PRINCIPAIS.length} missões principais do GTA 6 na ordem, do Prólogo ao Capítulo V, com o nome original em inglês e quem você controla. Sem spoiler da história.`,
+      en: `All ${PRINCIPAIS.length} main missions in GTA 6 in order, from the Prologue to Chapter V, with the playable character. No story spoilers.`,
+    },
+    intro: {
+      pt: `São ${PRINCIPAIS.length} missões principais, divididas em um prólogo e ${CAPITULOS.length - 1} capítulos. A lista mostra só os nomes, para não estragar a história. Os resumos, as escolhas e o que dá para perder ficam na aba História do mapa, onde você marca o que já fez.`,
+      en: `There are ${PRINCIPAIS.length} main missions, split into a prologue and ${CAPITULOS.length - 1} chapters. This list shows only the names, so the story stays unspoiled. Summaries, choices and missables are in the map's Story tab, where you can tick off what you have done.`,
+    },
+    secoes: (i) => [
+      {
+        titulo: L(i, "Acompanhe no mapa", "Follow along on the map"),
+        texto: L(
+          i,
+          "Na aba História, cada missão tem resumo (com opção sem spoiler), o local no mapa e um aviso quando há algo perdível.",
+          "In the Story tab, each mission has a summary (with a no-spoiler option), its spot on the map and a warning when something is missable.",
+        ),
+        rota: { titulo: L(i, "Abrir a aba História", "Open the Story tab"), url: ABA_HISTORIA(i) },
+      },
+      ...CAPITULOS.map((c) => {
+        const lista = PRINCIPAIS.filter((m) => m.capitulo === c.numero);
+        return {
+          titulo: `${nomeCapitulo(c, i)} (${lista.length})`,
+          colunas: i === "en" ? ["Mission", "#", "Character"] : ["Missão", "Nº", "Nome original", "Personagem"],
+          linhas: lista.map((m, k) => ({
+            nome: nomeMissao(m, i),
+            url: null,
+            celulas:
+              i === "en"
+                ? [`${k + 1}`, (m.protagonistas ?? []).join(", ") || "—"]
+                : [`${k + 1}`, m.original ?? "—", (m.protagonistas ?? []).join(", ") || "—"],
+          })),
+        } satisfies Secao;
+      }),
+      {
+        titulo: L(i, "Perdíveis por capítulo", "Missables by chapter"),
+        links: [{ nome: L(i, "O que dá para perder em cada capítulo", "What you can miss in each chapter"), url: i === "en" ? "/en/tips/gta-6-missables" : "/dicas/perdiveis-gta-6" }],
+      },
+    ],
+    faq: (i) => [
+      [
+        L(i, "Quantas missões tem o GTA 6?", "How many missions are in GTA 6?"),
+        L(
+          i,
+          `${PRINCIPAIS.length} missões principais na contagem do GTABase, que inclui tarefas curtas. Outros sites contam menos (entre 74 e 108). Há ainda ${SECUNDARIAS.length} missões secundárias e de estranhos mapeadas.`,
+          `${PRINCIPAIS.length} main missions by GTABase's count, which includes short tasks. Other sites count fewer (between 74 and 108). There are also ${SECUNDARIAS.length} side and stranger missions mapped.`,
+        ),
+      ],
+      [L(i, "Quantos capítulos tem a história?", "How many chapters does the story have?"), L(i, `Um prólogo e ${CAPITULOS.length - 1} capítulos.`, `A prologue and ${CAPITULOS.length - 1} chapters.`)],
+      [L(i, "Qual é a primeira missão?", "What is the first mission?"), `${nomeMissao(PRINCIPAIS[0], i)}.`],
+    ],
+  },
+  {
+    slug: "perdiveis-gta-6",
+    slugEn: "gta-6-missables",
+    titulo: { pt: "Perdíveis do GTA 6: o que fazer antes de cada capítulo acabar", en: "GTA 6 missables: what to do before each chapter ends" },
+    descricao: {
+      pt: "Itens, armas únicas, revistas e missões opcionais que somem no GTA 6, capítulo por capítulo, com a missão que fecha cada capítulo.",
+      en: "Items, unique weapons, magazines and optional missions you can miss in GTA 6, chapter by chapter, with the mission that closes each chapter.",
+    },
+    intro: {
+      pt: "Algumas coisas só dá para pegar ou fazer num momento da história. Abaixo, o que some em cada capítulo e a missão que marca o ponto sem volta. Cada item cita a fonte. Os guias ainda divergem em alguns pontos, e avisamos onde.",
+      en: "Some things can only be picked up or done at a certain point in the story. Below is what disappears in each chapter and the mission that marks the point of no return. Each item cites its source, and we flag where guides disagree.",
+    },
+    secoes: (i) =>
+      CAPITULOS.flatMap((c): Secao[] => {
+        const daMissao = PRINCIPAIS.filter((m) => m.capitulo === c.numero).flatMap((m) =>
+          (m.perdiveis ?? []).map((p) => ({ nome: nomeMissao(m, i), texto: p.texto, fonte: p.fonte })),
+        );
+        const doCapitulo = (c.perdiveis ?? []).map((p) => ({ nome: L(i, "Capítulo", "Chapter"), texto: p.texto, fonte: p.fonte }));
+        const todos = [...daMissao, ...doCapitulo];
+        if (!todos.length) return [];
+        const fim = missaoPorId(c.pontoSemRetorno);
+        return [
+          {
+            titulo: `${nomeCapitulo(c, i)} (${todos.length})`,
+            texto: fim
+              ? L(i, `Ponto sem volta: a missão ${nomeMissao(fim, i)} fecha o capítulo. Faça o que está abaixo antes dela.`, `Point of no return: ${nomeMissao(fim, i)} closes the chapter. Do everything below before it.`)
+              : undefined,
+            colunas: [L(i, "Onde", "Where"), L(i, "O que fazer", "What to do"), L(i, "Fonte", "Source")],
+            linhas: todos.map((t) => ({ nome: t.nome, url: null, celulas: [textoPerdivel(t.texto, i), t.fonte.nome] })),
+          } satisfies Secao,
+        ];
+      }).concat([
+        {
+          titulo: L(i, "Marque o que já fez", "Tick off what you have done"),
+          texto: L(i, "Na aba História do mapa, os perdíveis aparecem junto de cada missão, e o progresso fica salvo.", "In the map's Story tab, missables show up next to each mission and your progress is saved."),
+          rota: { titulo: L(i, "Abrir a aba História", "Open the Story tab"), url: ABA_HISTORIA(i) },
+        },
+      ]),
+    faq: (i) => {
+      const c4 = missaoPorId(CAPITULOS.find((c) => c.numero === 4)?.pontoSemRetorno);
+      return [
+        [L(i, "Dá para perder coisas no GTA 6?", "Can you miss things in GTA 6?"), L(i, "Sim. Algumas armas únicas, revistas, cartas e missões opcionais só existem num trecho da história.", "Yes. Some unique weapons, magazines, cards and optional missions only exist during part of the story.")],
+        ...(c4
+          ? [[
+              L(i, "Qual o ponto sem volta do Capítulo IV?", "What is the point of no return in Chapter IV?"),
+              L(i, `${nomeMissao(c4, i)}, segundo o GTABase e o El Plano. A FandomWire também cita a saída do apartamento do Boobie e o início de VCIA Takedown.`, `${nomeMissao(c4, i)}, according to GTABase and El Plano. FandomWire also mentions leaving Boobie's apartment and starting VCIA Takedown.`),
+            ] as [string, string]]
+          : []),
+        [L(i, "Os colecionáveis do mapa somem?", "Do the map collectibles disappear?"), L(i, "Os colecionáveis espalhados pelo mapa (cartas, meteoritos, flamingos…) ficam disponíveis. Somem só os ligados a lugares da história, como as cartas do Starlet Motel.", "The collectibles spread around the map (cards, meteorites, flamingos…) stay available. Only the ones tied to story locations disappear, like the cards in the Starlet Motel.")],
       ];
     },
   },

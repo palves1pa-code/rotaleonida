@@ -21,13 +21,15 @@ interface Props {
   onSelecionar(id: string): void;
   /** Agrupa por coleção (cartas) */
   porColecao?: boolean;
+  /** Agrupamento próprio (ex.: visuais únicos por tipo); o nome do grupo passa por t() */
+  agrupar?: (lista: PontoCliente[]) => [string, PontoCliente[]][];
 }
 
-export function AtalhoColecao({ titulo, sub, Icone, categoria, pontos, achados, onMostrar, onRota, onSelecionar, porColecao }: Props) {
+export function AtalhoColecao({ titulo, sub, Icone, categoria, pontos, achados, onMostrar, onRota, onSelecionar, porColecao, agrupar }: Props) {
   const t = useT();
   const idioma = useIdioma();
   const itens = useMemo(() => pontos.filter((p) => p.categoria === categoria), [pontos, categoria]);
-  const colecoes = useMemo(() => (porColecao ? agruparPorColecao(itens) : []), [itens, porColecao]);
+  const colecoes = useMemo(() => (agrupar ? agrupar(itens) : porColecao ? agruparPorColecao(itens) : []), [itens, porColecao, agrupar]);
   if (!itens.length) return null;
   const achadas = itens.filter((p) => achados.has(p.id)).length;
   const faltam = itens.length - achadas;
@@ -72,9 +74,13 @@ export function AtalhoColecao({ titulo, sub, Icone, categoria, pontos, achados, 
         </button>
       </div>
       <div className="atalho-colecao__lista">
-        {porColecao ? (
+        {porColecao || agrupar ? (
           <>
-            <p className="atalho-colecao__dica">{t("{n} coleções. Toque numa coleção para ver as cartas dela.", { n: colecoes.length })}</p>
+            <p className="atalho-colecao__dica">
+              {agrupar
+                ? t("{n} coleções. Toque numa coleção para ver os itens e traçar a rota.", { n: colecoes.length })
+                : t("{n} coleções. Toque numa coleção para ver as cartas dela.", { n: colecoes.length })}
+            </p>
             {colecoes.map(([nome, lista]) => {
               const ok = lista.filter((p) => achados.has(p.id)).length;
               const resta = lista.length - ok;
@@ -83,14 +89,15 @@ export function AtalhoColecao({ titulo, sub, Icone, categoria, pontos, achados, 
                   <summary>
                     <ChevronRight size={16} aria-hidden className="colecao-grupo__seta" />
                     <span className="colecao-grupo__rotulo">{t("Coleção")}</span>
-                    <b>{nome}</b>
+                    <b>{agrupar ? t(nome) : nome}</b>
                     <small>
                       {ok}/{lista.length}
                     </small>
                   </summary>
                   {resta >= 2 && (
-                    <button className="chip chip-mini colecao-grupo__rota" onClick={() => onRota(`${t("Coleção")} ${nome}`, lista)}>
-                      <Route size={13} aria-hidden /> {t("Rota das {n} cartas que faltam", { n: resta })}
+                    <button className="chip chip-mini colecao-grupo__rota" onClick={() => onRota(agrupar ? t(nome) : `${t("Coleção")} ${nome}`, lista)}>
+                      <Route size={13} aria-hidden />{" "}
+                      {agrupar ? t("Rota dos {n} que faltam", { n: resta }) : t("Rota das {n} cartas que faltam", { n: resta })}
                     </button>
                   )}
                   <ul>{lista.map(linha)}</ul>

@@ -2,6 +2,71 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "2.6",
+      "data": "2026-12-07",
+      "titulo": "Coleções com mapa e guias de missões",
+      "en": {
+        "titulo": "Collections with maps and mission guides"
+      },
+      "es": {
+        "titulo": "Colecciones con mapa y guías de misiones"
+      },
+      "itens": [
+        {
+          "emoji": "⌚",
+          "texto": "Páginas de coleção com foto, mini-mapa e rota: relógios por marca, visuais únicos e cada série de cartas",
+          "qtd": 27,
+          "rotulo": "coleções",
+          "link": "/colecoes",
+          "en": {
+            "texto": "Collection pages with photos, a mini map and a route: watches by brand, unique looks and every card set",
+            "rotulo": "collections"
+          },
+          "es": {
+            "texto": "Páginas de colección con fotos, minimapa y ruta: relojes por marca, looks únicos y cada serie de cartas",
+            "rotulo": "colecciones"
+          }
+        },
+        {
+          "emoji": "🧭",
+          "texto": "Relógios e visuais únicos na aba Rotas, com rota por coleção (Ark Royal, Crowex, Novak Laurent…)",
+          "qtd": 8,
+          "rotulo": "rotas",
+          "link": "/?aba=rotas",
+          "en": {
+            "texto": "Watches and unique looks in the Routes tab, with a route per collection (Ark Royal, Crowex, Novak Laurent…)",
+            "rotulo": "routes"
+          },
+          "es": {
+            "texto": "Relojes y looks únicos en la pestaña Rutas, con ruta por colección (Ark Royal, Crowex, Novak Laurent…)",
+            "rotulo": "rutas"
+          }
+        },
+        {
+          "emoji": "📋",
+          "texto": "Guia com a lista de missões principais em ordem, por capítulo, sem spoiler",
+          "link": "/dicas/lista-de-missoes-gta-6",
+          "en": {
+            "texto": "Guide with the main mission list in order, by chapter, no spoilers"
+          },
+          "es": {
+            "texto": "Guía con la lista de misiones principales en orden, por capítulo, sin spoilers"
+          }
+        },
+        {
+          "emoji": "⚠️",
+          "texto": "Guia de perdíveis: o que fazer antes de cada capítulo acabar",
+          "link": "/dicas/perdiveis-gta-6",
+          "en": {
+            "texto": "Missables guide: what to do before each chapter ends"
+          },
+          "es": {
+            "texto": "Guía de perdibles: qué hacer antes de que termine cada capítulo"
+          }
+        }
+      ]
+    },
+    {
       "versao": "2.5",
       "data": "2026-12-06",
       "titulo": "História completa, armas e carros atualizados",
