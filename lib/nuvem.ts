@@ -270,7 +270,7 @@ export async function comprarPasse(regiao?: Regiao): Promise<ResultadoCompra> {
     const r = await fetch("/api/passe/checkout", {
       method: "POST",
       headers: { Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ regiao }),
+      body: JSON.stringify({ regiao, ref: refGuardado() }),
     });
     const j = (await r.json().catch(() => ({}))) as { url?: string; jaTem?: boolean; erro?: string };
     if (j.jaTem) {
@@ -323,4 +323,24 @@ export async function jaComprei() {
   }
   await entrarComGoogle();
   return false;
+}
+
+// ---- indicação: o código do link (?ref=) fica guardado por 60 dias e vai junto no checkout ----
+const CHAVE_REF = "rotaleonida:ref";
+export function guardarRefDaUrl() {
+  try {
+    const c = new URLSearchParams(window.location.search).get("ref")?.toUpperCase();
+    if (c && /^[A-Z0-9]{4,12}$/.test(c)) {
+      localStorage.setItem(CHAVE_REF, JSON.stringify({ c, t: Date.now() }));
+      evento("indicacao_link_aberto");
+    }
+  } catch {}
+}
+function refGuardado(): string | undefined {
+  try {
+    const v = JSON.parse(localStorage.getItem(CHAVE_REF) ?? "null") as { c: string; t: number } | null;
+    return v && Date.now() - v.t < 60 * 86_400_000 ? v.c : undefined;
+  } catch {
+    return undefined;
+  }
 }

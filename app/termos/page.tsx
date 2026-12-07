@@ -29,6 +29,16 @@ export default function Termos() {
         são gratuitos.
       </p>
 
+      <h2>Indique e ganhe</h2>
+      <p>
+        Cada conta tem um link de indicação. Quando 5 pessoas comprarem o Passe por ele, quem indicou recebe o Passe sem
+        custo. Quem já tem o Passe recebe 10% do valor de cada compra feita pelo seu link, pago por PIX (vendas em dólar são
+        convertidas para reais por uma taxa fixa definida por nós). Uma compra só conta depois de 7 dias sem reembolso. O saque
+        mínimo é de R$ 20 e o PIX é feito em até 5 dias úteis após o pedido, para a chave cadastrada pelo titular da conta.
+        Não vale indicar a si mesmo nem usar contas falsas ou compras reembolsadas; nesses casos a indicação e a comissão são
+        canceladas. As regras do programa podem mudar, sem afetar comissões já confirmadas.
+      </p>
+
       <h2>Passe Leonida</h2>
       <p>
         O Passe Leonida é um pagamento único de <b>{preco}</b> no Brasil (ou <b>US$ {precoUsd().toFixed(2)}</b> fora do Brasil) que libera, na sua conta Google, os recursos marcados com o

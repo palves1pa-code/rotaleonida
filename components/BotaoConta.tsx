@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CloudOff, Crown, LogOut, RefreshCw, Smartphone, Trash2, UserRound } from "lucide-react";
+import { CloudOff, Crown, Gift, LogOut, RefreshCw, Smartphone, Trash2, UserRound } from "lucide-react";
 import { passe, useBloqueado } from "@/lib/passe";
 import { apagarDadosDaNuvem, entrarComGoogle, iniciarConta, loginDisponivel, sair, useConta } from "@/lib/nuvem";
 import { useT } from "@/lib/idioma";
@@ -72,6 +72,9 @@ export function BotaoConta() {
               <Crown size={16} aria-hidden /> {t("Salvar na nuvem com o Passe")}
             </button>
           )}
+          <a className="chip" role="menuitem" href="/indicar">
+            <Gift size={16} aria-hidden /> {t("Indique e ganhe o Passe")}
+          </a>
           <button className="chip" role="menuitem" onClick={() => sair().then(() => setAberto(false))}>
             <LogOut size={16} aria-hidden /> {t("Sair")}
           </button>

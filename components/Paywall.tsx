@@ -171,6 +171,11 @@ export function Paywall({ locais, carros, lendarias }: Props) {
           <button className="passe-depois" onClick={entrar} disabled={ocupado}>
             {conta.usuario ? t("Já comprei? Conferir meu Passe") : t("Já comprei? Entrar com o Google")}
           </button>
+          {!int && (
+            <a className="passe-indicar" href="/indicar" onClick={() => passe.fechar()}>
+              {t("Prefere não pagar? Indique 5 amigos e ganhe o Passe grátis")}
+            </a>
+          )}
           <BotaoSuporte />
           <p className="passe-nota">
             {t("Ao comprar, você concorda com os")}{" "}

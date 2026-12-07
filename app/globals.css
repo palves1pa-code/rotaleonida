@@ -1857,3 +1857,27 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .codigo__aviso svg { vertical-align: -2px; }
 .codigo__fontes { color: var(--rl-text-muted); font-size: 12.5px !important; }
 .codigo__num--longo { font-size: 15px; letter-spacing: .02em; max-width: 58%; overflow-wrap: anywhere; }
+
+/* ===== Indique e ganhe ===== */
+.indicar { display: grid; gap: var(--rl-space-4); margin-top: var(--rl-space-4); }
+.indicar section { padding: 16px; border-radius: 16px; background: var(--rl-surface); border: 1px solid var(--rl-border); }
+.indicar h2 { display: flex; align-items: center; gap: 8px; margin-top: 0; }
+.indicar-link__caixa { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--rl-noite-2); margin-bottom: 12px; }
+.indicar-link__caixa code { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--rl-manga); font-size: 15px; }
+.indicar-progresso { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0 10px; }
+.indicar-progresso span { height: 12px; border-radius: 99px; background: var(--rl-noite-2); border: 1px solid var(--rl-border); }
+.indicar-progresso .espera { background: rgb(255 193 69 / .35); }
+.indicar-progresso .ok { background: var(--rl-grad-neon); border-color: transparent; }
+.indicar-saldo b { font-family: var(--rl-font-display); font-size: 34px; color: #fff; }
+.indicar-saldo small { color: var(--rl-text-muted); }
+.indicar-pix { display: grid; gap: 10px; margin: 12px 0; }
+.indicar-pix label { display: grid; gap: 4px; font-size: 13px; color: var(--rl-text-muted); }
+.indicar-pix input, .indicar-pix select { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--rl-border); background: var(--rl-noite-2); color: var(--rl-text); font: inherit; font-size: 16px; }
+.indicar-pix .chip { justify-self: start; }
+.indicar-aviso { color: var(--rl-manga); font-weight: 600; }
+.indicar-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.indicar-lista li { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--rl-border); }
+.indicar-lista small { color: var(--rl-text-muted); }
+.indicar-regras ol { padding-left: 20px; display: grid; gap: 8px; margin: 0; }
+.indicar-regras svg { vertical-align: -3px; color: var(--rl-manga); }
+.passe-indicar { display: block; text-align: center; margin-top: 10px; font-size: 13.5px; color: var(--rl-text-muted); }

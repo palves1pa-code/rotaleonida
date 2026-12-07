@@ -271,6 +271,8 @@ export const CARTOES: Dicionario = {
   "Criar conta grátis": { en: "Create free account", es: "Crear cuenta gratis" },
   "Instalar o app e voltar com um toque": { en: "Install the app and come back in one tap", es: "Instalar la app y volver con un toque" },
   "No iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início.": { en: "On iPhone: tap Share, then Add to Home Screen.", es: "En iPhone: toca Compartir y luego Añadir a pantalla de inicio." },
+  "Prefere não pagar? Indique 5 amigos e ganhe o Passe grátis": { en: "Rather not pay? Refer 5 friends and get the Pass for free", es: "¿Prefieres no pagar? Invita a 5 amigos y gana el Passe gratis" },
+  "Indique e ganhe o Passe": { en: "Refer and earn the Pass", es: "Invita y gana el Passe" },
   "preço de lançamento": { en: "launch price", es: "precio de lanzamiento" },
   "Seu para sempre": { en: "Yours forever", es: "Tuyo para siempre" },
   "Liberar meu Passe": { en: "Unlock my Passe", es: "Desbloquear mi Passe" },

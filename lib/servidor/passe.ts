@@ -129,6 +129,13 @@ export async function ativarPasse(r: Omit<Registro, "status"> & { pagoEm: string
     pago_em: r.pagoEm,
     atualizado_em: new Date().toISOString(),
   });
+  // Veio por um link de indicação? Registra para quem indicou (Passe grátis ou comissão, depois de 7 dias)
+  try {
+    const { registrarIndicacao } = await import("./indicacoes");
+    await registrarIndicacao({ pagamentoId: r.pagamentoId, compradorId: r.userId, valor: r.valor, moeda: r.moeda });
+  } catch (e) {
+    console.error("indicação", e);
+  }
 }
 
 /** Reembolso ou contestação: desliga o Passe só se ele veio deste pagamento */
@@ -136,6 +143,8 @@ export async function marcarReembolso(pagamentoId: string, status: string) {
   const db = admin();
   await db.from("pagamentos").update({ status, atualizado_em: new Date().toISOString() }).eq("pagamento_id", pagamentoId);
   await db.from("passes").update({ status: "reembolsado", atualizado_em: new Date().toISOString() }).eq("pagamento_id", pagamentoId);
+  const { estornarIndicacao } = await import("./indicacoes");
+  await estornarIndicacao(pagamentoId).catch((e) => console.error("estorno da indicação", e));
 }
 
 /** Confere a assinatura do aviso do Mercado Pago (se MP_WEBHOOK_SECRET estiver definido) */

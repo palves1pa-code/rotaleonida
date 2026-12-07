@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Check, Cloud, Crown, Download, Map as IconeMapa, Smartphone, X } from "lucide-react";
 import { conta, passe, useContaPedida, useLogado, useTemPasse, type MotivoConta } from "@/lib/passe";
-import { entrarComGoogle } from "@/lib/nuvem";
+import { entrarComGoogle, guardarRefDaUrl } from "@/lib/nuvem";
 import { lancamentoAtivo, PRECO_CHEIO, PRECO_USD_CHEIO, precoPasse, precoUsd } from "@/lib/passe-preco";
 import { useRegiaoPasse } from "@/lib/passe-regiao";
 import { useInstalarApp } from "@/lib/offline";
@@ -53,6 +53,8 @@ export function Gatilhos({ locais }: { locais: number }) {
   const temPasse = useTemPasse();
   const caminho = usePathname();
   const fora = caminho?.startsWith("/admin");
+
+  useEffect(() => guardarRefDaUrl(), []);
 
   // entrada
   useEffect(() => {

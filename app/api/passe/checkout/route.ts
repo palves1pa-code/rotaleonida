@@ -1,6 +1,7 @@
 import { bancoConfigurado, criarCheckout, passeDoUsuario, usuarioDoPedido } from "@/lib/servidor/passe";
 import { regiaoDoPedido, regioesDisponiveis } from "@/lib/servidor/regiao";
 import { criarCheckoutStripe } from "@/lib/servidor/stripe";
+import { ligarIndicado } from "@/lib/servidor/indicacoes";
 
 /**
  * POST /api/passe/checkout { regiao?: "br" | "int" } — cria o pagamento do Passe para o usuário logado.
@@ -11,7 +12,8 @@ export async function POST(req: Request) {
   const user = await usuarioDoPedido(req);
   if (!user) return Response.json({ erro: "precisa_login" }, { status: 401 });
   if (await passeDoUsuario(user.id)) return Response.json({ jaTem: true });
-  const { regiao: escolhida } = (await req.json().catch(() => ({}))) as { regiao?: string };
+  const { regiao: escolhida, ref } = (await req.json().catch(() => ({}))) as { regiao?: string; ref?: string };
+  if (ref) await ligarIndicado(user.id, ref).catch((e) => console.error("ligar indicado", e));
   const regiao = regiaoDoPedido(req, escolhida);
   const origem = new URL(req.url).origin;
   try {
