@@ -1881,3 +1881,25 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .indicar-regras ol { padding-left: 20px; display: grid; gap: 8px; margin: 0; }
 .indicar-regras svg { vertical-align: -3px; color: var(--rl-manga); }
 .passe-indicar { display: block; text-align: center; margin-top: 10px; font-size: 13.5px; color: var(--rl-text-muted); }
+
+/* checklist dos 100% (/conquistas) */
+.checklist-cem { margin: var(--rl-space-3) 0 var(--rl-space-5); }
+.checklist-cem__bloco h3 { margin: var(--rl-space-4) 0 var(--rl-space-2); font-size: var(--rl-text-lg); }
+.checklist-cem ul { list-style: none; margin: 0; padding: 0; }
+.checklist-cem li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(3rem, 1fr) auto auto; align-items: center; gap: var(--rl-space-2); padding: 4px 0; }
+.checklist-cem li.completa .checklist-cem__nome::after { content: " ✓"; color: var(--rl-mint, #4cc38a); }
+.checklist-cem__nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.checklist-cem__barra { height: 8px; border-radius: 4px; background: var(--rl-border); overflow: hidden; }
+.checklist-cem__barra span { display: block; height: 100%; border-radius: 4px; }
+.checklist-cem__num { font-variant-numeric: tabular-nums; font-size: var(--rl-text-sm); min-width: 4.5em; text-align: right; }
+
+/* ficha: navegação na categoria e nota pessoal */
+.cartao-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--rl-space-2); margin-top: var(--rl-space-3); }
+.cartao-nav__pos { font-variant-numeric: tabular-nums; font-size: var(--rl-text-sm); }
+.cartao-nav__pos small { color: var(--rl-text-muted); }
+.cartao-nav__perto { margin-left: auto; }
+.cartao-nota { margin-top: var(--rl-space-3); }
+.cartao-nota textarea { width: 100%; font: inherit; padding: var(--rl-space-2); border-radius: 8px; border: 1px solid var(--rl-border); background: var(--rl-surface, transparent); color: inherit; resize: vertical; }
+.cartao-nota__acoes { display: flex; gap: var(--rl-space-2); margin-top: var(--rl-space-2); }
+.cartao-nota__texto { display: flex; gap: var(--rl-space-2); align-items: flex-start; width: 100%; text-align: left; background: color-mix(in srgb, var(--rl-border) 40%, transparent); border: 0; border-radius: 8px; padding: var(--rl-space-2); color: inherit; font: inherit; cursor: pointer; white-space: pre-wrap; }
+.cartao-nota__texto svg { flex: none; margin-top: 3px; }

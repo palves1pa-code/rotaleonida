@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Check, ExternalLink, Route, RouteOff, Share2, Star, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Navigation, NotebookPen, Route, RouteOff, Share2, Star, X } from "lucide-react";
+import { NOTA_MAX, notas, useNotas } from "@/lib/notas";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Missao } from "@/lib/missoes-cliente";
 import { urlFotoRaro, useFichaRaro } from "@/lib/raros";
@@ -28,20 +29,35 @@ interface Props {
   onAlternarRota?(): void;
   /** Abre o formulário "Algo errado aqui?" */
   onReportar?(): void;
+  /** Posição na categoria e navegação entre os itens dela */
+  navegacao?: { posicao: number; total: number; faltam: number; onAnterior(): void; onProximo(): void; onMaisPerto: (() => void) | null };
 }
+
+/** Grupos em que "o mais perto que falta" faz sentido (coleções e atividades) */
+const GRUPOS_CACA = new Set(["raros", "colecionaveis", "manobras", "crime", "diversao"]);
 
 export function linkMapsReal(p: { realNome: string | null; realEndereco: string | null }) {
   const q = [p.realNome, p.realEndereco].filter(Boolean).join(", ");
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
-export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao, favorito = false, onAlternarFavorito, naRota = false, onAlternarRota, onReportar }: Props) {
+export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, missoes = [], onAbrirMissao, favorito = false, onAlternarFavorito, naRota = false, onAlternarRota, onReportar, navegacao }: Props) {
   const t = useT();
   const idioma = useIdioma();
   const cat = CATEGORIA_POR_ID[p.categoria];
   const [copiado, setCopiado] = useState(false);
   const raro = useFichaRaro(p.id);
   const [ampliada, setAmpliada] = useState<{ src: string; tipo: string } | null>(null);
+  const todasNotas = useNotas();
+  const nota = todasNotas[p.id] ?? "";
+  const [editandoNota, setEditandoNota] = useState(false);
+  const [rascunho, setRascunho] = useState(nota);
+  useEffect(() => {
+    setEditandoNota(false);
+    setRascunho(todasNotas[p.id] ?? "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [p.id]);
+  const caca = GRUPOS_CACA.has(cat.grupo);
   const fotos = [
     p.fotoJogo && { tipo: t("No jogo"), src: urlFoto(`${p.id.replace(/^gtadb-/, "")},ig`) },
     p.fotoReal && { tipo: t("Na vida real"), src: urlFoto(`${p.id.replace(/^gtadb-/, "")},rl`) },
@@ -205,6 +221,63 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
         </button>
       </div>
       {copiado && <p className="dica">{t("Link copiado!")}</p>}
+
+      {navegacao && navegacao.total > 1 && (
+        <div className="cartao-nav">
+          <button className="icone-btn" onClick={navegacao.onAnterior} aria-label={t("Anterior")}>
+            <ChevronLeft size={18} />
+          </button>
+          <span className="cartao-nav__pos">
+            {navegacao.posicao} / {navegacao.total}
+            {caca && <small> · {navegacao.faltam === 0 ? t("todos achados") : t("faltam {n}", { n: navegacao.faltam })}</small>}
+          </span>
+          <button className="icone-btn" onClick={navegacao.onProximo} aria-label={t("Próximo")}>
+            <ChevronRight size={18} />
+          </button>
+          {caca && navegacao.onMaisPerto && (
+            <button className="chip chip-mini cartao-nav__perto" onClick={navegacao.onMaisPerto}>
+              <Navigation size={14} aria-hidden /> {t("Mais perto que falta")}
+            </button>
+          )}
+        </div>
+      )}
+
+      <div className="cartao-nota">
+        {editandoNota ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (notas.definir(p.id, rascunho)) setEditandoNota(false);
+            }}
+          >
+            <textarea
+              value={rascunho}
+              onChange={(e) => setRascunho(e.target.value)}
+              maxLength={NOTA_MAX}
+              rows={3}
+              autoFocus
+              placeholder={t("Ex.: voltar à noite, precisa de carro rápido…")}
+              aria-label={t("Nota pessoal")}
+            />
+            <div className="cartao-nota__acoes">
+              <button className="chip chip-mini" type="submit">
+                {t("Salvar nota")}
+              </button>
+              <button className="chip chip-mini" type="button" onClick={() => (setRascunho(nota), setEditandoNota(false))}>
+                {t("Cancelar")}
+              </button>
+            </div>
+          </form>
+        ) : nota ? (
+          <button className="cartao-nota__texto" onClick={() => setEditandoNota(true)} aria-label={t("Editar nota pessoal")}>
+            <NotebookPen size={14} aria-hidden /> <span>{nota}</span>
+          </button>
+        ) : (
+          <button className="cartao-sugerir" onClick={() => setEditandoNota(true)}>
+            <NotebookPen size={14} aria-hidden /> {t("Adicionar nota pessoal")}
+          </button>
+        )}
+      </div>
       {onReportar && (
         <p className="cartao-rodape">
           <button className="cartao-sugerir" onClick={onReportar}>{t("Algo errado aqui? Avise a gente")}</button>

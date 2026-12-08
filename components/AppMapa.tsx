@@ -223,9 +223,12 @@ export function AppMapa() {
     const url = new URL(window.location.href);
     if (selecionado) url.searchParams.set("p", selecionado.slug);
     else url.searchParams.delete("p");
-    url.searchParams.delete("categoria");
+    // uma categoria só no mapa: o link compartilhado abre o mapa já filtrado (?categoria=id)
+    const unica = ativas.size === 1 ? [...ativas][0] : null;
+    if (unica && !selecionado) url.searchParams.set("categoria", unica);
+    else url.searchParams.delete("categoria");
     window.history.replaceState(null, "", url);
-  }, [pontos, selecionado]);
+  }, [pontos, selecionado, ativas]);
 
   const termo = normalizar(buscaAdiada);
   // buscou algo estando em Rotas/História: volta para Lugares, onde aparecem os resultados
@@ -287,6 +290,34 @@ export function AppMapa() {
     },
     [porId],
   );
+
+  // Ficha: posição na categoria, setas e "mais perto que falta"
+  const naCategoria = useMemo(() => {
+    if (!selecionado || !pontos) return null;
+    const lista = pontos.filter((p) => p.categoria === selecionado.categoria);
+    const i = lista.findIndex((p) => p.id === selecionado.id);
+    let perto: PontoCliente | null = null;
+    let menor = Infinity;
+    let faltam = 0;
+    for (const p of lista) {
+      if (achados.has(p.id)) continue;
+      faltam++;
+      if (p.id === selecionado.id) continue;
+      const d = Math.hypot(p.lngLat[0] - selecionado.lngLat[0], p.lngLat[1] - selecionado.lngLat[1]);
+      if (d < menor) (menor = d), (perto = p);
+    }
+    return { lista, i, perto, faltam };
+  }, [selecionado, pontos, achados]);
+  const navegacao = naCategoria && naCategoria.i >= 0
+    ? {
+        posicao: naCategoria.i + 1,
+        total: naCategoria.lista.length,
+        faltam: naCategoria.faltam,
+        onAnterior: () => selecionar(naCategoria.lista[(naCategoria.i - 1 + naCategoria.lista.length) % naCategoria.lista.length].id, true),
+        onProximo: () => selecionar(naCategoria.lista[(naCategoria.i + 1) % naCategoria.lista.length].id, true),
+        onMaisPerto: naCategoria.perto ? () => selecionar(naCategoria.perto!.id, true) : null,
+      }
+    : undefined;
 
   // Sem spoiler: o capítulo é deduzido das missões marcadas (e salvo, para a nuvem)
   useEffect(() => {
@@ -1106,6 +1137,7 @@ export function AppMapa() {
             naRota={naMinhaRota.has(selecionado.id)}
             onAlternarRota={() => minhaRotaStore.definir(selecionado.id, !naMinhaRota.has(selecionado.id))}
             onReportar={() => setPedidoSugestao({ tipo: "erro", pontoId: selecionado.id, nomePonto: tituloPonto(selecionado), lngLat: selecionado.lngLat })}
+            navegacao={navegacao}
           />
         )
       )}

@@ -48,6 +48,17 @@ export const CARTOES: Dicionario = {
   "Favoritar": { en: "Add to favorites", es: "Agregar a favoritos" },
   "Compartilhar": { en: "Share", es: "Compartir" },
   "Link copiado!": { en: "Link copied!", es: "¡Enlace copiado!" },
+  "Anterior": { en: "Previous", es: "Anterior" },
+  "Próximo": { en: "Next", es: "Siguiente" },
+  "todos achados": { en: "all found", es: "todos encontrados" },
+  "faltam {n}": { en: "{n} left", es: "faltan {n}" },
+  "Mais perto que falta": { en: "Nearest missing", es: "El más cercano que falta" },
+  "Ex.: voltar à noite, precisa de carro rápido…": { en: "E.g. come back at night, needs a fast car…", es: "Ej.: volver de noche, hace falta un coche rápido…" },
+  "Nota pessoal": { en: "Personal note", es: "Nota personal" },
+  "Salvar nota": { en: "Save note", es: "Guardar nota" },
+  "Cancelar": { en: "Cancel", es: "Cancelar" },
+  "Editar nota pessoal": { en: "Edit personal note", es: "Editar nota personal" },
+  "Adicionar nota pessoal": { en: "Add a personal note", es: "Añadir una nota personal" },
   "Monte seu arsenal (beta)": { en: "Build your arsenal (beta)", es: "Arma tu arsenal (beta)" },
   "Página do local": { en: "Location page", es: "Página del lugar" },
   "(mapgenie.io), traduzido e usado com autorização. Mapa base: gtadb.org (CC BY 4.0)": {
@@ -211,9 +222,9 @@ export const CARTOES: Dicionario = {
     en: "Your progress saved: found locations, missions, achievements, outfits and favorites, on any device",
     es: "Tu progreso guardado: lugares encontrados, misiones, logros, ropa y favoritos, en cualquier dispositivo",
   },
-  "Rota traçada no mapa para dinheiro, carros raros, cada categoria e o seu outfit": {
-    en: "Routes drawn on the map for money, rare cars, every category and your outfit",
-    es: "Rutas trazadas en el mapa para dinero, autos raros, cada categoría y tu outfit",
+  "Rotas completas, sem limite de paradas: dinheiro, carros raros, cada categoria e o seu outfit": {
+    en: "Full routes with no stop limit: money, rare cars, every category and your outfit",
+    es: "Rutas completas, sin límite de paradas: dinero, autos raros, cada categoría y tu outfit",
   },
   "Ranking dos carros raros e onde estão as armas lendárias": {
     en: "Rare car ranking and where the legendary weapons are",
