@@ -2,6 +2,95 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "2.9",
+      "data": "2026-12-08",
+      "titulo": "Em que capítulo você está, histórico de achados e guias novos",
+      "en": {
+        "titulo": "Pick your chapter, found history and new guides"
+      },
+      "es": {
+        "titulo": "En qué capítulo estás, historial de hallazgos y guías nuevas"
+      },
+      "itens": [
+        {
+          "emoji": "📖",
+          "texto": "Aba História: diga em que capítulo você está e as missões anteriores já ficam marcadas",
+          "en": {
+            "texto": "Story tab: tell us which chapter you are in and earlier missions get ticked"
+          },
+          "es": {
+            "texto": "Pestaña Historia: di en qué capítulo estás y las misiones anteriores quedan marcadas"
+          }
+        },
+        {
+          "emoji": "🕒",
+          "texto": "Últimos achados com data e hora, na página de platina",
+          "link": "/conquistas",
+          "en": {
+            "texto": "Latest finds with date and time, on the platinum page"
+          },
+          "es": {
+            "texto": "Últimos hallazgos con fecha y hora, en la página de platino"
+          }
+        },
+        {
+          "emoji": "🏎️",
+          "texto": "Melhores veículos por uso: mais rápidos, fuga, assalto, motos e terra",
+          "link": "/dicas/melhores-veiculos-gta-6",
+          "en": {
+            "texto": "Best vehicles by use: fastest, getaway, heist, bikes and off-road"
+          },
+          "es": {
+            "texto": "Mejores vehículos por uso: más rápidos, huida, atraco, motos y tierra"
+          }
+        },
+        {
+          "emoji": "🔑",
+          "texto": "Guia de registro de carros: Moses, Pay 'n' Spray, Randy, vagas e Scooter Bros",
+          "link": "/dicas/registrar-carro-gta-6",
+          "en": {
+            "texto": "Car registration guide: Moses, Pay 'n' Spray, Randy, spots and Scooter Bros"
+          },
+          "es": {
+            "texto": "Guía de registro de coches: Moses, Pay 'n' Spray, Randy, plazas y Scooter Bros"
+          }
+        },
+        {
+          "emoji": "🏦",
+          "texto": "Banco: limite da BuckMe por capítulo e o que fazer com dinheiro pendente",
+          "link": "/dicas/banco-limite-buckme-gta-6",
+          "en": {
+            "texto": "Bank: BuckMe limit per chapter and what to do with pending money"
+          },
+          "es": {
+            "texto": "Banco: límite de BuckMe por capítulo y qué hacer con el dinero pendiente"
+          }
+        },
+        {
+          "emoji": "🛠️",
+          "texto": "Atualizações do jogo e status dos glitches",
+          "link": "/dicas/atualizacoes-e-glitches-gta-6",
+          "en": {
+            "texto": "Game updates and glitch status"
+          },
+          "es": {
+            "texto": "Actualizaciones del juego y estado de los glitches"
+          }
+        },
+        {
+          "emoji": "🧘",
+          "texto": "Platina: meditações, perdíveis e platinar depois de zerar",
+          "link": "/dicas/perdiveis-gta-6",
+          "en": {
+            "texto": "Platinum: meditations, missables and platinum after the story"
+          },
+          "es": {
+            "texto": "Platino: meditaciones, perdibles y platinar después de terminar"
+          }
+        }
+      ]
+    },
+    {
       "versao": "2.8",
       "data": "2026-12-08",
       "titulo": "Checklist dos 100%, melhores armas e notas na ficha",
