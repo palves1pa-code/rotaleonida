@@ -103,6 +103,11 @@ export const PAINEL: Dicionario = {
   "Ver detalhes": { en: "Show details", es: "Ver detalles" },
   "(área)": { en: "(area)", es: "(zona)" },
   "Sem spoiler: ligado": { en: "Spoiler-free: on", es: "Sin spoilers: activado" },
+  "Em que capítulo você está?": { en: "Which chapter are you on?", es: "¿En qué capítulo estás?" },
+  "Zerei": { en: "Finished", es: "Terminado" },
+  "o fim da história": { en: "the end of the story", es: "el final de la historia" },
+  "Marcar como concluídas as {n} missões principais antes de {capitulo}?": { en: "Mark the {n} main missions before {capitulo} as done?", es: "¿Marcar como completadas las {n} misiones principales antes de {capitulo}?" },
+  "Toque no seu capítulo: as missões anteriores ficam marcadas e aparece o que fazer antes de avançar, sem spoiler do que vem depois.": { en: "Tap your chapter: earlier missions get ticked and you see what to do before moving on, with no spoilers of what comes next.", es: "Toca tu capítulo: las misiones anteriores quedan marcadas y ves qué hacer antes de avanzar, sin spoilers de lo que viene." },
   "Sem spoiler: desligado": { en: "Spoiler-free: off", es: "Sin spoilers: desactivado" },
   "Marque cada missão ao concluir: a próxima aparece na hora, aqui e no mapa. Desligue para ver a história inteira.": {
     en: "Check off each mission when done: the next one shows up right away, here and on the map. Turn off to see the whole story.",

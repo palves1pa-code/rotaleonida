@@ -14,6 +14,8 @@ import {
   type Perdivel,
 } from "@/lib/missoes-cliente";
 import { progresso } from "@/lib/progresso";
+import { conta } from "@/lib/passe";
+import { evento } from "@/lib/eventos";
 import { useIdioma, useT } from "@/lib/idioma";
 
 type T = ReturnType<typeof useT>;
@@ -165,6 +167,21 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
           : t("Mostrando a história inteira, com spoilers.")}{" "}
         {t("{feitas} de {total} concluídas.", { feitas, total: ordem.length })}
       </p>
+
+      <EmQueCapitulo
+        capitulos={dados.capitulos.map((c) => c.numero)}
+        atual={capituloPeloProgresso(dados.principais, concluidas)}
+        onEscolher={(n) => {
+          const antes = ordem.filter((m) => m.capitulo !== null && m.capitulo < n && !concluidas.has(m.id)).map((m) => m.id);
+          const nome = n === TERMINEI ? t("o fim da história") : NOME_CAP(n, t);
+          if (!antes.length) return;
+          if (!confirm(t("Marcar como concluídas as {n} missões principais antes de {capitulo}?", { n: antes.length, capitulo: nome }))) return;
+          if (conta.exigir("progresso")) return;
+          progresso.substituir([...progresso.ler(), ...antes]);
+          evento("capitulo_escolhido", { capitulo: n });
+        }}
+        t={t}
+      />
 
       {dados.capitulos.map((c) => {
         const missoes = ordem.filter((m) => m.capitulo === c.numero);
@@ -335,5 +352,23 @@ function ListaPerdiveis({ itens }: { itens: Perdivel[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** "Em que capítulo você está?": marca de uma vez as missões principais anteriores */
+function EmQueCapitulo({ capitulos, atual, onEscolher, t }: { capitulos: number[]; atual: number; onEscolher(n: number): void; t: T }) {
+  const opcoes = [...capitulos.filter((n) => n > 0), TERMINEI];
+  return (
+    <div className="em-que-capitulo">
+      <span className="rotulo-placa">{t("Em que capítulo você está?")}</span>
+      <div className="em-que-capitulo__chips" role="group" aria-label={t("Em que capítulo você está?")}>
+        {opcoes.map((n) => (
+          <button key={n} className={`chip chip-mini ${atual === n ? "ativo" : ""}`} aria-pressed={atual === n} onClick={() => onEscolher(n)}>
+            {n === TERMINEI ? t("Zerei") : ["", "I", "II", "III", "IV", "V"][n] ?? n}
+          </button>
+        ))}
+      </div>
+      <p className="dica">{t("Toque no seu capítulo: as missões anteriores ficam marcadas e aparece o que fazer antes de avançar, sem spoiler do que vem depois.")}</p>
+    </div>
   );
 }
