@@ -6,6 +6,8 @@ import { MapPin } from "lucide-react";
 import { CATEGORIA_POR_ID, GRUPO_POR_ID } from "@/lib/categorias";
 import { decodificar, type PontoCliente } from "@/lib/pontos-cliente";
 import { useAchados } from "@/lib/progresso";
+import { useQuando } from "@/lib/progresso/quando";
+import { tituloPonto } from "@/lib/pontos-cliente";
 import { urlDados } from "@/lib/versao";
 import type { CategoriaId } from "@/lib/tipos";
 
@@ -19,6 +21,7 @@ const BLOCOS: [string, CategoriaId[]][] = [
 
 export function ChecklistCem() {
   const achados = useAchados();
+  const quando = useQuando();
   const [pontos, setPontos] = useState<PontoCliente[] | null>(null);
   useEffect(() => {
     fetch(urlDados("pontos.min.json"))
@@ -83,10 +86,54 @@ export function ChecklistCem() {
           </ul>
         </div>
       ))}
+      <UltimosAchados pontos={pontos} quando={quando} achados={achados} />
       <p className="aviso-dados">
         Conta o que está no nosso mapa, não o menu do jogo: o 100% do jogo pede só uma parte de algumas coleções e inclui coisas
         que não ficam no mapa (missões, desafios). Marque os itens no mapa e eles aparecem aqui.
       </p>
     </section>
+  );
+}
+
+const dataHora = (t: number) =>
+  new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+/** Histórico: o que foi marcado por último, com dia e hora */
+function UltimosAchados({ pontos, quando, achados }: { pontos: PontoCliente[]; quando: Record<string, number>; achados: ReadonlySet<string> }) {
+  const [todos, setTodos] = useState(false);
+  const porId = useMemo(() => new Map(pontos.map((p) => [p.id, p])), [pontos]);
+  const lista = Object.entries(quando)
+    .filter(([id]) => achados.has(id) && porId.has(id))
+    .sort((a, b) => b[1] - a[1]);
+  return (
+    <div className="checklist-cem__bloco ultimos-achados">
+      <h3>Seus últimos achados</h3>
+      {lista.length === 0 ? (
+        <p className="dica">Quando você marcar um item no mapa, ele aparece aqui com o dia e a hora.</p>
+      ) : (
+        <>
+          <ul>
+            {lista.slice(0, todos ? 200 : 15).map(([id, t]) => {
+              const p = porId.get(id)!;
+              return (
+                <li key={id}>
+                  <Link href={`/?p=${p.slug}`} prefetch={false}>
+                    {tituloPonto(p)}
+                  </Link>
+                  <small>
+                    {CATEGORIA_POR_ID[p.categoria]?.singular} · {dataHora(t)}
+                  </small>
+                </li>
+              );
+            })}
+          </ul>
+          {lista.length > 15 && !todos && (
+            <button className="chip chip-mini" onClick={() => setTodos(true)}>
+              Ver todos ({lista.length})
+            </button>
+          )}
+        </>
+      )}
+    </div>
   );
 }

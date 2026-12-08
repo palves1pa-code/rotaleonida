@@ -1,6 +1,7 @@
 import type { ProgressoStore } from "./tipos";
 import { conta, passe } from "../passe";
 import { evento } from "../eventos";
+import { quando } from "./quando";
 
 const VAZIO: ReadonlySet<string> = new Set();
 
@@ -58,6 +59,7 @@ export class LocalStorageProgresso implements ProgressoStore {
     else novo.delete(id);
     this.atual = novo;
     this.salvar();
+    if (!favorito && !rota) quando.registrar(id, achado);
     this.avisar();
   }
 
