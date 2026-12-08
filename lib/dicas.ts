@@ -8,6 +8,7 @@ import { emIngles, fichaDoItem, fotosDoItem, fichaEn, nomeCategoriaEn, temItem, 
 import type { Ponto } from "./tipos";
 import carrosFilme from "@/data/carros-filme.json";
 import dadosArmas from "@/data/armas.json";
+import dadosVeiculos from "@/data/veiculos.json";
 import { COLECOES, GRUPOS_COLECOES, urlColecao, urlColecaoEn } from "./colecoes";
 import { CAPITULOS, PERDIVEIS_EN, PRINCIPAIS, SECUNDARIAS, missaoPorId } from "./missoes-guia";
 
@@ -81,6 +82,39 @@ const linhaArma = (a: ArmaAtrib, i: Idioma, valor: string): Linha => ({
   celulas: [tipoArma(a.tipo, i), valor, a.preco ? fmt(a.preco, i) : "—"],
 });
 
+// ---------- ranking de veículos por uso (atributos de 0 a 100, data/veiculos.json) ----------
+type VStats = { velocidade: number; aceleracao: number; asfalto: number; terra: number; resistencia: number };
+type Veic = { nome: string; classe: string; lugares?: number; registravel?: boolean | null; pontoId?: string; stats?: VStats };
+const VEICS = (dadosVeiculos.veiculos as unknown as Veic[]).filter((v): v is Veic & { stats: VStats } => Boolean(v.stats));
+const PONTO_POR_ID = new Map(PONTOS.map((p) => [p.id, p]));
+const CLASSE_EN: Record<string, string> = {
+  Muscle: "Muscle", Moto: "Motorcycle", SUV: "SUV", Picape: "Pickup", "Cupê": "Coupe", "Sedã": "Sedan", Esportivo: "Sports",
+  Van: "Van", Superesportivo: "Super", "Utilitário": "Utility", "Off-road": "Off-road", "Emergência": "Emergency",
+  Comercial: "Commercial", "Serviço": "Service", "Clássico esportivo": "Sports classic", Industrial: "Industrial", Militar: "Military",
+};
+const linhaVeic = (v: Veic & { stats: VStats }, i: Idioma, valor: number): Linha => {
+  const p = v.pontoId ? PONTO_POR_ID.get(v.pontoId) : undefined;
+  const ok = p && temItem(p);
+  return {
+    nome: v.nome,
+    url: ok ? url(p, i) : null,
+    celulas: [
+      i === "en" ? (CLASSE_EN[v.classe] ?? v.classe) : v.classe,
+      String(Math.round(valor)),
+      v.registravel === true ? L(i, "Sim", "Yes") : v.registravel === false ? L(i, "Não", "No") : "—",
+    ],
+    foto: ok ? (fotosDoItem(p)[0] ?? null) : null,
+  };
+};
+const USOS: { id: string; pt: string; en: string; textoPt: string; textoEn: string; filtro?: (v: Veic & { stats: VStats }) => boolean; nota: (s: VStats) => number }[] = [
+  { id: "velocidade", pt: "Os 10 mais rápidos", en: "Top 10 fastest", textoPt: "Velocidade máxima.", textoEn: "Top speed.", nota: (s) => s.velocidade },
+  { id: "fuga", pt: "Para fugir da polícia", en: "For police getaways", textoPt: "Média de velocidade, aceleração e asfalto.", textoEn: "Average of speed, acceleration and road handling.", nota: (s) => (s.velocidade + s.aceleracao + s.asfalto) / 3 },
+  { id: "assalto", pt: "Para assaltos (aguenta batida e leva a turma)", en: "For heists (takes hits, carries the crew)", textoPt: "Média de resistência, velocidade e aceleração, só com 4 lugares ou mais.", textoEn: "Average of durability, speed and acceleration, 4+ seats only.", filtro: (v) => (v.lugares ?? 0) >= 4, nota: (s) => (s.resistencia + s.velocidade + s.aceleracao) / 3 },
+  { id: "motos", pt: "As motos mais rápidas", en: "Fastest motorcycles", textoPt: "Velocidade máxima, só motos.", textoEn: "Top speed, motorcycles only.", filtro: (v) => v.classe === "Moto", nota: (s) => s.velocidade },
+  { id: "terra", pt: "Os melhores na terra", en: "Best off-road", textoPt: "Desempenho fora do asfalto.", textoEn: "Off-road performance.", nota: (s) => s.terra },
+];
+const rankingVeic = (u: (typeof USOS)[number]) => VEICS.filter((v) => !u.filtro || u.filtro(v)).sort((a, b) => u.nota(b.stats) - u.nota(a.stats)).slice(0, 10);
+
 const tabelaCarros = (lista: Ponto[], i: Idioma): Secao => ({
   titulo: "",
   colunas: [L(i, "Veículo", "Vehicle"), L(i, "Valor de venda", "Sell value"), L(i, "Tipo", "Type"), L(i, "Onde", "Where")],
@@ -110,6 +144,47 @@ const textoPerdivel = (t: string, i: Idioma) => (i === "en" ? (PERDIVEIS_EN[t] ?
 const ABA_HISTORIA = (i: Idioma) => `/?aba=historia${i === "en" ? "&lang=en" : ""}`;
 
 // ---------- as páginas ----------
+// ---------- guias de texto (fontes externas, escritos com nossas palavras) ----------
+const FONTE = {
+  ggVeic: { nome: "games.gg: vagas e registro", url: "https://games.gg/grand-theft-auto-vi/guides/gta-6-how-to-own-more-vehicles-and-increase-slots/" },
+  kgRegistro: { nome: "KeenGamer: registrar carros", url: "https://www.keengamer.com/articles/guides/gta-vi-how-to-register-personal-cars-and-vehicles/" },
+  kgRandy: { nome: "KeenGamer: lista do Randy", url: "https://www.keengamer.com/articles/guides/gta-6-all-randys-wish-list-car-locations-and-rewards/" },
+  kgBuckMe: { nome: "KeenGamer: BuckMe e limites", url: "https://www.keengamer.com/articles/guides/gta-6-buckme-guide-all-tiers-and-how-to-raise-your-limit/" },
+  kgFences: { nome: "KeenGamer: receptadores", url: "https://www.keengamer.com/articles/guides/how-to-fence-stolen-goods-in-gta-6-all-fence-locations-and-marked-bills/" },
+  kgTrofeus: { nome: "KeenGamer: guia de troféus", url: "https://www.keengamer.com/articles/guides/gta-6-trophy-guide-platinum-roadmap-all-55-trophies/" },
+  vice: { nome: "VICE: limite do banco", url: "https://vice.com/en/article/gta-6-how-to-increase-bank-limit" },
+  playerOneDinheiro: { nome: "Player.One: dinheiro no fim do Capítulo 1", url: "https://www.player.one/gta-6-money-warning-your-cash-bank-balance-can-disappear-after-chapter-1-family-savings-survives-164634" },
+  droid: { nome: "The Droid Guy: receptadores", url: "https://thedroidguy.com/gta-6-fence-locations-1296249" },
+  rockstarBuckMe: { nome: "Rockstar Support: limite da BuckMe", url: "https://support.rockstargames.com/articles/5hSbxodEFeNbU1wARy1p4X/cannot-put-any-more-money-in-my-buckme-account-in-grand-theft-auto-vi" },
+  rockstarUpdates: { nome: "Rockstar Support: atualizações do lançamento", url: "https://support.rockstargames.com/en-US/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s" },
+  opgg: { nome: "OP.GG: notas de atualização", url: "https://op.gg/gta6/patch-notes" },
+  gameinformer: { nome: "Game Informer: patch de 23/11", url: "https://gameinformer.com/2026/11/24/grand-theft-auto-vi-update-addresses-bugs-affecting-autosaving-weather-story-progression" },
+  shack: { nome: "Shacknews: patch de 30/11", url: "https://www.shacknews.com/article/151506" },
+  pushsquare: { nome: "Push Square: patch 1.003.001", url: "https://www.pushsquare.com/news/2026/12/gta-6-ps5-patch-1-003-001-out-now-get-all-the-details-here" },
+  notebookcheck: { nome: "Notebookcheck: glitch da bolsa", url: "https://notebookcheck.net/New-GTA-6-update-leaves-infinite-money-glitch-untouched.1457986.0.html" },
+  dotesports: { nome: "Dot Esports: glitch da cocaína", url: "https://dotesports.com/gta/guides/gta-6-money-glitch-cocaine-duplication" },
+  powerpyxMed: { nome: "PowerPyx: meditações", url: "https://powerpyx.com/gta-6-all-meditation-spot-locations" },
+  powerpyxRoad: { nome: "PowerPyx: roteiro da platina", url: "https://powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap" },
+  ggPos: { nome: "games.gg: depois de zerar", url: "https://games.gg/grand-theft-auto-vi/guides/can-you-continue-playing-gta-6-after-completing-the-main-story/" },
+};
+type Fonte = { nome: string; url: string };
+const fontes = (i: Idioma, ...f: Fonte[]): Secao => ({
+  titulo: L(i, "Fontes", "Sources"),
+  texto: L(
+    i,
+    "Resumimos com nossas palavras o que estes guias publicaram. Onde eles discordam, avisamos no texto. O jogo recebe atualizações, então confira a data.",
+    "We summarized in our own words what these guides published. Where they disagree, we say so. The game gets updates, so check the date.",
+  ),
+  links: f.map((x) => ({ nome: x.nome, url: x.url })),
+});
+/** Tabela de duas colunas sem link: [rótulo, texto] */
+const tabela = (titulo: string, colunas: [string, string], linhas: [string, string][], texto?: string): Secao => ({
+  titulo,
+  texto,
+  colunas,
+  linhas: linhas.map(([nome, c]) => ({ nome, url: null, celulas: [c] })),
+});
+
 export const DICAS: Dica[] = [
   {
     slug: "como-ganhar-dinheiro-gta-6",
@@ -507,6 +582,10 @@ export const DICAS: Dica[] = [
           texto: L(i, "Na aba História do mapa, os perdíveis aparecem junto de cada missão, e o progresso fica salvo.", "In the map's Story tab, missables show up next to each mission and your progress is saved."),
           rota: { titulo: L(i, "Abrir a aba História", "Open the Story tab"), url: ABA_HISTORIA(i) },
         },
+        {
+          ...fontes(i, FONTE.powerpyxRoad, FONTE.powerpyxMed, FONTE.kgTrofeus, FONTE.ggPos),
+          titulo: L(i, "Fontes das respostas sobre platina", "Sources for the platinum answers"),
+        },
       ]),
     faq: (i) => {
       const c4 = missaoPorId(CAPITULOS.find((c) => c.numero === 4)?.pontoSemRetorno);
@@ -519,6 +598,10 @@ export const DICAS: Dica[] = [
             ] as [string, string]]
           : []),
         [L(i, "Os colecionáveis do mapa somem?", "Do the map collectibles disappear?"), L(i, "Os colecionáveis espalhados pelo mapa (cartas, meteoritos, flamingos…) ficam disponíveis. Somem só os ligados a lugares da história, como as cartas do Starlet Motel.", "The collectibles spread around the map (cards, meteorites, flamingos…) stay available. Only the ones tied to story locations disappear, like the cards in the Starlet Motel.")],
+        [L(i, "Quantos troféus são perdíveis?", "How many trophies are missable?"), L(i, "Zero para a PowerPyx e a Boostroom. A KeenGamer cita um possível: Positive Mental Attitude (meditações), por causa da meditação do Capítulo I. Na dúvida, faça-a.", "Zero according to PowerPyx and Boostroom. KeenGamer lists one possible: Positive Mental Attitude (meditations), because of the Chapter I meditation. To be safe, do it.")],
+        [L(i, "Como liberar as meditações?", "How do you unlock meditations?"), L(i, "No Capítulo I, depois de Down to Earth, fale com a Lucia na cozinha de manhã e siga-a até a varanda. Se perder, a missão Learn to Meditate Together aparece no Capítulo II e libera os pontos roxos. São 18 meditações em 10 pontos; o último, no Mount Kalaga, só aparece depois dos outros.", "In Chapter I, after Down to Earth, talk to Lucia in the kitchen in the morning and follow her to the porch. If you miss it, Learn to Meditate Together shows up in Chapter II and unlocks the purple spots. There are 18 meditations across 10 spots; the last, on Mount Kalaga, appears after the rest.")],
+        [L(i, "Dá para platinar depois de zerar?", "Can you platinum after the story?"), L(i, "Sim. Depois do final o jogo volta para antes da sequência final e você segue livre; o checklist dos 100% abre depois da história. Não existe repetir missão: para refazer uma, só com um save manual antigo.", "Yes. After the ending the game returns to just before the finale and you keep free roam; the 100% checklist opens after the story. There is no mission replay: to redo one you need an older manual save.")],
+        [L(i, "Precisa de um save só para a platina?", "Do you need a single save for the platinum?"), L(i, "Os 55 troféus saem numa única jogada. São 15 saves manuais mais o automático; salve no começo e no fim de cada capítulo. Cheats desligam troféus enquanto estão ativos. Nenhuma fonte diz se coleções somam entre saves diferentes.", "All 55 trophies can be earned in one playthrough. There are 15 manual saves plus autosave; save at the start and end of each chapter. Cheats disable trophies while active. No source says whether collections add up across saves.")],
       ];
     },
   },
@@ -568,6 +651,281 @@ export const DICAS: Dica[] = [
         ...(pistola ? [[L(i, "Qual a melhor pistola?", "What is the best pistol?"), L(i, `Pela soma dos atributos, a ${pistola.nome}.`, `By total stats, the ${pistola.nome}.`)] as [string, string]] : []),
       ];
     },
+  },
+  {
+    slug: "melhores-veiculos-gta-6",
+    slugEn: "best-vehicles-gta-6",
+    titulo: { pt: "Melhores carros e motos do GTA 6: mais rápidos, para fuga, assalto e terra", en: "Best cars and bikes in GTA 6: fastest, for getaways, heists and off-road" },
+    descricao: {
+      pt: "Rankings dos veículos do GTA 6 por uso: mais rápidos, fuga da polícia, assaltos, motos e terra, com classe e se dá para registrar.",
+      en: "GTA 6 vehicles ranked by use: fastest, police getaways, heists, motorcycles and off-road, with class and whether you can register them.",
+    },
+    intro: {
+      pt: "Rankings calculados dos atributos de cada veículo (0 a 100). A conta de cada lista está escrita embaixo do título.",
+      en: "Rankings calculated from each vehicle's stats (0 to 100). The formula for each list is written under its title.",
+    },
+    secoes: (i) => [
+      ...USOS.map((u) => ({
+        titulo: L(i, u.pt, u.en),
+        texto: L(i, u.textoPt, u.textoEn),
+        colunas: [L(i, "Veículo", "Vehicle"), L(i, "Classe", "Class"), L(i, "Nota", "Score"), L(i, "Registrável", "Registrable")],
+        linhas: rankingVeic(u).map((v) => linhaVeic(v, i, u.nota(v.stats))),
+      })),
+      {
+        titulo: L(i, "Compare na Oficina", "Compare in the Garage"),
+        texto: L(
+          i,
+          `${VEICS.length} veículos têm atributos publicados. Fontes: GTATracker e GTABase (uso autorizado). Números das fontes, não medidos por nós.`,
+          `${VEICS.length} vehicles have published stats. Sources: GTATracker and GTABase (used with permission). Numbers from the sources, not measured by us.`,
+        ),
+        rota: { titulo: L(i, "Abrir a Oficina", "Open the Garage"), url: "/oficina" },
+      },
+    ],
+    faq: (i) => {
+      const [rapido] = rankingVeic(USOS[0]);
+      const [moto] = rankingVeic(USOS[3]);
+      const [fuga] = rankingVeic(USOS[1]);
+      return [
+        [L(i, "Qual o carro mais rápido do GTA 6?", "What is the fastest car in GTA 6?"), L(i, `Pelos atributos, o ${rapido.nome} (velocidade ${rapido.stats.velocidade}/100).`, `By stats, the ${rapido.nome} (speed ${rapido.stats.velocidade}/100).`)],
+        [L(i, "Qual a moto mais rápida?", "What is the fastest motorcycle?"), `${moto.nome} (${moto.stats.velocidade}/100).`],
+        [L(i, "Qual o melhor carro para fugir da polícia?", "What is the best getaway car?"), L(i, `Pela média de velocidade, aceleração e asfalto, o ${fuga.nome}.`, `By average speed, acceleration and road handling, the ${fuga.nome}.`)],
+      ];
+    },
+  },
+  {
+    slug: "registrar-carro-gta-6",
+    slugEn: "register-car-gta-6",
+    titulo: { pt: "Como registrar carro no GTA 6: Moses, Pay 'n' Spray, Randy e vagas", en: "How to register a car in GTA 6: Moses, Pay 'n' Spray, Randy and garage spots" },
+    descricao: {
+      pt: "Quando libera o registro de carros no GTA 6, onde registrar cada tipo de rastreador, quanto custa, quantas vagas existem e como chamar o carro pelo celular.",
+      en: "When car registration unlocks in GTA 6, where to register each tracker type, what it costs, how many spots there are and how to call your car by phone.",
+    },
+    intro: {
+      pt: "Carro que não está registrado pode sumir. Aqui está o caminho para deixar os seus seguros: quem registra, quando cada opção libera, quanto custa e o que acontece com os carros do Randy.",
+      en: "An unregistered car can disappear. Here is how to keep yours safe: who registers it, when each option unlocks, what it costs and what happens to Randy's cars.",
+    },
+    secoes: (i) => [
+      tabela(
+        L(i, "Onde registrar, por tipo de rastreador", "Where to register, by tracker type"),
+        [L(i, "Rastreador", "Tracker"), L(i, "Onde e quando", "Where and when")],
+        [
+          [L(i, "Sem rastreador", "No tracker"), L(i, "Oficina do Moses, em Port Gellhorn. Libera no Capítulo II, na missão do Moses. Ele repinta e registra.", "Moses' shop in Port Gellhorn. Unlocks in Chapter II with Moses' mission. He resprays and registers it.")],
+          [L(i, "Rastreador comum", "Standard tracker"), L(i, "Pay 'n' Spray, sem repintura: escolha Register e pague. Os guias divergem sobre quando libera: no começo do Capítulo III ou ao conhecer o Randy.", "Pay 'n' Spray, no respray: pick Register and pay. Guides differ on when it unlocks: early Chapter III or when you meet Randy.")],
+          [L(i, "Rastreador avançado (vermelho)", "Advanced tracker (red)"), L(i, "Também no Pay 'n' Spray, mas só depois de avançar na linha de missões do Randy (Capítulo III).", "Also at Pay 'n' Spray, but only after progressing Randy's mission line (Chapter III).")],
+        ],
+        L(i, "O app WAiNK mostra o tipo de rastreador e o preço do registro quando você escaneia o carro.", "The WAiNK app shows the tracker type and the registration price when you scan the car."),
+      ),
+      tabela(
+        L(i, "Custo e regras", "Cost and rules"),
+        [L(i, "Ponto", "Topic"), L(i, "O que os guias dizem", "What guides say")],
+        [
+          [L(i, "Preço", "Price"), L(i, "O primeiro registro é grátis. Os seguintes cobram uma taxa que acompanha o valor do carro; carros caros passam de $20.000.", "The first registration is free. After that the fee follows the car's value; expensive cars go over $20,000.")],
+          [L(i, "Vaga livre", "Free spot"), L(i, "Só registra com vaga sobrando. Com tudo cheio, venda um carro registrado ou compre mais garagem.", "You can only register with a free spot. If full, sell a registered car or buy more garage space.")],
+          [L(i, "Carro não registrado", "Unregistered car"), L(i, "Dá para deixar numa vaga, mas só fica protegido enquanto estiver parado lá. Se for destruído ou largado na rua, some e o Scooter Bros não devolve.", "You can park it in a spot, but it is only safe while it stays there. If it is destroyed or left on the street, it is gone and Scooter Bros will not bring it back.")],
+          [L(i, "Moses recusou", "Moses refused"), L(i, "Uma fonte diz que ele recusa carros roubados perto demais da oficina. Roube mais longe.", "One source says he refuses cars stolen too close to his shop. Steal further away.")],
+          [L(i, "Modificar antes", "Modding first"), L(i, "Carro com rastreador não pode ser modificado antes do registro (fonte única).", "A tracked car cannot be modded before it is registered (single source).")],
+        ],
+      ),
+      tabela(
+        L(i, "Quantas vagas existem", "How many spots there are"),
+        [L(i, "Origem", "Source"), L(i, "Vagas", "Spots")],
+        [
+          [L(i, "Garagens da história", "Story garages"), L(i, "8 vagas: Port Gellhorn Station (1), Thompson Court (2), NE 15th Street (2) e Pegassi Residences (3).", "8 spots: Port Gellhorn Station (1), Thompson Court (2), NE 15th Street (2) and Pegassi Residences (3).")],
+          [L(i, "Garagens à venda", "Garages for sale"), L(i, "8 garagens de 1 vaga no app Vice City Real Estate, que aparece no Capítulo II.", "8 one-spot garages in the Vice City Real Estate app, which shows up in Chapter II.")],
+          [L(i, "Total", "Total"), L(i, "A games.gg conta 18 veículos: 16 vagas mais o carro pessoal do Jason e o da Lucia. Outros guias falam em cerca de 20. Carros e motos dividem as vagas.", "games.gg counts 18 vehicles: 16 spots plus Jason's and Lucia's personal cars. Other guides say about 20. Cars and bikes share the spots.")],
+          [L(i, "Garagens de recompensa", "Reward garages"), L(i, "Del Rio Boulevard (La Perle), pelo código do notebook do Capítulo III, e Domestic Timbers, depois de Delivery Day do Randy.", "Del Rio Boulevard (La Perle), from the Chapter III laptop code, and Domestic Timbers, after Randy's Delivery Day.")],
+        ],
+        L(i, "A conta BuckMe Gold (Capítulo III) dá 20% de desconto em garagens, segundo a KeenGamer.", "The BuckMe Gold account (Chapter III) gives 20% off garages, according to KeenGamer."),
+      ),
+      tabela(
+        L(i, "Randy: a lista de carros", "Randy: the wish list"),
+        [L(i, "Ponto", "Topic"), L(i, "O que os guias dizem", "What guides say")],
+        [
+          [L(i, "Quando libera", "When it unlocks"), L(i, "Capítulo III, depois de Clonin' Keys, Makin' G's. O Randy fica em Balsero e compra carros de luxo com rastreador.", "Chapter III, after Clonin' Keys, Makin' G's. Randy is in Balsero and buys tracked luxury cars.")],
+          [L(i, "Quantos carros", "How many cars"), L(i, "16 na lista inicial mais 6 pedidos extras, segundo a KeenGamer. Outros guias contam 15, 18 ou 22, dependendo de incluírem os extras.", "16 on the first list plus 6 extra requests, per KeenGamer. Other guides count 15, 18 or 22, depending on the extras.")],
+          [L(i, "Pagamento", "Payout"), L(i, "Depende do estado do carro, com bônus de até $10.000 em excelente estado. Carro destruído não é aceito.", "Depends on the car's condition, with up to a $10,000 bonus in excellent shape. Destroyed cars are refused.")],
+          [L(i, "Final", "Finale"), L(i, "Delivery Day paga $25.000, dá o troféu Supply & Demand, o Pegassi Tempesta customizado do Raul (já registrado) e a garagem Domestic Timbers.", "Delivery Day pays $25,000 and gives the Supply & Demand trophy, Raul's custom Pegassi Tempesta (already registered) and the Domestic Timbers garage.")],
+          [L(i, "Pegar de volta", "Getting it back"), L(i, "Nenhum guia diz que dá. O carro entregue fica com o Randy. Se quiser ficar com um, registre no Pay 'n' Spray em vez de entregar.", "No guide says you can. A delivered car stays with Randy. To keep one, register it at Pay 'n' Spray instead of delivering it.")],
+          [L(i, "Key Cloner", "Key Cloner"), L(i, "Vem da linha do Randy e é o que permite roubar carros sem chave (keyless).", "It comes from Randy's line and lets you steal keyless cars.")],
+        ],
+      ),
+      tabela(
+        L(i, "Chamar o carro pelo celular", "Calling your car by phone"),
+        [L(i, "Quem", "Who"), L(i, "Como funciona", "How it works")],
+        [
+          ["Joey", L(i, "No Capítulo I, antes do app, ele busca o carro de graça.", "In Chapter I, before the app, he brings the car for free.")],
+          ["Scooter Bros", L(i, "Aparece depois da missão do Moses e entrega um carro registrado por cerca de $100. Tirar do pátio ou repor um destruído custa mais.", "Shows up after Moses' mission and delivers a registered car for about $100. Impound or destroyed cars cost more.")],
+          ["Scooter Bros Premium", L(i, "$12.500 uma vez, com 5 entregas grátis por dia.", "$12,500 once, with 5 free deliveries a day.")],
+        ],
+      ),
+      {
+        titulo: L(i, "No mapa", "On the map"),
+        links: [
+          { nome: L(i, "Garagens à venda, com preço", "Garages for sale, with prices"), url: L(i, "/dicas/garagens-a-venda-gta-6", "/en/tips/garages-for-sale-gta-6") },
+          { nome: L(i, "Carros raros e os do Randy", "Rare cars and Randy's"), url: L(i, "/dicas/carros-raros-gta-6", "/en/tips/rare-cars-gta-6") },
+          { nome: L(i, "Códigos de cofres e garagens", "Safe and garage codes"), url: "/codigos" },
+        ],
+      },
+      fontes(i, FONTE.ggVeic, FONTE.kgRegistro, FONTE.kgRandy, FONTE.kgBuckMe),
+    ],
+    faq: (i) => [
+      [L(i, "Quando dá para registrar carro no GTA 6?", "When can you register cars in GTA 6?"), L(i, "No Capítulo II, depois da missão do Moses em Port Gellhorn. Carros com rastreador só depois, no Pay 'n' Spray.", "In Chapter II, after Moses' mission in Port Gellhorn. Tracked cars come later, at Pay 'n' Spray.")],
+      [L(i, "Quanto custa registrar um carro?", "How much does registering a car cost?"), L(i, "O primeiro é grátis. Os outros pagam uma taxa ligada ao valor do carro, que o app WAiNK mostra.", "The first is free. The rest pay a fee tied to the car's value, shown in the WAiNK app.")],
+      [L(i, "Quantos carros dá para ter?", "How many cars can you own?"), L(i, "Cerca de 18: 16 vagas de garagem mais um carro pessoal para cada protagonista. Alguns guias falam em 20.", "About 18: 16 garage spots plus one personal car per protagonist. Some guides say 20.")],
+      [L(i, "Dá para recuperar o carro entregue ao Randy?", "Can you get back a car delivered to Randy?"), L(i, "Nenhum guia diz que dá. Para ficar com ele, registre no Pay 'n' Spray em vez de entregar.", "No guide says you can. To keep it, register it at Pay 'n' Spray instead.")],
+    ],
+  },
+  {
+    slug: "banco-limite-buckme-gta-6",
+    slugEn: "bank-limit-buckme-gta-6",
+    titulo: { pt: "Banco no GTA 6: limite da BuckMe, dinheiro pendente e poupança da família", en: "GTA 6 bank: BuckMe limit, pending money and Family Savings" },
+    descricao: {
+      pt: "Por que o dinheiro fica pendente no GTA 6, como subir o limite da conta BuckMe em cada capítulo, o que é a Family Savings e quando o dinheiro dos receptadores cai.",
+      en: "Why money gets stuck as pending in GTA 6, how to raise the BuckMe limit in each chapter, what Family Savings is and when fence payments arrive.",
+    },
+    intro: {
+      pt: "O dinheiro que \"não cai\" é a dúvida mais comum. Quase sempre é o limite da conta: o pagamento fica pendente e só entra quando sobra espaço. Abaixo, os limites por capítulo e o que fazer.",
+      en: "Money that \"never arrives\" is the most common question. It is almost always the account limit: the payment goes pending and only lands when there is room. Below are the limits per chapter and what to do.",
+    },
+    secoes: (i) => [
+      tabela(
+        L(i, "Limite da conta corrente por capítulo", "Checking limit per chapter"),
+        [L(i, "Nível", "Tier"), L(i, "Limite e quando sobe", "Limit and when it rises")],
+        [
+          ["Standard", L(i, "$15.000 · Capítulo I, missão Buck Me", "$15,000 · Chapter I, Buck Me mission")],
+          ["Silver", L(i, "$100.000 · Capítulo II, Coffee Break", "$100,000 · Chapter II, Coffee Break")],
+          ["Gold", L(i, "$500.000 · Capítulo III, Credit Check", "$500,000 · Chapter III, Credit Check")],
+          ["Black", L(i, "$2.000.000 · começo do Capítulo IV, automático. É o teto.", "$2,000,000 · start of Chapter IV, automatic. That is the cap.")],
+        ],
+        L(
+          i,
+          "Segundo a Rockstar e a KeenGamer, só a história principal sobe o limite. Missões secundárias, roubos e operações ilegais não sobem. Um guia (VICE) liga os limites também às metas da poupança; os outros não confirmam.",
+          "According to Rockstar and KeenGamer, only the main story raises the limit. Side missions, robberies and illegal operations do not. One guide (VICE) also ties limits to savings goals; the others do not confirm it.",
+        ),
+      ),
+      tabela(
+        L(i, "Dinheiro pendente: o que fazer", "Pending money: what to do"),
+        [L(i, "Situação", "Situation"), L(i, "Resposta", "Answer")],
+        [
+          [L(i, "Por que ficou pendente", "Why it is pending"), L(i, "O pagamento passaria do limite da conta. Ele não se perde.", "The payment would go over the account limit. It is not lost.")],
+          [L(i, "Como fazer cair já", "How to get it now"), L(i, "Gaste da conta corrente até caber o valor inteiro. Ex.: com $1,95 mi na conta e $100 mil pendentes, gaste pelo menos $50 mil (VICE).", "Spend from checking until the full amount fits. E.g. with $1.95M in the account and $100K pending, spend at least $50K (VICE).")],
+          [L(i, "Ou espere", "Or wait"), L(i, "No próximo aumento de limite pela história, o pendente é processado (Rockstar).", "At the next story limit upgrade, pending payments are processed (Rockstar).")],
+          [L(i, "Juros que não caíam", "Interest not arriving"), L(i, "Era bug. Foi corrigido na atualização de 30/11/2026.", "That was a bug, fixed in the 30/11/2026 update.")],
+        ],
+      ),
+      tabela(
+        L(i, "Family Savings (poupança da família)", "Family Savings"),
+        [L(i, "Ponto", "Topic"), L(i, "O que os guias dizem", "What guides say")],
+        [
+          [L(i, "O que é", "What it is"), L(i, "Conta conjunta do Jason e da Lucia dentro da BuckMe. O que entra não pode ser sacado nem gasto, mas também nunca se perde.", "Jason and Lucia's joint account inside BuckMe. Money there cannot be withdrawn or spent, but is never lost.")],
+          [L(i, "Como depositar", "How to deposit"), L(i, "Pelo app (opção Buck Yourself), não pelo caixa eletrônico.", "Through the app (Buck Yourself), not the ATM.")],
+          [L(i, "Primeira meta", "First goal"), L(i, "$5.000, já no Capítulo I. Uma fonte diz que paga $2.000 de juros ao bater a meta.", "$5,000, already in Chapter I. One source says it pays $2,000 interest when reached.")],
+          [L(i, "Para que serve", "What it is for"), L(i, "Conta para o final da história, junto com outras escolhas (games.gg).", "It counts toward the story ending, along with other choices (games.gg).")],
+        ],
+      ),
+      {
+        titulo: L(i, "Atenção no fim do Capítulo I", "Watch out at the end of Chapter I"),
+        texto: L(
+          i,
+          "A última missão do Capítulo I leva o dinheiro do bolso, o saldo da conta corrente, o esconderijo da casa, a casa e o carro. Só a Family Savings passa para o Capítulo II. Antes de Tourist Trap, gaste o que puder ou mande para a poupança, e faça um save manual.",
+          "The last Chapter I mission takes your pocket cash, checking balance, home stash, the house and the car. Only Family Savings carries into Chapter II. Before Tourist Trap, spend what you can or move it to savings, and make a manual save.",
+        ),
+      },
+      tabela(
+        L(i, "Dinheiro no bolso", "Pocket cash"),
+        [L(i, "Ponto", "Topic"), L(i, "Regra", "Rule")],
+        [
+          [L(i, "Limite", "Limit"), L(i, "$20.000 por personagem.", "$20,000 per character.")],
+          [L(i, "Morrer ou ser preso", "Dying or arrest"), L(i, "Perde o dinheiro do bolso e paga uma taxa. Banco e esconderijo ficam seguros.", "You lose pocket cash and pay a fee. Bank and home stash stay safe.")],
+          [L(i, "Depositar", "Depositing"), L(i, "Só no caixa eletrônico. Lojas aceitam dinheiro vivo em compras de até $1.000.", "ATM only. Stores take cash for purchases up to $1,000.")],
+        ],
+      ),
+      tabela(
+        L(i, "Receptadores: quando o dinheiro cai", "Fences: when the money arrives"),
+        [L(i, "Receptador", "Fence"), L(i, "Onde, quando libera e como paga", "Where, when it unlocks and how it pays")],
+        [
+          ["Brian", L(i, "Key Lento, Capítulo I (Lab Fees). Caixa de coleta, paga depois.", "Key Lento, Chapter I (Lab Fees). Drop box, pays later.")],
+          ["Donnie", L(i, "Key Lento, Capítulo I (Clean Up After Donnie). Caixa de coleta, paga depois.", "Key Lento, Chapter I (Clean Up After Donnie). Drop box, pays later.")],
+          ["Dunk", L(i, "Port Gellhorn, Capítulo II (Slam Dunk). Caixa de coleta, paga depois.", "Port Gellhorn, Chapter II (Slam Dunk). Drop box, pays later.")],
+          ["Tyrone", L(i, "La Perle, Capítulo III (Here, Kitty Kitty). Paga na hora. Melhor para drogas.", "La Perle, Chapter III (Here, Kitty Kitty). Pays on the spot. Best for narcotics.")],
+          ["Yasmani", L(i, "Little Cuba, Capítulo III (Boobie Time). Paga na hora. Melhor para joias e notas marcadas.", "Little Cuba, Chapter III (Boobie Time). Pays on the spot. Best for jewelry and marked bills.")],
+        ],
+        L(
+          i,
+          "A bolsa de saque não vale nada até ser vendida e não dá para depositar direto. Nenhum guia publicou o prazo exato das caixas de coleta. Notas marcadas só são aceitas depois do Dye Pack Jammer (Credit Check, Capítulo III).",
+          "The stash bag is worth nothing until sold, and cannot be deposited directly. No guide has published the exact drop box delay. Marked bills are only accepted after the Dye Pack Jammer (Credit Check, Chapter III).",
+        ),
+      ),
+      fontes(i, FONTE.rockstarBuckMe, FONTE.kgBuckMe, FONTE.vice, FONTE.playerOneDinheiro, FONTE.kgFences, FONTE.droid),
+    ],
+    faq: (i) => [
+      [L(i, "Por que meu dinheiro está pendente no GTA 6?", "Why is my money pending in GTA 6?"), L(i, "A conta BuckMe chegou ao limite. O valor não se perde: cai quando você gasta o suficiente para caber o pagamento inteiro ou quando a história sobe o limite.", "Your BuckMe account hit its limit. The money is not lost: it lands when you spend enough for the whole payment to fit, or when the story raises the limit.")],
+      [L(i, "Como aumentar o limite do banco?", "How do I raise the bank limit?"), L(i, "Avançando a história: $15 mil, $100 mil, $500 mil e $2 milhões, nos Capítulos I a IV.", "By progressing the story: $15K, $100K, $500K and $2M, in Chapters I to IV.")],
+      [L(i, "Qual o limite máximo da conta?", "What is the maximum account limit?"), L(i, "$2.000.000, a partir do Capítulo IV.", "$2,000,000, from Chapter IV.")],
+      [L(i, "Perco o dinheiro ao mudar de capítulo?", "Do I lose money when the chapter changes?"), L(i, "No fim do Capítulo I, sim: só a Family Savings passa adiante. Nos outros capítulos nenhum guia relata perda.", "At the end of Chapter I, yes: only Family Savings carries over. No guide reports losses in other chapters.")],
+    ],
+  },
+  {
+    slug: "atualizacoes-e-glitches-gta-6",
+    slugEn: "gta-6-updates-and-glitches",
+    titulo: { pt: "Atualizações do GTA 6: o que cada patch corrigiu e status dos glitches", en: "GTA 6 updates: what each patch fixed and glitch status" },
+    descricao: {
+      pt: "Lista das atualizações do GTA 6 desde o lançamento, o que cada uma corrigiu e se o glitch de dinheiro da bolsa e o das vans ainda funcionam.",
+      en: "Every GTA 6 update since launch, what each one fixed, and whether the stash bag and van money glitches still work.",
+    },
+    intro: {
+      pt: "O GTA 6 saiu em 19/11/2026 e já recebeu três atualizações. Aqui está o que cada uma mudou e o que se sabe dos glitches mais comentados. Atualizado em 08/12/2026.",
+      en: "GTA 6 launched on 19/11/2026 and has had three updates so far. Here is what each changed and what is known about the most talked-about glitches. Updated 08/12/2026.",
+    },
+    secoes: (i) => [
+      tabela(
+        L(i, "Atualizações", "Updates"),
+        [L(i, "Versão e data", "Version and date"), L(i, "Principais correções", "Main fixes")],
+        [
+          [
+            L(i, "1.002.002 · 23/11/2026", "1.002.002 · 23/11/2026"),
+            L(i, "Travamentos; clima que não mudava; autosave; ligações de missão que não chegavam; nível de procurado que não sumia; barra da academia; parceiro que não entregava a bolsa para vender.", "Crashes; weather stuck; autosave; mission calls not arriving; wanted level not clearing; gym deadlift; partner not handing over bags to fence."),
+          ],
+          [
+            L(i, "1.003.000 · 30/11/2026", "1.003.000 · 30/11/2026"),
+            L(i, "Mais de 100 correções: missões que travavam ou não apareciam em todos os capítulos; hora parada no Capítulo II; clima preso ou mudando rápido demais; juros da BuckMe; Pay 'n' Spray indisponível; roupas compradas sumindo; saltos que não contavam; ficar preso em lojas, garagens e elevadores.", "Over 100 fixes: missions stuck or missing in every chapter; time frozen in Chapter II; weather stuck or changing too fast; BuckMe interest; Pay 'n' Spray unavailable; bought clothes vanishing; stunt jumps not counting; getting stuck in shops, garages and lifts."),
+          ],
+          [
+            L(i, "1.003.001 · 08/12/2026", "1.003.001 · 08/12/2026"),
+            L(i, "Liberada aos poucos. Corrige Fully Catered duplicada, Power Play, bolsas de explosivo sumindo em The Cartel Heist, autosave, modelos invisíveis, ficar preso na oficina do Joey e textos em vários idiomas.", "Rolling out in stages. Fixes duplicated Fully Catered, Power Play, explosive bags vanishing in The Cartel Heist, autosave, invisible models, getting stuck in Joey's shop and text in several languages."),
+          ],
+        ],
+      ),
+      tabela(
+        L(i, "Status dos glitches", "Glitch status"),
+        [L(i, "Glitch", "Glitch"), L(i, "Situação em 08/12/2026", "Status on 08/12/2026")],
+        [
+          [
+            L(i, "Duplicar a bolsa de saque", "Stash bag duplication"),
+            L(i, "Seguiu funcionando depois dos patches de 23/11 e 30/11, segundo vários sites. Nenhuma nota de patch o cita, nem a de 08/12. Ainda não há teste publicado depois de 08/12.", "Kept working after the 23/11 and 30/11 patches, per several sites. No patch note mentions it, including 08/12. No published test after 08/12 yet."),
+          ],
+          [
+            L(i, "Vans de ursinho (cocaína)", "Teddy bear vans (cocaine)"),
+            L(i, "A carga volta a aparecer quando você se afasta e retorna. Nenhuma nota de patch cita correção. Os guias divergem sobre o local exato.", "The cargo respawns when you leave and come back. No patch note mentions a fix. Guides disagree on the exact spot."),
+          ],
+          [
+            L(i, "Sem chuva", "No rain"),
+            L(i, "Os patches de 23/11 e 30/11 mexeram no clima. Jogadores ainda relatam pouca chuva no começo; alguns dizem que ela aparece a partir do Capítulo III. Não é oficial.", "The 23/11 and 30/11 patches touched the weather. Players still report little rain early on; some say it starts from Chapter III. Not official."),
+          ],
+        ],
+        L(
+          i,
+          "Glitches podem ser corrigidos a qualquer momento. Faça um save manual antes de testar qualquer um.",
+          "Glitches can be patched at any time. Make a manual save before trying one.",
+        ),
+      ),
+      fontes(i, FONTE.rockstarUpdates, FONTE.opgg, FONTE.gameinformer, FONTE.shack, FONTE.pushsquare, FONTE.notebookcheck, FONTE.dotesports),
+    ],
+    faq: (i) => [
+      [L(i, "Qual a versão mais recente do GTA 6?", "What is the latest GTA 6 version?"), L(i, "1.003.001, de 08/12/2026, liberada em etapas.", "1.003.001, from 08/12/2026, rolling out in stages.")],
+      [L(i, "O glitch de dinheiro da bolsa foi corrigido?", "Was the stash bag money glitch patched?"), L(i, "Até o patch de 30/11, não. A nota de 08/12 não o cita, mas ainda não há teste publicado depois dela.", "Not as of the 30/11 patch. The 08/12 note does not mention it, but there is no published test after it yet.")],
+      [L(i, "Por que não chove no GTA 6?", "Why does it not rain in GTA 6?"), L(i, "Havia bug de clima preso, corrigido em parte em 23/11 e 30/11. Relatos de jogadores dizem que a chuva fica mais comum a partir do Capítulo III.", "There was a stuck-weather bug, partly fixed on 23/11 and 30/11. Players report rain becomes more common from Chapter III.")],
+    ],
   },
 ];
 
