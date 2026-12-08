@@ -44,6 +44,10 @@
   "IBT": {
    "nome": "IBTimes UK",
    "url": "https://www.ibtimes.co.uk/gta-6-safe-codes-gang-hideouts-hidden-locations-1833861"
+  },
+  "MD": {
+   "nome": "MeowDB",
+   "url": "https://meowdb.com/gta6/safe-codes"
   }
  },
  "codigos": [
@@ -1166,6 +1170,15 @@
     "GG",
     "KG",
     "VGCp"
+   ]
+  },
+  {
+   "alvo": "Fleeca de Key Lento (Capítulo I)",
+   "alvoEn": "Key Lento Fleeca (Chapter I)",
+   "como": "O código muda a cada roubo. Peça a um funcionário com a arma apontada, ou procure o bilhete no computador do escritório. Um guia cita 0420 como fixo, mas esse é o código da porta da Moonstone Boutique; trate como aleatório.",
+   "comoEn": "The code changes with each robbery. Ask an employee at gunpoint, or look for the note on the office computer. One guide lists 0420 as fixed, but that is the Moonstone Boutique door code; treat it as random.",
+   "fontes": [
+    "MD"
    ]
   },
   {
