@@ -7,6 +7,7 @@ import { CATEGORIAS_GUIA } from "./guias";
 import { emIngles, fichaDoItem, fotosDoItem, fichaEn, nomeCategoriaEn, temItem, urlItem, urlItemEn } from "./itens";
 import type { Ponto } from "./tipos";
 import carrosFilme from "@/data/carros-filme.json";
+import dadosArmas from "@/data/armas.json";
 import { COLECOES, GRUPOS_COLECOES, urlColecao, urlColecaoEn } from "./colecoes";
 import { CAPITULOS, PERDIVEIS_EN, PRINCIPAIS, SECUNDARIAS, missaoPorId } from "./missoes-guia";
 
@@ -59,6 +60,26 @@ const lojasPorValor = () =>
 const drones = () => daCategoria("drones").sort((a, b) => dinheiro(campo(b, "Reward")) - dinheiro(campo(a, "Reward")));
 const garagens = () => daCategoria("garagens").filter((p) => campo(p, "Price")).sort((a, b) => dinheiro(campo(a, "Price")) - dinheiro(campo(b, "Price")));
 const armas = () => daCategoria("armas-unicas").filter((p) => campo(p, "Price")).sort((a, b) => dinheiro(campo(b, "Price")) - dinheiro(campo(a, "Price")));
+
+// ---------- ranking de armas (atributos de 0 a 10, data/armas.json) ----------
+type Atrib = "dano" | "precisao" | "alcance" | "manuseio";
+type ArmaAtrib = { nome: string; tipo: string; preco: number | null; atributos: Record<Atrib, number>; atributosFonteUnica?: boolean };
+const ARMAS_ATRIB = (dadosArmas.armas as unknown as ArmaAtrib[]).filter((a) => a.atributos);
+const TIPO_ARMA = Object.fromEntries(dadosArmas.tipos.map((t) => [t.id, t])) as Record<string, { nome: string; original: string }>;
+const tipoArma = (id: string, i: Idioma) => (i === "en" ? TIPO_ARMA[id]?.original : TIPO_ARMA[id]?.nome) ?? id;
+const ATRIB: [Atrib, string, string][] = [
+  ["dano", "dano", "damage"],
+  ["precisao", "precisão", "accuracy"],
+  ["alcance", "alcance", "range"],
+  ["manuseio", "manuseio", "handling"],
+];
+const nota = (n: number, i: Idioma) => n.toLocaleString(i === "en" ? "en-US" : "pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const somaAtrib = (a: ArmaAtrib) => a.atributos.dano + a.atributos.precisao + a.atributos.alcance + a.atributos.manuseio;
+const linhaArma = (a: ArmaAtrib, i: Idioma, valor: string): Linha => ({
+  nome: a.nome + (a.atributosFonteUnica ? " *" : ""),
+  url: null,
+  celulas: [tipoArma(a.tipo, i), valor, a.preco ? fmt(a.preco, i) : "—"],
+});
 
 const tabelaCarros = (lista: Ponto[], i: Idioma): Secao => ({
   titulo: "",
@@ -498,6 +519,53 @@ export const DICAS: Dica[] = [
             ] as [string, string]]
           : []),
         [L(i, "Os colecionáveis do mapa somem?", "Do the map collectibles disappear?"), L(i, "Os colecionáveis espalhados pelo mapa (cartas, meteoritos, flamingos…) ficam disponíveis. Somem só os ligados a lugares da história, como as cartas do Starlet Motel.", "The collectibles spread around the map (cards, meteorites, flamingos…) stay available. Only the ones tied to story locations disappear, like the cards in the Starlet Motel.")],
+      ];
+    },
+  },
+  {
+    slug: "melhores-armas-gta-6",
+    slugEn: "best-weapons-gta-6",
+    titulo: { pt: "Melhores armas do GTA 6: ranking de dano, precisão, alcance e manuseio", en: "Best weapons in GTA 6: damage, accuracy, range and handling rankings" },
+    descricao: {
+      pt: "Ranking das armas do GTA 6 por atributo, com a melhor de cada tipo e o preço na loja.",
+      en: "GTA 6 weapons ranked by stat, with the best of each type and the store price.",
+    },
+    intro: {
+      pt: "Os rankings usam os atributos do jogo, de 0 a 10. Não são opinião nossa: é só a ordem dos números.",
+      en: "The rankings use the in-game stats, from 0 to 10. It is not our opinion, just the numbers in order.",
+    },
+    secoes: (i) => [
+      ...ATRIB.map(([k, pt, en]) => ({
+        titulo: L(i, `As 10 armas com mais ${pt}`, `Top 10 weapons by ${en}`),
+        colunas: [L(i, "Arma", "Weapon"), L(i, "Tipo", "Type"), L(i, pt[0].toUpperCase() + pt.slice(1), en[0].toUpperCase() + en.slice(1)), L(i, "Preço", "Price")],
+        linhas: [...ARMAS_ATRIB].sort((a, b) => b.atributos[k] - a.atributos[k]).slice(0, 10).map((a) => linhaArma(a, i, nota(a.atributos[k], i))),
+      })),
+      {
+        titulo: L(i, "A mais completa de cada tipo", "The most well-rounded of each type"),
+        texto: L(i, "Soma dos quatro atributos (máximo 40).", "Sum of the four stats (maximum 40)."),
+        colunas: [L(i, "Arma", "Weapon"), L(i, "Tipo", "Type"), L(i, "Soma", "Total"), L(i, "Preço", "Price")],
+        linhas: dadosArmas.tipos
+          .map((t) => ARMAS_ATRIB.filter((a) => a.tipo === t.id).sort((a, b) => somaAtrib(b) - somaAtrib(a))[0])
+          .filter((a): a is ArmaAtrib => Boolean(a))
+          .map((a) => linhaArma(a, i, nota(somaAtrib(a), i))),
+      },
+      {
+        titulo: L(i, "Compare e monte o seu arsenal", "Compare and build your loadout"),
+        texto: L(
+          i,
+          `${ARMAS_ATRIB.length} armas têm atributos publicados. Fonte: GTABase (uso autorizado), conferido com o GTATracker nas armas que ele publica; * = só uma fonte tem o dado. Lista de armas: GTA Wiki (CC BY-SA).`,
+          `${ARMAS_ATRIB.length} weapons have published stats. Source: GTABase (used with permission), checked against GTATracker where it publishes them; * = only one source has the data. Weapon list: GTA Wiki (CC BY-SA).`,
+        ),
+        rota: { titulo: L(i, "Abrir o Arsenal", "Open the Arsenal"), url: "/arsenal" },
+      },
+    ],
+    faq: (i) => {
+      const top = (k: Atrib) => [...ARMAS_ATRIB].sort((a, b) => b.atributos[k] - a.atributos[k])[0];
+      const pistola = ARMAS_ATRIB.filter((a) => a.tipo === "pistolas").sort((a, b) => somaAtrib(b) - somaAtrib(a))[0];
+      return [
+        [L(i, "Qual a arma com mais dano no GTA 6?", "Which weapon has the most damage in GTA 6?"), `${top("dano").nome} (${tipoArma(top("dano").tipo, i)}): ${nota(top("dano").atributos.dano, i)}/10.`],
+        [L(i, "Qual a arma mais precisa?", "What is the most accurate weapon?"), `${top("precisao").nome}: ${nota(top("precisao").atributos.precisao, i)}/10.`],
+        ...(pistola ? [[L(i, "Qual a melhor pistola?", "What is the best pistol?"), L(i, `Pela soma dos atributos, a ${pistola.nome}.`, `By total stats, the ${pistola.nome}.`)] as [string, string]] : []),
       ];
     },
   },

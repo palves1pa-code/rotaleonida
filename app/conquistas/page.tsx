@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Pagina } from "@/components/Pagina";
 import { ListaConquistas, type Conquista } from "@/components/ListaConquistas";
+import { ChecklistCem } from "@/components/ChecklistCem";
 import dados from "@/data/conquistas.json";
 
 const conquistas = dados.conquistas as Conquista[];
 
 export const metadata: Metadata = {
-  title: "Conquistas e troféus do GTA 6: lista completa para a platina",
-  description: `As ${conquistas.length} conquistas e troféus do GTA 6 em português, com o que fazer para cada uma. Marque as que já tem e acompanhe a platina.`,
+  title: "Platina e 100% do GTA 6: troféus, conquistas e checklist com progresso",
+  description: `As ${conquistas.length} conquistas e troféus do GTA 6 em português, com o que fazer para cada uma. Marque as que já tem e acompanhe a platina e o checklist dos 100% por categoria.`,
   alternates: { canonical: "/conquistas" },
 };
 
@@ -16,7 +17,11 @@ export default function Conquistas() {
   return (
     <Pagina>
       <span className="rotulo-placa">Platina</span>
-      <h1>Conquistas e troféus</h1>
+      <h1>Platina e 100%</h1>
+      <h2>Checklist dos 100%</h2>
+      <p>Seu progresso em cada coleção e atividade do mapa. Toque no pino para ver no mapa o que falta e montar a rota.</p>
+      <ChecklistCem />
+      <h2>Conquistas e troféus</h2>
       <p>
         São {conquistas.length} conquistas no Xbox (1.000 pontos) e {conquistas.length} troféus no PlayStation 5, contando a
         platina. Marque as que você já tem: fica salvo junto com o seu progresso no mapa. As que revelam partes da história
