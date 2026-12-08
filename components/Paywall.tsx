@@ -26,7 +26,7 @@ const TITULO: Record<MotivoPasse, string> = {
 
 const BENEFICIOS = [
   "Rotas por coleção: relógios, cartas, visuais únicos e cada categoria do mapa",
-  "Rota traçada no mapa para dinheiro, carros raros, cada categoria e o seu outfit",
+  "Rotas completas, sem limite de paradas: dinheiro, carros raros, cada categoria e o seu outfit",
   "Ranking dos carros raros e onde estão as armas lendárias",
   "Pinos ilimitados e mapa offline para usar como segunda tela",
   "Tudo o que entrar no Passe daqui pra frente, sem pagar de novo",

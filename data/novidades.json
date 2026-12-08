@@ -2,6 +2,71 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "2.8",
+      "data": "2026-12-08",
+      "titulo": "Checklist dos 100%, melhores armas e notas na ficha",
+      "en": {
+        "titulo": "100% checklist, best weapons and notes on the item card"
+      },
+      "es": {
+        "titulo": "Checklist del 100%, mejores armas y notas en la ficha"
+      },
+      "itens": [
+        {
+          "emoji": "🏆",
+          "texto": "Checklist dos 100%: seu progresso em cada coleção e atividade, com barra e atalho para o mapa",
+          "link": "/conquistas",
+          "en": {
+            "texto": "100% checklist: your progress in every collection and activity, with a bar and a shortcut to the map"
+          },
+          "es": {
+            "texto": "Checklist del 100%: tu progreso en cada colección y actividad, con barra y atajo al mapa"
+          }
+        },
+        {
+          "emoji": "🔫",
+          "texto": "Melhores armas: ranking de dano, precisão, alcance e manuseio, e a mais completa de cada tipo",
+          "link": "/dicas/melhores-armas-gta-6",
+          "en": {
+            "texto": "Best weapons: damage, accuracy, range and handling rankings, plus the most well-rounded of each type"
+          },
+          "es": {
+            "texto": "Mejores armas: ranking de daño, precisión, alcance y manejo, y la más completa de cada tipo"
+          }
+        },
+        {
+          "emoji": "🧭",
+          "texto": "Na ficha do item: setas para passar pela categoria e o botão “Mais perto que falta”",
+          "en": {
+            "texto": "On the item card: arrows to go through the category and a “Nearest missing” button"
+          },
+          "es": {
+            "texto": "En la ficha: flechas para recorrer la categoría y el botón “El más cercano que falta”"
+          }
+        },
+        {
+          "emoji": "📝",
+          "texto": "Nota pessoal em qualquer local, salva na sua conta grátis",
+          "en": {
+            "texto": "Personal note on any location, saved to your free account"
+          },
+          "es": {
+            "texto": "Nota personal en cualquier lugar, guardada en tu cuenta gratis"
+          }
+        },
+        {
+          "emoji": "🔗",
+          "texto": "Com uma categoria só no mapa, o link já abre filtrado para compartilhar",
+          "en": {
+            "texto": "With a single category on the map, the link opens already filtered for sharing"
+          },
+          "es": {
+            "texto": "Con una sola categoría en el mapa, el enlace se abre ya filtrado para compartir"
+          }
+        }
+      ]
+    },
+    {
       "versao": "2.7",
       "data": "2026-12-07",
       "titulo": "Códigos de cofres e conta grátis na nuvem",
