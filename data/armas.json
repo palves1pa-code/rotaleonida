@@ -1,5 +1,5 @@
 {
- "_fonte": "Lista: GTA Wiki (Fandom), CC BY-SA 3.0 (subpágina Weapons in GTA VI/table e página atual, dados extraídos do jogo). Preço na loja, como obter, carregador, \"inspirada em\", se aceita modificação e atributos: GTABase.com (uso autorizado pelo dono do site; preço com uma só fonte = precoFonteUnica). Atributos conferidos com o GTATracker.gg (uso autorizado) nas 20 armas que ele publica; as demais têm só o GTABase (atributosFonteUnica). Textos em português escritos por nós.",
+ "_fonte": "Lista: GTA Wiki (Fandom), CC BY-SA 3.0 (subpágina Weapons in GTA VI/table e página atual, dados extraídos do jogo). Preço na loja, como obter, carregador, \"inspirada em\", se aceita modificação e atributos: GTABase.com (uso autorizado pelo dono do site; preço com uma só fonte = precoFonteUnica). Atributos conferidos com o GTATracker.gg (uso autorizado) nas 20 armas que ele publica; as demais têm só o GTABase (atributosFonteUnica). Textos em português escritos por nós. Fotos das armas: GTABase.com (uso autorizado), convertidas e hospedadas pela Rota Leonida; campo foto = página de origem.",
  "fonteUrl": "https://gta.fandom.com/wiki/Weapons_in_GTA_VI",
  "fontes": [
   {
@@ -86,7 +86,8 @@
    "preco": null,
    "comoObter": null,
    "modificavel": "nao",
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "baseball-bat"
   },
   {
    "id": "baton",
@@ -96,7 +97,8 @@
    "silhueta": "contundente",
    "preco": 160,
    "precoFonteUnica": true,
-   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "foto": "baton"
   },
   {
    "id": "brass-knuckles",
@@ -117,7 +119,8 @@
    "silhueta": "corpo-a-corpo",
    "preco": 230,
    "precoFonteUnica": true,
-   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "foto": "bushcraft-knife"
   },
   {
    "id": "combat-knife",
@@ -127,7 +130,8 @@
    "silhueta": "corpo-a-corpo",
    "preco": 285,
    "precoFonteUnica": true,
-   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "foto": "combat-knife"
   },
   {
    "id": "crowbar",
@@ -147,7 +151,8 @@
    "silhueta": "corpo-a-corpo",
    "preco": 300,
    "precoFonteUnica": true,
-   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "foto": "diving-knife"
   },
   {
    "id": "edc-knife",
@@ -157,7 +162,8 @@
    "silhueta": "corpo-a-corpo",
    "preco": 275,
    "precoFonteUnica": true,
-   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "foto": "edc-knife"
   },
   {
    "id": "hammer",
@@ -179,7 +185,8 @@
    "preco": null,
    "comoObter": null,
    "modificavel": "nao",
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "golf-club"
   },
   {
    "id": "hunting-knife",
@@ -211,7 +218,8 @@
    "preco": null,
    "comoObter": null,
    "modificavel": "nao",
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "pool-cue"
   },
   {
    "id": "survival-knife",
@@ -221,7 +229,8 @@
    "silhueta": "corpo-a-corpo",
    "preco": 315,
    "precoFonteUnica": true,
-   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes)."
+   "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
+   "foto": "survival-knife"
   },
   {
    "id": "switchblade",
@@ -256,7 +265,8 @@
    "preco": null,
    "comoObter": "Não é vendido: aparece solto pelo mapa, por exemplo nos fardos de feno a leste de Port Gellhorn, numa casa abandonada ao lado do Manatee Motel (sudoeste de Hamlet) e num barco encalhado a leste de Emerald Springs.",
    "modificavel": "nao",
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "heavy-duty-blade"
   },
   {
    "id": "knife",
@@ -269,7 +279,8 @@
    "preco": null,
    "comoObter": null,
    "modificavel": "nao",
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "knife"
   },
   {
    "id": "coil-shocker",
@@ -321,7 +332,8 @@
     "alcance": 5.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "kalinga-50"
   },
   {
    "id": "flare-gun",
@@ -374,7 +386,8 @@
     "alcance": 4.8
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "es18"
   },
   {
    "id": "klose-k17",
@@ -415,7 +428,8 @@
     "alcance": 4.2
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "k17-mcd"
   },
   {
    "id": "schlamm-drx",
@@ -436,7 +450,8 @@
     "alcance": 4.2
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "drx"
   },
   {
    "id": "scorpio-nipper-38",
@@ -497,7 +512,8 @@
     "alcance": 4.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "38"
   },
   {
    "id": "hawk-little-morgan",
@@ -537,7 +553,8 @@
     "alcance": 6.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "akulus"
   },
   {
    "id": "wortham-wcr1",
@@ -558,7 +575,8 @@
     "alcance": 4.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "wcr1"
   },
   {
    "id": "fortune-son-gorse-425",
@@ -579,7 +597,8 @@
     "alcance": 2.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gorse-425"
   },
   {
    "id": "fortune-son-moreland-850",
@@ -620,7 +639,8 @@
     "alcance": 2.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "az1200"
   },
   {
    "id": "girardi-super400",
@@ -641,7 +661,8 @@
     "alcance": 2.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "super400"
   },
   {
    "id": "girardi-verro",
@@ -662,7 +683,8 @@
     "alcance": 2.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "verro"
   },
   {
    "id": "goodwin-comshot-12",
@@ -683,7 +705,8 @@
     "alcance": 2.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "comshot-12"
   },
   {
    "id": "kozlov-kvga-12",
@@ -704,7 +727,8 @@
     "alcance": 2.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "kvga-12"
   },
   {
    "id": "mason-keen-longshot",
@@ -725,7 +749,8 @@
     "alcance": 2.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "longshot"
   },
   {
    "id": "mason-keen-shortstraw",
@@ -746,7 +771,8 @@
     "alcance": 2.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "shortstraw"
   },
   {
    "id": "shrewsbury-drifter",
@@ -787,7 +813,8 @@
     "alcance": 2.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "hobo"
   },
   {
    "id": "adb-pd-90",
@@ -808,7 +835,8 @@
     "alcance": 4.2
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "pd-90"
   },
   {
    "id": "bzi-vatra",
@@ -828,7 +856,8 @@
     "manuseio": 6.5,
     "alcance": 4.0
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "micro-smg"
   },
   {
    "id": "deever-tech-dsg",
@@ -910,7 +939,8 @@
     "alcance": 4.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "vf5c"
   },
   {
    "id": "wortham-w-10",
@@ -951,7 +981,8 @@
     "alcance": 3.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "type-9"
   },
   {
    "id": "adb-fra",
@@ -972,7 +1003,8 @@
     "alcance": 6.9
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "fra"
   },
   {
    "id": "duke-556",
@@ -1013,7 +1045,8 @@
     "alcance": 6.2
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "heathen"
   },
   {
    "id": "kozlov-hind",
@@ -1053,7 +1086,8 @@
     "manuseio": 5.2,
     "alcance": 6.5
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "assault-rifle"
   },
   {
    "id": "vom-feuer-vf-g1",
@@ -1073,7 +1107,8 @@
     "manuseio": 5.8,
     "alcance": 6.5
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "vf-g1"
   },
   {
    "id": "hawk-little-mediator",
@@ -1094,7 +1129,8 @@
     "alcance": 7.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "mediator"
   },
   {
    "id": "hillinger-m306",
@@ -1135,7 +1171,8 @@
     "alcance": 7.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "m306-tmr"
   },
   {
    "id": "wortham-w-14",
@@ -1156,7 +1193,8 @@
     "alcance": 7.2
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "w-14"
   },
   {
    "id": "wortham-w-22",
@@ -1196,7 +1234,8 @@
     "alcance": 7.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "ff-50"
   },
   {
    "id": "fairview-ff-sr",
@@ -1217,7 +1256,8 @@
     "alcance": 7.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "ff-sr"
   },
   {
    "id": "fortune-son-laird-350",
@@ -1238,7 +1278,8 @@
     "alcance": 7.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "bolt-action-sniper"
   },
   {
    "id": "shrewsbury-sm-69",
@@ -1259,7 +1300,8 @@
     "alcance": 7.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "sm-69"
   },
   {
    "id": "shrewsbury-sms-01",
@@ -1280,7 +1322,8 @@
     "alcance": 8.4
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "sms-01"
   },
   {
    "id": "adb-m350",
@@ -1319,7 +1362,8 @@
     "alcance": 6.5
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "lmg-6"
   },
   {
    "id": "deever-tech-glr40",
@@ -1358,7 +1402,8 @@
     "alcance": 8.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "rpg-rocket-launcher"
   },
   {
    "id": "hillinger-boomer",
@@ -1379,7 +1424,8 @@
     "alcance": 4.0
    },
    "atributosFonteUnica": true,
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "boomer"
   },
   {
    "id": "speargun",
@@ -1410,7 +1456,8 @@
    "precoFonteUnica": true,
    "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
    "modificavel": "nao",
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "grenade"
   },
   {
    "id": "molotov",
@@ -1420,7 +1467,8 @@
    "preco": null,
    "comoObter": null,
    "modificavel": "nao",
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "molotov"
   },
   {
    "id": "sticky-bomb",
