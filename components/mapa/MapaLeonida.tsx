@@ -13,9 +13,25 @@ import { traduzir, type Idioma } from "@/lib/traducao";
 import { ESCALA, imagensDoMapa } from "./icones";
 
 let protocoloRegistrado = false;
+type TileV4 = (params: maplibregl.RequestParameters, abort: AbortController) => Promise<maplibregl.GetResourceResponse<unknown>>;
+/** Espera crescente entre tentativas: 0,5 s, 1,5 s e 4,5 s */
+const ESPERAS = [500, 1500, 4500];
 function registrarPmtiles() {
   if (protocoloRegistrado) return;
-  maplibregl.addProtocol("pmtiles", new Protocol().tile);
+  const tile = new Protocol().tile as unknown as TileV4;
+  // Com sinal fraco (celular), um pedaço do arquivo pode falhar; sem nova tentativa o
+  // MapLibre deixa aquele quadrado azul para sempre. Tenta de novo antes de desistir.
+  maplibregl.addProtocol("pmtiles", async (params, abort) => {
+    for (let tentativa = 0; ; tentativa++) {
+      try {
+        return await tile(params, abort);
+      } catch (erro) {
+        if (abort.signal.aborted || tentativa >= ESPERAS.length) throw erro;
+        await new Promise((r) => setTimeout(r, ESPERAS[tentativa]));
+        if (abort.signal.aborted) throw erro;
+      }
+    }
+  });
   protocoloRegistrado = true;
 }
 
@@ -478,7 +494,26 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
       m.on("mouseleave", camada, () => (m.getCanvas().style.cursor = ""));
     }
 
+    // Quadrados que falharam mesmo após as tentativas: recarrega a fonte quando a conexão
+    // volta, quando o app volta para a frente ou no próximo movimento (no máximo a cada 8 s)
+    let falhou = false;
+    let ultimaRecarga = 0;
+    const recarregar = () => {
+      if (!falhou || Date.now() - ultimaRecarga < 8000 || document.visibilityState !== "visible") return;
+      falhou = false;
+      ultimaRecarga = Date.now();
+      (m.getSource("leonida") as maplibregl.RasterTileSource | undefined)?.setUrl(`pmtiles://${tiles}`);
+    };
+    m.on("error", (e) => {
+      if ((e as { sourceId?: string }).sourceId === "leonida") falhou = true;
+    });
+    m.on("moveend", recarregar);
+    window.addEventListener("online", recarregar);
+    document.addEventListener("visibilitychange", recarregar);
+
     return () => {
+      window.removeEventListener("online", recarregar);
+      document.removeEventListener("visibilitychange", recarregar);
       m.remove();
       mapa.current = null;
     };
