@@ -7,6 +7,7 @@ import { MapPin, Plus, Search, Share2, Trash2, X } from "lucide-react";
 import dados from "@/data/armas.json";
 import { usePinos } from "@/lib/pinos";
 import { SilhuetaArma } from "./arsenal/SilhuetaArma";
+import { FotoArma } from "./arsenal/FotoArma";
 import { urlFotoRaro } from "@/lib/raros";
 import { normalizar } from "@/lib/texto";
 
@@ -203,7 +204,7 @@ export function ArsenalApp() {
                   return (
                     <li key={i.armaId} className="arsenal-item">
                       <div className="arsenal-item-topo">
-                        <SilhuetaArma tipo={("silhueta" in a && a.silhueta) || a.tipo} largura={60} />
+                        <FotoArma arma={a} largura={60} />
                         <b>{a.nome}</b>
                         <select
                           value={i.local}
@@ -375,7 +376,7 @@ export function ArsenalApp() {
             const n = marcados.get(a.id) ?? 0;
             return (
               <li key={a.id} className="catalogo-item">
-                <SilhuetaArma tipo={("silhueta" in a && a.silhueta) || a.tipo} />
+                <FotoArma arma={a} />
                 <span className="catalogo-nome">
                   <b>{a.nome}</b>
                   <small>

@@ -109,7 +109,7 @@ export function configArmeiro(): ConfigMontador {
       return {
         id: a.id,
         nome: a.nome,
-        foto: null,
+        foto: "foto" in a && a.foto ? `/midia/armas/${a.id}.webp` : null,
         icone: a.silhueta ?? a.tipo,
         preco: a.preco ?? null,
         precoRotulo: a.preco ? "Preço na loja (GTABase)" : "Preço da arma: a confirmar",

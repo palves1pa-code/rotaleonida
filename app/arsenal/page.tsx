@@ -35,7 +35,7 @@ export default function PaginaArsenal() {
         <a href="https://www.gtabase.com/gta-6/weapons/" target="_blank" rel="noopener noreferrer">
           GTABase
         </a>{" "}
-        (uso autorizado). Local das variantes no mapa: Map Genie (uso autorizado). Silhuetas: arte própria da Rota Leonida, genéricas por
+        (uso autorizado). Fotos das armas: GTABase (uso autorizado). Local das variantes no mapa: Map Genie (uso autorizado). Nas armas sem foto, silhuetas: arte própria da Rota Leonida, genéricas por
         tipo (não representam o modelo exato do jogo).
       </p>
     </Pagina>

@@ -40,7 +40,7 @@ export default function PaginaArmeiro() {
           GTATracker <ExternalLink size={12} aria-hidden />
         </a>{" "}
         (uso autorizado), ainda não conferidos por nós. Preço das armas com uma só fonte. Tipo de cada arma: GTA Wiki (CC
-        BY-SA). Silhuetas: arte da Rota Leonida.
+        BY-SA). Fotos das armas: GTABase (uso autorizado). Nas armas sem foto, silhuetas: arte da Rota Leonida.
       </p>
     </Pagina>
   );
