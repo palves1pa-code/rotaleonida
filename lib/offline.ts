@@ -46,6 +46,7 @@ export function useMapaOffline() {
         TILES_URL,
         new Response(blob, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(blob.size) } }),
       );
+      navigator.serviceWorker.controller?.postMessage("mapa-mudou");
       setEstado("sim");
     } catch {
       setEstado("erro");
@@ -54,6 +55,7 @@ export function useMapaOffline() {
 
   async function remover() {
     await caches.delete(CACHE_MAPA);
+    navigator.serviceWorker.controller?.postMessage("mapa-mudou");
     setEstado("nao");
   }
 
