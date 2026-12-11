@@ -6,5 +6,6 @@ import { PAINEL } from "./painel";
 import { CARTOES } from "./cartoes";
 import { DADOS } from "./dados";
 import { TUTORIAL } from "./tutorial";
+import { PLANO } from "./plano";
 
-export const DICIONARIO: Dicionario = { ...TUTORIAL, ...DADOS, ...CARTOES, ...PAINEL, ...MAPA };
+export const DICIONARIO: Dicionario = { ...TUTORIAL, ...DADOS, ...CARTOES, ...PAINEL, ...MAPA, ...PLANO };

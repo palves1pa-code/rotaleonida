@@ -1,7 +1,8 @@
 "use client";
 // "Melhores carros para vender": ordena e filtra os veículos raros (fichas do Map Genie, uso autorizado).
-import { useEffect, useMemo, useState } from "react";
-import { Car, Check, Route } from "lucide-react";
+import { Fragment, useEffect, useMemo, useState } from "react";
+import { Car, Check, Lock, Route } from "lucide-react";
+import { passe, useBloqueado } from "@/lib/passe";
 import { carregarFichas, urlFotoRaro, type FichaRaro } from "@/lib/raros";
 import { tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { formatarNumero } from "@/lib/texto";
@@ -22,6 +23,8 @@ interface Props {
 export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props) {
   const t = useT();
   const idioma = useIdioma();
+  // Sem o Passe: o 1º da lista aparece, os outros ficam borrados
+  const bloqueado = useBloqueado();
   const [aberto, setAberto] = useState(false);
   const [fichas, setFichas] = useState<Record<string, FichaRaro> | null>(null);
   const [ordem, setOrdem] = useState<Ordem>("venda");
@@ -119,9 +122,17 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
             {t("{n} veículos. Valores e ficha: Map Genie (mapgenie.io), usado com autorização.", { n: formatarNumero(carros.length) })}
           </p>
           <ul className="lista-carros">
-            {carros.slice(0, 60).map((c) => (
-              <li key={c.p.id}>
-                <button onClick={() => onSelecionar(c.p.id)} className={achados.has(c.p.id) ? "achado" : ""}>
+            {carros.slice(0, bloqueado ? 8 : 60).map((c, i) => (
+              <Fragment key={c.p.id}>
+              {bloqueado && i === 1 && (
+                <li className="plano-trava">
+                  <button className="chip" onClick={() => passe.abrir("ranking")}>
+                    <Lock size={14} aria-hidden /> {t("Ver o ranking completo ({n}) no Passe", { n: formatarNumero(carros.length) })}
+                  </button>
+                </li>
+              )}
+              <li className={bloqueado && i > 0 ? "plano-borrado" : undefined} aria-hidden={bloqueado && i > 0 ? true : undefined}>
+                <button onClick={() => (bloqueado && i > 0 ? passe.abrir("ranking") : onSelecionar(c.p.id))} tabIndex={bloqueado && i > 0 ? -1 : undefined} className={achados.has(c.p.id) ? "achado" : ""}>
                   {c.foto ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img className="carro-foto" src={c.foto} alt="" loading="lazy" width={72} height={41} />
@@ -148,6 +159,7 @@ export function MelhoresCarros({ pontos, achados, onSelecionar, onRota }: Props)
                   </span>
                 </button>
               </li>
+              </Fragment>
             ))}
           </ul>
         </>

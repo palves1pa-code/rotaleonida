@@ -1913,3 +1913,58 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 
 /* Foto real da arma (fundo escuro do GTABase) */
 .foto-arma { flex: none; display: block; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--rl-radius-chip); background: #0b0b0d; }
+
+/* ---- Teu plano de jogo ---- */
+.plano-capitulo { display: flex; align-items: center; gap: var(--rl-space-2); margin: var(--rl-space-2) 0; font-size: var(--rl-text-sm); font-weight: var(--rl-weight-label); }
+.plano-capitulo select {
+  flex: 1; min-width: 0; padding: 6px 8px; border-radius: var(--rl-radius-chip); border: 1px solid var(--rl-border);
+  background: var(--rl-surface); color: var(--rl-text); font: inherit;
+}
+.plano-bloco { margin-top: var(--rl-space-3); }
+.plano-bloco h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--rl-space-1); font-size: var(--rl-text-md); }
+.plano-bloco h4 svg { color: var(--rl-manga); flex: none; }
+.plano-orcamento { align-items: center; margin: var(--rl-space-1) 0 var(--rl-space-2); }
+.plano-orcamento > span { font-size: var(--rl-text-sm); color: var(--rl-text-muted); }
+.plano-lista { list-style: none; margin: 0; padding: 0; }
+.plano-item {
+  width: 100%; display: flex; align-items: center; gap: var(--rl-space-2); text-align: left; color: inherit; font: inherit;
+  padding: var(--rl-space-2); border: 0; border-top: 1px solid var(--rl-border); background: transparent;
+}
+button.plano-item { cursor: pointer; }
+button.plano-item:hover { background: var(--rl-surface); }
+.plano-item__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.plano-item__txt b { font-weight: var(--rl-weight-label); }
+.plano-item__txt small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
+.plano-item__valor { flex: none; font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); font-size: var(--rl-text-md); color: var(--rl-manga); }
+.plano-borrado { filter: blur(5px); opacity: .7; pointer-events: none; user-select: none; }
+.melhores-carros .plano-borrado { pointer-events: auto; }
+.plano-trava { padding: var(--rl-space-2) 0; border-top: 1px solid var(--rl-border); text-align: center; }
+.plano-trava .chip { display: inline-flex; align-items: center; gap: 6px; }
+.plano-convite { margin-top: var(--rl-space-3); padding: var(--rl-space-3); border-radius: var(--rl-radius-card); background: var(--rl-surface); display: grid; gap: var(--rl-space-2); text-align: center; }
+.plano-convite p { margin: 0; }
+.plano-convite .btn { width: 100%; justify-content: center; }
+.plano-testar {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: var(--rl-space-2);
+  border: 1px solid var(--rl-manga); color: var(--rl-manga); background: transparent;
+}
+.plano-convite .plano-testar { margin-top: 0; }
+.passe-faixa--teste { background: var(--rl-grad-neon); }
+
+/* ---- Comece por aqui ---- */
+.comece-aqui {
+  position: relative; margin-bottom: var(--rl-space-3); padding: var(--rl-space-3); border-radius: var(--rl-radius-card);
+  border: 1px solid var(--rl-manga); background: var(--rl-surface);
+}
+.comece-aqui > b { font-family: var(--rl-font-display); font-size: var(--rl-text-lg); }
+.comece-aqui__fechar { position: absolute; top: 6px; right: 6px; }
+.comece-aqui ol { list-style: none; margin: var(--rl-space-2) 0 0; padding: 0; display: grid; gap: var(--rl-space-2); }
+.comece-aqui li button {
+  width: 100%; display: flex; gap: var(--rl-space-2); align-items: flex-start; text-align: left; cursor: pointer; color: inherit; font: inherit;
+  padding: var(--rl-space-2); border-radius: var(--rl-radius-chip); border: 1px solid var(--rl-border); background: transparent;
+}
+.comece-aqui li button:hover { border-color: var(--rl-manga); }
+.comece-aqui li svg { flex: none; margin-top: 2px; color: var(--rl-manga); }
+.comece-aqui li span { display: flex; flex-direction: column; }
+.comece-aqui li small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
+.rotas-prontas li button.plano-item { flex-direction: row; align-items: center; gap: var(--rl-space-2); border-radius: 0; border-top: 1px solid var(--rl-border); }
+.rotas-prontas li.plano-trava button { width: auto; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; border: 1px solid var(--rl-manga); border-radius: 999px; padding: 6px 14px; }
