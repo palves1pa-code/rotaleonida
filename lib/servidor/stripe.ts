@@ -8,7 +8,7 @@ import "server-only";
 //                           o Stripe Tax não aceita contas do Brasil (testado em 12/2026)
 //   STRIPE_FATURA           (opcional) "1" gera fatura (Invoicing) para cada compra
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { precoUsd } from "@/lib/passe-preco";
+import { lancamentoAtivo, precoUsd } from "@/lib/passe-preco";
 import { ativarPasse, marcarReembolso, registrarPagamento } from "./passe";
 
 const API = "https://api.stripe.com/v1";
@@ -59,7 +59,8 @@ type Sessao = {
 
 /** Cria a sessão de pagamento da Stripe e devolve o endereço do checkout */
 export async function criarCheckoutStripe(user: { id: string; email?: string | null }, origem: string) {
-  const item = process.env.STRIPE_PRICE_ID
+  // No preço de lançamento o valor vem do código (precoUsd), mesmo com STRIPE_PRICE_ID cadastrado.
+  const item = process.env.STRIPE_PRICE_ID && !lancamentoAtivo()
     ? { price: process.env.STRIPE_PRICE_ID, quantity: 1 }
     : {
         quantity: 1,
