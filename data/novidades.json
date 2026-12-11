@@ -2,6 +2,69 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "3.0",
+      "data": "2026-12-11",
+      "titulo": "Teu plano de jogo e Passe por R$ 9,90",
+      "en": {
+        "titulo": "Your game plan and the Passe for US$ 5.90"
+      },
+      "es": {
+        "titulo": "Tu plan de juego y el Pase por US$ 5,90"
+      },
+      "itens": [
+        {
+          "emoji": "✨",
+          "texto": "Teu plano de jogo: escolha o capítulo e veja o que dá mais dinheiro, o que comprar e o que não pode perder",
+          "en": {
+            "texto": "Your game plan: pick your chapter and see what pays the most, what to buy and what you can't miss"
+          },
+          "es": {
+            "texto": "Tu plan de juego: elige el capítulo y mira qué da más dinero, qué comprar y qué no te puedes perder"
+          }
+        },
+        {
+          "emoji": "🛒",
+          "texto": "O que comprar com o dinheiro que você tem: a melhor arma de cada tipo e as garagens à venda",
+          "en": {
+            "texto": "What to buy with the money you have: the best weapon of each type and garages for sale"
+          },
+          "es": {
+            "texto": "Qué comprar con el dinero que tienes: la mejor arma de cada tipo y los garajes en venta"
+          }
+        },
+        {
+          "emoji": "⏱️",
+          "texto": "Teste o Passe grátis por 2 horas, uma vez por conta",
+          "en": {
+            "texto": "Try the Passe free for 2 hours, once per account"
+          },
+          "es": {
+            "texto": "Prueba el Pase gratis por 2 horas, una vez por cuenta"
+          }
+        },
+        {
+          "emoji": "🏷️",
+          "texto": "Passe Leonida por R$ 9,90 (US$ 5,90 fora do Brasil) até 31/12, pagamento único",
+          "en": {
+            "texto": "Passe Leonida for US$ 5.90 (R$ 9.90 in Brazil) until Dec 31, one-time payment"
+          },
+          "es": {
+            "texto": "Pase Leonida por US$ 5,90 (R$ 9,90 en Brasil) hasta el 31/12, pago único"
+          }
+        },
+        {
+          "emoji": "👋",
+          "texto": "Comece por aqui: três passos para quem acabou de criar a conta",
+          "en": {
+            "texto": "Start here: three steps for new accounts"
+          },
+          "es": {
+            "texto": "Empieza aquí: tres pasos para quien acaba de crear la cuenta"
+          }
+        }
+      ]
+    },
+    {
       "versao": "2.9",
       "data": "2026-12-08",
       "titulo": "Em que capítulo você está, histórico de achados e guias novos",
