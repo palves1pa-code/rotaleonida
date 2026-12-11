@@ -2,7 +2,7 @@
 // Painel do dono: usuários cadastrados, quem tem o Passe e liberação manual.
 // Os dados vêm de /api/admin/* e só chegam para quem está na tabela public.admins.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Crown, RefreshCw } from "lucide-react";
+import { Copy, Crown, RefreshCw } from "lucide-react";
 import { entrarComGoogle, token, useConta } from "@/lib/nuvem";
 import { ModeracaoSugestoes } from "./ModeracaoSugestoes";
 import { AdminIndicacoes } from "./AdminIndicacoes";
@@ -170,6 +170,21 @@ export function PainelAdmin() {
                 {nome}
               </button>
             ))}
+            <button
+              className="chip"
+              title="Copia os e-mails de quem tem conta e não tem Passe, separados por vírgula, para colar no campo Cco do Gmail"
+              onClick={async () => {
+                const emails = (usuarios ?? []).filter((u) => !premium(u) && u.email).map((u) => u.email as string);
+                try {
+                  await navigator.clipboard.writeText(emails.join(", "));
+                  window.alert(`${emails.length} e-mails copiados. Cole no campo Cco (não no Para), para ninguém ver o e-mail dos outros.`);
+                } catch {
+                  window.prompt("Copie os e-mails:", emails.join(", "));
+                }
+              }}
+            >
+              <Copy size={14} aria-hidden /> Copiar e-mails sem Passe
+            </button>
             <button className="chip" onClick={carregar} aria-label="Atualizar">
               <RefreshCw size={14} aria-hidden /> Atualizar
             </button>

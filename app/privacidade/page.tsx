@@ -31,13 +31,15 @@ export default function Privacidade() {
       <ul>
         <li>nome, e-mail e foto da conta Google, para identificar você e mostrar sua conta no site;</li>
         <li>
-          se você tem o Passe Leonida, seu progresso no mapa: locais achados, missões concluídas, favoritos, pinos, arsenais e o
-          capítulo do anti-spoiler. Sem o Passe, o progresso fica só no seu aparelho e não é enviado para nós.
+          seu progresso no mapa: locais achados, missões concluídas, favoritos, pinos, notas, arsenais e o capítulo do
+          anti-spoiler;
         </li>
+        <li>se você usar o teste grátis do Passe, a data e a hora em que ele começou (o teste vale uma vez por conta).</li>
       </ul>
       <p>
-        Usamos esses dados apenas para salvar seu progresso e deixá-lo disponível em qualquer aparelho em que você entrar.
-        Não acessamos seus contatos, e-mails, arquivos nem qualquer outro dado da sua conta Google.
+        Usamos esses dados para salvar seu progresso e deixá-lo disponível em qualquer aparelho em que você entrar. O e-mail
+        também pode ser usado, poucas vezes, para avisos sobre a sua conta e novidades do site. Para não receber mais, é só
+        responder pedindo para sair. Não acessamos seus contatos, e-mails, arquivos nem qualquer outro dado da sua conta Google.
       </p>
 
       <h2>Se você comprar o Passe Leonida</h2>
