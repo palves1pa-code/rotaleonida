@@ -31,6 +31,8 @@ import { CartaoGangue, type Gangue } from "./CartaoGangue";
 import { CartaoPonto } from "./CartaoPonto";
 import { PainelCategorias } from "./painel/PainelCategorias";
 import { PainelHistoria } from "./painel/PainelHistoria";
+import { PlanoDeJogo } from "./painel/PlanoDeJogo";
+import { ComeceAqui } from "./painel/ComeceAqui";
 import { MelhoresCarros } from "./painel/MelhoresCarros";
 import { BotaoConta, ConviteConta } from "./BotaoConta";
 import { IconeCategoria } from "./IconeCategoria";
@@ -673,6 +675,27 @@ export function AppMapa() {
           </div>
           </div>
           <div className="menu-conteudo">
+          <ComeceAqui
+            totalAchados={totalAchados}
+            onVerMapa={() => {
+              setAba("mapa");
+              setPainelAberto(false);
+            }}
+          />
+          {(aba === "mapa" || aba === "rotas") && (
+            <div className="atalho-vip atalho-destaque plano-destaque">
+              <span className="atalho-novo">{t("Novo")}</span>
+              <PlanoDeJogo
+                pontos={pontos ?? []}
+                achados={achados}
+                dados={dadosMissoes}
+                onSelecionar={(id) => {
+                  setMissaoId(null);
+                  selecionar(id, true);
+                }}
+              />
+            </div>
+          )}
           {bloqueado && aba !== "historia" && <CartaoPasse />}
 
           {aba === "real" ? (
@@ -811,15 +834,7 @@ export function AppMapa() {
               )}
 
               {(
-                <div
-                  className="atalho-vip"
-                  onClickCapture={(e) => {
-                    if ((e.target as HTMLElement).closest("summary") && passe.barrar("ranking")) {
-                      e.preventDefault();
-                      e.stopPropagation();
-                    }
-                  }}
-                >
+                <div className="atalho-vip">
                 <SeloPasse />
                 <MelhoresCarros
                   pontos={pontos ?? []}
