@@ -8,6 +8,7 @@
 // Sem as variáveis NEXT_PUBLIC_SUPABASE_*, o login some e o site segue só local.
 import { assinarQuando, lerQuando, quando, type Quando } from "./progresso/quando";
 import { assinarNotas, lerNotas, notas as notasStore, type Notas } from "./notas";
+import { assinarMeta, lerMeta, meta as metaStore, type Meta } from "./meta";
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
 import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
@@ -53,7 +54,7 @@ export function useConta() {
 
 // ---- leitura e escrita do estado local ----
 type Arsenal = { id: string; [k: string]: unknown };
-type Dados = { achados: string[]; favoritos: string[]; minha_rota: string[]; pinos: Pino[]; arsenais: Arsenal[]; capitulo: number | null; notas: Notas; achados_em: Quando };
+type Dados = { achados: string[]; favoritos: string[]; minha_rota: string[]; pinos: Pino[]; arsenais: Arsenal[]; capitulo: number | null; notas: Notas; achados_em: Quando; meta_dia: Meta };
 
 function lerArsenais(): Arsenal[] {
   try {
@@ -73,6 +74,7 @@ function coletarLocal(): Dados {
     capitulo: capituloSalvo(),
     notas: lerNotas(),
     achados_em: lerQuando(),
+    meta_dia: lerMeta(),
   };
 }
 
@@ -86,6 +88,7 @@ function aplicarLocal(d: Dados) {
     pinos.substituir(d.pinos ?? []);
     notasStore.substituir(d.notas ?? {});
     quando.substituir(d.achados_em ?? {});
+    metaStore.substituir(d.meta_dia ?? {});
     if ((d.arsenais ?? []).length) {
       localStorage.setItem(CHAVE_ARSENAL, JSON.stringify(d.arsenais));
       window.dispatchEvent(new Event("rl:arsenal-da-nuvem"));
@@ -111,6 +114,8 @@ function somar(local: Dados, nuvem: Dados): Dados {
     arsenais: unirPorId(local.arsenais, nuvem.arsenais),
     notas: { ...(nuvem.notas ?? {}), ...(local.notas ?? {}) }, // o do aparelho vence
     achados_em: { ...(nuvem.achados_em ?? {}), ...(local.achados_em ?? {}) },
+    // a meta do aparelho vence, a não ser que ele esteja sem nenhuma
+    meta_dia: (local.meta_dia?.itens?.length ? local.meta_dia : nuvem.meta_dia) ?? { dia: "", itens: [] },
     capitulo: Math.max(local.capitulo ?? -1, nuvem.capitulo ?? -1) >= 0 ? Math.max(local.capitulo ?? -1, nuvem.capitulo ?? -1) : null,
   };
 }
@@ -120,7 +125,7 @@ async function baixar(sb: SupabaseClient, uid: string): Promise<Dados | null> {
   const { data, error } = await sb.from("dados_usuario").select("*").eq("user_id", uid).maybeSingle();
   if (error) throw error;
   return data
-    ? { achados: data.achados, favoritos: data.favoritos, minha_rota: data.minha_rota ?? [], pinos: data.pinos, arsenais: data.arsenais, capitulo: data.capitulo, notas: data.notas ?? {}, achados_em: data.achados_em ?? {} }
+    ? { achados: data.achados, favoritos: data.favoritos, minha_rota: data.minha_rota ?? [], pinos: data.pinos, arsenais: data.arsenais, capitulo: data.capitulo, notas: data.notas ?? {}, achados_em: data.achados_em ?? {}, meta_dia: data.meta_dia ?? { dia: "", itens: [] } }
     : null;
 }
 async function enviar(sb: SupabaseClient, uid: string, d: Dados) {
@@ -239,6 +244,7 @@ async function aoEntrar(sb: SupabaseClient, usuario: User) {
     assinarPinos(agendarEnvio),
     assinarNotas(agendarEnvio),
     assinarQuando(agendarEnvio),
+    assinarMeta(agendarEnvio),
     () => window.removeEventListener("rl:dados-mudaram", aoMudarJanela),
   ];
 }
