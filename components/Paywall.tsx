@@ -1,12 +1,12 @@
 "use client";
 // Tela do Passe Leonida. "Liberar meu Passe" exige login e leva ao checkout do Mercado Pago.
 import { useEffect, useState } from "react";
-import { Car, Check, ChevronRight, Cloud, Crown, Infinity, Lock, RotateCcw, Route, ShieldCheck, WifiOff, X, Zap } from "lucide-react";
+import { AlertTriangle, Car, Check, ChevronRight, Crown, DollarSign, Infinity, Lock, RotateCcw, Route, ShieldCheck, ShoppingCart, Timer, X, Zap } from "lucide-react";
 import { evento } from "@/lib/eventos";
 import { MARCA } from "@/lib/marca";
 import { formatarNumero } from "@/lib/texto";
-import { passe, useBloqueado, useMotivoPasse, usePrevia, useTemPasse, PINOS_GRATIS, type MotivoPasse } from "@/lib/passe";
-import { comprarPasse, jaComprei, useConta } from "@/lib/nuvem";
+import { passe, useBloqueado, useMotivoPasse, usePrevia, useTemPasse, useTemPasseComprado, useTesteAte, PINOS_GRATIS, type MotivoPasse } from "@/lib/passe";
+import { comprarPasse, jaComprei, testarPasse, useConta } from "@/lib/nuvem";
 import { PRECO_CHEIO, PRECO_USD_CHEIO, FIM_LANCAMENTO, lancamentoAtivo, precoPasse, precoUsd } from "@/lib/passe-preco";
 import { useRegiaoPasse } from "@/lib/passe-regiao";
 import { useT } from "@/lib/idioma";
@@ -22,14 +22,17 @@ const TITULO: Record<MotivoPasse, string> = {
   ranking: "O ranking dos carros é do Passe Leonida",
   lendarias: "As armas lendárias são do Passe Leonida",
   completo: "Libere a versão completa do Rota Leonida",
+  plano: "O plano completo do teu capítulo é do Passe Leonida",
+  teste: "Teu teste de 2 horas acabou",
 };
 
 const BENEFICIOS = [
-  "Rotas por coleção: relógios, cartas, visuais únicos e cada categoria do mapa",
-  "Rotas completas, sem limite de paradas: dinheiro, carros raros, cada categoria e o seu outfit",
-  "Ranking dos carros raros e onde estão as armas lendárias",
-  "Pinos ilimitados e mapa offline para usar como segunda tela",
-  "Tudo o que entrar no Passe daqui pra frente, sem pagar de novo",
+  "Teu plano de jogo: o que fazer, o que comprar e o que não perder no capítulo em que você está",
+  "Dinheiro: os carros que valem mais na venda, as lojas que mais rendem no assalto e os prêmios de cada corrida",
+  "O que comprar: a melhor arma de cada tipo para o dinheiro que você tem, com preço e atributos",
+  "Perdíveis do teu capítulo: o aviso antes de perder algo para sempre",
+  "Rankings completos dos carros raros e onde estão as armas lendárias",
+  "E ainda: rotas prontas no mapa, pinos ilimitados e mapa sem internet",
 ];
 
 interface Props {
@@ -51,6 +54,7 @@ export function Paywall({ locais, carros, lendarias }: Props) {
   const [ocupado, setOcupado] = useState(false);
   const [aviso, setAviso] = useState<string | null>(null);
   const regiao = useRegiaoPasse();
+  const testeAte = useTesteAte();
   useEffect(() => setAviso(null), [motivo]);
   if (!motivo) return null;
   const comprar = async () => {
@@ -66,6 +70,14 @@ export function Paywall({ locais, carros, lendarias }: Props) {
     const tem = await jaComprei();
     if (!tem && conta.usuario) setAviso(t("Não encontramos um Passe nesta conta. Se pagou agora, aguarde um minuto e tente de novo."));
     setOcupado(false);
+  };
+  const testar = async () => {
+    setOcupado(true);
+    const r = await testarPasse();
+    if (r === "ok") passe.fechar();
+    if (r === "usado") setAviso(t("Esta conta já usou o teste grátis. Libere o Passe para continuar."));
+    if (r === "erro") setAviso(t("Não deu para começar o teste agora. Tente de novo em instantes."));
+    if (r !== "login") setOcupado(false);
   };
   const real = (v: number) => `R$ ${v.toFixed(2).replace(".", ",")}`;
   const dolar = (v: number) => `US$ ${v.toFixed(2)}`;
@@ -91,11 +103,11 @@ export function Paywall({ locais, carros, lendarias }: Props) {
             <Lock size={14} aria-hidden /> {t(TITULO[motivo], { n: PINOS_GRATIS })}
           </p>
           <h2 id="passe-titulo">
-            {t("Zere Leonida")} <em>{t("sem rodar à toa")}</em>
+            {t("Saiba o que fazer")} <em>{t("em cada capítulo")}</em>
           </h2>
           <p className="passe-sub">
             {t(
-              "O mapa com todos os locais continua grátis. O Passe traça o caminho por você: menos tempo procurando, mais tempo jogando.",
+              "O mapa com todos os locais continua grátis. O Passe te diz como ganhar mais dinheiro, o que vale comprar e o que você não pode perder, no capítulo em que você está.",
             )}
           </p>
           <div className="passe-numeros">
@@ -146,6 +158,11 @@ export function Paywall({ locais, carros, lendarias }: Props) {
           <button className="btn btn-principal passe-cta" onClick={comprar} disabled={ocupado}>
             <Crown size={18} aria-hidden /> {ocupado ? t("Abrindo o pagamento…") : t("Liberar meu Passe")}
           </button>
+          {!testeAte && motivo !== "teste" && (
+            <button className="btn plano-testar" onClick={testar} disabled={ocupado}>
+              <Timer size={18} aria-hidden /> {t("Testar grátis por 2 horas")}
+            </button>
+          )}
           {regiao.disponiveis.includes(outra) && (
             <button type="button" className="passe-moeda" onClick={() => regiao.escolher(outra)}>
               {int ? t("No Brasil? Pagar em reais, com Pix") : t("Fora do Brasil? Pagar em dólar, com cartão internacional")}
@@ -207,6 +224,28 @@ export function FaixaPrevia() {
   );
 }
 
+/** Faixa no topo durante o teste grátis: tempo que falta e botão para liberar de vez */
+export function FaixaTeste() {
+  const t = useT();
+  const ate = useTesteAte();
+  const comprado = useTemPasseComprado();
+  const [agora, setAgora] = useState<number | null>(null);
+  useEffect(() => {
+    setAgora(Date.now());
+    const id = setInterval(() => setAgora(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  if (comprado || !ate || agora === null || ate <= agora) return null;
+  const min = Math.max(1, Math.ceil((ate - agora) / 60_000));
+  const resta = min >= 60 ? t("{h}h{m}min", { h: Math.floor(min / 60), m: String(min % 60).padStart(2, "0") }) : t("{m} min", { m: min });
+  return (
+    <div className="passe-faixa passe-faixa--teste" role="status">
+      <Timer size={14} aria-hidden /> {t("Teste do Passe: faltam {t}", { t: resta })}
+      <button onClick={() => passe.abrir("completo")}>{t("Liberar de vez")}</button>
+    </div>
+  );
+}
+
 /** Selo "Passe" para pôr ao lado de recursos pagos */
 export function SeloPasse() {
   const t = useT();
@@ -225,10 +264,10 @@ export function CartaoPasse() {
   const regiao = useRegiaoPasse();
   const preco = regiao.regiao === "int" ? `US$ ${precoUsd().toFixed(2)}` : `R$ ${precoPasse().toFixed(2).replace(".", ",")}`;
   const itens = [
-    [Route, "Rotas prontas no mapa"],
-    [Cloud, "Progresso grátis na conta"],
-    [Car, "Ranking dos carros raros"],
-    [WifiOff, "Mapa sem internet"],
+    [DollarSign, "Como ganhar mais dinheiro"],
+    [ShoppingCart, "O que vale comprar"],
+    [AlertTriangle, "O que não dá para perder"],
+    [Car, "Rankings completos"],
   ] as const;
   return (
     <button
@@ -248,7 +287,7 @@ export function CartaoPasse() {
         </span>
       </span>
       <b className="cartao-passe__titulo">
-        {t("Zere Leonida")} <em>{t("sem rodar à toa")}</em>
+        {t("Saiba o que fazer")} <em>{t("em cada capítulo")}</em>
       </b>
       <span className="cartao-passe__lista">
         {itens.map(([Icone, txt]) => (
