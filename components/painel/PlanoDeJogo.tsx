@@ -14,6 +14,7 @@ import { tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
 import { formatarNumero } from "@/lib/texto";
 import { useIdioma, useT } from "@/lib/idioma";
 import { evento } from "@/lib/eventos";
+import { BotaoMeta } from "./MetaDoDia";
 
 type ArmaPlano = { id: string; nome: string; tipo: string; tipoNome: string; preco: number; soma: number; foto: string | null };
 let cacheArmas: Promise<ArmaPlano[]> | null = null;
@@ -279,9 +280,12 @@ function ItemPlano({ l, onSelecionar }: { l: Linha; onSelecionar?(id: string): v
     </>
   );
   return l.id && onSelecionar ? (
-    <button className="plano-item" onClick={() => onSelecionar(l.id!)}>
-      {corpo}
-    </button>
+    <span className="plano-item__linha">
+      <button className="plano-item" onClick={() => onSelecionar(l.id!)}>
+        {corpo}
+      </button>
+      <BotaoMeta ponto={l.id} texto={l.titulo} mini />
+    </span>
   ) : (
     <div className="plano-item">{corpo}</div>
   );

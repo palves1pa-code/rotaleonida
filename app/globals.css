@@ -1968,3 +1968,32 @@ button.plano-item:hover { background: var(--rl-surface); }
 .comece-aqui li small { color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
 .rotas-prontas li button.plano-item { flex-direction: row; align-items: center; gap: var(--rl-space-2); border-radius: 0; border-top: 1px solid var(--rl-border); }
 .rotas-prontas li.plano-trava button { width: auto; display: inline-flex; flex-direction: row; align-items: center; gap: 6px; border: 1px solid var(--rl-manga); border-radius: 999px; padding: 6px 14px; }
+
+/* ---- Meta de hoje ---- */
+.meta-dia { margin-bottom: var(--rl-space-3); }
+.meta-dia__barra { margin: var(--rl-space-2) 0; }
+.meta-dia__ontem { margin: var(--rl-space-2) 0; padding: var(--rl-space-2); border-radius: var(--rl-radius-chip); background: var(--rl-surface); font-size: var(--rl-text-sm); }
+.meta-dia__ontem p { margin: 0 0 var(--rl-space-1); }
+.meta-dia__form { display: flex; gap: var(--rl-space-2); margin: var(--rl-space-2) 0; }
+.meta-dia__form input {
+  flex: 1; min-width: 0; padding: 8px 10px; border-radius: var(--rl-radius-chip); border: 1px solid var(--rl-border);
+  background: var(--rl-surface); color: var(--rl-text); font: inherit; font-size: 16px;
+}
+.meta-dia__form .icone-btn { border: 1px solid var(--rl-manga); color: var(--rl-manga); }
+.meta-dia .dica svg { vertical-align: middle; color: var(--rl-manga); }
+.meta-dia__lista { list-style: none; margin: 0; padding: 0; }
+.meta-dia__lista li { display: flex; align-items: center; gap: var(--rl-space-2); padding: 6px 0; border-top: 1px solid var(--rl-border); }
+.rotas-prontas .meta-dia__lista li button { width: auto; flex-direction: row; padding: 0; border-radius: 0; }
+.rotas-prontas .meta-dia__lista li button.meta-dia__check {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; border: 2px solid var(--rl-manga); color: #1a1020;
+}
+.rotas-prontas .meta-dia__lista li.feito button.meta-dia__check { background: var(--rl-manga); }
+.rotas-prontas .meta-dia__lista li .meta-dia__texto { flex: 1; min-width: 0; display: block; text-align: left; color: inherit; font: inherit; background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.meta-dia__texto svg { vertical-align: middle; color: var(--rl-manga); }
+.meta-dia__lista li.feito .meta-dia__texto { text-decoration: line-through; opacity: .6; }
+.rotas-prontas .meta-dia__lista li button.meta-dia__tirar { flex: none; width: 32px; height: 32px; display: grid; place-items: center; color: var(--rl-text-muted); }
+.meta-dia__fim { margin: var(--rl-space-2) 0 0; text-align: center; font-weight: var(--rl-weight-label); color: var(--rl-manga); }
+.btn-meta.ligado { color: #1a1020; background: var(--rl-manga); border-color: var(--rl-manga); }
+.plano-item__linha { display: flex; align-items: center; gap: 4px; }
+.plano-item__linha .plano-item { flex: 1; min-width: 0; }
+.rotas-prontas li button.btn-meta { width: 36px; height: 36px; flex: none; display: grid; place-items: center; padding: 0; border-radius: 999px; }

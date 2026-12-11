@@ -33,6 +33,7 @@ import { PainelCategorias } from "./painel/PainelCategorias";
 import { PainelHistoria } from "./painel/PainelHistoria";
 import { PlanoDeJogo } from "./painel/PlanoDeJogo";
 import { ComeceAqui } from "./painel/ComeceAqui";
+import { MetaDoDia } from "./painel/MetaDoDia";
 import { MelhoresCarros } from "./painel/MelhoresCarros";
 import { BotaoConta, ConviteConta } from "./BotaoConta";
 import { IconeCategoria } from "./IconeCategoria";
@@ -682,6 +683,15 @@ export function AppMapa() {
               setPainelAberto(false);
             }}
           />
+          {(aba === "mapa" || aba === "rotas") && (
+            <MetaDoDia
+              achados={achados}
+              onSelecionar={(id) => {
+                setMissaoId(null);
+                selecionar(id, true);
+              }}
+            />
+          )}
           {(aba === "mapa" || aba === "rotas") && (
             <div className="atalho-vip atalho-destaque plano-destaque">
               <span className="atalho-novo">{t("Novo")}</span>

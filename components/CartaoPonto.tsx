@@ -10,6 +10,7 @@ import { urlFotoRaro, useFichaRaro } from "@/lib/raros";
 import { LojaArmas } from "./LojaArmas";
 import { LojaRoupas } from "./LojaRoupas";
 import { localPonto, nomeCondado, tituloPonto, type PontoCliente } from "@/lib/pontos-cliente";
+import { BotaoMeta } from "./painel/MetaDoDia";
 import { urlFoto } from "@/lib/site";
 import { IconeCategoria } from "./IconeCategoria";
 import { useIdioma, useT } from "@/lib/idioma";
@@ -216,6 +217,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
             {naRota ? <RouteOff size={18} /> : <Route size={18} />}
           </button>
         )}
+        <BotaoMeta ponto={p.id} texto={tituloPonto(p, idioma)} />
         <button className="icone-btn" onClick={compartilhar} aria-label={t("Compartilhar")}>
           <Share2 size={18} />
         </button>
