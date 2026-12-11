@@ -11,7 +11,7 @@ const CHAVE_PASSE = "rotaleonida:passe";
 export const PINOS_GRATIS = 3;
 export const PASSE_ATIVO = process.env.NEXT_PUBLIC_PASSE_ATIVO !== "0";
 
-export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias" | "completo";
+export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias" | "completo" | "plano" | "teste";
 
 let motivoAberto: MotivoPasse | null = null;
 const ouvintes = new Set<() => void>();
@@ -32,13 +32,52 @@ export function lerPrevia() {
   }
 }
 
-function temPasse() {
+function temPasseComprado() {
   try {
     return localStorage.getItem(CHAVE_PASSE) === "1";
   } catch {
     return false;
   }
 }
+function temPasse() {
+  return temPasseComprado() || testeAte() > Date.now();
+}
+
+// ---- teste grátis de 2 horas (uma vez por conta; o início fica no Supabase, tabela testes_passe) ----
+export const TESTE_MS = 2 * 60 * 60 * 1000;
+const CHAVE_TESTE = "rotaleonida:teste-passe";
+/** Quando o teste acaba (ms); 0 = nunca começou neste aparelho/conta */
+function testeAte(): number {
+  try {
+    return Number(localStorage.getItem(CHAVE_TESTE)) || 0;
+  } catch {
+    return 0;
+  }
+}
+let relogioTeste: ReturnType<typeof setTimeout> | null = null;
+function agendarFimDoTeste() {
+  if (typeof window === "undefined") return;
+  if (relogioTeste) clearTimeout(relogioTeste);
+  const resta = testeAte() - Date.now();
+  if (resta <= 0) return;
+  relogioTeste = setTimeout(() => {
+    avisar();
+    if (!temPasseComprado()) passe.abrir("teste");
+  }, Math.min(resta + 500, 2 ** 31 - 1));
+}
+/** Gravado pelo login (lib/nuvem.ts): início do teste desta conta, ou null se nunca testou */
+export function definirTeste(inicio: number | null) {
+  try {
+    if (inicio) localStorage.setItem(CHAVE_TESTE, String(inicio + TESTE_MS));
+    else localStorage.removeItem(CHAVE_TESTE);
+  } catch {}
+  agendarFimDoTeste();
+  avisar();
+}
+/** Fim do teste (ms) ou 0. Usar com um relógio próprio para mostrar o tempo que falta. */
+export const useTesteAte = () => useSyncExternalStore(assinar, testeAte, () => 0);
+export const useTemPasseComprado = () => useSyncExternalStore(assinar, temPasseComprado, () => false);
+if (typeof window !== "undefined") agendarFimDoTeste();
 
 /** Gravado pelo login (lib/nuvem.ts) depois de conferir a tabela passes */
 export function definirPasse(tem: boolean) {

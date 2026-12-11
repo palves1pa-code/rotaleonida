@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Crown, Loader2, Map } from "lucide-react";
 import { confirmarPasse, entrarComGoogle, useConta } from "@/lib/nuvem";
-import { useTemPasse } from "@/lib/passe";
+import { useTemPasseComprado } from "@/lib/passe";
 import { useT } from "@/lib/idioma";
 import { BotaoSuporte } from "./BotaoSuporte";
 
@@ -14,7 +14,7 @@ type Fase = "conferindo" | "ativo" | "pendente" | "falhou" | "sem-login";
 export function RetornoPasse() {
   const t = useT();
   const conta = useConta();
-  const jaTinha = useTemPasse();
+  const jaTinha = useTemPasseComprado();
   const [fase, setFase] = useState<Fase>("conferindo");
 
   useEffect(() => {

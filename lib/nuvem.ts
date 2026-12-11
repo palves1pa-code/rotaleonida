@@ -14,7 +14,7 @@ import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
 import { evento } from "./eventos";
 import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
 import { favoritos, minhaRota, progresso } from "./progresso";
-import { definirLogado, definirPasse, passe } from "./passe";
+import { definirLogado, definirPasse, definirTeste, passe } from "./passe";
 import type { Regiao } from "./passe-preco";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -155,6 +155,33 @@ async function conferirPasse(sb: SupabaseClient, uid: string) {
   return !error && data?.status === "ativo";
 }
 
+async function conferirTeste(sb: SupabaseClient, uid: string) {
+  const { data, error } = await sb.from("testes_passe").select("inicio").eq("user_id", uid).maybeSingle();
+  if (!error) definirTeste(data?.inicio ? Date.parse(data.inicio) : null);
+}
+
+/** Começa o teste grátis de 2 horas desta conta. Sem login, abre o login e começa na volta. */
+export async function testarPasse(): Promise<"ok" | "login" | "usado" | "erro"> {
+  const sb = supabase();
+  if (!sb) return "erro";
+  if (!estado.usuario) {
+    try {
+      sessionStorage.setItem(CHAVE_TESTE_PEDIDO, "1");
+    } catch {}
+    evento("teste_passe_login");
+    await entrarComGoogle();
+    return "login";
+  }
+  const { data, error } = await sb.rpc("iniciar_teste_passe");
+  if (error || !data) return "erro";
+  const inicio = Date.parse(data as string);
+  definirTeste(inicio);
+  if (Date.now() - inicio > 60_000) return "usado";
+  evento("teste_passe_iniciado");
+  return "ok";
+}
+const CHAVE_TESTE_PEDIDO = "rotaleonida:teste-pedido";
+
 /** Passe liberado com a conta aberta: começa a salvar o progresso na nuvem na hora */
 function passeAtivado() {
   definirPasse(true);
@@ -176,6 +203,16 @@ async function aoEntrar(sb: SupabaseClient, usuario: User) {
     sessionStorage.removeItem(CHAVE_COMPRA);
   } catch {}
   if (queriaComprar && !tem) comprarPasse(regiaoPedida);
+  // Voltou do login pelo botão "Testar grátis por 2 horas": começa o teste
+  let queriaTestar = false;
+  try {
+    queriaTestar = sessionStorage.getItem(CHAVE_TESTE_PEDIDO) === "1";
+    sessionStorage.removeItem(CHAVE_TESTE_PEDIDO);
+  } catch {}
+  if (!tem) {
+    if (queriaTestar) testarPasse().catch(() => {});
+    else conferirTeste(sb, usuario.id).catch(() => {});
+  }
   const chaveAparelho = `rotaleonida:sincronizado:${usuario.id}`;
   try {
     const nuvem = await baixar(sb, usuario.id);
@@ -222,6 +259,7 @@ export function iniciarConta() {
       desassinar = [];
       mudar({ usuario: null, status: "desligado" });
       definirPasse(false);
+      definirTeste(null);
       definirLogado(false);
     }
   });
