@@ -2,6 +2,39 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "3.1",
+      "data": "2026-12-11",
+      "titulo": "Meta de hoje",
+      "en": {
+        "titulo": "Today's goals"
+      },
+      "es": {
+        "titulo": "Meta de hoy"
+      },
+      "itens": [
+        {
+          "emoji": "🎯",
+          "texto": "Meta de hoje: monte a lista da jogatina (texto livre ou locais do mapa) e vá marcando o que fez",
+          "en": {
+            "texto": "Today's goals: list what you want to do in this session (free text or places on the map) and tick them off"
+          },
+          "es": {
+            "texto": "Meta de hoy: arma la lista de la partida (texto libre o lugares del mapa) y ve marcando lo que hiciste"
+          }
+        },
+        {
+          "emoji": "📍",
+          "texto": "Na ficha de cada local e no plano de jogo, o botão de alvo põe o item na meta",
+          "en": {
+            "texto": "On each place's card and in the game plan, the target button adds it to your goals"
+          },
+          "es": {
+            "texto": "En la ficha de cada lugar y en el plan de juego, el botón de diana lo agrega a la meta"
+          }
+        }
+      ]
+    },
+    {
       "versao": "3.0",
       "data": "2026-12-11",
       "titulo": "Teu plano de jogo e Passe por R$ 9,90",
