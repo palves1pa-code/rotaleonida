@@ -145,4 +145,53 @@ export const PLANO: Dicionario = {
   "Meta cumprida! 🎉": { en: "Goals complete! 🎉", es: "¡Meta cumplida! 🎉" },
   "Tirar da meta de hoje": { en: "Remove from today's goals", es: "Quitar de la meta de hoy" },
   "Pôr na meta de hoje": { en: "Add to today's goals", es: "Agregar a la meta de hoy" },
+  // ---- campanha Passe liberado ----
+  "Passe liberado": { en: "Pass unlocked", es: "Pase liberado" },
+  "Você não leu errado": { en: "You read that right", es: "Leíste bien" },
+  "O Passe Leonida tá": { en: "The Leonida Pass is", es: "El Pase Leonida está" },
+  "de graça": { en: "free", es: "gratis" },
+  "pra todo mundo": { en: "for everyone", es: "para todos" },
+  "Sem pagar, sem cartão, sem pegadinha. Por tempo limitado, quem entrar no Rota Leonida leva o Passe completo, seja novo ou antigo por aqui.": {
+    en: "No payment, no card, no catch. For a limited time, everyone who visits Rota Leonida gets the full Pass, new or returning.",
+    es: "Sin pagar, sin tarjeta, sin trampa. Por tiempo limitado, quien entre a Rota Leonida tiene el Pase completo, sea nuevo o de siempre.",
+  },
+  "Teu plano de jogo: o que fazer, o que comprar e o que não perder no teu capítulo": {
+    en: "Your game plan: what to do, what to buy and what not to miss in your chapter",
+    es: "Tu plan de juego: qué hacer, qué comprar y qué no perderte en tu capítulo",
+  },
+  "Os carros que valem mais na venda e as lojas que mais rendem no assalto": {
+    en: "The cars worth the most when sold and the stores that pay the most to rob",
+    es: "Los autos que más valen al vender y las tiendas que más rinden al asaltar",
+  },
+  "A melhor arma de cada tipo para o dinheiro que você tem": {
+    en: "The best weapon of each type for the money you have",
+    es: "La mejor arma de cada tipo para el dinero que tienes",
+  },
+  "O aviso antes de perder algo para sempre": { en: "A heads-up before you miss something forever", es: "El aviso antes de perder algo para siempre" },
+  "Rankings completos, armas lendárias, rotas prontas, pinos ilimitados e mapa sem internet": {
+    en: "Full rankings, legendary weapons, ready-made routes, unlimited pins and offline map",
+    es: "Rankings completos, armas legendarias, rutas listas, pines ilimitados y mapa sin internet",
+  },
+  "Isso não vai durar. Quando a liberação acabar, o Passe volta a ser pago. Aproveita agora.": {
+    en: "This won't last. When it ends, the Pass goes back to paid. Enjoy it now.",
+    es: "Esto no va a durar. Cuando termine, el Pase vuelve a ser pago. Aprovéchalo ahora.",
+  },
+  "Bora usar": { en: "Let's go", es: "Vamos" },
+  "Avisar a galera": { en: "Tell your friends", es: "Avisar a los amigos" },
+  "Crie a conta grátis para salvar teu progresso na nuvem": {
+    en: "Create a free account to save your progress in the cloud",
+    es: "Crea la cuenta gratis para guardar tu progreso en la nube",
+  },
+  "PASSE LIBERADO DE GRAÇA": { en: "PASS UNLOCKED FOR FREE", es: "PASE LIBERADO GRATIS" },
+  "R$ 0": { en: "R$ 0", es: "R$ 0" },
+  "Tudo do Passe": { en: "Everything in the Pass", es: "Todo el Pase" },
+  "por tempo limitado": { en: "for a limited time", es: "por tiempo limitado" },
+  "Plano de jogo, rankings, melhores armas e perdíveis: tudo aberto agora.": {
+    en: "Game plan, rankings, best weapons and missables: all open now.",
+    es: "Plan de juego, rankings, mejores armas y perdibles: todo abierto ahora.",
+  },
+  "O Passe Leonida do Rota Leonida tá LIBERADO de graça por tempo limitado: plano de jogo, carros que mais valem, melhores armas e o que não dá pra perder no GTA 6.": {
+    en: "Rota Leonida's Leonida Pass is FREE for a limited time: game plan, the most valuable cars, best weapons and what you can't miss in GTA 6.",
+    es: "El Pase Leonida de Rota Leonida está GRATIS por tiempo limitado: plan de juego, los autos que más valen, mejores armas y lo que no te puedes perder en GTA 6.",
+  },
 };

@@ -7,6 +7,7 @@ import { Rastreio } from "@/components/Rastreio";
 import { Novidades } from "@/components/ajuda/Novidades";
 import { Tutorial } from "@/components/ajuda/Tutorial";
 import { FaixaPrevia, FaixaTeste, Paywall } from "@/components/Paywall";
+import { FaixaLiberado } from "@/components/passe/Liberado";
 import { Gatilhos } from "@/components/conversao/Gatilhos";
 import { PONTOS } from "@/lib/dados";
 import { SITE } from "@/lib/site";
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <FaixaPrevia />
         <FaixaTeste />
+        <FaixaLiberado />
         <Gatilhos locais={PONTOS.length} />
         <Novidades />
         <Tutorial />

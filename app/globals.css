@@ -1997,3 +1997,21 @@ button.plano-item:hover { background: var(--rl-surface); }
 .plano-item__linha { display: flex; align-items: center; gap: 4px; }
 .plano-item__linha .plano-item { flex: 1; min-width: 0; }
 .rotas-prontas li button.btn-meta { width: 36px; height: 36px; flex: none; display: grid; place-items: center; padding: 0; border-radius: 999px; }
+
+/* ---- Campanha: Passe liberado de graça ---- */
+.passe-faixa--liberado { background: var(--rl-grad-neon); padding: 4px; gap: 4px; animation: liberado-pulso 2.4s ease-in-out infinite; }
+.passe-faixa--liberado .passe-faixa__texto { background: transparent; color: #1a1020; font-size: 13px; font-weight: 800; letter-spacing: .04em; display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; }
+.passe-faixa--liberado button { display: inline-flex; align-items: center; gap: 4px; }
+.passe-faixa--liberado .passe-faixa__fechar { padding: 3px 6px; background: rgb(0 0 0 / .25); }
+@keyframes liberado-pulso { 0%, 100% { box-shadow: 0 6px 20px rgb(0 0 0 / .4); } 50% { box-shadow: 0 6px 28px rgb(255 170 60 / .55); } }
+@media (prefers-reduced-motion: reduce) { .passe-faixa--liberado { animation: none; } }
+.liberado__selo { background: var(--rl-grad-neon); color: #1a1020; }
+.liberado__grito { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 4px; color: var(--rl-manga); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; }
+.liberado__titulo { font-size: clamp(28px, 7vw, 40px); line-height: 1.02; }
+.liberado__titulo em { background: var(--rl-grad-neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.liberado__prazo { margin: var(--rl-space-3) 0; padding: 8px 10px; border-radius: var(--rl-radius-chip); border: 1px dashed var(--rl-manga); color: var(--rl-manga); font-size: 13px; font-weight: 600; }
+.cartao-liberado { cursor: default; }
+.cartao-liberado .cartao-passe__lista { grid-template-columns: 1fr; }
+.cartao-liberado .cartao-passe__preco b { color: var(--rl-manga); }
+.cartao-liberado .cartao-passe__preco s { font-size: 14px; opacity: .6; }
+.cartao-liberado .cartao-passe__cta { border: 0; cursor: pointer; font: inherit; }

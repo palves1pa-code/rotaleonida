@@ -2,6 +2,49 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "3.2",
+      "data": "2026-12-12",
+      "titulo": "PASSE LIBERADO DE GRAÇA",
+      "en": {
+        "titulo": "PASS UNLOCKED FOR FREE"
+      },
+      "es": {
+        "titulo": "PASE LIBERADO GRATIS"
+      },
+      "itens": [
+        {
+          "emoji": "🔓",
+          "texto": "O Passe Leonida tá liberado de graça pra todo mundo, novo ou antigo. Sem pagar, sem cartão",
+          "en": {
+            "texto": "The Leonida Pass is free for everyone, new or returning. No payment, no card"
+          },
+          "es": {
+            "texto": "El Pase Leonida está gratis para todos, nuevos o de siempre. Sin pagar, sin tarjeta"
+          }
+        },
+        {
+          "emoji": "🗺️",
+          "texto": "Plano de jogo, rankings completos, melhores armas, perdíveis, rotas e mapa sem internet: tudo aberto",
+          "en": {
+            "texto": "Game plan, full rankings, best weapons, missables, routes and offline map: all open"
+          },
+          "es": {
+            "texto": "Plan de juego, rankings completos, mejores armas, perdibles, rutas y mapa sin internet: todo abierto"
+          }
+        },
+        {
+          "emoji": "⏳",
+          "texto": "É por tempo limitado. Quando acabar, o Passe volta a ser pago. Aproveita e avisa a galera",
+          "en": {
+            "texto": "It's for a limited time. When it ends, the Pass goes back to paid. Enjoy it and tell your friends"
+          },
+          "es": {
+            "texto": "Es por tiempo limitado. Cuando termine, el Pase vuelve a ser pago. Aprovéchalo y avisa a los amigos"
+          }
+        }
+      ]
+    },
+    {
       "versao": "3.1",
       "data": "2026-12-11",
       "titulo": "Meta de hoje",

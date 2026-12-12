@@ -11,6 +11,7 @@ import { PRECO_CHEIO, PRECO_USD_CHEIO, FIM_LANCAMENTO, lancamentoAtivo, precoPas
 import { useRegiaoPasse } from "@/lib/passe-regiao";
 import { useT } from "@/lib/idioma";
 import { BotaoSuporte } from "./passe/BotaoSuporte";
+import { TelaLiberado } from "./passe/Liberado";
 
 const TITULO: Record<MotivoPasse, string> = {
   rota: "Rotas são do Passe Leonida",
@@ -24,6 +25,7 @@ const TITULO: Record<MotivoPasse, string> = {
   completo: "Libere a versão completa do Rota Leonida",
   plano: "O plano completo do teu capítulo é do Passe Leonida",
   teste: "Teu teste de 2 horas acabou",
+  liberado: "Passe liberado",
 };
 
 const BENEFICIOS = [
@@ -57,6 +59,7 @@ export function Paywall({ locais, carros, lendarias }: Props) {
   const testeAte = useTesteAte();
   useEffect(() => setAviso(null), [motivo]);
   if (!motivo) return null;
+  if (motivo === "liberado") return <TelaLiberado />;
   const comprar = async () => {
     setOcupado(true);
     setAviso(null);

@@ -41,6 +41,7 @@ import { GanharDinheiro } from "./painel/GanharDinheiro";
 import { AtalhoColecao } from "./painel/AtalhoColecao";
 import { agruparVisuais } from "@/lib/colecoes-cliente";
 import { CartaoPasse, SeloPasse } from "./Paywall";
+import { CartaoLiberado } from "./passe/Liberado";
 import { PINOS_GRATIS, passe, useBloqueado } from "@/lib/passe";
 import { evento } from "@/lib/eventos";
 import { intencoesDaBusca, respostaFaq } from "@/lib/intencoes";
@@ -707,6 +708,7 @@ export function AppMapa() {
             </div>
           )}
           {bloqueado && aba !== "historia" && <CartaoPasse />}
+          {aba !== "historia" && <CartaoLiberado />}
 
           {aba === "real" ? (
             <section className="painel-real">

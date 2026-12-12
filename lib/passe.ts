@@ -10,8 +10,10 @@ const CHAVE = "rotaleonida:previa-vip";
 const CHAVE_PASSE = "rotaleonida:passe";
 export const PINOS_GRATIS = 3;
 export const PASSE_ATIVO = process.env.NEXT_PUBLIC_PASSE_ATIVO !== "0";
+/** Passe liberado de graça para todo mundo (campanha temporária). Para encerrar: NEXT_PUBLIC_PASSE_LIBERADO=0 na Vercel. */
+export const PASSE_LIBERADO = (process.env.NEXT_PUBLIC_PASSE_LIBERADO ?? "1") === "1";
 
-export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias" | "completo" | "plano" | "teste";
+export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias" | "completo" | "plano" | "teste" | "liberado";
 
 let motivoAberto: MotivoPasse | null = null;
 const ouvintes = new Set<() => void>();
@@ -39,8 +41,12 @@ function temPasseComprado() {
     return false;
   }
 }
-function temPasse() {
+/** Passe próprio: comprado ou em teste (não conta a liberação geral) */
+function temPasseProprio() {
   return temPasseComprado() || testeAte() > Date.now();
+}
+function temPasse() {
+  return PASSE_LIBERADO || temPasseProprio();
 }
 
 // ---- teste grátis de 2 horas (uma vez por conta; o início fica no Supabase, tabela testes_passe) ----
@@ -62,7 +68,7 @@ function agendarFimDoTeste() {
   if (resta <= 0) return;
   relogioTeste = setTimeout(() => {
     avisar();
-    if (!temPasseComprado()) passe.abrir("teste");
+    if (!temPasseComprado() && !PASSE_LIBERADO) passe.abrir("teste");
   }, Math.min(resta + 500, 2 ** 31 - 1));
 }
 /** Gravado pelo login (lib/nuvem.ts): início do teste desta conta, ou null se nunca testou */
@@ -118,7 +124,8 @@ export const useContaPedida = () => useSyncExternalStore(assinar, () => contaPed
 export const conta = {
   /** Sem login, abre o convite para criar conta. Devolve true se barrou. */
   exigir(m: MotivoConta) {
-    if (typeof window === "undefined" || !LOGIN_LIGADO || estaLogado() || temPasse()) return false;
+    // Na liberação geral a conta grátis continua pedida: é ela que guarda o progresso na nuvem.
+    if (typeof window === "undefined" || !LOGIN_LIGADO || estaLogado() || temPasseProprio()) return false;
     conta.pedir(m);
     return true;
   },
@@ -153,6 +160,8 @@ export const passe = {
     return true;
   },
   abrir(m: MotivoPasse) {
+    // Na liberação geral não existe tela de compra: mostra o aviso de Passe liberado.
+    if (PASSE_LIBERADO && m !== "liberado") m = "liberado";
     evento("passe_tela_aberta", { motivo: m });
     motivoAberto = m;
     avisar();
