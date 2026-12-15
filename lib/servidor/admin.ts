@@ -2,7 +2,7 @@ import "server-only";
 // Painel /admin: lista de usuários e liberação manual do Passe.
 // Só quem está na tabela public.admins (cadastrada direto no banco) passa daqui.
 import { createClient, type User } from "@supabase/supabase-js";
-import { configurado, usuarioDoPedido } from "./passe";
+import { bancoConfigurado, usuarioDoPedido } from "./passe";
 
 function db() {
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
@@ -12,7 +12,8 @@ function db() {
 
 /** Devolve o admin logado, ou uma resposta de erro pronta */
 export async function exigirAdmin(req: Request) {
-  if (!configurado()) return { erro: Response.json({ erro: "indisponivel" }, { status: 503 }) };
+  // Só precisa do banco (não depende do Mercado Pago estar configurado)
+  if (!bancoConfigurado()) return { erro: Response.json({ erro: "indisponivel" }, { status: 503 }) };
   const user = await usuarioDoPedido(req);
   if (!user) return { erro: Response.json({ erro: "precisa_login" }, { status: 401 }) };
   const { data } = await db().from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
