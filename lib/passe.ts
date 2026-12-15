@@ -101,7 +101,7 @@ function lerBloqueado() {
 // ---- conta grátis (login) ----
 // Marcar achados, missões e favoritos pede só uma conta grátis (salva na nuvem). Rotas seguem no Passe.
 const CHAVE_LOGADO = "rotaleonida:logado";
-const LOGIN_LIGADO = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+const LOGIN_LIGADO = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY));
 export type MotivoConta = "progresso" | "favoritos" | "entrada" | "saida";
 let contaPedida: MotivoConta | null = null;
 function estaLogado() {

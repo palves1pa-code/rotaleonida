@@ -19,7 +19,8 @@ import { definirLogado, definirPasse, definirTeste, passe } from "./passe";
 import type { Regiao } from "./passe-preco";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const CHAVE_PUBLICA = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+// Aceita o nome criado pela integração Supabase ↔ Vercel (ANON_KEY)
+const CHAVE_PUBLICA = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const CHAVE_ARSENAL = "rotaleonida:arsenal:v1";
 
 let cliente: SupabaseClient | null = null;
