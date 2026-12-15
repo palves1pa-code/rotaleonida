@@ -1,14 +1,14 @@
 /** Preço do Passe Leonida (pagamento único). O servidor usa estes valores no checkout. */
-/** Preço de lançamento vale até o fim de 31/12/2026 (horário de Brasília); depois volta ao preço cheio sozinho. */
-export const FIM_LANCAMENTO = Date.parse("2026-12-31T23:59:59-03:00");
+/** R$ 9,90 / US$ 5,90 passou a ser o preço normal em 16/12/2026 (sem preço "de/por"). */
+export const FIM_LANCAMENTO = Date.parse("2026-12-15T23:59:59-03:00");
 export const lancamentoAtivo = (agora = Date.now()) => agora <= FIM_LANCAMENTO;
 
 /** Brasil: reais, pelo Mercado Pago */
 export const PRECO_LANCAMENTO = 9.9;
-export const PRECO_CHEIO = 19.9;
+export const PRECO_CHEIO = 9.9;
 /** Fora do Brasil: dólares, pela Stripe (imposto, quando houver, já incluso) */
 export const PRECO_USD_LANCAMENTO = 5.9;
-export const PRECO_USD_CHEIO = 6.99;
+export const PRECO_USD_CHEIO = 5.9;
 
 /** Preço válido agora */
 export const precoPasse = (agora = Date.now()) => (lancamentoAtivo(agora) ? PRECO_LANCAMENTO : PRECO_CHEIO);

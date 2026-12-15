@@ -55,11 +55,7 @@ export const PLANO: Dicionario = {
     es: "Todo esto, para tu capítulo, por {p} una sola vez.",
   },
   "Liberar o plano completo": { en: "Unlock the full plan", es: "Desbloquear el plan completo" },
-  "Testar grátis por 2 horas": { en: "Try it free for 2 hours", es: "Probar gratis por 2 horas" },
-  "Esta conta já usou o teste grátis. Libere o Passe para continuar.": {
-    en: "This account already used the free trial. Unlock the Passe to continue.",
-    es: "Esta cuenta ya usó la prueba gratis. Desbloquea el Pase para continuar.",
-  },
+  "Testar grátis por 24 horas": { en: "Try it free for 24 hours", es: "Probar gratis por 24 horas" },
   "Não deu para começar o teste agora. Tente de novo em instantes.": {
     en: "Couldn't start the trial right now. Try again in a moment.",
     es: "No se pudo iniciar la prueba ahora. Inténtalo de nuevo en un momento.",
@@ -72,7 +68,7 @@ export const PLANO: Dicionario = {
     en: "The full plan for your chapter is part of the Passe Leonida",
     es: "El plan completo de tu capítulo es del Pase Leonida",
   },
-  "Teu teste de 2 horas acabou": { en: "Your 2-hour trial is over", es: "Tu prueba de 2 horas terminó" },
+  "Teu acesso grátis ao Passe acabou": { en: "Your free Pass access is over", es: "Tu acceso gratis al Pase terminó" },
   "Saiba o que fazer": { en: "Know what to do", es: "Sabe qué hacer" },
   "em cada capítulo": { en: "in every chapter", es: "en cada capítulo" },
   "O mapa com todos os locais continua grátis. O Passe te diz como ganhar mais dinheiro, o que vale comprar e o que você não pode perder, no capítulo em que você está.": {
@@ -122,7 +118,7 @@ export const PLANO: Dicionario = {
     en: "Tap a spot on the map and mark it as found. Your progress is saved to your account.",
     es: "Toca un punto del mapa y márcalo como encontrado. Tu progreso queda guardado en la cuenta.",
   },
-  "Teste o Passe grátis por 2 horas": { en: "Try the Passe free for 2 hours", es: "Prueba el Pase gratis por 2 horas" },
+  "Teste o Passe grátis por 24 horas": { en: "Try the Pass free for 24 hours", es: "Prueba el Pase gratis por 24 horas" },
   "Plano completo, rankings, rotas e mapa offline, sem pagar nada.": {
     en: "Full plan, rankings, routes and offline map, without paying anything.",
     es: "Plan completo, rankings, rutas y mapa sin internet, sin pagar nada.",
@@ -193,5 +189,33 @@ export const PLANO: Dicionario = {
   "O Passe Leonida do Rota Leonida tá LIBERADO de graça por tempo limitado: plano de jogo, carros que mais valem, melhores armas e o que não dá pra perder no GTA 6.": {
     en: "Rota Leonida's Leonida Pass is FREE for a limited time: game plan, the most valuable cars, best weapons and what you can't miss in GTA 6.",
     es: "El Pase Leonida de Rota Leonida está GRATIS por tiempo limitado: plan de juego, los autos que más valen, mejores armas y lo que no te puedes perder en GTA 6.",
+  },
+  // ---- último dia do Passe liberado ----
+  "Esta conta já aproveitou o Passe grátis. Libere o Passe para continuar.": {
+    en: "This account already enjoyed the free Pass. Unlock the Pass to continue.",
+    es: "Esta cuenta ya aprovechó el Pase gratis. Libera el Pase para continuar.",
+  },
+  "Último dia": { en: "Last day", es: "Último día" },
+  "O Passe grátis acaba": { en: "The free Pass ends", es: "El Pase gratis termina" },
+  "hoje às 23:59": { en: "today at 11:59 pm (Brasília)", es: "hoy a las 23:59 (Brasilia)" },
+  "Depois disso, o Passe volta a ser pago. Garanta o teu agora por {p}, pagamento único: é teu para sempre, sem mensalidade.": {
+    en: "After that, the Pass is paid again. Get yours now for {p}, one-time payment: yours forever, no subscription.",
+    es: "Después, el Pase vuelve a ser pago. Asegura el tuyo ahora por {p}, pago único: tuyo para siempre, sin mensualidad.",
+  },
+  "Garantir meu Passe por {p}": { en: "Get my Pass for {p}", es: "Asegurar mi Pase por {p}" },
+  "Continuar no grátis até 23:59": { en: "Keep using it free until 11:59 pm", es: "Seguir gratis hasta las 23:59" },
+  "Avisar a galera antes que acabe": { en: "Tell your friends before it ends", es: "Avisa a los amigos antes de que termine" },
+  "PASSE GRÁTIS ACABA EM": { en: "FREE PASS ENDS IN", es: "EL PASE GRATIS TERMINA EN" },
+  "Garantir o meu": { en: "Get mine", es: "Asegurar el mío" },
+  "Grátis até 23:59": { en: "Free until 11:59 pm", es: "Gratis hasta las 23:59" },
+  "Último dia do Passe": { en: "Last day of the Pass", es: "Último día del Pase" },
+  "Depois de hoje, o Passe volta a ser pago. Garanta o teu por {p}, pagamento único, teu para sempre.": {
+    en: "After today, the Pass is paid again. Get yours for {p}, one-time payment, yours forever.",
+    es: "Después de hoy, el Pase vuelve a ser pago. Asegura el tuyo por {p}, pago único, tuyo para siempre.",
+  },
+  "Garantir por {p}": { en: "Get it for {p}", es: "Asegurar por {p}" },
+  "O Passe Leonida do Rota Leonida tá grátis só até hoje às 23:59: plano de jogo, carros que mais valem, melhores armas e o que não dá pra perder no GTA 6.": {
+    en: "Rota Leonida's Leonida Pass is free only until today at 11:59 pm: game plan, most valuable cars, best weapons and what you can't miss in GTA 6.",
+    es: "El Pase Leonida de Rota Leonida está gratis solo hasta hoy a las 23:59: plan de juego, autos que más valen, mejores armas y lo que no te puedes perder en GTA 6.",
   },
 };

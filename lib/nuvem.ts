@@ -15,7 +15,7 @@ import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
 import { evento } from "./eventos";
 import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
 import { favoritos, minhaRota, progresso } from "./progresso";
-import { definirLogado, definirPasse, definirTeste, passe } from "./passe";
+import { definirLogado, definirPasse, definirTeste, passe, FIM_LIBERADO, TESTE_MS } from "./passe";
 import type { Regiao } from "./passe-preco";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -161,12 +161,16 @@ async function conferirPasse(sb: SupabaseClient, uid: string) {
   return !error && data?.status === "ativo";
 }
 
-async function conferirTeste(sb: SupabaseClient, uid: string) {
+async function conferirTeste(sb: SupabaseClient, uid: string, criadoEm?: string) {
   const { data, error } = await sb.from("testes_passe").select("inicio").eq("user_id", uid).maybeSingle();
-  if (!error) definirTeste(data?.inicio ? Date.parse(data.inicio) : null);
+  if (error) return;
+  if (data?.inicio) definirTeste(Date.parse(data.inicio));
+  // Conta criada durante o Passe liberado: já aproveitou, conta como teste usado (acaba junto com a liberação)
+  else if (criadoEm && Date.parse(criadoEm) <= FIM_LIBERADO) definirTeste(FIM_LIBERADO - TESTE_MS);
+  else definirTeste(null);
 }
 
-/** Começa o teste grátis de 2 horas desta conta. Sem login, abre o login e começa na volta. */
+/** Começa o teste grátis de 24 horas desta conta. Sem login, abre o login e começa na volta. */
 export async function testarPasse(): Promise<"ok" | "login" | "usado" | "erro"> {
   const sb = supabase();
   if (!sb) return "erro";
@@ -179,6 +183,10 @@ export async function testarPasse(): Promise<"ok" | "login" | "usado" | "erro"> 
     return "login";
   }
   const { data, error } = await sb.rpc("iniciar_teste_passe");
+  if (error?.message?.includes("teste_indisponivel")) {
+    definirTeste(FIM_LIBERADO - TESTE_MS);
+    return "usado";
+  }
   if (error || !data) return "erro";
   const inicio = Date.parse(data as string);
   definirTeste(inicio);
@@ -209,7 +217,7 @@ async function aoEntrar(sb: SupabaseClient, usuario: User) {
     sessionStorage.removeItem(CHAVE_COMPRA);
   } catch {}
   if (queriaComprar && !tem) comprarPasse(regiaoPedida);
-  // Voltou do login pelo botão "Testar grátis por 2 horas": começa o teste
+  // Voltou do login pelo botão "Testar grátis por 24 horas": começa o teste
   let queriaTestar = false;
   try {
     queriaTestar = sessionStorage.getItem(CHAVE_TESTE_PEDIDO) === "1";
@@ -217,7 +225,7 @@ async function aoEntrar(sb: SupabaseClient, usuario: User) {
   } catch {}
   if (!tem) {
     if (queriaTestar) testarPasse().catch(() => {});
-    else conferirTeste(sb, usuario.id).catch(() => {});
+    else conferirTeste(sb, usuario.id, usuario.created_at).catch(() => {});
   }
   const chaveAparelho = `rotaleonida:sincronizado:${usuario.id}`;
   try {

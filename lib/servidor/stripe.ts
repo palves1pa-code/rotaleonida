@@ -3,12 +3,12 @@ import "server-only";
 // Variáveis (cadastradas na Vercel, nunca no código):
 //   STRIPE_SECRET_KEY       chave secreta (sk_live_... em produção, sk_test_... em teste)
 //   STRIPE_WEBHOOK_SECRET   segredo do webhook (whsec_...) do endpoint /api/passe/stripe
-//   STRIPE_PRICE_ID         (opcional) preço cadastrado no painel da Stripe; sem ele, usa precoUsd()
+//   STRIPE_PRICE_ID         (não usado: o valor vem de precoUsd())
 //   STRIPE_IMPOSTO          (opcional) "1" liga o imposto automático (Stripe Tax). Desligado por padrão:
 //                           o Stripe Tax não aceita contas do Brasil (testado em 12/2026)
 //   STRIPE_FATURA           (opcional) "1" gera fatura (Invoicing) para cada compra
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { lancamentoAtivo, precoUsd } from "@/lib/passe-preco";
+import { precoUsd } from "@/lib/passe-preco";
 import { ativarPasse, marcarReembolso, registrarPagamento } from "./passe";
 
 const API = "https://api.stripe.com/v1";
@@ -59,10 +59,8 @@ type Sessao = {
 
 /** Cria a sessão de pagamento da Stripe e devolve o endereço do checkout */
 export async function criarCheckoutStripe(user: { id: string; email?: string | null }, origem: string) {
-  // No preço de lançamento o valor vem do código (precoUsd), mesmo com STRIPE_PRICE_ID cadastrado.
-  const item = process.env.STRIPE_PRICE_ID && !lancamentoAtivo()
-    ? { price: process.env.STRIPE_PRICE_ID, quantity: 1 }
-    : {
+  // O valor vem sempre do código (precoUsd); um STRIPE_PRICE_ID antigo não é usado.
+  const item = {
         quantity: 1,
         price_data: {
           currency: "usd",

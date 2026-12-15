@@ -83,7 +83,7 @@ export function ComeceAqui({ totalAchados, onVerMapa }: { totalAchados: number; 
             >
               <Timer size={16} aria-hidden />
               <span>
-                <b>{t("Teste o Passe grátis por 2 horas")}</b>
+                <b>{t("Teste o Passe grátis por 24 horas")}</b>
                 <small>{t("Plano completo, rankings, rotas e mapa offline, sem pagar nada.")}</small>
               </span>
             </button>

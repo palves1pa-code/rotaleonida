@@ -12,6 +12,12 @@ export const PINOS_GRATIS = 3;
 export const PASSE_ATIVO = process.env.NEXT_PUBLIC_PASSE_ATIVO !== "0";
 /** Passe liberado de graça para todo mundo (campanha temporária). Para encerrar: NEXT_PUBLIC_PASSE_LIBERADO=0 na Vercel. */
 export const PASSE_LIBERADO = (process.env.NEXT_PUBLIC_PASSE_LIBERADO ?? "1") === "1";
+/** Fim da liberação geral: 15/12/2026 às 23:59 (Brasília). Contas criadas até aqui já aproveitaram o Passe grátis e não ganham o teste de 24h. */
+export const FIM_LIBERADO = Date.parse("2026-12-15T23:59:59-03:00");
+/** Liberação geral valendo agora */
+export function liberadoAgora(agora = Date.now()) {
+  return PASSE_LIBERADO && agora <= FIM_LIBERADO;
+}
 
 export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias" | "completo" | "plano" | "teste" | "liberado";
 
@@ -46,11 +52,11 @@ function temPasseProprio() {
   return temPasseComprado() || testeAte() > Date.now();
 }
 function temPasse() {
-  return PASSE_LIBERADO || temPasseProprio();
+  return liberadoAgora() || temPasseProprio();
 }
 
-// ---- teste grátis de 2 horas (uma vez por conta; o início fica no Supabase, tabela testes_passe) ----
-export const TESTE_MS = 2 * 60 * 60 * 1000;
+// ---- teste grátis de 24 horas (uma vez por conta; o início fica no Supabase, tabela testes_passe) ----
+export const TESTE_MS = 24 * 60 * 60 * 1000;
 const CHAVE_TESTE = "rotaleonida:teste-passe";
 /** Quando o teste acaba (ms); 0 = nunca começou neste aparelho/conta */
 function testeAte(): number {
@@ -68,7 +74,7 @@ function agendarFimDoTeste() {
   if (resta <= 0) return;
   relogioTeste = setTimeout(() => {
     avisar();
-    if (!temPasseComprado() && !PASSE_LIBERADO) passe.abrir("teste");
+    if (!temPasseComprado() && !liberadoAgora()) passe.abrir("teste");
   }, Math.min(resta + 500, 2 ** 31 - 1));
 }
 /** Gravado pelo login (lib/nuvem.ts): início do teste desta conta, ou null se nunca testou */
@@ -84,6 +90,12 @@ export function definirTeste(inicio: number | null) {
 export const useTesteAte = () => useSyncExternalStore(assinar, testeAte, () => 0);
 export const useTemPasseComprado = () => useSyncExternalStore(assinar, temPasseComprado, () => false);
 if (typeof window !== "undefined") agendarFimDoTeste();
+
+// No fim da liberação geral, a tela se atualiza sozinha (volta o bloqueio para quem não comprou)
+if (typeof window !== "undefined" && liberadoAgora()) {
+  const resta = FIM_LIBERADO - Date.now() + 1000;
+  if (resta < 2 ** 31 - 1) setTimeout(avisar, resta);
+}
 
 /** Gravado pelo login (lib/nuvem.ts) depois de conferir a tabela passes */
 export function definirPasse(tem: boolean) {
@@ -161,7 +173,7 @@ export const passe = {
   },
   abrir(m: MotivoPasse) {
     // Na liberação geral não existe tela de compra: mostra o aviso de Passe liberado.
-    if (PASSE_LIBERADO && m !== "liberado") m = "liberado";
+    if (liberadoAgora() && m !== "liberado") m = "liberado";
     evento("passe_tela_aberta", { motivo: m });
     motivoAberto = m;
     avisar();

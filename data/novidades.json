@@ -2,6 +2,49 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "3.3",
+      "data": "2026-12-15",
+      "titulo": "Último dia do Passe grátis",
+      "en": {
+        "titulo": "Last day of the free Pass"
+      },
+      "es": {
+        "titulo": "Último día del Pase gratis"
+      },
+      "itens": [
+        {
+          "emoji": "⏳",
+          "texto": "O Passe grátis pra todo mundo acaba hoje, 15/12, às 23:59",
+          "en": {
+            "texto": "The free Pass for everyone ends today, Dec 15, at 11:59 pm (Brasília)"
+          },
+          "es": {
+            "texto": "El Pase gratis para todos termina hoy, 15/12, a las 23:59 (Brasilia)"
+          }
+        },
+        {
+          "emoji": "👑",
+          "texto": "Garanta o teu por R$ 9,90 (US$ 5,90 fora do Brasil): pagamento único, teu para sempre",
+          "en": {
+            "texto": "Get yours for US$ 5.90 (R$ 9.90 in Brazil): one-time payment, yours forever"
+          },
+          "es": {
+            "texto": "Asegura el tuyo por US$ 5,90 (R$ 9,90 en Brasil): pago único, tuyo para siempre"
+          }
+        },
+        {
+          "emoji": "🎁",
+          "texto": "Quem chegar a partir de amanhã pode testar o Passe grátis por 24 horas",
+          "en": {
+            "texto": "Newcomers from tomorrow on can try the Pass free for 24 hours"
+          },
+          "es": {
+            "texto": "Quien llegue desde mañana puede probar el Pase gratis por 24 horas"
+          }
+        }
+      ]
+    },
+    {
       "versao": "3.2",
       "data": "2026-12-12",
       "titulo": "PASSE LIBERADO DE GRAÇA",

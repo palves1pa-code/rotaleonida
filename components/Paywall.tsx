@@ -24,7 +24,7 @@ const TITULO: Record<MotivoPasse, string> = {
   lendarias: "As armas lendárias são do Passe Leonida",
   completo: "Libere a versão completa do Rota Leonida",
   plano: "O plano completo do teu capítulo é do Passe Leonida",
-  teste: "Teu teste de 2 horas acabou",
+  teste: "Teu acesso grátis ao Passe acabou",
   liberado: "Passe liberado",
 };
 
@@ -78,7 +78,7 @@ export function Paywall({ locais, carros, lendarias }: Props) {
     setOcupado(true);
     const r = await testarPasse();
     if (r === "ok") passe.fechar();
-    if (r === "usado") setAviso(t("Esta conta já usou o teste grátis. Libere o Passe para continuar."));
+    if (r === "usado") setAviso(t("Esta conta já aproveitou o Passe grátis. Libere o Passe para continuar."));
     if (r === "erro") setAviso(t("Não deu para começar o teste agora. Tente de novo em instantes."));
     if (r !== "login") setOcupado(false);
   };
@@ -163,7 +163,7 @@ export function Paywall({ locais, carros, lendarias }: Props) {
           </button>
           {!testeAte && motivo !== "teste" && (
             <button className="btn plano-testar" onClick={testar} disabled={ocupado}>
-              <Timer size={18} aria-hidden /> {t("Testar grátis por 2 horas")}
+              <Timer size={18} aria-hidden /> {t("Testar grátis por 24 horas")}
             </button>
           )}
           {regiao.disponiveis.includes(outra) && (

@@ -1,7 +1,7 @@
 "use client";
 // "Teu plano de jogo": o que fazer, o que comprar e o que não perder no capítulo em que o jogador está.
 // Só dados com fonte: valores do Map Genie (uso autorizado), armas do GTABase/GTATracker, perdíveis com fonte por item.
-// Sem o Passe: o 1º item de cada lista aparece; o resto fica borrado, com o convite para liberar ou testar 2 horas.
+// Sem o Passe: o 1º item de cada lista aparece; o resto fica borrado, com o convite para liberar ou testar 24 horas.
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Crown, DollarSign, Lock, ShoppingCart, Sparkles, Timer } from "lucide-react";
 import { carregarFichas, type FichaRaro } from "@/lib/raros";
@@ -291,7 +291,7 @@ function ItemPlano({ l, onSelecionar }: { l: Linha; onSelecionar?(id: string): v
   );
 }
 
-/** Convite no fim do plano: testar 2 horas (uma vez por conta) ou liberar */
+/** Convite no fim do plano: testar 24 horas (uma vez por conta) ou liberar */
 export function ConvitePlano() {
   const t = useT();
   const testeAte = useTesteAte();
@@ -300,7 +300,7 @@ export function ConvitePlano() {
   const preco = regiao.regiao === "int" ? `US$ ${precoUsd().toFixed(2)}` : `R$ ${precoPasse().toFixed(2).replace(".", ",")}`;
   const testar = async () => {
     const r = await testarPasse();
-    if (r === "usado") setAviso(t("Esta conta já usou o teste grátis. Libere o Passe para continuar."));
+    if (r === "usado") setAviso(t("Esta conta já aproveitou o Passe grátis. Libere o Passe para continuar."));
     if (r === "erro") setAviso(t("Não deu para começar o teste agora. Tente de novo em instantes."));
   };
   return (
@@ -313,7 +313,7 @@ export function ConvitePlano() {
       </button>
       {!testeAte && (
         <button className="btn plano-testar" onClick={testar}>
-          <Timer size={18} aria-hidden /> {t("Testar grátis por 2 horas")}
+          <Timer size={18} aria-hidden /> {t("Testar grátis por 24 horas")}
         </button>
       )}
       {aviso && (
