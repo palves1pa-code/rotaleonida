@@ -44,9 +44,9 @@ export const TUTORIAL: Dicionario = {
     es: "Toca una opción para ponerla; tócala de nuevo para quitarla. El total aparece justo debajo.",
   },
   "Tudo do Armeiro aqui em cima": { en: "Everything in the Gunsmith up here", es: "Todo el Armero aquí arriba" },
-  "Montar, comparar e o Arsenal completo. Toque num cartão para trocar de ferramenta.": {
-    en: "Build, compare and the full Arsenal. Tap a card to switch tools.",
-    es: "Montar, comparar y el Arsenal completo. Toca una tarjeta para cambiar de herramienta.",
+  "Montar, comparar e o seu Arsenal. Toque num cartão para trocar de ferramenta.": {
+    en: "Build, compare and your Arsenal. Tap a card to switch tools.",
+    es: "Montar, comparar y tu Arsenal. Toca una tarjeta para cambiar de herramienta.",
   },
   "Troque de arma": { en: "Switch weapon", es: "Cambia de arma" },
   "Abre a lista com todas as armas e busca pelo nome.": { en: "Opens the list of all weapons with search by name.", es: "Abre la lista con todas las armas y búsqueda por nombre." },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Crosshair, ExternalLink, GitCompareArrows, Swords } from "lucide-react";
 import { Estudio } from "@/components/estudio/Estudio";
+import { ArsenalApp } from "@/components/ArsenalApp";
 import { Pagina } from "@/components/Pagina";
 import { Comparador } from "@/components/montador/Comparador";
 import { Montador } from "@/components/montador/Montador";
@@ -28,7 +29,7 @@ export default function PaginaArmeiro() {
         abas={[
           { id: "montar", rotulo: "Montar arma", desc: "Escolha a arma e encaixe cano, mira, carregador e mais", icone: <Crosshair size={20} />, conta: String(config.bases.length) },
           { id: "comparar", rotulo: "Comparar", desc: "Até 3 armas lado a lado: dano, alcance, precisão", icone: <GitCompareArrows size={20} /> },
-          { id: "arsenal", rotulo: "Arsenal", desc: "Todas as armas, onde achar e seu loadout", icone: <Swords size={20} />, href: "/arsenal" },
+          { id: "arsenal", rotulo: "Arsenal", desc: "Todas as armas, onde achar e seu loadout", icone: <Swords size={20} /> },
         ]}
         paineis={{
           montar: (
@@ -43,6 +44,16 @@ export default function PaginaArmeiro() {
             </>
           ),
           comparar: <Comparador bases={config.bases} atributos={config.atributos} tipo="arma" fonte="GTABase e do GTATracker" />,
+          arsenal: (
+            <>
+              <p className="dica">
+                Monte o que você leva consigo, no carro e no esconderijo, e compartilhe com a galera. Achou uma arma pelo mapa? Use{" "}
+                <b>Marcar no mapa</b> para guardar onde ela está (fica salvo só neste aparelho). Em beta: preço e forma de conseguir
+                vêm do GTABase na maioria das armas.
+              </p>
+              <ArsenalApp />
+            </>
+          ),
         }}
       />
       <p className="fonte-dados">

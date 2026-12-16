@@ -2221,3 +2221,12 @@ button.plano-item:hover { background: var(--rl-surface); }
   .estudio-barra { padding: 6px 10px; }
   .montador-stats-fixos { top: 46px; }
 }
+/* Arsenal na página larga (aba do Armeiro e /arsenal): arsenal à esquerda fixo, variantes e catálogo à direita */
+.conteudo:has(.arsenal) { max-width: 1240px; }
+@media (min-width: 960px) {
+  .arsenal { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--rl-space-5); row-gap: var(--rl-space-5); }
+  .arsenal > .aviso-dados { grid-column: 1 / -1; }
+  .arsenal-atual { grid-column: 1; grid-row: span 2; position: sticky; top: 64px; max-height: calc(100dvh - 80px); overflow-y: auto; }
+  .arsenal-variantes, .arsenal-catalogo { grid-column: 2; }
+  .estudio-painel .arsenal { margin-top: 0; }
+}

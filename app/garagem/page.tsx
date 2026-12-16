@@ -16,6 +16,9 @@ export default function Garagem() {
   const carros = carrosGaragem();
   return (
     <Pagina>
+      <p className="migalhas">
+        <Link href="/oficina">← Oficina</Link>
+      </p>
       <span className="rotulo-placa">Garagem ideal</span>
       <h1>Qual carro vale a pena?</h1>
       <p>

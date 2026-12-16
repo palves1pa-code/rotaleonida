@@ -132,7 +132,7 @@ export const TUTORIAIS: Record<string, Tutorial> = {
     passos: [
       {
         titulo: "Tudo do Armeiro aqui em cima",
-        texto: "Montar, comparar e o Arsenal completo. Toque num cartão para trocar de ferramenta.",
+        texto: "Montar, comparar e o seu Arsenal. Toque num cartão para trocar de ferramenta.",
         alvo: ".estudio-hub",
       },
       {

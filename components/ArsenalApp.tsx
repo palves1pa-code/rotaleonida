@@ -197,7 +197,7 @@ export function ArsenalApp() {
                 {l.nome} <small>{itens.length}</small>
               </h3>
               <p className="dica">{l.dica}</p>
-              {itens.length === 0 && <p className="dica">Nada aqui ainda. Adicione pelo catálogo abaixo.</p>}
+              {itens.length === 0 && <p className="dica">Nada aqui ainda. Adicione pelo catálogo de armas.</p>}
               <ul>
                 {itens.map((i) => {
                   const a = ARMA[i.armaId];

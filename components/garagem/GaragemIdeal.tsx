@@ -1,7 +1,7 @@
 "use client";
 // Garagem ideal: o jogador escolhe para que quer o carro e quanto pode gastar (registro + tunagem),
 // e a gente ordena os carros pelo que importa naquele uso, com onde achar cada um.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { MapPin, Wrench } from "lucide-react";
 import type { CarroGaragem, Cinco } from "@/lib/garagem";
@@ -36,7 +36,10 @@ export function GaragemIdeal({ carros }: { carros: CarroGaragem[] }) {
   const [qtd, setQtd] = useState(10);
 
   useEffect(() => setQtd(10), [uso, orc, tunar, motos]);
+  const primeira = useRef(true);
   useEffect(() => {
+    // só conta quando a pessoa mexe nos filtros (a aba pode estar escondida na Oficina)
+    if (primeira.current) return void (primeira.current = false);
     evento("garagem_filtro", { uso, orcamento: orc || "sem-limite", tunar: tunar ? 1 : 0 });
   }, [uso, orc, tunar]);
 

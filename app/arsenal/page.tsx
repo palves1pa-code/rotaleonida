@@ -13,6 +13,9 @@ export const metadata: Metadata = {
 export default function PaginaArsenal() {
   return (
     <Pagina>
+      <p className="migalhas">
+        <Link href="/armeiro">← Armeiro</Link>
+      </p>
       <p className="selo-beta">BETA · em desenvolvimento</p>
       <h1>Arsenal</h1>
       <p>
