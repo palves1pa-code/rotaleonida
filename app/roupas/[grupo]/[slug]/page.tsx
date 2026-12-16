@@ -7,7 +7,7 @@ import { BotaoOutfit } from "@/components/roupas/BotaoOutfit";
 import { BotaoTenho } from "@/components/roupas/BotaoTenho";
 import { CartaoPeca } from "@/components/roupas/CartaoPeca";
 import { PECAS, grupoListaTudo, grupoPorSlug, pecaPorSlug, urlPeca, urlTipo, type Peca } from "@/lib/roupas";
-import { SITE } from "@/lib/site";
+import { SITE, midia } from "@/lib/site";
 import { formatarNumero } from "@/lib/texto";
 
 // Geradas na primeira visita e guardadas em cache (ISR), em vez de no build:
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${p.nome}: ${p.tipo.toLowerCase()} do GTA 6${p.preco != null ? ` ($${formatarNumero(p.preco)})` : ""}`,
     description: descricao(p),
     alternates: { canonical: urlPeca(p) },
-    openGraph: p.foto ? { images: [{ url: `/pecas/g/${p.foto}.webp`, width: 256, height: 256 }] } : undefined,
+    openGraph: p.foto ? { images: [{ url: midia(`/pecas/g/${p.foto}.webp`), width: 256, height: 256 }] } : undefined,
   };
 }
 
@@ -75,7 +75,7 @@ export default async function PaginaPeca({ params }: Props) {
       </p>
       <div className="peca-topo">
         {p.foto ? (
-          <img className="peca-topo__foto" src={`/pecas/g/${p.foto}.webp`} alt={p.nome} width={256} height={256} />
+          <img className="peca-topo__foto" src={midia(`/pecas/g/${p.foto}.webp`)} alt={p.nome} width={256} height={256} />
         ) : (
           <span className="peca-topo__foto peca-card__foto--vazia" aria-hidden>
             <Shirt size={40} />

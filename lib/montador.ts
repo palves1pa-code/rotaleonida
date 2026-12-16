@@ -11,6 +11,7 @@ import gtt from "@/data/gtatracker-previa.json";
 import dadosArmas from "@/data/armas.json";
 import catalogo from "@/data/veiculos.json";
 import { PONTOS } from "./dados";
+import { midia } from "@/lib/site";
 
 export interface Atributo {
   id: string;
@@ -109,7 +110,7 @@ export function configArmeiro(): ConfigMontador {
       return {
         id: a.id,
         nome: a.nome,
-        foto: "foto" in a && a.foto ? `/midia/armas/${a.id}.webp` : null,
+        foto: "foto" in a && a.foto ? midia(`/midia/armas/${a.id}.webp`) : null,
         icone: a.silhueta ?? a.tipo,
         preco: a.preco ?? null,
         precoRotulo: a.preco ? "Preço na loja (GTABase)" : "Preço da arma: a confirmar",
@@ -215,7 +216,7 @@ export function configOficina(): ConfigMontador {
       return {
         id: v.id,
         nome: v.nome,
-        foto: f?.fotos && v.pontoId ? `/midia/r/${v.pontoId}-1.webp` : null,
+        foto: f?.fotos && v.pontoId ? midia(`/midia/r/${v.pontoId}-1.webp`) : null,
         icone: "carro",
         preco: valor,
         precoRotulo: "Vale na venda",

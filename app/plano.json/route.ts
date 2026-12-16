@@ -1,5 +1,6 @@
 // /plano.json: dados leves do "Teu plano de jogo" (armas à venda com preço e atributos). Gerado no build, sem ISR.
 import dadosArmas from "@/data/armas.json";
+import { midia } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -26,7 +27,7 @@ export function GET() {
         preco: a.preco!,
         // soma dos quatro atributos do jogo (0 a 40), a mesma régua da página "Melhores armas"
         soma: Math.round((at.dano + at.precisao + at.manuseio + at.alcance) * 10) / 10,
-        foto: a.foto ? `/midia/armas/${a.id}.webp` : null,
+        foto: a.foto ? midia(`/midia/armas/${a.id}.webp`) : null,
       };
     });
   return Response.json({ armas });

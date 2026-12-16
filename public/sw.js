@@ -1,8 +1,8 @@
 /* Rota Leonida: service worker para uso offline (segunda tela).
    - App e arquivos com hash (/_next/static, /glyphs, /marca): cache primeiro
    - Dados (/data) e páginas: rede primeiro, cache se estiver offline
-   - Mapa (/tiles/leonida.pmtiles): se o usuário baixou o mapa, responde os
-     pedidos parciais (Range) a partir da cópia salva no aparelho */
+   - Mapa (/tiles/leonida.pmtiles, no próprio site ou no R2): se o usuário baixou o mapa,
+     responde os pedidos parciais (Range) a partir da cópia salva no aparelho */
 const VERSAO = "rl-v2";
 const CACHE_APP = `${VERSAO}-app`;
 const CACHE_MAPA = "rl-mapa-v1"; // mesmo nome usado em lib/offline.ts
@@ -83,8 +83,8 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.pathname === MAPA) return e.respondWith(mapaParcial(req)); // mapa: daqui ou do R2
   if (url.origin !== self.location.origin) return; // fotos (R2), OpenStreetMap etc.: direto na rede
-  if (url.pathname === MAPA) return e.respondWith(mapaParcial(req));
   if (/^\/(_next\/static|glyphs|marca)\//.test(url.pathname)) return e.respondWith(cachePrimeiro(req));
   if (url.pathname.startsWith("/data/")) return e.respondWith(redePrimeiro(req));
   if (req.mode === "navigate") return e.respondWith(redePrimeiro(req, "/"));

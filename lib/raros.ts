@@ -2,6 +2,7 @@
 // Fichas de veículos e armas raras (Map Genie, uso autorizado), carregadas sob demanda.
 import { urlDados } from "@/lib/versao";
 import { useEffect, useState } from "react";
+import { midia } from "@/lib/site";
 
 export interface FichaRaro {
   onde: string | null;
@@ -11,7 +12,7 @@ export interface FichaRaro {
   fotos?: number;
 }
 
-export const urlFotoRaro = (id: string, n = 1) => `/midia/r/${id}-${n}.webp`;
+export const urlFotoRaro = (id: string, n = 1) => midia(`/midia/r/${id}-${n}.webp`);
 
 type Tabela = Record<string, FichaRaro>;
 let cache: Promise<Tabela> | null = null;

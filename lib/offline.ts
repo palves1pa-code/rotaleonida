@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { TILES_URL } from "./site";
 
 export const CACHE_MAPA = "rl-mapa-v1"; // mesmo nome de public/sw.js
+/** Chave da cópia salva no cache (fixa, mesmo com o arquivo vindo do R2): o service worker procura por ela */
+const CHAVE_MAPA = "/tiles/leonida.pmtiles";
 
 export function registrarServiceWorker() {
   if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
@@ -11,20 +13,19 @@ export function registrarServiceWorker() {
   navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 
-/** Mapa salvo para uso offline (só quando o arquivo é servido pelo próprio site) */
+/** Mapa salvo para uso offline */
 export function useMapaOffline() {
   const [estado, setEstado] = useState<"indisponivel" | "nao" | "baixando" | "sim" | "erro">("indisponivel");
   const [progresso, setProgresso] = useState(0);
-  const local = TILES_URL.startsWith("/");
 
   useEffect(() => {
-    if (!local || typeof caches === "undefined" || !("serviceWorker" in navigator)) return;
+    if (typeof caches === "undefined" || !("serviceWorker" in navigator)) return;
     caches
       .open(CACHE_MAPA)
-      .then((c) => c.match(TILES_URL))
+      .then((c) => c.match(CHAVE_MAPA))
       .then((r) => setEstado(r ? "sim" : "nao"))
       .catch(() => setEstado("indisponivel"));
-  }, [local]);
+  }, []);
 
   async function baixar() {
     try {
@@ -43,7 +44,7 @@ export function useMapaOffline() {
       }
       const blob = new Blob(partes as BlobPart[]);
       await (await caches.open(CACHE_MAPA)).put(
-        TILES_URL,
+        CHAVE_MAPA,
         new Response(blob, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(blob.size) } }),
       );
       navigator.serviceWorker.controller?.postMessage("mapa-mudou");

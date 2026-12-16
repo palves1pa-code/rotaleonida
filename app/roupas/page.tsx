@@ -6,6 +6,7 @@ import { LooksFilme } from "@/components/roupas/LooksFilme";
 import { CatalogoRoupas } from "@/components/roupas/CatalogoRoupas";
 import { GRUPOS, PECAS, pecasDoGrupo } from "@/lib/roupas";
 import { formatarNumero } from "@/lib/texto";
+import { midia } from "@/lib/site";
 
 const total = formatarNumero(PECAS.length);
 
@@ -33,7 +34,7 @@ export default function PaginaRoupas() {
                 .filter((p) => p.foto)
                 .slice(0, 3)
                 .map((p) => (
-                  <img key={p.slug} src={`/pecas/g/${p.foto}.webp`} alt="" width={48} height={48} loading="lazy" />
+                  <img key={p.slug} src={midia(`/pecas/g/${p.foto}.webp`)} alt="" width={48} height={48} loading="lazy" />
                 ))}
             </span>
             <b>{g.nome}</b>

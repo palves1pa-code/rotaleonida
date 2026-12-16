@@ -7,6 +7,7 @@ import { CATEGORIA_POR_ID } from "./categorias";
 import { DICIONARIO } from "./i18n";
 import { PONTOS } from "./dados";
 import type { Ponto } from "./tipos";
+import { midia } from "@/lib/site";
 
 type Ficha = { onde: string | null; ficha: [string, string][]; link: string; fotos?: number };
 type FichaEn = { slug: string; nome: string; onde: string | null; ficha: [string, string][] };
@@ -30,7 +31,7 @@ export const urlItemEn = (p: Ponto) => `/en/location/${EN[p.id].slug}`;
 
 /** Quantas fotos próprias (public/midia/r/{id}-{n}.webp, 800×450) */
 export const fotosDoItem = (p: Ponto) =>
-  Array.from({ length: FICHAS[p.id]?.fotos ?? 0 }, (_, i) => `/midia/r/${p.id}-${i + 1}.webp`);
+  Array.from({ length: FICHAS[p.id]?.fotos ?? 0 }, (_, i) => midia(`/midia/r/${p.id}-${i + 1}.webp`));
 
 /** Página com conteúdo de verdade (texto, ficha ou foto); as demais ficam fora do índice do Google */
 export function itemRico(p: Ponto) {

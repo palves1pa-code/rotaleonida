@@ -8,6 +8,7 @@ import { linkOutfit, lerLink, outfit, substituidas, useOutfit } from "@/lib/outf
 import { formatarNumero, normalizar } from "@/lib/texto";
 import { urlDados } from "@/lib/versao";
 import { FiltroTipos, contarTipos } from "./FiltroTipos";
+import { midia } from "@/lib/site";
 
 type Bruta = [string, string | null, "J" | "L" | null, string, string | null, number | null, string | null];
 type LojaBruta = { nome: string; estilo: string; pecas: number[]; slug: string; onde: string | null };
@@ -159,7 +160,7 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
             <ul className="outfit-itens">
               {escolhidos.map((i) => (
                 <li key={i.slug}>
-                  {i.foto ? <img src={`/pecas/${i.foto}.webp`} alt="" width={40} height={40} /> : <span className="outfit-sem-foto"><Shirt size={18} /></span>}
+                  {i.foto ? <img src={midia(`/pecas/${i.foto}.webp`)} alt="" width={40} height={40} /> : <span className="outfit-sem-foto"><Shirt size={18} /></span>}
                   <span className="outfit-item-txt">
                     <b>{i.nome}</b>
                     <small>{i.tipo}</small>
@@ -248,7 +249,7 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
                 return (
                   <button key={i.slug} className={`peca-card ${tem ? "peca-card--escolhida" : ""}`} aria-pressed={tem} onClick={() => alternar(i)}>
                     {i.foto ? (
-                      <img className="peca-card__foto" src={`/pecas/g/${i.foto}.webp`} alt="" width={256} height={256} loading="lazy" decoding="async" />
+                      <img className="peca-card__foto" src={midia(`/pecas/g/${i.foto}.webp`)} alt="" width={256} height={256} loading="lazy" decoding="async" />
                     ) : (
                       <span className="peca-card__foto peca-card__foto--vazia" aria-hidden>
                         <Shirt size={28} />

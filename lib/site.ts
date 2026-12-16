@@ -29,9 +29,6 @@ export function linkSuporte(mensagem: string) {
     : `mailto:${CONTATO}?subject=${encodeURIComponent("Passe Leonida")}&body=${encodeURIComponent(mensagem)}`;
 }
 
-/** Arquivo PMTiles do mapa (no próprio site). NEXT_PUBLIC_TILES_URL permite mover para um CDN/R2. */
-export const TILES_URL = process.env.NEXT_PUBLIC_TILES_URL || "/tiles/leonida.pmtiles";
-
 /**
  * Base pública das fotos: bucket "rotaleonida-midia" no Cloudflare R2 (endereço r2.dev).
  * Para usar um domínio próprio (ex.: midia.rotaleonida.com), defina NEXT_PUBLIC_MIDIA_URL.
@@ -39,6 +36,12 @@ export const TILES_URL = process.env.NEXT_PUBLIC_TILES_URL || "/tiles/leonida.pm
 export const MIDIA_URL = (
   process.env.NEXT_PUBLIC_MIDIA_URL || "https://pub-3108e24174234f2b936016822232203a.r2.dev"
 ).replace(/\/$/, "");
+
+/** Arquivo PMTiles do mapa, servido pelo R2 (não gasta banda da Vercel). NEXT_PUBLIC_TILES_URL troca o endereço. */
+export const TILES_URL = process.env.NEXT_PUBLIC_TILES_URL || `${MIDIA_URL}/tiles/leonida.pmtiles`;
+
+/** Endereço no R2 de um arquivo que antes ficava em public/ (ex.: "/pecas/g/x.webp", "/midia/r/y-1.webp") */
+export const midia = (caminho: string) => `${MIDIA_URL}${caminho}`;
 
 export function urlFoto(arquivo: string) {
   return MIDIA_URL ? `${MIDIA_URL}/fotos/6/${encodeURIComponent(arquivo)}.webp` : null;

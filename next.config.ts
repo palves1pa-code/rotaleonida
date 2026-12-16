@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// Mesmo endereço de lib/site.ts (MIDIA_URL)
+const MIDIA_R2 = (process.env.NEXT_PUBLIC_MIDIA_URL || "https://pub-3108e24174234f2b936016822232203a.r2.dev").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Muda a cada publicação: entra no endereço dos arquivos de /data (lib/versao.ts)
@@ -23,6 +26,13 @@ const nextConfig: NextConfig = {
         destination: "https://rotaleonida.com/:caminho",
         permanent: true,
       },
+      // Fotos e mapa moraram em public/; agora saem do Cloudflare R2 (não gastam banda da Vercel).
+      // Links antigos (Google Imagens, páginas em cache) seguem para lá.
+      ...["midia", "pecas", "tiles"].map((pasta) => ({
+        source: `/${pasta}/:arquivo*`,
+        destination: `${MIDIA_R2}/${pasta}/:arquivo*`,
+        permanent: true,
+      })),
       ...Object.entries(mapa).map(([de, para]) => ({
         source: `/categoria/${de}`,
         destination: `/categoria/${para}`,

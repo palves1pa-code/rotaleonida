@@ -7,6 +7,7 @@ import { Check, ChevronDown, ExternalLink, Search } from "lucide-react";
 import { progresso, useAchados } from "@/lib/progresso";
 import { formatarNumero, normalizar } from "@/lib/texto";
 import { urlDados } from "@/lib/versao";
+import { midia } from "@/lib/site";
 
 type Peca = [nome: string, tipo: string | null, personagem: "J" | "L" | null, slug: string, foto: string | null, preco: number | null, grupo: string | null];
 
@@ -134,7 +135,7 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
                   >
                     {tem && <Check size={14} strokeWidth={3} />}
                   </button>
-                  {p[4] && <img className="peca-foto" src={`/pecas/${p[4]}.webp`} alt="" width={48} height={48} loading="lazy" decoding="async" />}
+                  {p[4] && <img className="peca-foto" src={midia(`/pecas/${p[4]}.webp`)} alt="" width={48} height={48} loading="lazy" decoding="async" />}
                   <span className="peca-nome">
                     <b>
                       <Link href={`/roupas/${GRUPO_SLUG[p[6] ?? "Other"] ?? "outros"}/${p[3]}`}>{p[0]}</Link>

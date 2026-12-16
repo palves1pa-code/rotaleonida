@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { formatarNumero } from "@/lib/texto";
 import { BotaoLook } from "./BotaoLook";
+import { midia } from "@/lib/site";
 
 export type LookCartao = {
   id: string;
@@ -43,7 +44,7 @@ export function LooksLista({ looks, naPaginaOutfit }: { looks: LookCartao[]; naP
           <li key={l.id} className="look-card">
             <span className="look-card__fotos" aria-hidden>
               {l.fotos.map((f) => (
-                <img key={f} src={`/pecas/g/${f}.webp`} alt="" width={56} height={56} loading="lazy" decoding="async" />
+                <img key={f} src={midia(`/pecas/g/${f}.webp`)} alt="" width={56} height={56} loading="lazy" decoding="async" />
               ))}
             </span>
             <small className="look-card__filme">

@@ -4,6 +4,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
+import { midia } from "@/lib/site";
 import dados from "@/public/data/pecas.json";
 
 type Bruta = [string, string | null, "J" | "L" | null, string, string | null, number | null, string | null];
@@ -18,10 +19,10 @@ const logoBase64 = () =>
   (logo ??= readFile(join(process.cwd(), "public/brand/logo/rota-leonida-placa.png")).then((b) => `data:image/png;base64,${b.toString("base64")}`));
 
 /** Foto da peça em PNG (o gerador de imagem não lê WebP) */
-async function foto(origem: string, id: string | null) {
+async function foto(id: string | null) {
   if (!id) return null;
   try {
-    const r = await fetch(`${origem}/pecas/g/${id}.webp`);
+    const r = await fetch(midia(`/pecas/g/${id}.webp`));
     if (!r.ok) return null;
     const png = await sharp(Buffer.from(await r.arrayBuffer())).resize(160, 160, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
     return `data:image/png;base64,${png.toString("base64")}`;
@@ -61,7 +62,7 @@ export async function GET(req: Request) {
   const lojas = contarLojas(itens.map((x) => x.i));
   const quem = itens.find(({ p }) => p[2])?.p[2];
   const mostrar = itens.slice(0, MAX);
-  const [src, fotos] = await Promise.all([logoBase64(), Promise.all(mostrar.map(({ p }) => foto(url.origin, p[4])))]);
+  const [src, fotos] = await Promise.all([logoBase64(), Promise.all(mostrar.map(({ p }) => foto(p[4])))]);
 
   return new ImageResponse(
     (
