@@ -19,6 +19,7 @@ const GUIAS = [
   { href: "/dicas", nome: "Dicas" },
   { href: "/guias", nome: "Checklists" },
   { href: "/sessao", nome: "O que fazer hoje" },
+  { href: "/garagem", nome: "Garagem ideal" },
   { href: "/retrospectiva", nome: "Retrospectiva 2026" },
   { href: "/inspirado-em", nome: "Jogo × Real" },
   { href: "/regioes", nome: "Regiões" },

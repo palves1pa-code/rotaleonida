@@ -2048,3 +2048,24 @@ button.plano-item:hover { background: var(--rl-surface); }
 .retro__apelido { display: grid; gap: 4px; font-size: var(--rl-text-sm); width: min(360px, 100%); }
 .retro__apelido input { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: inherit; font: inherit; }
 .retro__cartao { width: min(540px, 100%); height: auto; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+
+/* Garagem ideal */
+.garagem__resumo { margin: var(--rl-space-3) 0; color: var(--rl-text-muted); }
+.garagem__lista { list-style: none; padding: 0; margin: 0 0 var(--rl-space-3); display: grid; gap: var(--rl-space-3); }
+.garagem__carro { padding: var(--rl-space-3); border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+.garagem__topo { display: grid; grid-template-columns: auto 1fr auto; gap: var(--rl-space-3); align-items: center; }
+.garagem__topo strong { display: block; }
+.garagem__topo small { color: var(--rl-text-muted); }
+.garagem__pos { font-weight: 800; color: var(--rl-manga); font-variant-numeric: tabular-nums; min-width: 2.2rem; }
+.garagem__nota { font-weight: 800; font-size: 1.25rem; padding: 2px 10px; border-radius: 10px; background: rgba(255,111,163,.14); font-variant-numeric: tabular-nums; }
+.garagem__atr { display: grid; gap: 4px; margin: var(--rl-space-3) 0 6px; }
+.garagem__atr > div { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: 8px; font-size: var(--rl-text-sm); }
+.garagem__atr dt { color: var(--rl-text-muted); }
+.garagem__atr dd { margin: 0; display: grid; grid-template-columns: 1fr 5.5rem; gap: 8px; align-items: center; }
+.garagem__barra { position: relative; height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+.garagem__barra i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; }
+.garagem__tunado { background: linear-gradient(90deg, var(--rl-rosa, #ff6fa3), var(--rl-manga, #ffc145)); }
+.garagem__fabrica { background: rgba(255,255,255,.35); z-index: 1; }
+.garagem__num { font-variant-numeric: tabular-nums; text-align: right; }
+.garagem__custo, .garagem__onde { margin: 4px 0 0; font-size: var(--rl-text-sm); }
+.garagem__onde { color: var(--rl-text-muted); }

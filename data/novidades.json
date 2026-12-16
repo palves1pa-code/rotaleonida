@@ -2,6 +2,74 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "3.5",
+      "data": "2026-12-16",
+      "titulo": "Planeje a sessão e monte a garagem",
+      "en": {
+        "titulo": "Plan your session and build your garage"
+      },
+      "es": {
+        "titulo": "Planea tu sesión y arma tu garaje"
+      },
+      "itens": [
+        {
+          "emoji": "🗓️",
+          "texto": "O que eu faço hoje? Diga quanto tempo tem e a gente monta a sessão: próximas missões sem spoiler e itens no caminho, em rota",
+          "link": "/sessao",
+          "en": {
+            "texto": "What should I do today? Tell us how much time you have and we build the session: next missions spoiler-free and items on the way, as a route"
+          },
+          "es": {
+            "texto": "¿Qué hago hoy? Dinos cuánto tiempo tienes y armamos la sesión: próximas misiones sin spoiler y objetos en el camino, en ruta"
+          }
+        },
+        {
+          "emoji": "⚠️",
+          "texto": "Aviso antes da missão: quando a próxima missão fecha algo que se perde de vez, a gente avisa antes",
+          "link": "/",
+          "en": {
+            "texto": "Mission heads-up: when your next mission locks out something missable, we warn you first"
+          },
+          "es": {
+            "texto": "Aviso antes de la misión: si la próxima misión cierra algo que se pierde para siempre, te avisamos antes"
+          }
+        },
+        {
+          "emoji": "🏎️",
+          "texto": "Garagem ideal: o melhor carro para corrida, fuga, terra ou arrancada no seu orçamento, com tunagem e onde achar",
+          "link": "/garagem",
+          "en": {
+            "texto": "Ideal garage: the best car for racing, escaping, off-road or drag in your budget, with upgrades and where to find it"
+          },
+          "es": {
+            "texto": "Garaje ideal: el mejor coche para carreras, huidas, todoterreno o arrancones en tu presupuesto, con mejoras y dónde encontrarlo"
+          }
+        },
+        {
+          "emoji": "🗺️",
+          "texto": "Checklist dos 100% por condado, com rota pronta e tempo estimado",
+          "link": "/conquistas",
+          "en": {
+            "texto": "100% checklist by county, with a ready route and estimated time"
+          },
+          "es": {
+            "texto": "Checklist del 100% por condado, con ruta lista y tiempo estimado"
+          }
+        },
+        {
+          "emoji": "📸",
+          "texto": "Retrospectiva 2026: seu ano em Leonida num cartão para compartilhar",
+          "link": "/retrospectiva",
+          "en": {
+            "texto": "2026 Recap: your year in Leonida on a shareable card"
+          },
+          "es": {
+            "texto": "Resumen 2026: tu año en Leonida en una tarjeta para compartir"
+          }
+        }
+      ]
+    },
+    {
       "versao": "3.4",
       "data": "2026-12-16",
       "titulo": "Passe a R$ 9,90",
