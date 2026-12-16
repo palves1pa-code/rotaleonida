@@ -165,7 +165,8 @@ export function PainelHistoria({ dados, concluidas, onAbrirMissao }: Props) {
         {semSpoiler
           ? t("Marque cada missão ao concluir: a próxima aparece na hora, aqui e no mapa. Desligue para ver a história inteira.")
           : t("Mostrando a história inteira, com spoilers.")}{" "}
-        {t("{feitas} de {total} concluídas.", { feitas, total: ordem.length })}
+        {t("{feitas} de {total} concluídas.", { feitas, total: ordem.length })}{" "}
+        <a href="/sessao">{t("Planejar a sessão de hoje →")}</a>
       </p>
 
       <EmQueCapitulo

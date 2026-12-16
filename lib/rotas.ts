@@ -46,3 +46,21 @@ export function ordenarRota<T extends Item>(itens: T[], inicio?: [number, number
   }
   return ordem.map((i) => itens[i]);
 }
+
+/**
+ * Tempo aproximado de uma rota: distância em linha reta a ~90 km/h (25 m/s; 1 unidade do mapa ≈ 1 m)
+ * + `minPorItem` minutos em cada parada. É uma estimativa grosseira: não conhecemos as ruas do jogo.
+ */
+export function estimarRota<T extends Item>(itens: T[], inicio?: [number, number], minPorItem = 1.5) {
+  const ordem = ordenarRota(itens, inicio);
+  let d = 0;
+  let ant = inicio ? lngLatParaJogo(inicio[0], inicio[1]) : null;
+  for (const i of ordem) {
+    const p = lngLatParaJogo(i.lngLat[0], i.lngLat[1]);
+    if (ant) d += dist(ant, p);
+    ant = p;
+  }
+  return { ordem, min: Math.max(1, Math.round(d / 25 / 60 + itens.length * minPorItem)), km: d / 1000 };
+}
+
+export const textoMin = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`);

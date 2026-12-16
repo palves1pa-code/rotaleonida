@@ -42,6 +42,7 @@ import { AtalhoColecao } from "./painel/AtalhoColecao";
 import { agruparVisuais } from "@/lib/colecoes-cliente";
 import { CartaoPasse, SeloPasse } from "./Paywall";
 import { CartaoLiberado } from "./passe/Liberado";
+import { AvisoAntesDaMissao } from "./painel/AvisoAntesDaMissao";
 import { PINOS_GRATIS, passe, useBloqueado } from "@/lib/passe";
 import { evento } from "@/lib/eventos";
 import { intencoesDaBusca, respostaFaq } from "@/lib/intencoes";
@@ -709,6 +710,7 @@ export function AppMapa() {
           )}
           {bloqueado && aba !== "historia" && <CartaoPasse />}
           {aba !== "historia" && <CartaoLiberado />}
+          <AvisoAntesDaMissao dados={dadosMissoes} achados={achados} />
 
           {aba === "real" ? (
             <section className="painel-real">
