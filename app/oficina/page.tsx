@@ -61,7 +61,11 @@ export default function PaginaOficina() {
         }}
       />
       <p className="fonte-dados">
-        Carros raros no mapa, fotos, fichas e onde achar:{" "}
+        Fotos dos veículos:{" "}
+        <a href="https://www.gtaboss.gg/gta-6/vehicles" target="_blank" rel="noopener noreferrer">
+          GTA Boss <ExternalLink size={12} aria-hidden />
+        </a>{" "}
+        (uso autorizado). Carros raros no mapa, fichas e onde achar:{" "}
         <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">
           Map Genie <ExternalLink size={12} aria-hidden />
         </a>{" "}

@@ -2293,3 +2293,9 @@ select option:checked { background-color: var(--rl-noite-3); }
 /* o painel do topo já mostra o progresso geral */
 #painel-conquistas .progresso, #painel-cem .checklist-cem > .progresso { display: none; }
 @media (max-width: 640px) { .platina-anel { width: 84px; height: 84px; } .platina-card { gap: 12px; padding: 14px; } }
+
+/* Fotos dos veículos (render GTA Boss) no catálogo e na Garagem ideal */
+.catalogo-veiculos__foto { width: calc(100% + 24px); max-width: none; margin: -10px -12px 6px; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 12px 12px 0 0; background: rgb(255 255 255 / .04); }
+.garagem__topo:has(.garagem__foto) { grid-template-columns: auto auto 1fr auto; }
+.garagem__foto { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; background: rgb(255 255 255 / .04); }
+@media (max-width: 480px) { .garagem__foto { width: 72px; height: 40px; } }

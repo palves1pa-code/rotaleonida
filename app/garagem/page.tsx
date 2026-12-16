@@ -42,7 +42,7 @@ export default function Garagem() {
         <a href="https://www.gtabase.com/gta-6/vehicles/" target="_blank" rel="noopener noreferrer">
           GTABase <ExternalLink size={12} aria-hidden />
         </a>
-        . Registro e valor de venda: GTABase e GTA Boss. Onde achar:{" "}
+        . Registro e valor de venda: GTABase e GTA Boss. Fotos: GTA Boss (uso autorizado). Onde achar:{" "}
         <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">
           Map Genie <ExternalLink size={12} aria-hidden />
         </a>

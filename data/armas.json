@@ -311,7 +311,8 @@
     "manuseio": 8.0,
     "alcance": 4.6
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:duke-1922"
   },
   {
    "id": "fairview-kalinga-50",
@@ -365,7 +366,8 @@
     "manuseio": 8.4,
     "alcance": 4.4
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:girardi-es9"
   },
   {
    "id": "girardi-es18",
@@ -471,7 +473,8 @@
     "manuseio": 9.0,
     "alcance": 3.0
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:scorpio-nipper-38"
   },
   {
    "id": "duke-mustang-357",
@@ -618,7 +621,8 @@
     "manuseio": 5.6,
     "alcance": 2.5
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:fortune-son-moreland-850"
   },
   {
    "id": "girardi-az1200",
@@ -898,7 +902,8 @@
     "manuseio": 6.8,
     "alcance": 4.0
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:schlamm-dw-9"
   },
   {
    "id": "vom-feuer-vf5",
@@ -918,7 +923,8 @@
     "manuseio": 6.7,
     "alcance": 4.5
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:vom-feuer-vf5"
   },
   {
    "id": "vom-feuer-vf5c",
@@ -960,7 +966,8 @@
     "manuseio": 7.5,
     "alcance": 3.5
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:wortham-w-10"
   },
   {
    "id": "zhang-wu-type-9",
@@ -1024,7 +1031,8 @@
     "manuseio": 5.8,
     "alcance": 6.2
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:duke-556"
   },
   {
    "id": "hillinger-heathen",
@@ -1066,7 +1074,8 @@
     "manuseio": 6.1,
     "alcance": 4.5
    },
-   "obrigatoria100": true
+   "obrigatoria100": true,
+   "foto": "gtaboss:kozlov-hind"
   },
   {
    "id": "kozlov-kz-59",

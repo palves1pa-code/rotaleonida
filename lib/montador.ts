@@ -2,7 +2,7 @@
 // Armas: data/armas.json (preço, como obter e atributos do GTABase, uso autorizado; atributos conferidos com o
 // GTATracker.gg nas 20 armas que ele publica). Calibre e modo de disparo: GTATracker.
 // Atributos dos carros (0 a 10): GTATracker.gg (uso autorizado), não verificados por nós.
-// Foto, valor, ficha e onde achar dos carros raros: Map Genie (uso autorizado). Lojas: o nosso mapa.
+// Foto dos carros: GTA Boss (render) e, sem ela, Map Genie. Valor, ficha e onde achar dos raros: Map Genie (uso autorizado). Lojas: o nosso mapa.
 // Exemplo: acessórios, peças e seus preços (nenhuma fonte publica os do jogo): aparecem como "preço estimado".
 // Oficina: catálogo de data/veiculos.json (scripts/importar-veiculos.mjs): atributos do GTATracker e da GTABase
 // (uso autorizado, com crédito), Standouts e valores da GTABase.
@@ -10,6 +10,7 @@ import raros from "@/public/data/raros.json";
 import gtt from "@/data/gtatracker-previa.json";
 import dadosArmas from "@/data/armas.json";
 import catalogo from "@/data/veiculos.json";
+import { urlFotoVeiculo } from "@/lib/fotoVeiculo";
 import { PONTOS } from "./dados";
 import { midia } from "@/lib/site";
 
@@ -216,7 +217,7 @@ export function configOficina(): ConfigMontador {
       return {
         id: v.id,
         nome: v.nome,
-        foto: f?.fotos && v.pontoId ? midia(`/midia/r/${v.pontoId}-1.webp`) : null,
+        foto: urlFotoVeiculo(v.id) ?? (f?.fotos && v.pontoId ? midia(`/midia/r/${v.pontoId}-1.webp`) : null),
         icone: "carro",
         preco: valor,
         precoRotulo: "Vale na venda",
@@ -228,7 +229,7 @@ export function configOficina(): ConfigMontador {
         standout: !!v.standout,
       };
     })
-    // primeiro os que estão no nosso mapa (com foto e onde achar), depois pela velocidade
-    .sort((a, b) => Number(!!b.foto) - Number(!!a.foto) || (b.stats.velocidade ?? 0) - (a.stats.velocidade ?? 0));
+    // primeiro os que têm foto, depois os que estão no nosso mapa, depois pela velocidade
+    .sort((a, b) => Number(!!b.foto) - Number(!!a.foto) || Number(!!b.slug) - Number(!!a.slug) || (b.stats.velocidade ?? 0) - (a.stats.velocidade ?? 0));
   return { fonteAtributos: "GTATracker e GTABase", bases, atributos: ATR_CARRO, slots: SLOTS_CARRO, lojas: lojasDa("oficinas") };
 }

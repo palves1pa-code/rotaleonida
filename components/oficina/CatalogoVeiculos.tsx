@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { MapPin, Search, Star } from "lucide-react";
 import { urlDados } from "@/lib/versao";
 import { formatarNumero } from "@/lib/texto";
+import { urlFotoVeiculo } from "@/lib/fotoVeiculo";
 
 /** formato de public/data/veiculos.json (gerado por scripts/importar-veiculos.mjs) */
 export interface VeiculoCatalogo {
@@ -119,6 +120,10 @@ export function CatalogoVeiculos() {
       <ul className="catalogo-veiculos__lista">
         {filtrados.slice(0, qtd).map((v) => (
           <li key={v.id} className="catalogo-veiculos__item">
+            {urlFotoVeiculo(v.id) && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="catalogo-veiculos__foto" src={urlFotoVeiculo(v.id)!} alt="" loading="lazy" decoding="async" width={320} height={180} />
+            )}
             <b>
               {v.s && <Star size={12} aria-label="Standout" className="montador-base__estrela" />}
               {v.f && !v.n.startsWith(v.f) ? `${v.f} ` : ""}

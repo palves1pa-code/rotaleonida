@@ -3,6 +3,7 @@
 // Roda só no servidor; a página passa a lista enxuta para o componente.
 import catalogo from "@/data/veiculos.json";
 import boss from "@/data/garagem-boss.json";
+import { temFotoVeiculo } from "@/lib/fotoVeiculo";
 
 export type Cinco = [number, number, number, number, number]; // velocidade, aceleração, asfalto, terra, resistência
 
@@ -23,6 +24,7 @@ export interface CarroGaragem {
   v?: number; // valor de venda
   p?: string; // slug do ponto no mapa
   a?: string; // região
+  ft?: 1; // tem foto em /midia/v/<id>.webp
 }
 
 interface Veic {
@@ -62,6 +64,7 @@ export function carrosGaragem(): CarroGaragem[] {
       if (venda != null) c.v = venda;
       if (v.mapa) c.p = v.mapa;
       if (v.regiao) c.a = v.regiao;
+      if (temFotoVeiculo(v.id)) c.ft = 1;
       return c;
     });
 }

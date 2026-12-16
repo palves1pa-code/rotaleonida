@@ -1,6 +1,7 @@
 "use client";
 // Garagem ideal: o jogador escolhe para que quer o carro e quanto pode gastar (registro + tunagem),
 // e a gente ordena os carros pelo que importa naquele uso, com onde achar cada um.
+import { midia } from "@/lib/site";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { MapPin, Wrench } from "lucide-react";
@@ -110,6 +111,10 @@ export function GaragemIdeal({ carros }: { carros: CarroGaragem[] }) {
           <li key={c.id} className="garagem__carro">
             <div className="garagem__topo">
               <span className="garagem__pos">{i + 1}º</span>
+              {c.ft && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="garagem__foto" src={midia(`/midia/v/${c.id}.webp`)} alt="" loading="lazy" decoding="async" width={96} height={54} />
+              )}
               <div>
                 <strong>{c.n}</strong>
                 <small>
