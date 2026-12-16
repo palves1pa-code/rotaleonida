@@ -42,7 +42,7 @@ const cinco = (a?: (number | null)[]): Cinco | undefined =>
 export function carrosGaragem(): CarroGaragem[] {
   const b = boss as unknown as Record<string, Boss>;
   return (catalogo as unknown as { veiculos: Veic[] }).veiculos
-    .filter((v) => v.stats && !FORA.has(v.classe ?? ""))
+    .filter((v) => v.stats && Object.values(v.stats).some((x) => x > 0) && !FORA.has(v.classe ?? ""))
     .map((v): CarroGaragem => {
       const x = b[v.id] ?? {};
       const s = v.stats!;

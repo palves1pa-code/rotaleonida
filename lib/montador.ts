@@ -190,7 +190,7 @@ export function configOficina(): ConfigMontador {
   const veiculos = (catalogo as unknown as { veiculos: VeiculoCatalogo[] }).veiculos;
   const bases = veiculos
     // modelos com atributos + Standouts que já estão no mapa (o resto dos Standouts fica no catálogo, mais leve no celular)
-    .filter((v) => v.stats && !FORA_DA_OFICINA.has(v.classe ?? "") && (!v.standout || v.mapa))
+    .filter((v) => v.stats && Object.values(v.stats).some((x) => x > 0) && !FORA_DA_OFICINA.has(v.classe ?? "") && (!v.standout || v.mapa))
     .map((v): Base => {
       const f = v.pontoId ? FICHAS[v.pontoId] : undefined;
       const daFicha = (k: string) => f?.ficha.find(([x]) => x === k)?.[1] ?? null;

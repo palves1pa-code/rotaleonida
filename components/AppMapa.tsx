@@ -665,14 +665,14 @@ export function AppMapa() {
             <button role="tab" aria-selected={aba === "mapa"} className="rl-tab" onClick={() => setAba("mapa")}>
               <IconeMapa size={17} aria-hidden /> {t("Lugares")}
             </button>
+            <button role="tab" aria-selected={aba === "historia"} className="rl-tab" onClick={() => setAba("historia")}>
+              <BookOpen size={17} aria-hidden /> {t("História")}
+            </button>
             <button role="tab" aria-selected={aba === "rotas"} className="rl-tab" onClick={() => setAba("rotas")}>
               <Route size={17} aria-hidden /> {t("Rotas")}
             </button>
             <button role="tab" aria-selected={aba === "real"} className="rl-tab" onClick={() => setAba("real")}>
               <Globe2 size={17} aria-hidden /> {t("Vida real")}
-            </button>
-            <button role="tab" aria-selected={aba === "historia"} className="rl-tab" onClick={() => setAba("historia")}>
-              <BookOpen size={17} aria-hidden /> {t("História")}
             </button>
           </div>
           </div>

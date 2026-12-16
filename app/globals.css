@@ -2234,3 +2234,14 @@ button.plano-item:hover { background: var(--rl-surface); }
 select option, select optgroup { color: var(--rl-texto); background-color: var(--rl-noite-2); }
 select optgroup { color: var(--rl-manga); font-weight: 700; }
 select option:checked { background-color: var(--rl-noite-3); }
+/* card sem foto: o ícone ocupa a área da foto, centralizado (a regra de texto do card não vale para ele) */
+.montador-base .montador-base__icone { display: grid; place-items: center; -webkit-line-clamp: unset; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; }
+.montador-base .montador-base__icone svg { max-width: 70%; height: auto; }
+.outfit-rotulo { display: block; font-size: 11px; font-weight: 700; letter-spacing: var(--rl-tracking-rotulo, .2em); text-transform: uppercase; color: var(--rl-manga); }
+.outfit-nome-campo { display: flex; align-items: center; gap: 6px; cursor: text; color: var(--rl-text-muted); }
+.outfit-nome-campo .outfit-nome { flex: 1; min-width: 0; }
+.outfit-vazio { display: flex; gap: 12px; align-items: flex-start; margin-top: var(--rl-space-3); padding: 12px; border-radius: 12px; background: rgb(255 255 255 / .04); border: 1px dashed rgb(255 255 255 / .15); }
+.outfit-vazio svg { flex: none; color: var(--rl-manga); }
+.outfit-vazio p { margin: 0; font-size: 14px; color: var(--rl-text-muted); }
+.outfit-vazio b { color: var(--rl-text); }
+.montador-base .montador-base__icone > svg.lucide { width: 34px; height: 34px; max-width: none; }

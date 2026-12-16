@@ -2,7 +2,7 @@
 // Montador de outfit: escolher peças, ver o custo total, as lojas a visitar e traçar a rota no mapa.
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Check, Copy, ImageDown, Map as IconeMapa, Plus, Route, Search, Shirt, Trash2, X } from "lucide-react";
+import { Check, Copy, ImageDown, Map as IconeMapa, Plus, Route, Search, Shirt, Trash2, X, Pencil } from "lucide-react";
 import { evento } from "@/lib/eventos";
 import { linkOutfit, lerLink, outfit, substituidas, useOutfit } from "@/lib/outfit";
 import { formatarNumero, normalizar } from "@/lib/texto";
@@ -152,9 +152,19 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
   return (
     <div className="outfit-app">
       <section className="outfit-resumo" id="seu-outfit" aria-label="Seu outfit">
-        <input className="outfit-nome" value={atual.nome} onChange={(e) => outfit.renomear(e.target.value)} aria-label="Nome do outfit" maxLength={40} />
+        <span className="outfit-rotulo">Seu outfit</span>
+        <label className="outfit-nome-campo">
+          <input className="outfit-nome" value={atual.nome} onChange={(e) => outfit.renomear(e.target.value)} aria-label="Nome do outfit (toque para mudar)" maxLength={40} />
+          <Pencil size={15} aria-hidden />
+        </label>
         {!escolhidos.length ? (
-          <p className="dica">Toque nas peças para montar o visual. Calça, calçado e corte de cabelo trocam sozinhos quando você escolhe outro.</p>
+          <div className="outfit-vazio">
+            <Shirt size={28} aria-hidden />
+            <p>
+              <b>Nenhuma peça ainda.</b> Toque nas peças ao lado para vestir. Calça, calçado e corte de cabelo trocam sozinhos quando você
+              escolhe outro. O nome acima é seu: toque para mudar.
+            </p>
+          </div>
         ) : (
           <>
             <ul className="outfit-itens">

@@ -28,7 +28,9 @@ function Miniatura({ base }: { base: Base }) {
   );
 }
 
-export function Comparador({ bases, atributos, tipo, fonte }: Props) {
+export function Comparador({ bases: todas, atributos, tipo, fonte }: Props) {
+  // só entra quem tem pelo menos um atributo publicado: não dá para comparar sem dado
+  const bases = useMemo(() => todas.filter((b) => Object.values(b.stats).some((v) => v > 0)), [todas]);
   const [ids, setIds] = useState<string[]>([bases[0]?.id, bases[1]?.id].filter(Boolean) as string[]);
   const escolhidos = useMemo(() => ids.map((id) => bases.find((b) => b.id === id)).filter((b): b is Base => !!b), [ids, bases]);
   const trocar = (k: number, id: string) => {
