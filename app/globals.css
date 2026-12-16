@@ -1670,7 +1670,7 @@ details.atalho[open] > summary { margin-bottom: var(--rl-space-3); }
 .comparador__seletor { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 2px solid; border-radius: var(--rl-radius-chip); background: rgba(23,18,29,.7); }
 .comparador__seletor span { font-weight: 800; }
 .comparador__seletor select { flex: 1; min-width: 0; background: transparent; color: inherit; border: 0; font: inherit; padding: 6px 0; }
-.comparador__seletor select option { color: #111; }
+.comparador__seletor select option { color: var(--rl-texto); background: var(--rl-noite-2); }
 .comparador__colunas { display: grid; gap: 10px; margin-bottom: 14px; }
 .comparador__coluna { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: var(--rl-radius-card); background: rgba(23,18,29,.72); border: 1px solid rgba(255,255,255,.1); border-top: 4px solid; min-width: 0; }
 .comparador__foto { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: rgba(255,255,255,.06); }
@@ -2230,3 +2230,7 @@ button.plano-item:hover { background: var(--rl-surface); }
   .arsenal-variantes, .arsenal-catalogo { grid-column: 2; }
   .estudio-painel .arsenal { margin-top: 0; }
 }
+/* listas nativas (select): texto claro sobre fundo escuro em todos os navegadores */
+select option, select optgroup { color: var(--rl-texto); background-color: var(--rl-noite-2); }
+select optgroup { color: var(--rl-manga); font-weight: 700; }
+select option:checked { background-color: var(--rl-noite-3); }
