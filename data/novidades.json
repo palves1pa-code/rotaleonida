@@ -2,6 +2,49 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "3.4",
+      "data": "2026-12-16",
+      "titulo": "Passe a R$ 9,90",
+      "en": {
+        "titulo": "Pass now R$ 9.90"
+      },
+      "es": {
+        "titulo": "Pase a R$ 9,90"
+      },
+      "itens": [
+        {
+          "emoji": "🙌",
+          "texto": "O Passe grátis pra todo mundo terminou. Valeu a todo mundo que jogou com a gente!",
+          "en": {
+            "texto": "The free Pass for everyone has ended. Thanks to everyone who played with us!"
+          },
+          "es": {
+            "texto": "El Pase gratis para todos terminó. ¡Gracias a todos los que jugaron con nosotros!"
+          }
+        },
+        {
+          "emoji": "👑",
+          "texto": "Passe por R$ 9,90 no Pix ou cartão: pagamento único, teu para sempre",
+          "en": {
+            "texto": "Pass for R$ 9.90 via Pix or card: one-time payment, yours forever"
+          },
+          "es": {
+            "texto": "Pase por R$ 9,90 con Pix o tarjeta: pago único, tuyo para siempre"
+          }
+        },
+        {
+          "emoji": "🎁",
+          "texto": "Conta nova? Teste o Passe grátis por 24 horas",
+          "en": {
+            "texto": "New account? Try the Pass free for 24 hours"
+          },
+          "es": {
+            "texto": "¿Cuenta nueva? Prueba el Pase gratis por 24 horas"
+          }
+        }
+      ]
+    },
+    {
       "versao": "3.3",
       "data": "2026-12-15",
       "titulo": "Último dia do Passe grátis",
