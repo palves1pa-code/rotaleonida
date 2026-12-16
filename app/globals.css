@@ -2245,3 +2245,51 @@ select option:checked { background-color: var(--rl-noite-3); }
 .outfit-vazio p { margin: 0; font-size: 14px; color: var(--rl-text-muted); }
 .outfit-vazio b { color: var(--rl-text); }
 .montador-base .montador-base__icone > svg.lucide { width: 34px; height: 34px; max-width: none; }
+
+/* ===== Platina e 100% ===== */
+.conteudo:has(.platina-painel) { max-width: 1240px; }
+.platina-painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin: var(--rl-space-4) 0; }
+.platina-card { display: flex; align-items: center; gap: var(--rl-space-4); padding: var(--rl-space-4); border-radius: 18px; background: var(--rl-grad-card); border: 1px solid rgb(255 255 255 / .08); }
+.platina-anel { flex: none; width: 104px; height: 104px; color: var(--rl-texto); }
+.platina-anel circle:last-of-type { transition: stroke-dasharray .4s ease-out; }
+.platina-card__texto { display: grid; gap: 2px; min-width: 0; }
+.platina-card__rotulo { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--rl-manga); }
+.platina-card__texto > b { font-family: var(--rl-font-display); font-size: 34px; font-weight: 800; line-height: 1; }
+.platina-card__texto > b small { font-family: var(--rl-font-body); font-size: 14px; font-weight: 600; color: var(--rl-text-muted); }
+.platina-card__texto > small { color: var(--rl-text-muted); font-size: 13px; }
+.platina-tipos { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.platina-tipos li { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 99px; background: rgb(0 0 0 / .3); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* checklist dos 100% em cartões */
+.checklist-cem ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.checklist-cem li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome num" "barra barra" "acoes acoes";
+  gap: 8px; padding: 12px; border-radius: 14px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .08);
+}
+.checklist-cem li.completa { border-color: rgb(76 195 138 / .5); background: rgb(76 195 138 / .07); }
+.checklist-cem li.completa .checklist-cem__nome::after { content: none; }
+.checklist-cem__nome { grid-area: nome; font-weight: 700; white-space: normal; display: flex; align-items: center; gap: 8px; }
+.checklist-cem__nome::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--cor, var(--rl-manga)); }
+.checklist-cem__num { grid-area: num; min-width: 0; color: var(--rl-text-muted); }
+.checklist-cem__num b { color: var(--rl-texto); font-size: 18px; }
+.checklist-cem__barra { grid-area: barra; height: 8px; }
+.checklist-cem__acoes { grid-area: acoes; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.checklist-cem__ok { font-size: 13px; font-weight: 700; color: #4cc38a; }
+.checklist-cem .ultimos-achados ul { display: block; }
+.checklist-cem .ultimos-achados li { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; padding: 6px 0; border: 0; border-top: 1px solid var(--rl-border); border-radius: 0; background: none; }
+
+/* conquistas em cartões */
+.lista-conquistas { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; }
+.conquista {
+  position: relative; padding: 14px; border-top: 0; border-radius: 14px; background: rgb(255 255 255 / .04);
+  border: 1px solid rgb(255 255 255 / .08); border-left-width: 4px; color: var(--rl-text-muted);
+}
+.conquista .conquista-texto { color: var(--rl-texto); }
+.conquista.feita { background: rgb(76 195 138 / .07); border-color: rgb(76 195 138 / .4); }
+.conquista.feita .conquista-texto { opacity: .8; }
+.conquista .caixa { flex: none; width: 30px; height: 30px; border-radius: 9px; }
+.conquista .spoiler { text-align: left; }
+@media (max-width: 420px) { .lista-conquistas { grid-template-columns: 1fr; } }
+/* o painel do topo já mostra o progresso geral */
+#painel-conquistas .progresso, #painel-cem .checklist-cem > .progresso { display: none; }
+@media (max-width: 640px) { .platina-anel { width: 84px; height: 84px; } .platina-card { gap: 12px; padding: 14px; } }

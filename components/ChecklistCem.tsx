@@ -21,6 +21,9 @@ const BLOCOS: [string, CategoriaId[]][] = [
   ["Atividades", ["corridas", "drones", "esportes", "pesca", "estandes-tiro", "golfe"]],
 ];
 
+/** todas as categorias que contam para o 100% (o painel do topo usa a mesma lista) */
+export const CATEGORIAS_CEM: CategoriaId[] = BLOCOS.flatMap(([, ids]) => ids);
+
 /** Paradas por rota (o link carrega os slugs; muito longo fica pesado para seguir no jogo) */
 const MAX_PARADAS = 40;
 const estimarMin = (lista: PontoCliente[]) => estimarRota(lista);
@@ -110,15 +113,18 @@ export function ChecklistCem() {
                 const rota = c.feitos < c.total ? rotaDe(id) : null;
                 return (
                   <li key={id} className={c.feitos === c.total ? "completa" : ""}>
-                    <span className="checklist-cem__nome">{CATEGORIA_POR_ID[id]?.nome ?? id}</span>
+                    <span className="checklist-cem__nome" style={{ ["--cor" as string]: cor }}>
+                      {CATEGORIA_POR_ID[id]?.nome ?? id}
+                    </span>
+                    <span className="checklist-cem__num">
+                      <b>{c.feitos}</b>/{c.total}
+                    </span>
                     <span className="checklist-cem__barra" aria-hidden>
                       <span style={{ width: `${pct}%`, background: cor }} />
                     </span>
-                    <span className="checklist-cem__num">
-                      {c.feitos}/{c.total}
-                    </span>
-                    <Link href={`/?categoria=${id}`} prefetch={false} className="icone-btn" aria-label={`Ver ${CATEGORIA_POR_ID[id]?.nome} no mapa`}>
-                      <MapPin size={16} />
+                    <span className="checklist-cem__acoes">
+                    <Link href={`/?categoria=${id}`} prefetch={false} className="chip chip-mini" aria-label={`Ver ${CATEGORIA_POR_ID[id]?.nome} no mapa`}>
+                      <MapPin size={13} aria-hidden /> Mapa
                     </Link>
                     {rota && (
                       <Link
@@ -132,9 +138,11 @@ export function ChecklistCem() {
                             : `${rota.faltam} que faltam, na ordem sugerida`
                         }
                       >
-                        <Route size={13} aria-hidden /> {rota.paradas} · ≈{textoMin(rota.min)}
+                        <Route size={13} aria-hidden /> Rota de {rota.paradas} · ≈{textoMin(rota.min)}
                       </Link>
                     )}
+                    {c.feitos === c.total && <span className="checklist-cem__ok">Completa ✓</span>}
+                    </span>
                   </li>
                 );
               })}

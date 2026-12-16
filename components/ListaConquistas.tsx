@@ -30,6 +30,7 @@ const TIPOS: [string, string][] = [
 ];
 const TROFEU: Record<Conquista["trofeu"], string> = { platina: "Platina", ouro: "Ouro", prata: "Prata", bronze: "Bronze" };
 const chave = (id: string) => `conquista:${id}`;
+const COR: Record<Conquista["trofeu"], string> = { platina: "#b9d6f2", ouro: "#ffc145", prata: "#c9ccd3", bronze: "#d49a6a" };
 
 export function ListaConquistas({ conquistas }: { conquistas: Conquista[] }) {
   const achados = useAchados();
@@ -70,7 +71,7 @@ export function ListaConquistas({ conquistas }: { conquistas: Conquista[] }) {
             const feita = achados.has(chave(c.id));
             const oculta = c.spoiler && !feita && !ver.has(c.id);
             return (
-              <li key={c.id} className={`conquista ${feita ? "feita" : ""}`}>
+              <li key={c.id} className={`conquista ${feita ? "feita" : ""}`} style={{ borderLeftColor: COR[c.trofeu] }}>
                 <button
                   className={`caixa ${feita ? "marcada" : ""}`}
                   onClick={() => progresso.definir(chave(c.id), !feita)}
