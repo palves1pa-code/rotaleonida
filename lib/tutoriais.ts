@@ -53,7 +53,7 @@ export const TUTORIAIS: Record<string, Tutorial> = {
     ],
   },
   "/outfit": {
-    id: "outfit-v1",
+    id: "outfit-v2",
     nome: "Outfit",
     passos: [
       {
@@ -61,9 +61,9 @@ export const TUTORIAIS: Record<string, Tutorial> = {
         texto: "Escolha Jason ou Lucia e uma peça por parte do corpo. O site soma o preço e mostra em quais lojas comprar.",
       },
       {
-        titulo: "Ou comece por um look pronto",
-        texto: "Looks inspirados em filmes e por ocasião. Toque em “Usar este look” e ele vai inteiro para o montador.",
-        alvo: ".looks-filme",
+        titulo: "Montar, looks prontos e catálogo",
+        texto: "Toque num cartão para trocar. Em Looks prontos, “Usar este look” traz o look inteiro para o montador.",
+        alvo: ".estudio-hub",
       },
       {
         titulo: "Escolha as peças",
@@ -100,58 +100,50 @@ export const TUTORIAIS: Record<string, Tutorial> = {
     ],
   },
   "/oficina": {
-    id: "oficina-v2",
+    id: "oficina-v3",
     nome: "Oficina",
     passos: [
       {
-        titulo: "Oficina",
-        texto: "Escolha um carro, veja atributos, valor e onde achar no mapa.",
+        titulo: "Tudo da Oficina aqui em cima",
+        texto: "Tunar, comparar, garagem ideal, carros de filme e o catálogo completo. Toque num cartão para trocar de ferramenta.",
+        alvo: ".estudio-hub",
       },
       {
-        titulo: "Filtre por classe",
-        texto: "Busque pelo nome ou toque numa classe (sedã, muscle, moto, Standouts...) para encurtar a lista.",
-        alvo: ".montador-filtros",
+        titulo: "Troque de carro",
+        texto: "Abre a lista com busca e filtro por classe (sedã, muscle, moto, Standouts...).",
+        alvo: ".montador-trocar",
       },
       {
-        titulo: "Escolha o carro",
-        texto: "Toque num carro desta fileira para ver a ficha dele.",
-        alvo: ".montador-bases",
+        titulo: "Atributos sempre à vista",
+        texto: "Cada peça mostra na hora o que melhora (verde) e o que piora (vermelho).",
+        alvo: ".montador-stats",
       },
       {
-        titulo: "Carros de filme",
-        texto: "As versões do jogo que mais lembram carros famosos do cinema, com foto e rota por todos eles.",
-        alvo: ".looks-filme",
-      },
-      {
-        titulo: "Compare lado a lado",
-        texto: "Escolha até 3 carros e veja quem ganha em cada atributo.",
-        alvo: ".comparador",
-      },
-      {
-        titulo: "Catálogo de veículos",
-        texto: "Todos os modelos e Standouts, com conjunto, valor de venda, custo de registro e região. Os que já estão no mapa têm o botão Ver no mapa.",
-        alvo: ".catalogo-veiculos",
+        titulo: "Escolha as peças",
+        texto: "Toque numa opção para colocar; toque de novo para tirar. O total aparece logo abaixo.",
+        alvo: ".montador-slots",
       },
       AJUDA,
     ],
   },
   "/armeiro": {
-    id: "armeiro-v1",
+    id: "armeiro-v2",
     nome: "Armeiro",
     passos: [
       {
-        titulo: "Armeiro",
-        texto: "Escolha uma arma, veja atributos, preço e onde comprar.",
+        titulo: "Tudo do Armeiro aqui em cima",
+        texto: "Montar, comparar e o Arsenal completo. Toque num cartão para trocar de ferramenta.",
+        alvo: ".estudio-hub",
       },
       {
-        titulo: "Escolha a arma",
-        texto: "Toque numa arma desta fileira para ver a ficha dela.",
-        alvo: ".montador-bases",
+        titulo: "Troque de arma",
+        texto: "Abre a lista com todas as armas e busca pelo nome.",
+        alvo: ".montador-trocar",
       },
       {
-        titulo: "Compare lado a lado",
-        texto: "Escolha até 3 armas e veja quem ganha em cada atributo.",
-        alvo: ".comparador",
+        titulo: "Atributos sempre à vista",
+        texto: "Cada acessório mostra na hora o que melhora (verde) e o que piora (vermelho).",
+        alvo: ".montador-stats",
       },
       AJUDA,
     ],

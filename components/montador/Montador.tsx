@@ -2,8 +2,8 @@
 // Montador (prévia "em breve"): Armeiro e Oficina usam o mesmo componente.
 // Item, foto, preço, ficha e onde achar são reais; atributos e peças são exemplo (marcados na tela).
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { Bell, Car, Check, Crown, Lock, MapPin, Plus, Route, Search, Star, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeftRight, Bell, Car, Check, ChevronDown, Crown, Lock, MapPin, Route, Search, Star, X } from "lucide-react";
 import { SilhuetaArma } from "@/components/arsenal/SilhuetaArma";
 import type { Base } from "@/lib/montador";
 import type { ConfigMontador, Opcao } from "@/lib/montador";
@@ -60,7 +60,8 @@ export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas: s
   }, [bases, grupo, busca]);
   const nStandout = useMemo(() => bases.filter((b) => b.standout).length, [bases]);
   const [escolhas, setEscolhas] = useState<Record<string, string>>({});
-  const [aberto, setAberto] = useState<string | null>(slots[0]?.id ?? null);
+  const seletor = useRef<HTMLDialogElement>(null);
+  const nomeTipo = config.bases[0]?.icone === "carro" ? "carro" : "arma";
   const [avisado, setAvisado] = useState(false);
   const [dica, setDica] = useState(false);
   const chaveAviso = `rotaleonida:aviso:${recurso}`;
@@ -90,6 +91,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas: s
   }, [escolhidas, lojas]);
 
   if (!base) return null;
+  const fichaVisivel = base.ficha.filter(([k]) => k !== "Preço" && k !== "Valor de venda");
   const escolher = (slot: string, op: string) => {
     setEscolhas((e) => (e[slot] === op ? Object.fromEntries(Object.entries(e).filter(([k]) => k !== slot)) : { ...e, [slot]: op }));
     evento(`${recurso}_peca_testada`);
@@ -104,81 +106,81 @@ export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas: s
 
   return (
     <div className="montador">
-      {grupos.length > 1 && (
-        <div className="montador-filtros">
+      <dialog
+        ref={seletor}
+        className="montador-seletor"
+        aria-label={`Escolher ${nomeTipo}`}
+        onClick={(e) => e.target === e.currentTarget && seletor.current?.close()}
+      >
+        <div className="montador-seletor__caixa">
+          <div className="montador-seletor__topo">
+            <h2>Escolher {nomeTipo}</h2>
+            <button className="icone-btn" aria-label="Fechar" onClick={() => seletor.current?.close()}>
+              <X size={18} />
+            </button>
+          </div>
           <label className="busca montador-busca">
             <Search size={16} aria-hidden />
             <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Buscar pelo nome" aria-label="Buscar pelo nome" />
           </label>
-          <div className="filtro-tipos" role="group" aria-label="Filtrar por classe">
-            <button className="chip chip-mini" aria-pressed={!grupo} onClick={() => setGrupo("")}>
-              Todos <span className="chip-conta">{bases.length}</span>
-            </button>
-            {nStandout > 0 && (
-              <button className="chip chip-mini" aria-pressed={grupo === "standout"} onClick={() => setGrupo(grupo === "standout" ? "" : "standout")}>
-                <Star size={12} aria-hidden /> Standouts <span className="chip-conta">{nStandout}</span>
+          {grupos.length > 1 && (
+            <div className="filtro-tipos" role="group" aria-label="Filtrar por classe">
+              <button className="chip chip-mini" aria-pressed={!grupo} onClick={() => setGrupo("")}>
+                Todos <span className="chip-conta">{bases.length}</span>
               </button>
-            )}
-            {grupos.map(([g, n]) => (
-              <button key={g} className="chip chip-mini" aria-pressed={grupo === g} onClick={() => setGrupo(grupo === g ? "" : g)}>
-                {g} <span className="chip-conta">{n}</span>
+              {nStandout > 0 && (
+                <button className="chip chip-mini" aria-pressed={grupo === "standout"} onClick={() => setGrupo(grupo === "standout" ? "" : "standout")}>
+                  <Star size={12} aria-hidden /> Standouts <span className="chip-conta">{nStandout}</span>
+                </button>
+              )}
+              {grupos.map(([g, n]) => (
+                <button key={g} className="chip chip-mini" aria-pressed={grupo === g} onClick={() => setGrupo(grupo === g ? "" : g)}>
+                  {g} <span className="chip-conta">{n}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="montador-bases" role="listbox" aria-label={`Escolher ${nomeTipo}`}>
+            {!visiveis.length && <p className="dica">Nada com esse nome{grupo ? " nesta classe" : ""}.</p>}
+            {visiveis.map((b) => (
+              <button
+                key={b.id}
+                role="option"
+                aria-selected={b.id === base.id}
+                className="montador-base"
+                onClick={() => {
+                  setBaseId(b.id);
+                  setEscolhas({});
+                  seletor.current?.close();
+                  evento(`${recurso}_base_trocada`);
+                }}
+              >
+                <Imagem base={b} />
+                <span>
+                  {b.standout && <Star size={11} className="montador-base__estrela" aria-label="Standout" />}
+                  {b.nome}
+                </span>
+                {b.grupo && <small>{b.grupo}</small>}
               </button>
             ))}
           </div>
         </div>
-      )}
-      <div className="montador-bases" role="listbox" aria-label="Escolher">
-        {!visiveis.length && <p className="dica">Nada com esse nome nesta classe.</p>}
-        {visiveis.map((b) => (
-          <button
-            key={b.id}
-            role="option"
-            aria-selected={b.id === base.id}
-            className="montador-base"
-            onClick={() => {
-              setBaseId(b.id);
-              setEscolhas({});
-            }}
-          >
-            <Imagem base={b} />
-            <span>
-              {b.standout && <Star size={11} className="montador-base__estrela" aria-label="Standout" />}
-              {b.nome}
-            </span>
-          </button>
-        ))}
-      </div>
+      </dialog>
 
       <div className="montador-grade">
         <section className="montador-vitrine" aria-label={base.nome}>
-          <Imagem base={base} grande />
+          <div className="montador-vitrine__fixo">
+          <div className="montador-vitrine__foto">
+            <Imagem base={base} grande />
+            <button className="btn btn-mini montador-trocar" onClick={() => seletor.current?.showModal()}>
+              <ArrowLeftRight size={16} aria-hidden /> Trocar {nomeTipo}
+              <span className="chip-conta">{bases.length}</span>
+            </button>
+          </div>
           <h2>{base.nome}</h2>
           <p className="montador-preco-base">
             <small>{base.precoRotulo}</small> {base.preco != null && <b>{$(base.preco)}</b>}
           </p>
-          {base.ficha.length > 0 && (
-            <dl className="montador-ficha">
-              {base.ficha
-                .filter(([k]) => k !== "Preço" && k !== "Valor de venda")
-                .map(([k, v]) => (
-                  <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-            </dl>
-          )}
-          {base.onde && (
-            <p className="montador-onde">
-              <MapPin size={16} aria-hidden /> <span>{base.onde}</span>
-            </p>
-          )}
-          {base.slug && (
-            <Link className="btn btn-mini" href={`/?p=${base.slug}`}>
-              <MapPin size={16} aria-hidden /> Ver no mapa
-            </Link>
-          )}
-
           <h3 className="montador-sub">
             Atributos{" "}
             {fonteAtributos ? (
@@ -210,31 +212,91 @@ export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas: s
               );
             })}
           </ul>
+          </div>
+          {fichaVisivel.length > 0 && (
+            <dl className="montador-ficha">
+              {fichaVisivel.slice(0, 4).map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {fichaVisivel.length > 4 && (
+            <details className="montador-ficha-mais">
+              <summary>
+                Ficha completa <ChevronDown size={14} aria-hidden />
+              </summary>
+              <dl className="montador-ficha">
+                {fichaVisivel.slice(4).map(([k, v]) => (
+                  <div key={k}>
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
+          {base.onde && (
+            <p className="montador-onde">
+              <MapPin size={16} aria-hidden /> <span>{base.onde}</span>
+            </p>
+          )}
+          {base.slug && (
+            <Link className="btn btn-mini" href={`/?p=${base.slug}`}>
+              <MapPin size={16} aria-hidden /> Ver no mapa
+            </Link>
+          )}
+
         </section>
 
+        <div className="montador-direita">
+        <div className="montador-stats-fixos" aria-hidden>
+          <b className="montador-stats-fixos__nome">{base.nome}</b>
+          <ul>
+            {atributos.map((a) => {
+              const v = base.stats[a.id] ?? 0;
+              const d = delta(a.id);
+              const final = Math.max(0, Math.min(100, v + d));
+              return (
+                <li key={a.id}>
+                  <small>{a.nome}</small>
+                  <span className="montador-barra">
+                    <i style={{ width: `${Math.min(v, final)}%` }} />
+                    {d > 0 && <i className="mais" style={{ left: `${v}%`, width: `${final - v}%` }} />}
+                    {d < 0 && <i className="menos" style={{ left: `${final}%`, width: `${v - final}%` }} />}
+                  </span>
+                  <b className={d > 0 ? "mais" : d < 0 ? "menos" : ""}>
+                    {dez(final)}
+                    {d !== 0 && <small>{d > 0 ? " ▲" : " ▼"}</small>}
+                  </b>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
         <section className="montador-slots" aria-label={rotuloPecas}>
           <h3 className="montador-sub">
             {rotuloPecas} <span className="selo-exemplo">{seloPecas}</span>
           </h3>
-          {slots.map((s) => {
-            const atual = escolhas[s.id] ? opcaoPorId.get(escolhas[s.id]) : null;
-            return (
-              <div key={s.id} className={`montador-slot ${aberto === s.id ? "aberto" : ""}`}>
-                <button className="montador-slot__topo" onClick={() => setAberto(aberto === s.id ? null : s.id)} aria-expanded={aberto === s.id}>
-                  <span className="montador-slot__mais">{atual ? <Check size={16} strokeWidth={3} /> : <Plus size={16} />}</span>
-                  <span>
+          <div className="montador-slots__grade">
+            {slots.map((s) => {
+              const atual = escolhas[s.id] ? opcaoPorId.get(escolhas[s.id]) : null;
+              return (
+                <div key={s.id} className={`montador-slot ${atual ? "escolhido" : ""}`}>
+                  <div className="montador-slot__topo">
                     <b>{s.nome}</b>
-                    <small>{atual ? atual.nome : "Nenhum"}</small>
-                  </span>
-                  {atual && <span className="peca-preco">{$(atual.preco)}</span>}
-                </button>
-                {aberto === s.id && (
+                    <small>{atual ? atual.nome : "De fábrica"}</small>
+                  </div>
                   <ul className="montador-opcoes">
                     {s.opcoes.map((o) => (
                       <li key={o.id}>
                         <button aria-pressed={atual?.id === o.id} onClick={() => escolher(s.id, o.id)}>
                           <span>
-                            <b>{o.nome}</b>
+                            <b>
+                              {atual?.id === o.id && <Check size={14} strokeWidth={3} aria-hidden />} {o.nome}
+                            </b>
                             <small>
                               {Object.entries(o.efeitos)
                                 .map(([k, v]) => `${atributos.find((a) => a.id === k)?.nome} ${v > 0 ? "+" : "−"}${dez(Math.abs(v))}`)
@@ -246,10 +308,10 @@ export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas: s
                       </li>
                     ))}
                   </ul>
-                )}
-              </div>
-            );
-          })}
+                </div>
+              );
+            })}
+          </div>
         </section>
 
         <section className="montador-resumo" id="montagem" aria-label="Resumo">
@@ -270,7 +332,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas: s
                 </button>
               </li>
             ))}
-            {!escolhidas.length && <li className="dica">Escolha {rotuloPecas.toLowerCase()} ao lado.</li>}
+            {!escolhidas.length && <li className="dica">Escolha {rotuloPecas.toLowerCase()} acima.</li>}
           </ul>
           <p className="outfit-total">
             <span>{seloPecas === "exemplo" ? "Total" : `Total (${rotuloPecas.toLowerCase()} com ${seloPecas})`}</span>
@@ -314,6 +376,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas: s
             {avisado ? "Anotado! Avisamos aqui quando lançar" : "Quero usar quando lançar"}
           </button>
         </section>
+        </div>
       </div>
       {escolhidas.length > 0 && (
         <a className="outfit-barra montador-barra-cel" href="#montagem">

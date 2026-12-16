@@ -23,6 +23,43 @@ export const TUTORIAL: Dicionario = {
   Dúvidas: { en: "Help", es: "Dudas" },
   Guias: { en: "Guides", es: "Guías" },
 
+  // Estúdio (Oficina, Armeiro, Outfit)
+  "Tudo da Oficina aqui em cima": { en: "Everything in the Garage up here", es: "Todo el Taller aquí arriba" },
+  "Tunar, comparar, garagem ideal, carros de filme e o catálogo completo. Toque num cartão para trocar de ferramenta.": {
+    en: "Tune, compare, ideal garage, movie cars and the full catalog. Tap a card to switch tools.",
+    es: "Tunear, comparar, garaje ideal, coches de película y el catálogo completo. Toca una tarjeta para cambiar de herramienta.",
+  },
+  "Troque de carro": { en: "Switch car", es: "Cambia de coche" },
+  "Abre a lista com busca e filtro por classe (sedã, muscle, moto, Standouts...).": {
+    en: "Opens the list with search and class filters (sedan, muscle, bike, Standouts...).",
+    es: "Abre la lista con búsqueda y filtro por clase (sedán, muscle, moto, Standouts...).",
+  },
+  "Atributos sempre à vista": { en: "Stats always in view", es: "Atributos siempre a la vista" },
+  "Cada peça mostra na hora o que melhora (verde) e o que piora (vermelho).": {
+    en: "Each part instantly shows what gets better (green) and worse (red).",
+    es: "Cada pieza muestra al instante lo que mejora (verde) y lo que empeora (rojo).",
+  },
+  "Toque numa opção para colocar; toque de novo para tirar. O total aparece logo abaixo.": {
+    en: "Tap an option to add it; tap again to remove. The total shows right below.",
+    es: "Toca una opción para ponerla; tócala de nuevo para quitarla. El total aparece justo debajo.",
+  },
+  "Tudo do Armeiro aqui em cima": { en: "Everything in the Gunsmith up here", es: "Todo el Armero aquí arriba" },
+  "Montar, comparar e o Arsenal completo. Toque num cartão para trocar de ferramenta.": {
+    en: "Build, compare and the full Arsenal. Tap a card to switch tools.",
+    es: "Montar, comparar y el Arsenal completo. Toca una tarjeta para cambiar de herramienta.",
+  },
+  "Troque de arma": { en: "Switch weapon", es: "Cambia de arma" },
+  "Abre a lista com todas as armas e busca pelo nome.": { en: "Opens the list of all weapons with search by name.", es: "Abre la lista con todas las armas y búsqueda por nombre." },
+  "Cada acessório mostra na hora o que melhora (verde) e o que piora (vermelho).": {
+    en: "Each attachment instantly shows what gets better (green) and worse (red).",
+    es: "Cada accesorio muestra al instante lo que mejora (verde) y lo que empeora (rojo).",
+  },
+  "Montar, looks prontos e catálogo": { en: "Build, ready looks and catalog", es: "Montar, looks listos y catálogo" },
+  "Toque num cartão para trocar. Em Looks prontos, “Usar este look” traz o look inteiro para o montador.": {
+    en: "Tap a card to switch. In Ready looks, “Use this look” brings the whole look into the builder.",
+    es: "Toca una tarjeta para cambiar. En Looks listos, “Usar este look” trae el look entero al montador.",
+  },
+
   // Passo comum
   "Quer ver de novo?": { en: "Want to see it again?", es: "¿Quieres verlo de nuevo?" },
   "Toque no ? no topo a qualquer hora para rever este passo a passo.": {

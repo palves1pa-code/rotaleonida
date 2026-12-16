@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
+import { Crosshair, ExternalLink, GitCompareArrows, Swords } from "lucide-react";
+import { Estudio } from "@/components/estudio/Estudio";
 import { Pagina } from "@/components/Pagina";
 import { Comparador } from "@/components/montador/Comparador";
 import { Montador } from "@/components/montador/Montador";
@@ -22,14 +23,28 @@ export default function PaginaArmeiro() {
         Escolha a arma, veja os atributos, encaixe os acessórios e saiba na hora quanto a montagem vai custar e em quais lojas
         comprar cada peça. Depois é só traçar a rota no mapa.
       </p>
-      <p className="dica">
-        Prévia: {config.bases.length} armas com atributos do jogo (dano, alcance, precisão e manuseio, de 0 a 10) e preço na
-        loja segundo o GTABase. Nas 20 armas que o GTATracker publica, os números das duas fontes batem; nas demais, só o
-        GTABase tem o dado. Nenhuma fonte publica os acessórios do jogo: os da lista e seus preços são{" "}
-        <b>preço estimado</b>, só para ter ideia do total.
-      </p>
-      <Montador config={config} recurso="armeiro" somarBase rotuloPecas="Acessórios" />
-      <Comparador bases={config.bases} atributos={config.atributos} tipo="arma" fonte="GTABase e do GTATracker" />
+      <Estudio
+        pagina="armeiro"
+        abas={[
+          { id: "montar", rotulo: "Montar arma", desc: "Escolha a arma e encaixe cano, mira, carregador e mais", icone: <Crosshair size={20} />, conta: String(config.bases.length) },
+          { id: "comparar", rotulo: "Comparar", desc: "Até 3 armas lado a lado: dano, alcance, precisão", icone: <GitCompareArrows size={20} /> },
+          { id: "arsenal", rotulo: "Arsenal", desc: "Todas as armas, onde achar e seu loadout", icone: <Swords size={20} />, href: "/arsenal" },
+        ]}
+        paineis={{
+          montar: (
+            <>
+              <Montador config={config} recurso="armeiro" somarBase rotuloPecas="Acessórios" />
+              <p className="dica">
+                Prévia: {config.bases.length} armas com atributos do jogo (dano, alcance, precisão e manuseio, de 0 a 10) e preço na
+                loja segundo o GTABase. Nas 20 armas que o GTATracker publica, os números das duas fontes batem; nas demais, só o
+                GTABase tem o dado. Nenhuma fonte publica os acessórios do jogo: os da lista e seus preços são <b>preço estimado</b>,
+                só para ter ideia do total.
+              </p>
+            </>
+          ),
+          comparar: <Comparador bases={config.bases} atributos={config.atributos} tipo="arma" fonte="GTABase e do GTATracker" />,
+        }}
+      />
       <p className="fonte-dados">
         Preço, como obter, ficha e atributos (escala de 0 a 10):{" "}
         <a href="https://www.gtabase.com/gta-6/weapons/" target="_blank" rel="noopener noreferrer">

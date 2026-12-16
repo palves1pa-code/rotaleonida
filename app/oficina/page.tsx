@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { ExternalLink } from "lucide-react";
+import { Clapperboard, ExternalLink, GitCompareArrows, LayoutGrid, Trophy, Wrench } from "lucide-react";
+import { Estudio } from "@/components/estudio/Estudio";
+import { CARROS_FILME } from "@/lib/dicas";
+import catalogo from "@/data/veiculos.json";
 import { Pagina } from "@/components/Pagina";
 import { CarrosFilme } from "@/components/oficina/CarrosFilme";
 import { CatalogoVeiculos } from "@/components/oficina/CatalogoVeiculos";
@@ -19,6 +22,8 @@ export default function PaginaOficina() {
   const config = configOficina();
   const n = config.bases.length;
   const nStandout = config.bases.filter((b) => b.standout).length;
+  const nFilme = CARROS_FILME.reduce((t, c) => t + c.pontos.length, 0);
+  const nCatalogo = (catalogo as { veiculos: unknown[] }).veiculos.length;
   return (
     <Pagina>
       <span className="rotulo-placa">Em breve · Passe Leonida</span>
@@ -27,15 +32,31 @@ export default function PaginaOficina() {
         Escolha o carro, veja onde achar e quanto ele vale, troque motor, escapamento, rodas e o resto, e saiba na hora quanto
         vai gastar e em quais oficinas ir. A rota passa pelo carro e pelas oficinas.
       </p>
-      <p className="dica">
-        Prévia: {n} carros e motos ({n - nStandout} modelos e {nStandout} Standouts) com velocidade, aceleração, asfalto, fora de
-        estrada e resistência (de 0 a 10), filtráveis por classe. Os que estão no nosso mapa trazem foto e onde achar; os demais Standouts estão no catálogo, mais abaixo. As peças e
-        seus preços são <b>preço estimado</b>: nenhuma fonte publicou ainda a tabela de preços das oficinas do jogo.
-      </p>
-      <CarrosFilme />
-      <Montador config={config} recurso="oficina" somarBase={false} rotuloPecas="Peças" seloPecas="preço estimado" />
-      <Comparador bases={config.bases} atributos={config.atributos} tipo="carro" fonte="GTATracker e da GTABase" />
-      <CatalogoVeiculos />
+      <Estudio
+        pagina="oficina"
+        abas={[
+          { id: "tunar", rotulo: "Tunar carro", desc: "Escolha o carro e troque motor, turbo, rodas e mais", icone: <Wrench size={20} />, conta: String(n) },
+          { id: "comparar", rotulo: "Comparar", desc: "Até 3 carros lado a lado, atributo por atributo", icone: <GitCompareArrows size={20} /> },
+          { id: "garagem", rotulo: "Garagem ideal", desc: "O melhor carro para o seu uso e orçamento", icone: <Trophy size={20} />, href: "/garagem" },
+          { id: "filme", rotulo: "Carros de filme", desc: "Clássicos do cinema recriados em Leonida, com rota", icone: <Clapperboard size={20} />, conta: String(nFilme) },
+          { id: "catalogo", rotulo: "Todos os veículos", desc: "Catálogo completo com Standouts, valores e região", icone: <LayoutGrid size={20} />, conta: String(nCatalogo) },
+        ]}
+        paineis={{
+          tunar: (
+            <>
+              <Montador config={config} recurso="oficina" somarBase={false} rotuloPecas="Peças" seloPecas="preço estimado" />
+              <p className="dica">
+                Prévia: {n} carros e motos ({n - nStandout} modelos e {nStandout} Standouts) com velocidade, aceleração, asfalto, fora
+                de estrada e resistência (de 0 a 10). As peças e seus preços são <b>preço estimado</b>: nenhuma fonte publicou ainda a
+                tabela de preços das oficinas do jogo.
+              </p>
+            </>
+          ),
+          comparar: <Comparador bases={config.bases} atributos={config.atributos} tipo="carro" fonte="GTATracker e da GTABase" />,
+          filme: <CarrosFilme />,
+          catalogo: <CatalogoVeiculos />,
+        }}
+      />
       <p className="fonte-dados">
         Carros raros no mapa, fotos, fichas e onde achar:{" "}
         <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">

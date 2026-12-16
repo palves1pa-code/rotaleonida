@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { Check, Shirt } from "lucide-react";
 import { evento } from "@/lib/eventos";
 import { outfit, useOutfit } from "@/lib/outfit";
+import { abrirAba } from "@/components/estudio/Estudio";
 
 /** Carrega o look no montador. Na página /outfit rola até o resumo; nas outras, vai para /outfit. */
 export function BotaoLook({ nome, pecas, naPaginaOutfit }: { nome: string; pecas: string[]; naPaginaOutfit: boolean }) {
@@ -12,7 +13,10 @@ export function BotaoLook({ nome, pecas, naPaginaOutfit }: { nome: string; pecas
   const usar = () => {
     evento("outfit_look_filme", { look: nome });
     outfit.definir({ nome, pecas });
-    if (naPaginaOutfit) document.getElementById("seu-outfit")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (naPaginaOutfit) {
+      abrirAba("montar");
+      requestAnimationFrame(() => document.getElementById("seu-outfit")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
     else router.push("/outfit#seu-outfit");
   };
   return (
