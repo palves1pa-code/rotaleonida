@@ -24,12 +24,12 @@
         },
         {
           "emoji": "👑",
-          "texto": "Passe por R$ 9,90 no Pix ou cartão: pagamento único, teu para sempre",
+          "texto": "Passe por R$ 9,90 no Pix ou cartão (US$ 5,90 fora do Brasil): pagamento único, teu para sempre",
           "en": {
-            "texto": "Pass for R$ 9.90 via Pix or card: one-time payment, yours forever"
+            "texto": "Pass for US$ 5.90 (R$ 9.90 in Brazil, via Pix or card): one-time payment, yours forever"
           },
           "es": {
-            "texto": "Pase por R$ 9,90 con Pix o tarjeta: pago único, tuyo para siempre"
+            "texto": "Pase por US$ 5,90 (R$ 9,90 en Brasil, con Pix o tarjeta): pago único, tuyo para siempre"
           }
         },
         {
