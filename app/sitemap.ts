@@ -62,6 +62,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/privacidade"), changeFrequency: "yearly", priority: 0.1 },
     { url: u("/termos"), changeFrequency: "yearly", priority: 0.1 },
     { url: u("/regras-da-comunidade"), changeFrequency: "yearly", priority: 0.1 },
+    { url: u("/flagra"), changeFrequency: "daily", priority: 0.7 },
+    { url: u("/flagra/snapmatic"), changeFrequency: "monthly", priority: 0.8 },
     { url: u("/inspirado-em"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/regioes"), changeFrequency: "weekly", priority: 0.8 },
     { url: u("/arsenal"), changeFrequency: "weekly", priority: 0.7 },

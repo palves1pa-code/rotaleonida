@@ -7,6 +7,7 @@ import { entrarComGoogle, token, useConta } from "@/lib/nuvem";
 import { ModeracaoSugestoes } from "./ModeracaoSugestoes";
 import { AdminIndicacoes } from "./AdminIndicacoes";
 import { ModeracaoLooks } from "./ModeracaoLooks";
+import { ModeracaoFlagra } from "./ModeracaoFlagra";
 
 type Usuario = {
   id: string;
@@ -42,8 +43,9 @@ export function PainelAdmin() {
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [ocupado, setOcupado] = useState<string | null>(null);
-  const [aba, setAba] = useState<"usuarios" | "sugestoes" | "looks" | "indicacoes">("usuarios");
+  const [aba, setAba] = useState<"usuarios" | "sugestoes" | "looks" | "flagra" | "indicacoes">("usuarios");
   const [pendentesLooks, setPendentesLooks] = useState<number | null>(null);
+  const [pendentesFlagra, setPendentesFlagra] = useState<number | null>(null);
   const [pendentesSug, setPendentesSug] = useState<number | null>(null);
 
   const carregar = useCallback(async () => {
@@ -129,6 +131,9 @@ export function PainelAdmin() {
           <button role="tab" className={`chip ${aba === "looks" ? "ativo" : ""}`} aria-selected={aba === "looks"} onClick={() => setAba("looks")}>
             Looks da galera{pendentesLooks ? ` (${pendentesLooks} em análise)` : ""}
           </button>
+          <button role="tab" className={`chip ${aba === "flagra" ? "ativo" : ""}`} aria-selected={aba === "flagra"} onClick={() => setAba("flagra")}>
+            Flagra{pendentesFlagra ? ` (${pendentesFlagra} em análise)` : ""}
+          </button>
           <button role="tab" className={`chip ${aba === "indicacoes" ? "ativo" : ""}`} aria-selected={aba === "indicacoes"} onClick={() => setAba("indicacoes")}>
             Indicações e saques
           </button>
@@ -136,6 +141,7 @@ export function PainelAdmin() {
       )}
       {usuarios && aba === "sugestoes" && <ModeracaoSugestoes onPendentes={setPendentesSug} />}
       {usuarios && aba === "looks" && <ModeracaoLooks onPendentes={setPendentesLooks} />}
+      {usuarios && aba === "flagra" && <ModeracaoFlagra onPendentes={setPendentesFlagra} />}
       {usuarios && aba === "indicacoes" && <AdminIndicacoes />}
       {usuarios && aba === "usuarios" && (
         <>

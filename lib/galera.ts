@@ -84,7 +84,7 @@ export async function comprimir(arquivo: File): Promise<Blob> {
   return b;
 }
 
-async function chamarFuncao(corpo: object) {
+export async function chamarFuncao(corpo: object) {
   const { data, error } = await sb().functions.invoke("assinar-foto", { body: corpo });
   if (error) {
     const st = (error as { context?: Response }).context?.status;

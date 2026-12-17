@@ -3,11 +3,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Crosshair, Shirt, Wrench } from "lucide-react";
+import { Camera, ChevronDown, Crosshair, Shirt, Wrench } from "lucide-react";
 
 /** Recursos: sempre juntos, no começo e em destaque */
 const RECURSOS = [
   { href: "/outfit", nome: "Outfit", Icone: Shirt },
+  { href: "/flagra", nome: "Flagra", Icone: Camera },
   { href: "/armeiro", nome: "Armeiro", Icone: Crosshair, breve: true },
   { href: "/oficina", nome: "Oficina", Icone: Wrench, breve: true },
 ];

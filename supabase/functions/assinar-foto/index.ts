@@ -1,5 +1,6 @@
 // Rota Leonida: autoriza o envio de um print do jogo direto do navegador para o R2 (sem passar pela Vercel).
-// POST { acao: "enviar", tamanho, tipo }  -> { url, chave }  (URL assinada de PUT, vale 5 min)
+// POST { acao: "enviar", tamanho, tipo, destino? }  -> { url, chave }  (URL assinada de PUT, vale 5 min)
+//   destino: "galera" (Looks da galera, padrão) ou "flagra" (posts da rede Flagra)
 // POST { acao: "apagar", chave }          -> { ok }          (dono do arquivo ou admin)
 // Segredos (painel do Supabase > Edge Functions > Secrets): R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -37,7 +38,7 @@ Deno.serve(async (req) => {
   const uid = u.user?.id;
   if (!uid) return resp(401, { erro: "login" });
 
-  let corpo: { acao?: string; tamanho?: number; tipo?: string; chave?: string };
+  let corpo: { acao?: string; tamanho?: number; tipo?: string; chave?: string; destino?: string };
   try { corpo = await req.json(); } catch { return resp(400, { erro: "corpo" }); }
 
   const r2 = new AwsClient({ accessKeyId: id, secretAccessKey: segredo, service: "s3", region: "auto" });
@@ -45,7 +46,7 @@ Deno.serve(async (req) => {
 
   if (corpo.acao === "apagar") {
     const chave = String(corpo.chave ?? "");
-    if (!/^galera\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(webp|jpg)$/.test(chave)) return resp(400, { erro: "chave" });
+    if (!/^(galera|flagra)\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(webp|jpg)$/.test(chave)) return resp(400, { erro: "chave" });
     const dono = chave.split("/")[1] === uid;
     const { data: adm } = await sb.rpc("e_admin");
     if (!dono && adm !== true) return resp(403, { erro: "sem permissão" });
@@ -57,13 +58,14 @@ Deno.serve(async (req) => {
   const { data: perfil } = await sb.from("perfis").select("bloqueado").eq("user_id", uid).maybeSingle();
   if (!perfil) return resp(400, { erro: "perfil" });
   if (perfil.bloqueado) return resp(403, { erro: "bloqueado" });
-  const { data: hoje } = await sb.rpc("looks_hoje");
+  const destino = corpo.destino === "flagra" ? "flagra" : "galera";
+  const { data: hoje } = await sb.rpc(destino === "flagra" ? "posts_hoje" : "looks_hoje");
   if (typeof hoje === "number" && hoje >= 10) return resp(429, { erro: "limite diário" });
   const tamanho = Number(corpo.tamanho), ext = TIPOS[String(corpo.tipo)];
   if (!ext) return resp(400, { erro: "tipo" });
   if (!Number.isInteger(tamanho) || tamanho < 1000 || tamanho > MAX) return resp(400, { erro: "tamanho" });
 
-  const chave = `galera/${uid}/${crypto.randomUUID()}.${ext}`;
+  const chave = `${destino}/${uid}/${crypto.randomUUID()}.${ext}`;
   const assinado = await r2.sign(
     new Request(`${base}/${chave}?X-Amz-Expires=300`, {
       method: "PUT",
