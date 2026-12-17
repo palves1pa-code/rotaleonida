@@ -32,6 +32,8 @@ function supabase() {
   return cliente;
 }
 export const loginDisponivel = () => Boolean(URL_SUPABASE && CHAVE_PUBLICA);
+/** Cliente do Supabase no navegador (null sem as variáveis ou no servidor) */
+export const clienteSupabase = supabase;
 
 // ---- estado observável (para o botão de conta) ----
 type Estado = { usuario: User | null; status: "desligado" | "sincronizando" | "ok" | "erro" | "local" };

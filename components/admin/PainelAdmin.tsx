@@ -6,6 +6,7 @@ import { Copy, Crown, RefreshCw } from "lucide-react";
 import { entrarComGoogle, token, useConta } from "@/lib/nuvem";
 import { ModeracaoSugestoes } from "./ModeracaoSugestoes";
 import { AdminIndicacoes } from "./AdminIndicacoes";
+import { ModeracaoLooks } from "./ModeracaoLooks";
 
 type Usuario = {
   id: string;
@@ -41,7 +42,8 @@ export function PainelAdmin() {
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [ocupado, setOcupado] = useState<string | null>(null);
-  const [aba, setAba] = useState<"usuarios" | "sugestoes" | "indicacoes">("usuarios");
+  const [aba, setAba] = useState<"usuarios" | "sugestoes" | "looks" | "indicacoes">("usuarios");
+  const [pendentesLooks, setPendentesLooks] = useState<number | null>(null);
   const [pendentesSug, setPendentesSug] = useState<number | null>(null);
 
   const carregar = useCallback(async () => {
@@ -124,12 +126,16 @@ export function PainelAdmin() {
           <button role="tab" className={`chip ${aba === "sugestoes" ? "ativo" : ""}`} aria-selected={aba === "sugestoes"} onClick={() => setAba("sugestoes")}>
             Sugestões{pendentesSug ? ` (${pendentesSug} novas)` : ""}
           </button>
+          <button role="tab" className={`chip ${aba === "looks" ? "ativo" : ""}`} aria-selected={aba === "looks"} onClick={() => setAba("looks")}>
+            Looks da galera{pendentesLooks ? ` (${pendentesLooks} em análise)` : ""}
+          </button>
           <button role="tab" className={`chip ${aba === "indicacoes" ? "ativo" : ""}`} aria-selected={aba === "indicacoes"} onClick={() => setAba("indicacoes")}>
             Indicações e saques
           </button>
         </div>
       )}
       {usuarios && aba === "sugestoes" && <ModeracaoSugestoes onPendentes={setPendentesSug} />}
+      {usuarios && aba === "looks" && <ModeracaoLooks onPendentes={setPendentesLooks} />}
       {usuarios && aba === "indicacoes" && <AdminIndicacoes />}
       {usuarios && aba === "usuarios" && (
         <>
