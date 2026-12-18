@@ -36,7 +36,7 @@ export function ConteudoCodigos({ en }: { en: boolean }) {
         ]}
       />
       <p className="migalhas">
-        <Link href={en ? "/en/tips" : "/dicas"}>{en ? "Guides" : "Dicas"}</Link> › {en ? "Codes" : "Códigos"}
+        <Link prefetch={false} href={en ? "/en/tips" : "/dicas"}>{en ? "Guides" : "Dicas"}</Link> › {en ? "Codes" : "Códigos"}
       </p>
       <h1>{titulo}</h1>
       <p>
@@ -84,7 +84,7 @@ export function ConteudoCodigos({ en }: { en: boolean }) {
           : "Códigos reunidos de guias públicos (GameRant, Dexerto, VGC, KeenGamer, games.gg, eGamers, IBTimes), com textos escritos pela Rota Leonida. Achou um código errado? Avise pelo botão de sugestão do mapa."}
       </p>
       <p className="troca-idioma">
-        <Link href={en ? "/codigos" : "/en/codes"} hrefLang={en ? "pt-BR" : "en"}>
+        <Link prefetch={false} href={en ? "/codigos" : "/en/codes"} hrefLang={en ? "pt-BR" : "en"}>
           {en ? "Ler em português" : "Read in English"}
         </Link>
       </p>

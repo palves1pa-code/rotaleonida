@@ -53,10 +53,10 @@ export default async function PaginaRegiao({ params }: Props) {
     <Pagina>
       <JsonLd dados={trilha([["Regiões", "/regioes"], ...(mae ? ([[mae.nome, `/regiao/${mae.slug}`]] as [string, string][]) : []), [r.nome]])} />
       <p className="migalhas">
-        <Link href="/regioes">Regiões</Link>
+        <Link prefetch={false} href="/regioes">Regiões</Link>
         {mae && (
           <>
-            {" "}› <Link href={`/regiao/${mae.slug}`}>{mae.nome}</Link>
+            {" "}› <Link prefetch={false} href={`/regiao/${mae.slug}`}>{mae.nome}</Link>
           </>
         )}{" "}
         › {r.nome}
@@ -66,7 +66,7 @@ export default async function PaginaRegiao({ params }: Props) {
       {r.nome !== r.original && r.tipo === "area" && <p className="titulo-original">Nome no jogo: {r.original}</p>}
       <p>{descricao(r, pontos.length)}{reais > 0 && ` ${formatarNumero(reais)} deles têm um prédio real da Flórida identificado como inspiração.`}</p>
       <p>
-        <Link className="btn btn-principal" href={linkMapa}>
+        <Link prefetch={false} className="btn btn-principal" href={linkMapa}>
           <Map size={18} aria-hidden /> Ver {r.nome} no mapa
         </Link>
       </p>
@@ -77,7 +77,7 @@ export default async function PaginaRegiao({ params }: Props) {
           <ul className="grade-cats">
             {subs.map((s) => (
               <li key={s.slug}>
-                <Link href={`/regiao/${s.slug}`}>
+                <Link prefetch={false} href={`/regiao/${s.slug}`}>
                   <span>
                     {s.nome}
                     <small>{TIPO[s.tipo]}</small>
@@ -95,7 +95,7 @@ export default async function PaginaRegiao({ params }: Props) {
           <ul className="grade-cats">
             {porCat.map(({ c, n }) => (
               <li key={c.id}>
-                <Link href={`/categoria/${c.id}`}>
+                <Link prefetch={false} href={`/categoria/${c.id}`}>
                   <IconeCategoria id={c.id} tamanho={20} />
                   <span>
                     {c.nome}
@@ -129,7 +129,7 @@ export default async function PaginaRegiao({ params }: Props) {
           <ul className="lista-locais">
             {comPagina.map((p) => (
               <li key={p.id}>
-                <Link href={`/local/${p.slug}`}>{p.nome}</Link>
+                <Link prefetch={false} href={`/local/${p.slug}`}>{p.nome}</Link>
               </li>
             ))}
           </ul>

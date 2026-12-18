@@ -83,7 +83,7 @@ export function Estudio({ pagina, abas, paineis }: { pagina: string; abas: AbaEs
     );
     const classe = `estudio-cartao ${compacto ? "estudio-cartao--compacto" : ""} ${a.href ? "estudio-cartao--link" : ""}`;
     return a.href ? (
-      <Link key={a.id} href={a.href} className={classe} onClick={() => clicar(a, false)}>
+      <Link prefetch={false} key={a.id} href={a.href} className={classe} onClick={() => clicar(a, false)}>
         {conteudo}
       </Link>
     ) : (

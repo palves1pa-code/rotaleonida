@@ -177,7 +177,7 @@ export default function SnapmaticNoGta6() {
           No jogo, Jason e Lucia não podem postar. <b>Você pode.</b> O Flagra é a nossa rede de prints do GTA 6: poste
           seus flagras de Leonida, siga a galera, curta e comente.
         </p>
-        <Link href="/flagra" className="btn btn-principal">Abrir o Flagra</Link>
+        <Link prefetch={false} href="/flagra" className="btn btn-principal">Abrir o Flagra</Link>
       </div>
 
       <p className="dica">

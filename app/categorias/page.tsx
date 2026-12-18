@@ -28,7 +28,7 @@ export default function Categorias() {
             <ul className="grade-cats">
               {cats.map((c) => (
                 <li key={c.id}>
-                  <Link href={`/categoria/${c.id}`}>
+                  <Link prefetch={false} href={`/categoria/${c.id}`}>
                     <IconeCategoria id={c.id} tamanho={20} />
                     <span>
                       {c.nome}

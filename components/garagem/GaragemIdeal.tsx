@@ -156,7 +156,7 @@ export function GaragemIdeal({ carros }: { carros: CarroGaragem[] }) {
             </p>
             <p className="garagem__onde">
               {c.p ? (
-                <Link className="chip chip-mini" href={`/?p=${c.p}`} onClick={() => evento("garagem_mapa", { id: c.id })}>
+                <Link prefetch={false} className="chip chip-mini" href={`/?p=${c.p}`} onClick={() => evento("garagem_mapa", { id: c.id })}>
                   <MapPin size={13} aria-hidden /> Ver onde achar no mapa
                 </Link>
               ) : c.a ? (

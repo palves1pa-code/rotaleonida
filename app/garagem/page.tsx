@@ -17,7 +17,7 @@ export default function Garagem() {
   return (
     <Pagina>
       <p className="migalhas">
-        <Link href="/oficina">← Oficina</Link>
+        <Link prefetch={false} href="/oficina">← Oficina</Link>
       </p>
       <span className="rotulo-placa">Garagem ideal</span>
       <h1>Qual carro vale a pena?</h1>
@@ -27,7 +27,7 @@ export default function Garagem() {
       </p>
       <GaragemIdeal carros={carros} />
       <p>
-        <Link href="/oficina">Monte o seu na Oficina →</Link>
+        <Link prefetch={false} href="/oficina">Monte o seu na Oficina →</Link>
       </p>
       <p className="fonte-dados">
         Atributos tunados e custo da tunagem:{" "}

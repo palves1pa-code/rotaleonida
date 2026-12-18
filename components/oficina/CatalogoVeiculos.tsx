@@ -153,7 +153,7 @@ export function CatalogoVeiculos() {
               </small>
             )}
             {v.p ? (
-              <Link className="chip chip-mini" href={`/?p=${v.p}`}>
+              <Link prefetch={false} className="chip chip-mini" href={`/?p=${v.p}`}>
                 <MapPin size={12} aria-hidden /> Ver no mapa
               </Link>
             ) : (

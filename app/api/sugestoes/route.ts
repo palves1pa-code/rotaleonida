@@ -11,7 +11,7 @@ export async function GET() {
   if (!sugestoesDisponiveis()) return Response.json({ locais: [] });
   try {
     const locais = await sugestoesAprovadas();
-    return Response.json({ locais }, { headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } });
+    return Response.json({ locais }, { headers: { "Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=600" } });
   } catch (e) {
     console.error("sugestoes aprovadas", e);
     return Response.json({ locais: [] });

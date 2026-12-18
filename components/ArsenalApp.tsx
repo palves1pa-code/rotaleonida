@@ -319,7 +319,7 @@ export function ArsenalApp() {
               return (
                 <li key={v.id} className="catalogo-item">
                   {v.fotos && v.slug ? (
-                    <Link href={`/?p=${v.slug}`} className="variante-foto" aria-label={`Ver ${v.nome} no mapa`}>
+                    <Link prefetch={false} href={`/?p=${v.slug}`} className="variante-foto" aria-label={`Ver ${v.nome} no mapa`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={urlFotoRaro(v.id)} alt="" loading="lazy" width={96} height={54} />
                     </Link>
@@ -341,7 +341,7 @@ export function ArsenalApp() {
                   </span>
                   {v.slug && (
                     <span className="catalogo-acoes">
-                      <Link className="chip chip-mini" href={`/?p=${v.slug}`}>
+                      <Link prefetch={false} className="chip chip-mini" href={`/?p=${v.slug}`}>
                         <MapPin size={14} aria-hidden /> Ver no mapa
                       </Link>
                     </span>
@@ -395,7 +395,7 @@ export function ArsenalApp() {
                   )}
                 </span>
                 <span className="catalogo-acoes">
-                  <Link className="chip chip-mini" href={`/?marcar=arma:${a.id}`} title={`Marcar no mapa onde está: ${a.nome}`}>
+                  <Link prefetch={false} className="chip chip-mini" href={`/?marcar=arma:${a.id}`} title={`Marcar no mapa onde está: ${a.nome}`}>
                     <MapPin size={14} aria-hidden /> Marcar no mapa
                   </Link>
                   {ja ? (

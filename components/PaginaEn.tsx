@@ -21,17 +21,17 @@ export function PaginaEn({ children, pt }: { children: React.ReactNode; /** mesm
       <IdiomaDaPagina idioma="en" />
       <header className="pagina-topo">
         <span className="pagina-topo__brilho" aria-hidden />
-        <Link href="/?lang=en" aria-label="Rota Leonida, open the map" className="topo-logo">
+        <Link prefetch={false} href="/?lang=en" aria-label="Rota Leonida, open the map" className="topo-logo">
           <LogoCabecalho />
         </Link>
         <nav className="nav-topo" aria-label="Site sections">
           {NAV.map((i) => (
-            <Link key={i.href} href={i.href} className="nav-topo__item">
+            <Link prefetch={false} key={i.href} href={i.href} className="nav-topo__item">
               {i.nome}
             </Link>
           ))}
           {pt && (
-            <Link href={pt} hrefLang="pt-BR" className="nav-topo__item">
+            <Link prefetch={false} href={pt} hrefLang="pt-BR" className="nav-topo__item">
               Português
             </Link>
           )}
@@ -40,13 +40,13 @@ export function PaginaEn({ children, pt }: { children: React.ReactNode; /** mesm
       <main className="conteudo">{children}</main>
       <footer className="rodape-site">
         <p>
-          <Link href="/?lang=en" className="btn btn-principal">
+          <Link prefetch={false} href="/?lang=en" className="btn btn-principal">
             <Map size={18} aria-hidden /> Open the map
           </Link>
         </p>
         <p style={{ marginTop: "var(--rl-space-5)" }}>Map and landmarks: GTA VI Mapping Community / gtadb.org (CC BY 4.0)</p>
         <p>
-          <Link href="/sobre">About and credits</Link> · <Link href="/privacidade">Privacy</Link> · <Link href="/termos">Terms</Link>
+          <Link prefetch={false} href="/sobre">About and credits</Link> · <Link prefetch={false} href="/privacidade">Privacy</Link> · <Link prefetch={false} href="/termos">Terms</Link>
         </p>
         <p className="aviso-legal">{AVISO_EN}</p>
       </footer>

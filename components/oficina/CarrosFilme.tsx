@@ -19,7 +19,7 @@ export function CarrosFilme() {
           leitura de fã: no jogo os nomes são outros.
         </p>
         <p>
-          <Link className="btn btn-principal" href={rota}>
+          <Link prefetch={false} className="btn btn-principal" href={rota}>
             <Route size={18} aria-hidden /> Traçar rota pelos {todos.length} carros
           </Link>
         </p>
@@ -45,10 +45,10 @@ export function CarrosFilme() {
                   {c.pontos.length > 1 && ` · ${n + 1} de ${c.pontos.length}`}
                 </b>
                 <span className="look-card__desc">
-                  <Link href={urlItem(p)}>{p.nome}</Link>{" "}
+                  <Link prefetch={false} href={urlItem(p)}>{p.nome}</Link>{" "}
                   <small>({[...new Set([p.bairro, p.regiao].filter(Boolean))].join(", ") || "Leonida"})</small>
                 </span>
-                <Link className="btn look-card__btn" href={`/?p=${p.slug}`}>
+                <Link prefetch={false} className="btn look-card__btn" href={`/?p=${p.slug}`}>
                   Ver no mapa
                 </Link>
               </li>

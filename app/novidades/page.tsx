@@ -45,7 +45,7 @@ export default function PaginaNovidades() {
               return (
                 <li key={i.texto}>
                   {i.link ? (
-                    <Link href={i.link}>
+                    <Link prefetch={false} href={i.link}>
                       {corpo}
                       <ChevronRight size={16} aria-hidden className="novidades__seta" />
                     </Link>

@@ -23,7 +23,7 @@ export function BlocoColecao({ p, en, nomeCategoria }: { p: Ponto; en: boolean; 
         <ul className="lista-locais">
           {seguintes.map((o) => (
             <li key={o.id}>
-              <Link href={href(o)}>{nomeItem(o, en)}</Link> <small>· {localDoItem(o)}</small>
+              <Link prefetch={false} href={href(o)}>{nomeItem(o, en)}</Link> <small>· {localDoItem(o)}</small>
             </li>
           ))}
         </ul>
@@ -41,10 +41,10 @@ export function BlocoColecao({ p, en, nomeCategoria }: { p: Ponto; en: boolean; 
         {en ? `This is number ${pos} of ${c.itens.length} in the list.` : `Este é o número ${pos} de ${c.itens.length} na lista.`}
       </p>
       <div className="item-acoes">
-        <Link className="btn btn-principal" href={en ? urlColecaoEn(c) : urlColecao(c)}>
+        <Link prefetch={false} className="btn btn-principal" href={en ? urlColecaoEn(c) : urlColecao(c)}>
           <LayoutGrid size={16} aria-hidden /> {en ? `All ${c.itens.length} ${c.nomeEn}, with map` : `Todos os ${c.itens.length}, com mapa`}
         </Link>
-        <Link className="btn" href={urlRota(c, en)}>
+        <Link prefetch={false} className="btn" href={urlRota(c, en)}>
           <Route size={16} aria-hidden /> {en ? "Route through all of them" : "Rota por todos"}
         </Link>
       </div>
@@ -52,13 +52,13 @@ export function BlocoColecao({ p, en, nomeCategoria }: { p: Ponto; en: boolean; 
       <ul className="lista-locais">
         {outros.slice(0, 24).map((o) => (
           <li key={o.id}>
-            <Link href={href(o)}>{nomeItem(o, en)}</Link> <small>· {localDoItem(o)}</small>
+            <Link prefetch={false} href={href(o)}>{nomeItem(o, en)}</Link> <small>· {localDoItem(o)}</small>
           </li>
         ))}
       </ul>
       {outros.length > 24 && (
         <p>
-          <Link href={en ? urlColecaoEn(c) : urlColecao(c)}>
+          <Link prefetch={false} href={en ? urlColecaoEn(c) : urlColecao(c)}>
             {en ? `See all ${c.itens.length}` : `Ver os ${c.itens.length}`}
           </Link>
         </p>

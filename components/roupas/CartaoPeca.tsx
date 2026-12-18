@@ -15,7 +15,7 @@ export interface DadosCartao {
 /** Cartão de uma peça na grade do catálogo (funciona no servidor e no navegador) */
 export function CartaoPeca({ p }: { p: DadosCartao }) {
   return (
-    <Link href={p.href} className="peca-card">
+    <Link prefetch={false} href={p.href} className="peca-card">
       {p.foto ? (
         <img className="peca-card__foto" src={midia(`/pecas/g/${p.foto}.webp`)} alt={p.nome} width={256} height={256} loading="lazy" decoding="async" />
       ) : (

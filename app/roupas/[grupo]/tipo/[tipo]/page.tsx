@@ -52,7 +52,7 @@ export default async function PaginaTipo({ params }: Props) {
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <p className="migalhas">
-        <Link href="/roupas">Roupas</Link> › <Link href={`/roupas/${g.slug}`}>{g.nome}</Link> › {tipo}
+        <Link prefetch={false} href="/roupas">Roupas</Link> › <Link prefetch={false} href={`/roupas/${g.slug}`}>{g.nome}</Link> › {tipo}
       </p>
       <h1>
         {tipo} do GTA 6 <small className="h1-sub">{g.nome}</small>
@@ -70,7 +70,7 @@ export default async function PaginaTipo({ params }: Props) {
           <h2>Outros tipos de {g.nome.toLowerCase()}</h2>
           <nav className="filtros" aria-label="Outros tipos">
             {outros.map(([t, ps]) => (
-              <Link key={t} className="chip chip-mini" href={urlTipo(g, t)}>
+              <Link prefetch={false} key={t} className="chip chip-mini" href={urlTipo(g, t)}>
                 {t} ({ps.length})
               </Link>
             ))}

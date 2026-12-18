@@ -65,11 +65,11 @@ export default async function PaginaPeca({ params }: Props) {
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <p className="migalhas">
-        <Link href="/roupas">Roupas</Link> › <Link href={`/roupas/${p.grupo.slug}`}>{p.grupo.nome}</Link>
+        <Link prefetch={false} href="/roupas">Roupas</Link> › <Link prefetch={false} href={`/roupas/${p.grupo.slug}`}>{p.grupo.nome}</Link>
         {!grupoListaTudo(p.grupo) && (
           <>
             {" "}
-            › <Link href={urlTipo(p.grupo, p.tipo)}>{p.tipo}</Link>
+            › <Link prefetch={false} href={urlTipo(p.grupo, p.tipo)}>{p.tipo}</Link>
           </>
         )}
       </p>
@@ -114,14 +114,14 @@ export default async function PaginaPeca({ params }: Props) {
             return (
               <li key={i}>
                 <span>
-                  <b>{l.ponto?.temPagina ? <Link href={`/local/${l.ponto.slug}`}>{nome}</Link> : nome}</b>
+                  <b>{l.ponto?.temPagina ? <Link prefetch={false} href={`/local/${l.ponto.slug}`}>{nome}</Link> : nome}</b>
                   <small>
                     {l.estilo}
                     {onde && ` · ${onde}`}
                   </small>
                 </span>
                 {l.ponto && (
-                  <Link className="btn btn-mini" href={`/?p=${l.ponto.slug}`}>
+                  <Link prefetch={false} className="btn btn-mini" href={`/?p=${l.ponto.slug}`}>
                     <Map size={16} aria-hidden /> Ver no mapa
                   </Link>
                 )}
@@ -145,9 +145,9 @@ export default async function PaginaPeca({ params }: Props) {
           </div>
           <p>
             {grupoListaTudo(p.grupo) ? (
-              <Link href={`/roupas/${p.grupo.slug}`}>Ver todos os itens de {p.grupo.nome.toLowerCase()}</Link>
+              <Link prefetch={false} href={`/roupas/${p.grupo.slug}`}>Ver todos os itens de {p.grupo.nome.toLowerCase()}</Link>
             ) : (
-              <Link href={urlTipo(p.grupo, p.tipo)}>Ver todos: {p.tipo.toLowerCase()}</Link>
+              <Link prefetch={false} href={urlTipo(p.grupo, p.tipo)}>Ver todos: {p.tipo.toLowerCase()}</Link>
             )}
           </p>
         </>

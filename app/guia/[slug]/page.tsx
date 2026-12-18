@@ -40,7 +40,7 @@ export default async function PaginaGuia({ params }: Props) {
         ]}
       />
       <p className="migalhas">
-        <Link href="/guias">Guias</Link> › {c.nome}
+        <Link prefetch={false} href="/guias">Guias</Link> › {c.nome}
       </p>
       <h1>{c.nome}: checklist</h1>
       <p>
@@ -48,7 +48,7 @@ export default async function PaginaGuia({ params }: Props) {
         mapa.
       </p>
       <p>
-        <Link className="btn btn-principal" href={`/?categoria=${c.id}`}>
+        <Link prefetch={false} className="btn btn-principal" href={`/?categoria=${c.id}`}>
           <Map size={16} aria-hidden /> Ver todos no mapa
         </Link>
       </p>
@@ -63,7 +63,7 @@ export default async function PaginaGuia({ params }: Props) {
         </p>
       )}
       <p className="troca-idioma">
-        <Link href={`/en/guide/${c.id}`} hrefLang="en">
+        <Link prefetch={false} href={`/en/guide/${c.id}`} hrefLang="en">
           Read in English
         </Link>
       </p>

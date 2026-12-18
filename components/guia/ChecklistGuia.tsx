@@ -59,13 +59,13 @@ export function ChecklistGuia({ secoes, total, idioma = "pt" }: { secoes: SecaoG
                       <label className="guia-item">
                         <input type="checkbox" checked={feito} onChange={() => progresso.definir(i.id, !feito)} />
                         <span>
-                          <b>{i.url ? <Link href={i.url}>{i.nome}</Link> : i.nome}</b>
+                          <b>{i.url ? <Link prefetch={false} href={i.url}>{i.nome}</Link> : i.nome}</b>
                           <small>{i.local}</small>
                           {i.onde && <span className="guia-onde">{i.onde}</span>}
                           {i.detalhe && <span className="guia-detalhe">{i.detalhe}</span>}
                         </span>
                       </label>
-                      <Link className="chip chip-mini guia-mapa" href={`/?p=${i.slug}${tx.sufixoMapa}`}>
+                      <Link prefetch={false} className="chip chip-mini guia-mapa" href={`/?p=${i.slug}${tx.sufixoMapa}`}>
                         <MapPin size={14} aria-hidden /> {tx.mapa}
                       </Link>
                     </li>

@@ -50,7 +50,7 @@ export default function RegrasComunidade() {
         O print continua sendo seu. Ao enviar, você deixa a Rota Leonida mostrá-lo no site junto com as peças que marcou.
         Você pode apagar um look (em “Meus looks”), um post ou um comentário a qualquer momento, e ele some do site e do
         nosso armazenamento. Para
-        apagar tudo, veja a <Link href="/privacidade">política de privacidade</Link>.
+        apagar tudo, veja a <Link prefetch={false} href="/privacidade">política de privacidade</Link>.
       </p>
 
       <h2>Viu algo errado?</h2>

@@ -138,7 +138,7 @@ export function LojaRoupas({ id, nomePonto }: { id: string; nomePonto: string | 
                   {p[4] && <img className="peca-foto" src={midia(`/pecas/${p[4]}.webp`)} alt="" width={48} height={48} loading="lazy" decoding="async" />}
                   <span className="peca-nome">
                     <b>
-                      <Link href={`/roupas/${GRUPO_SLUG[p[6] ?? "Other"] ?? "outros"}/${p[3]}`}>{p[0]}</Link>
+                      <Link prefetch={false} href={`/roupas/${GRUPO_SLUG[p[6] ?? "Other"] ?? "outros"}/${p[3]}`}>{p[0]}</Link>
                     </b>
                     <small>{p[1] ?? "Item"}</small>
                   </span>

@@ -50,7 +50,7 @@ export function PerfilFlagra() {
   if (perfil === null) {
     return (
       <div className="flagra">
-        <Link href="/flagra" className="flagra-voltar"><ArrowLeft size={18} aria-hidden /> Voltar ao feed</Link>
+        <Link prefetch={false} href="/flagra" className="flagra-voltar"><ArrowLeft size={18} aria-hidden /> Voltar ao feed</Link>
         <div className="galera-vazio"><p><b>Perfil não encontrado.</b> Confira o @ e tente de novo.</p></div>
       </div>
     );
@@ -80,7 +80,7 @@ export function PerfilFlagra() {
 
   return (
     <div className="flagra">
-      <Link href="/flagra" className="flagra-voltar"><ArrowLeft size={18} aria-hidden /> <MarcaFlagra tamanho={22} /></Link>
+      <Link prefetch={false} href="/flagra" className="flagra-voltar"><ArrowLeft size={18} aria-hidden /> <MarcaFlagra tamanho={22} /></Link>
       <header className="flagra-perfil">
         <Avatar usuario={perfil.usuario} tam={84} />
         <div className="flagra-perfil__info">
@@ -127,7 +127,7 @@ export function PerfilFlagra() {
           {lista.nomes === null ? <p className="dica">Carregando…</p> : lista.nomes.length === 0 ? <p className="dica">Ninguém ainda.</p> : (
             <ul className="flagra-lista">
               {lista.nomes.map((u) => (
-                <li key={u}><Link href={linkPerfil(u)} onClick={() => setLista(null)}><Avatar usuario={u} tam={30} /> @{u}</Link></li>
+                <li key={u}><Link prefetch={false} href={linkPerfil(u)} onClick={() => setLista(null)}><Avatar usuario={u} tam={30} /> @{u}</Link></li>
               ))}
             </ul>
           )}
@@ -140,7 +140,7 @@ export function PerfilFlagra() {
           <ul>
             {emAnalise.map((p) => (
               <li key={p.id}>
-                <Link href={linkPost(p.id)} className="galera-meus__abrir">
+                <Link prefetch={false} href={linkPost(p.id)} className="galera-meus__abrir">
                   {p.status === "pendente" ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={urlFotoPost(p)} alt="" width={96} height={54} loading="lazy" />
@@ -166,13 +166,13 @@ export function PerfilFlagra() {
       ) : visiveis.length === 0 ? (
         <div className="galera-vazio">
           <ImagePlus size={28} aria-hidden />
-          <p>{meuPerfil ? <><b>Seu perfil está vazio.</b> <Link href="/flagra">Volte ao feed</Link> e toque em Postar.</> : <b>Nenhum post ainda.</b>}</p>
+          <p>{meuPerfil ? <><b>Seu perfil está vazio.</b> <Link prefetch={false} href="/flagra">Volte ao feed</Link> e toque em Postar.</> : <b>Nenhum post ainda.</b>}</p>
         </div>
       ) : (
         <ul className="flagra-grade">
           {visiveis.map((p) => (
             <li key={p.id}>
-              <Link href={linkPost(p.id)} aria-label={p.legenda ? `Post: ${p.legenda.slice(0, 80)}` : "Abrir post"}>
+              <Link prefetch={false} href={linkPost(p.id)} aria-label={p.legenda ? `Post: ${p.legenda.slice(0, 80)}` : "Abrir post"}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={urlFotoPost(p)} alt="" loading="lazy" decoding="async" />
               </Link>

@@ -112,7 +112,7 @@ export function AjudaJogo() {
           {item.links && (
             <p className="filtros">
               {item.links.map((l) => (
-                <Link key={l.href} className="chip chip-mini" href={l.href}>
+                <Link prefetch={false} key={l.href} className="chip chip-mini" href={l.href}>
                   {l.texto}
                 </Link>
               ))}

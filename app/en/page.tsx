@@ -37,7 +37,7 @@ export default function HomeEn() {
         your device (or in the cloud, if you sign in).
       </p>
       <p>
-        <Link className="btn btn-principal" href="/?lang=en">
+        <Link prefetch={false} className="btn btn-principal" href="/?lang=en">
           <Map size={16} aria-hidden /> Open the map
         </Link>
       </p>
@@ -45,7 +45,7 @@ export default function HomeEn() {
       <ul className="guias-lista">
         {destaque.map((c) => (
           <li key={c.id}>
-            <Link href={`/en/guide/${c.id}`}>
+            <Link prefetch={false} href={`/en/guide/${c.id}`}>
               <IconeCategoria id={c.id} />
               <span>
                 <b>{nomeCategoriaEn(c.id)}</b>

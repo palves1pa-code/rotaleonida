@@ -27,7 +27,7 @@ export default function Sobre() {
       <p>
         O mapa com todos os locais, as fotos, a história por capítulo e os guias são grátis. Com uma conta grátis (login
         com o Google), seu progresso fica salvo na nuvem: achados, missões e favoritos em qualquer aparelho. O{" "}
-        <Link href="/termos">Passe Leonida</Link> é um pagamento único que libera a versão completa: rotas traçadas no
+        <Link prefetch={false} href="/termos">Passe Leonida</Link> é um pagamento único que libera a versão completa: rotas traçadas no
         mapa, pinos ilimitados, ranking dos carros raros, armas lendárias e mapa offline. É o que mantém o projeto no ar.
       </p>
 
@@ -84,7 +84,7 @@ export default function Sobre() {
         pagamento é feito no Mercado Pago: dados de cartão e CPF nunca passam por nós. Só você e a administração da Rota
         Leonida (para dar suporte e liberar o Passe) têm acesso a esses dados, e eles não são vendidos nem compartilhados.
         Para apagar sua conta e seus dados, fale com a gente. Detalhes na{" "}
-        <Link href="/privacidade">Política de Privacidade</Link>.
+        <Link prefetch={false} href="/privacidade">Política de Privacidade</Link>.
       </p>
 
       <h2>Achou um erro?</h2>
@@ -94,7 +94,7 @@ export default function Sobre() {
         você também poderá sugerir locais direto pela Rota Leonida.
       </p>
       <p>
-        <Link href="/categorias">Ver todas as categorias →</Link>
+        <Link prefetch={false} href="/categorias">Ver todas as categorias →</Link>
       </p>
     </Pagina>
   );

@@ -1,0 +1,5 @@
+# Fotos, peças e mapa são servidos pelo Cloudflare R2 (lib/site.ts, redirects em next.config.ts).
+# Não sobem para a Vercel: economiza o armazenamento de cada publicação.
+public/midia
+public/pecas
+public/tiles

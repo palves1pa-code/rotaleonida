@@ -54,7 +54,7 @@ export function Retrospectiva() {
     return (
       <div className="retro-vazio">
         <p>
-          Ainda não tem nada marcado neste aparelho. Marque no <Link href="/">mapa</Link> o que você já achou e as missões
+          Ainda não tem nada marcado neste aparelho. Marque no <Link prefetch={false} href="/">mapa</Link> o que você já achou e as missões
           que já fez na aba História: a retrospectiva se monta sozinha.
         </p>
         <p className="dica">Se você marcou em outro aparelho, entre com a mesma conta para trazer o progresso.</p>

@@ -31,7 +31,7 @@ export function ConteudoDica({ dica, idioma }: { dica: Dica; idioma: Idioma }) {
         ]}
       />
       <p className="migalhas">
-        {en ? <Link href="/en/tips">Guides</Link> : <Link href="/dicas">Dicas</Link>} › {dica.titulo[idioma].split(":")[0]}
+        {en ? <Link prefetch={false} href="/en/tips">Guides</Link> : <Link prefetch={false} href="/dicas">Dicas</Link>} › {dica.titulo[idioma].split(":")[0]}
       </p>
       <h1>{dica.titulo[idioma]}</h1>
       <p>{dica.intro[idioma]}</p>
@@ -54,7 +54,7 @@ export function ConteudoDica({ dica, idioma }: { dica: Dica; idioma: Idioma }) {
           {s.texto && <p>{s.texto}</p>}
           {s.rota && (
             <p>
-              <Link className="btn btn-principal" href={s.rota.url}>
+              <Link prefetch={false} className="btn btn-principal" href={s.rota.url}>
                 <Route size={16} aria-hidden /> {s.rota.titulo}
               </Link>
             </p>
@@ -76,7 +76,7 @@ export function ConteudoDica({ dica, idioma }: { dica: Dica; idioma: Idioma }) {
                     <tr key={k}>
                       <th scope="row">
                         {l.foto && <img className="tabela-dica__foto" src={l.foto} alt={l.nome} width={160} height={90} loading="lazy" decoding="async" />}
-                        {l.url ? <Link href={l.url}>{l.nome}</Link> : l.nome}
+                        {l.url ? <Link prefetch={false} href={l.url}>{l.nome}</Link> : l.nome}
                       </th>
                       {l.celulas.map((c, j) => (
                         <td key={j} data-rotulo={s.colunas![j + 1]}>
@@ -93,7 +93,7 @@ export function ConteudoDica({ dica, idioma }: { dica: Dica; idioma: Idioma }) {
             <ul className="lista-locais">
               {s.links.map((l) => (
                 <li key={l.url}>
-                  <Link href={l.url}>{l.nome}</Link>
+                  <Link prefetch={false} href={l.url}>{l.nome}</Link>
                   {l.nota && <small> · {l.nota}</small>}
                 </li>
               ))}
@@ -105,7 +105,7 @@ export function ConteudoDica({ dica, idioma }: { dica: Dica; idioma: Idioma }) {
       <ul className="lista-locais">
         {outras.map((d) => (
           <li key={d.slug}>
-            <Link href={urlDica(d, idioma)}>{d.titulo[idioma]}</Link>
+            <Link prefetch={false} href={urlDica(d, idioma)}>{d.titulo[idioma]}</Link>
           </li>
         ))}
       </ul>
@@ -123,7 +123,7 @@ export function ListaDicas({ idioma }: { idioma: Idioma }) {
     <ul className="lista-dicas">
       {DICAS.map((d) => (
         <li key={d.slug}>
-          <Link href={urlDica(d, idioma)}>
+          <Link prefetch={false} href={urlDica(d, idioma)}>
             <b>{d.titulo[idioma]}</b>
             <small>{d.descricao[idioma]}</small>
           </Link>

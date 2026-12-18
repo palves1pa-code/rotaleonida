@@ -50,7 +50,7 @@ export default async function PaginaCategoria({ params }: Props) {
     <Pagina>
       <JsonLd dados={trilha([["Categorias", "/categorias"], [c.nome]])} />
       <p className="migalhas">
-        <Link href="/categorias">Categorias</Link> › {c.nome}
+        <Link prefetch={false} href="/categorias">Categorias</Link> › {c.nome}
       </p>
       <h1>{c.nome} em Leonida</h1>
       <p>
@@ -58,11 +58,11 @@ export default async function PaginaCategoria({ params }: Props) {
         {semNome > 0 && <>, {formatarNumero(semNome)} deles ainda sem nome conhecido no jogo</>}.
       </p>
       <p>
-        <Link className="btn btn-principal" href={`/?categoria=${c.id}`}>
+        <Link prefetch={false} className="btn btn-principal" href={`/?categoria=${c.id}`}>
           <Map size={16} aria-hidden /> Ver só {c.nome.toLowerCase()} no mapa
         </Link>{" "}
         {CATEGORIAS_GUIA.some((x) => x.id === c.id) && (
-          <Link className="chip" href={`/guia/${c.id}`}>
+          <Link prefetch={false} className="chip" href={`/guia/${c.id}`}>
             Abrir o guia em checklist
           </Link>
         )}

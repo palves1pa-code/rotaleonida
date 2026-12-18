@@ -14,7 +14,7 @@ export default function PaginaArsenal() {
   return (
     <Pagina>
       <p className="migalhas">
-        <Link href="/armeiro">← Armeiro</Link>
+        <Link prefetch={false} href="/armeiro">← Armeiro</Link>
       </p>
       <p className="selo-beta">BETA · em desenvolvimento</p>
       <h1>Arsenal</h1>
@@ -25,8 +25,8 @@ export default function PaginaArsenal() {
       <p className="aviso-dados">
         Em desenvolvimento: preço e forma de conseguir vêm de uma só fonte (GTABase) na maioria das armas, e ainda não temos
         a lista de acessórios de cada arma. Armas marcadas &quot;a confirmar&quot; podem não existir no jogo final. Atributos
-        (dano, alcance, precisão, manuseio) estão no <Link href="/armeiro">Armeiro</Link>. Os locais que você marca ficam
-        salvos só no seu aparelho. Onde comprar: <Link href="/?categoria=armas">lojas de armas no mapa</Link>.
+        (dano, alcance, precisão, manuseio) estão no <Link prefetch={false} href="/armeiro">Armeiro</Link>. Os locais que você marca ficam
+        salvos só no seu aparelho. Onde comprar: <Link prefetch={false} href="/?categoria=armas">lojas de armas no mapa</Link>.
       </p>
       <ArsenalApp />
       <p className="fonte-dados">

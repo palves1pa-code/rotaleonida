@@ -49,7 +49,7 @@ export function AtalhoCarrosFilme({ pontos, onRota, onSelecionar }: Props) {
         <button className="chip" onClick={() => onRota(t("Carros de filme"), todos, true)}>
           <Route size={14} aria-hidden /> {t("Rota por todos ({n})", { n: todos.length })}
         </button>
-        <Link className="chip" href="/oficina">
+        <Link prefetch={false} className="chip" href="/oficina">
           {t("Ver na Oficina")}
         </Link>
       </div>
@@ -128,7 +128,7 @@ export function AtalhoLooksFilme({ pontos, onRota, onSelecionar }: Props) {
     <details className="atalho atalho-colecao">
       <Cabeca Icone={Shirt} titulo={t("Looks prontos")} sub={t("Jason e Lucia: rota pelas lojas de cada look · {n} looks", { n: looks.looks.length })} />
       <div className="atalho-colecao__acoes">
-        <Link className="chip" href="/outfit">
+        <Link prefetch={false} className="chip" href="/outfit">
           <Shirt size={14} aria-hidden /> {t("Abrir o montador de outfit")}
         </Link>
       </div>

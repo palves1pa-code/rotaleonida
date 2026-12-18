@@ -42,7 +42,7 @@ export default async function PaginaGrupo({ params }: Props) {
     <Pagina>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <p className="migalhas">
-        <Link href="/roupas">Roupas</Link> › {g.nome}
+        <Link prefetch={false} href="/roupas">Roupas</Link> › {g.nome}
       </p>
       <h1>{g.nome} do GTA 6</h1>
       <p>
@@ -89,7 +89,7 @@ export default async function PaginaGrupo({ params }: Props) {
         <a href="https://gtafits.com/pt-br/items" target="_blank" rel="noopener noreferrer">
           GTAFits
         </a>{" "}
-        (uso autorizado). <Link href="/roupas">Ver todas as categorias</Link>.
+        (uso autorizado). <Link prefetch={false} href="/roupas">Ver todas as categorias</Link>.
       </p>
     </Pagina>
   );

@@ -429,7 +429,7 @@ export function AppMapa() {
   return (
     <div className={`app ${painelAberto ? "painel-aberto" : ""} ${selecionado || missaoAberta || pinoAberto || gangueAberta ? "com-cartao" : ""}`}>
       <header className="topo">
-        <Link href="/" className="topo-logo" aria-label={t("Rota Leonida, início")}>
+        <Link prefetch={false} href="/" className="topo-logo" aria-label={t("Rota Leonida, início")}>
           <LogoCabecalho />
         </Link>
         <div className="busca">
@@ -483,21 +483,21 @@ export function AppMapa() {
           </button>
         )}
         <div className="topo-recursos">
-          <Link href="/outfit" className="btn-arsenal btn-recurso" aria-label={t("Montar outfit")} title={t("Montar outfit: preço total, lojas e rota")}>
+          <Link prefetch={false} href="/outfit" className="btn-arsenal btn-recurso" aria-label={t("Montar outfit")} title={t("Montar outfit: preço total, lojas e rota")}>
             <Shirt size={18} aria-hidden /> <span>Outfit</span>
             {pecasOutfit > 0 && <b className="btn-topo-conta">{pecasOutfit}</b>}
           </Link>
-          <Link href="/armeiro" className="btn-arsenal btn-recurso" aria-label={t("Armeiro (em breve)")} title={t("Armeiro: monte a arma, veja o custo e as lojas")}>
+          <Link prefetch={false} href="/armeiro" className="btn-arsenal btn-recurso" aria-label={t("Armeiro (em breve)")} title={t("Armeiro: monte a arma, veja o custo e as lojas")}>
             <Crosshair size={18} aria-hidden /> <span>{t("Armeiro")}</span>
           </Link>
-          <Link href="/oficina" className="btn-arsenal btn-recurso" aria-label={t("Oficina (em breve)")} title={t("Oficina: monte o carro, veja o custo e as oficinas")}>
+          <Link prefetch={false} href="/oficina" className="btn-arsenal btn-recurso" aria-label={t("Oficina (em breve)")} title={t("Oficina: monte o carro, veja o custo e as oficinas")}>
             <Wrench size={18} aria-hidden /> <span>{t("Oficina")}</span>
           </Link>
         </div>
         <SeletorIdioma />
         <BotaoConta />
         <BotaoTutorial />
-        <Link href="/sobre" className="icone-btn topo-sobre" aria-label={t("Sobre o projeto")}>
+        <Link prefetch={false} href="/sobre" className="icone-btn topo-sobre" aria-label={t("Sobre o projeto")}>
           <Info size={20} />
         </Link>
       </header>
@@ -736,7 +736,7 @@ export function AppMapa() {
                 ))}
               </div>
               <p>
-                <Link href="/inspirado-em" className="chip">
+                <Link prefetch={false} href="/inspirado-em" className="chip">
                   {t("Ver a lista completa Jogo × Real")}
                 </Link>
               </p>
@@ -756,10 +756,10 @@ export function AppMapa() {
           ) : aba === "rotas" ? (
             <section className="painel-rotas">
               <p className="dica">{t("Rotas prontas, colecionáveis e a sua própria rota. O mapa liga os pontos numa ordem sugerida.")}</p>
-              <Link href="/guias" className="chip guias-chip">
+              <Link prefetch={false} href="/guias" className="chip guias-chip">
                 <ListChecks size={16} aria-hidden /> {t("Guias em checklist: colecionáveis e atividades")}
               </Link>
-              <Link href={idioma === "en" ? "/en/codes" : "/codigos"} className="chip guias-chip">
+              <Link prefetch={false} href={idioma === "en" ? "/en/codes" : "/codigos"} className="chip guias-chip">
                 <KeyRound size={16} aria-hidden /> {t("Códigos de cofres, portas e computadores")}
               </Link>
               <div className="atalho-vip atalho-destaque">
@@ -1127,11 +1127,11 @@ export function AppMapa() {
 
           <footer className="painel-rodape">
             <p>
-              <Link href="/perguntas-frequentes">{t("Perguntas frequentes")}</Link> · <Link href="/conquistas">{t("Conquistas")}</Link> ·{" "}
-              <Link href="/easter-eggs">Easter eggs</Link> · <Link href="/arsenal">{t("Arsenal (beta)")}</Link> · <Link href="/roupas">{t("Roupas")}</Link> · <Link href="/outfit">{t("Montar outfit")}</Link> · <Link href="/armeiro">{t("Armeiro")}</Link> · <Link href="/oficina">{t("Oficina")}</Link> ·{" "}
-              <Link href="/regioes">{t("Regiões")}</Link> ·{" "}
-              <Link href="/inspirado-em">{t("Jogo × Real")}</Link> · <Link href="/categorias">{t("Categorias")}</Link> ·{" "}
-              <Link href="/sobre">{t("Sobre, créditos e licenças")}</Link> · <Link href="/privacidade">{t("Privacidade")}</Link> · <Link href="/termos">{t("Termos de uso")}</Link>
+              <Link prefetch={false} href="/perguntas-frequentes">{t("Perguntas frequentes")}</Link> · <Link prefetch={false} href="/conquistas">{t("Conquistas")}</Link> ·{" "}
+              <Link prefetch={false} href="/easter-eggs">Easter eggs</Link> · <Link prefetch={false} href="/arsenal">{t("Arsenal (beta)")}</Link> · <Link prefetch={false} href="/roupas">{t("Roupas")}</Link> · <Link prefetch={false} href="/outfit">{t("Montar outfit")}</Link> · <Link prefetch={false} href="/armeiro">{t("Armeiro")}</Link> · <Link prefetch={false} href="/oficina">{t("Oficina")}</Link> ·{" "}
+              <Link prefetch={false} href="/regioes">{t("Regiões")}</Link> ·{" "}
+              <Link prefetch={false} href="/inspirado-em">{t("Jogo × Real")}</Link> · <Link prefetch={false} href="/categorias">{t("Categorias")}</Link> ·{" "}
+              <Link prefetch={false} href="/sobre">{t("Sobre, créditos e licenças")}</Link> · <Link prefetch={false} href="/privacidade">{t("Privacidade")}</Link> · <Link prefetch={false} href="/termos">{t("Termos de uso")}</Link>
             </p>
             <p>{t(CREDITO_MAPA)}</p>
             <p className="aviso-legal">{t(AVISO_LEGAL)}</p>

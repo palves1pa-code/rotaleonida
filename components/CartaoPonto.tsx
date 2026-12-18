@@ -287,7 +287,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
       )}
       {p.categoria === "armas" && (
         <p>
-          <Link href="/arsenal" className="chip chip-mini">
+          <Link prefetch={false} href="/arsenal" className="chip chip-mini">
             {t("Monte seu arsenal (beta)")}
           </Link>
         </p>
@@ -295,7 +295,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
       <p className="cartao-rodape">
         {p.temPagina && (
           <>
-            <Link href={`/local/${p.slug}`}>{t("Página do local")}</Link> ·{" "}
+            <Link prefetch={false} href={`/local/${p.slug}`}>{t("Página do local")}</Link> ·{" "}
           </>
         )}
         {p.id.startsWith("rv-") ? (

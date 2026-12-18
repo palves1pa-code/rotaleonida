@@ -141,7 +141,7 @@ export function CartaoPost({ post, curtido, onCurtir, onApagado, aberto = false 
   return (
     <article className="flagra-post">
       <header className="flagra-post__cab">
-        <Link href={linkPerfil(post.usuario ?? "")} className="flagra-post__autor">
+        <Link prefetch={false} href={linkPerfil(post.usuario ?? "")} className="flagra-post__autor">
           <Avatar usuario={post.usuario} />
           <b>@{post.usuario}</b>
         </Link>
@@ -156,7 +156,7 @@ export function CartaoPost({ post, curtido, onCurtir, onApagado, aberto = false 
           <p>Este post não foi aprovado{post.motivo ? `: ${post.motivo}` : "."}</p>
         </div>
       ) : (
-        <Link href={linkPost(post.id)} className="flagra-post__foto" aria-label={`Abrir post de @${post.usuario}`}>
+        <Link prefetch={false} href={linkPost(post.id)} className="flagra-post__foto" aria-label={`Abrir post de @${post.usuario}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={urlFotoPost(post)} alt={post.legenda ? `Print do jogo: ${post.legenda}` : `Print do jogo postado por @${post.usuario}`} loading="lazy" decoding="async" />
         </Link>
@@ -207,7 +207,7 @@ export function CartaoPost({ post, curtido, onCurtir, onApagado, aberto = false 
       {denuncia && meu && <Denunciar meu={meu} tipo="post" alvo={post.id} onFeito={() => setDenuncia(false)} />}
       {post.legenda && (
         <p className="flagra-post__legenda">
-          <Link href={linkPerfil(post.usuario ?? "")}><b>@{post.usuario}</b></Link> {post.legenda}
+          <Link prefetch={false} href={linkPerfil(post.usuario ?? "")}><b>@{post.usuario}</b></Link> {post.legenda}
         </p>
       )}
       {verComentarios && post.status === "aprovado" && <Comentarios post={post} />}
@@ -275,7 +275,7 @@ function Comentarios({ post }: { post: Post }) {
           {lista.map((c) => (
             <li key={c.id}>
               <p>
-                <Link href={linkPerfil(c.usuario ?? "")}><b>@{c.usuario}</b></Link> {c.texto}{" "}
+                <Link prefetch={false} href={linkPerfil(c.usuario ?? "")}><b>@{c.usuario}</b></Link> {c.texto}{" "}
                 <small className="dica">{tempoRelativo(c.criado_em)}</small>
               </p>
               {meu && (meu === c.user_id || meu === post.user_id) ? (
@@ -391,7 +391,7 @@ function FormPost({ onFechar, onEnviado }: { onFechar(): void; onEnviado(): void
       </label>
       <label className="galera-aceite">
         <input type="checkbox" checked={aceito} onChange={(e) => setAceito(e.target.checked)} />
-        <span>O print é meu, é do jogo e segue as <Link href="/regras-da-comunidade" target="_blank">regras da comunidade</Link>.</span>
+        <span>O print é meu, é do jogo e segue as <Link prefetch={false} href="/regras-da-comunidade" target="_blank">regras da comunidade</Link>.</span>
       </label>
       {estado === "configurando" && <p className="galera-erro" role="alert">O envio de prints está sendo ligado. Tente de novo em breve.</p>}
       {estado === "limite" && <p className="galera-erro" role="alert">Você chegou ao limite de 10 posts por dia. Volte amanhã.</p>}

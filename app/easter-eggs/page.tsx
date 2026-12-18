@@ -49,7 +49,7 @@ export default function EasterEggs() {
         traduzido pela Rota Leonida.
       </p>
       <p>
-        <Link href="/conquistas">Conquistas e troféus →</Link>
+        <Link prefetch={false} href="/conquistas">Conquistas e troféus →</Link>
       </p>
     </Pagina>
   );

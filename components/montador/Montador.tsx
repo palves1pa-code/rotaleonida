@@ -244,7 +244,7 @@ export function Montador({ config, recurso, somarBase, rotuloPecas, seloPecas: s
             </p>
           )}
           {base.slug && (
-            <Link className="btn btn-mini" href={`/?p=${base.slug}`}>
+            <Link prefetch={false} className="btn btn-mini" href={`/?p=${base.slug}`}>
               <MapPin size={16} aria-hidden /> Ver no mapa
             </Link>
           )}

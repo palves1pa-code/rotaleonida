@@ -19,12 +19,12 @@ export default function Regioes() {
       {condados.map((c) => (
         <section key={c.slug}>
           <h2>
-            <Link href={`/regiao/${c.slug}`}>{c.nome}</Link> · {formatarNumero(pontosDaRegiao(c).length)} lugares
+            <Link prefetch={false} href={`/regiao/${c.slug}`}>{c.nome}</Link> · {formatarNumero(pontosDaRegiao(c).length)} lugares
           </h2>
           <ul className="grade-cats">
             {subRegioes(c).map((s) => (
               <li key={s.slug}>
-                <Link href={`/regiao/${s.slug}`}>
+                <Link prefetch={false} href={`/regiao/${s.slug}`}>
                   <span>
                     {s.nome}
                     <small>

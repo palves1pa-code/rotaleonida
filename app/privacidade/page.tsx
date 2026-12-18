@@ -109,7 +109,7 @@ export default function Privacidade() {
         Dúvidas sobre esta política: <a href={`mailto:${CONTATO}`}>{CONTATO}</a>.
       </p>
       <p>
-        <Link href="/termos">Termos de uso e do Passe Leonida →</Link> · <Link href="/sobre">Sobre, créditos e licenças →</Link>
+        <Link prefetch={false} href="/termos">Termos de uso e do Passe Leonida →</Link> · <Link prefetch={false} href="/sobre">Sobre, créditos e licenças →</Link>
       </p>
     </Pagina>
   );

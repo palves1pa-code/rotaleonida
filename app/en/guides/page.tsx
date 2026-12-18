@@ -39,7 +39,7 @@ export default function GuidesEn() {
         jump straight to it.
       </p>
       <p>
-        <Link className="chip" href="/en/collections">
+        <Link prefetch={false} className="chip" href="/en/collections">
           Collections: watches, unique looks and trading card sets, with map and route
         </Link>
       </p>
@@ -49,7 +49,7 @@ export default function GuidesEn() {
           <ul className="guias-lista">
             {g.itens.map((c) => (
               <li key={c.id}>
-                <Link href={`/en/guide/${c.id}`}>
+                <Link prefetch={false} href={`/en/guide/${c.id}`}>
                   <IconeCategoria id={c.id} />
                   <span>
                     <b>{nomeCategoriaEn(c.id)}</b>

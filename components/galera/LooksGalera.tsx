@@ -165,7 +165,7 @@ function DetalheLook({ look, cat, onFechar }: { look: LookGalera; cat: Catalogo 
             <div className="galera-acoes">
               {look.status === "aprovado" && <BotaoLook nome={look.titulo} pecas={pecas.map((p) => p.slug)} naPaginaOutfit />}
               {compra!.href && (
-                <Link className="btn" href={compra!.href}>
+                <Link prefetch={false} className="btn" href={compra!.href}>
                   <IconeMapa size={18} aria-hidden /> Rota das lojas
                 </Link>
               )}
@@ -411,7 +411,7 @@ function PublicarLook({ cat, onFechar, onEnviado }: { cat: Catalogo | null; onFe
 
       <label className="galera-aceite">
         <input type="checkbox" checked={aceito} onChange={(e) => setAceito(e.target.checked)} id="galera-aceite" />
-        <span>O print é meu, tirado no jogo, e segue as <Link href="/regras-da-comunidade" target="_blank">regras da comunidade</Link>. Ele passa por análise antes de aparecer.</span>
+        <span>O print é meu, tirado no jogo, e segue as <Link prefetch={false} href="/regras-da-comunidade" target="_blank">regras da comunidade</Link>. Ele passa por análise antes de aparecer.</span>
       </label>
       {estado && estado !== "enviando" && (
         <p className="galera-erro" role="alert">

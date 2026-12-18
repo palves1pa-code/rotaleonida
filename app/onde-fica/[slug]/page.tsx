@@ -95,7 +95,7 @@ export default async function PaginaItem({ params }: Props) {
         ]}
       />
       <p className="migalhas">
-        {temGuia ? <Link href="/guias">Guias</Link> : <Link href="/categorias">Categorias</Link>} › <Link href={urlCat}>{cat.nome}</Link> ›{" "}
+        {temGuia ? <Link prefetch={false} href="/guias">Guias</Link> : <Link prefetch={false} href="/categorias">Categorias</Link>} › <Link prefetch={false} href={urlCat}>{cat.nome}</Link> ›{" "}
         {nome}
       </p>
       <h1>{nome}: onde fica</h1>
@@ -114,7 +114,7 @@ export default async function PaginaItem({ params }: Props) {
       )}
 
       <div className="item-acoes">
-        <Link className="btn btn-principal" href={`/?p=${p.slug}`}>
+        <Link prefetch={false} className="btn btn-principal" href={`/?p=${p.slug}`}>
           <Map size={16} aria-hidden /> Ver no mapa
         </Link>
         <MarcarAchado id={p.id} />
@@ -133,7 +133,7 @@ export default async function PaginaItem({ params }: Props) {
       <dl className="ficha">
         <dt>Tipo</dt>
         <dd>
-          <Link href={urlCat}>{cat.singular}</Link>
+          <Link prefetch={false} href={urlCat}>{cat.singular}</Link>
         </dd>
         {(f?.ficha ?? []).map(([k, v]) => (
           <div key={k} style={{ display: "contents" }}>
@@ -170,7 +170,7 @@ export default async function PaginaItem({ params }: Props) {
           <ul className="lista-locais item-perto">
             {mesma.map(({ o, d }) => (
               <li key={o.id}>
-                <Link href={urlItem(o)}>{o.nome}</Link> <small>· {localDoItem(o)} · a {metros(d)}</small>
+                <Link prefetch={false} href={urlItem(o)}>{o.nome}</Link> <small>· {localDoItem(o)} · a {metros(d)}</small>
               </li>
             ))}
           </ul>
@@ -182,7 +182,7 @@ export default async function PaginaItem({ params }: Props) {
           <ul className="lista-locais item-perto">
             {outras.map(({ o, d }) => (
               <li key={o.id}>
-                <Link href={urlItem(o)}>{o.nome}</Link> <small>· {CATEGORIA_POR_ID[o.categoria].singular} · a {metros(d)}</small>
+                <Link prefetch={false} href={urlItem(o)}>{o.nome}</Link> <small>· {CATEGORIA_POR_ID[o.categoria].singular} · a {metros(d)}</small>
               </li>
             ))}
           </ul>
@@ -191,27 +191,27 @@ export default async function PaginaItem({ params }: Props) {
 
       <nav className="item-navegacao" aria-label={`Outros ${cat.nome.toLowerCase()}`}>
         {anterior ? (
-          <Link className="chip" href={urlItem(anterior)}>
+          <Link prefetch={false} className="chip" href={urlItem(anterior)}>
             <ChevronLeft size={16} aria-hidden /> {anterior.nome}
           </Link>
         ) : (
           <span />
         )}
         {proximo && (
-          <Link className="chip" href={urlItem(proximo)}>
+          <Link prefetch={false} className="chip" href={urlItem(proximo)}>
             {proximo.nome} <ChevronRight size={16} aria-hidden />
           </Link>
         )}
       </nav>
       {temGuia && (
         <p>
-          <Link className="chip" href={`/guia/${cat.id}`}>
+          <Link prefetch={false} className="chip" href={`/guia/${cat.id}`}>
             <ListChecks size={16} aria-hidden /> Checklist com todos os {cat.nome.toLowerCase()}
           </Link>
         </p>
       )}
       <p className="troca-idioma">
-        <Link href={urlItemEn(p)} hrefLang="en">
+        <Link prefetch={false} href={urlItemEn(p)} hrefLang="en">
           Read in English
         </Link>
       </p>

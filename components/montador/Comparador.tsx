@@ -104,7 +104,7 @@ export function Comparador({ bases: todas, atributos, tipo, fonte }: Props) {
                   : `${b.precoRotulo}: —`}
             </small>
             {b.slug ? (
-              <Link className="chip chip-mini" href={`/?p=${b.slug}`} title={b.onde ?? undefined}>
+              <Link prefetch={false} className="chip chip-mini" href={`/?p=${b.slug}`} title={b.onde ?? undefined}>
                 <MapPin size={12} aria-hidden /> Ver no mapa
               </Link>
             ) : (

@@ -114,7 +114,7 @@ export function Novidades() {
             return (
               <li key={i.texto}>
                 {i.link ? (
-                  <Link href={i.link} onClick={() => { evento("novidades_link", { link: i.link ?? "" }); fechar(); }}>
+                  <Link prefetch={false} href={i.link} onClick={() => { evento("novidades_link", { link: i.link ?? "" }); fechar(); }}>
                     {corpo}
                     <ChevronRight size={16} aria-hidden className="novidades__seta" />
                   </Link>
@@ -126,7 +126,7 @@ export function Novidades() {
           })}
         </ul>
         <div className="novidades__acoes">
-          <Link className="btn" href="/novidades" onClick={fechar}>
+          <Link prefetch={false} className="btn" href="/novidades" onClick={fechar}>
             {t("Ver todas as versões")}
           </Link>
           <button ref={botao} className="btn btn-principal" onClick={fechar}>

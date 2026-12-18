@@ -87,7 +87,7 @@ export function RetornoPasse() {
         </>
       )}
       <p>
-        <Link href="/" className="btn btn-principal">
+        <Link prefetch={false} href="/" className="btn btn-principal">
           <Map size={18} aria-hidden /> {t("Abrir o mapa")}
         </Link>
       </p>

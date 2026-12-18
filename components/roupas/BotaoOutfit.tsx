@@ -21,7 +21,7 @@ export function BotaoOutfit({ slug, grupo, tipo }: { slug: string; grupo: string
         <button className="btn btn-tenho" onClick={() => outfit.tirar(slug)}>
           <Check size={18} aria-hidden /> No seu outfit
         </button>
-        <Link className="btn btn-principal" href="/outfit">
+        <Link prefetch={false} className="btn btn-principal" href="/outfit">
           Ver outfit ({atual.pecas.length})
         </Link>
       </span>

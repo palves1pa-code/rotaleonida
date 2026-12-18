@@ -30,7 +30,7 @@ export default function InspiradoEm() {
       <ul className="grade-cats">
         {cidades.map((c) => (
           <li key={c.slug}>
-            <Link href={`/inspirado-em/${c.slug}`}>
+            <Link prefetch={false} href={`/inspirado-em/${c.slug}`}>
               <span>
                 {c.nome}
                 <small>{formatarNumero(c.pontos.length)} lugares no jogo</small>
@@ -46,7 +46,7 @@ export default function InspiradoEm() {
           <li key={p.id}>
             <Comparativo ponto={p} />
             <p>
-              <Link href={`/local/${p.slug}`}>
+              <Link prefetch={false} href={`/local/${p.slug}`}>
                 <b>{p.nome}</b>
               </Link>{" "}
               é inspirado em <b>{p.lugarReal!.nome}</b>

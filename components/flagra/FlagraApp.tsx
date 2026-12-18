@@ -93,7 +93,7 @@ export function FlagraApp() {
             </button>
           )}
           {perfil && (
-            <Link className="btn-icone" href={linkPerfil(perfil.usuario)} aria-label="Meu perfil"><UserRound size={20} /></Link>
+            <Link prefetch={false} className="btn-icone" href={linkPerfil(perfil.usuario)} aria-label="Meu perfil"><UserRound size={20} /></Link>
           )}
         </div>
       </header>
@@ -132,7 +132,7 @@ export function FlagraApp() {
       )}
 
       <p className="dica flagra-rodape">
-        <Link href="/flagra/snapmatic">Como o Snapmatic funciona no GTA 6</Link> · <Link href="/regras-da-comunidade">Regras da comunidade</Link>.
+        <Link prefetch={false} href="/flagra/snapmatic">Como o Snapmatic funciona no GTA 6</Link> · <Link prefetch={false} href="/regras-da-comunidade">Regras da comunidade</Link>.
         O Flagra é uma rede de fãs da Rota Leonida, sem ligação com a Rockstar Games.
       </p>
     </div>
@@ -163,7 +163,7 @@ function PainelNotificacoes({ lista }: { lista: Notificacao[] | null }) {
             </>
           );
           const href = x.post_id ? linkPost(x.post_id) : x.usuario ? linkPerfil(x.usuario) : null;
-          return <li key={i}>{href ? <Link href={href}>{conteudo}</Link> : <span>{conteudo}</span>}</li>;
+          return <li key={i}>{href ? <Link prefetch={false} href={href}>{conteudo}</Link> : <span>{conteudo}</span>}</li>;
         })}
       </ul>
     </div>

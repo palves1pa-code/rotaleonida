@@ -5,11 +5,32 @@ import type { Regiao } from "./passe-preco";
 
 const CHAVE = "rotaleonida:passe-regiao";
 type Info = { regiao: Regiao; disponiveis: Regiao[] };
+// A resposta do servidor fica guardada no aparelho por 3 dias (evita uma chamada à Vercel em cada página)
+const CHAVE_INFO = "rotaleonida:passe-regiao-info";
+const VALIDADE = 3 * 24 * 3600 * 1000;
 let cache: Promise<Info> | null = null;
+function lerGuardada(): Info | null {
+  try {
+    const g = JSON.parse(localStorage.getItem(CHAVE_INFO) ?? "null") as { em: number; info: Info } | null;
+    return g && Date.now() - g.em < VALIDADE && Array.isArray(g.info?.disponiveis) ? g.info : null;
+  } catch {
+    return null;
+  }
+}
 const buscar = () =>
-  (cache ??= fetch("/api/passe/preco")
-    .then((r) => (r.ok ? (r.json() as Promise<Info>) : Promise.reject()))
-    .catch((): Info => ({ regiao: "br", disponiveis: ["br"] })));
+  (cache ??= (() => {
+    const g = lerGuardada();
+    if (g) return Promise.resolve(g);
+    return fetch("/api/passe/preco")
+      .then((r) => (r.ok ? (r.json() as Promise<Info>) : Promise.reject()))
+      .then((info) => {
+        try {
+          localStorage.setItem(CHAVE_INFO, JSON.stringify({ em: Date.now(), info }));
+        } catch {}
+        return info;
+      })
+      .catch((): Info => ({ regiao: "br", disponiveis: ["br"] }));
+  })());
 
 export function useRegiaoPasse() {
   const [info, setInfo] = useState<Info>({ regiao: "br", disponiveis: ["br"] });

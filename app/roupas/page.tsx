@@ -28,7 +28,7 @@ export default function PaginaRoupas() {
 
       <nav className="grade-grupos" aria-label="Categorias de roupas">
         {grupos.map(({ g, pecas }) => (
-          <Link key={g.slug} href={`/roupas/${g.slug}`} className="grupo-card">
+          <Link prefetch={false} key={g.slug} href={`/roupas/${g.slug}`} className="grupo-card">
             <span className="grupo-card__fotos" aria-hidden>
               {pecas
                 .filter((p) => p.foto)
@@ -46,7 +46,7 @@ export default function PaginaRoupas() {
       <LooksFilme />
 
       <p>
-        <Link href="/outfit" className="btn btn-principal">
+        <Link prefetch={false} href="/outfit" className="btn btn-principal">
           Montar um outfit: preço total, lojas e rota
         </Link>
       </p>
@@ -59,7 +59,7 @@ export default function PaginaRoupas() {
         <a href="https://gtafits.com/pt-br/items" target="_blank" rel="noopener noreferrer">
           GTAFits <ExternalLink size={12} aria-hidden />
         </a>{" "}
-        (uso autorizado). Quer ver onde fica cada loja? <Link href="/?categoria=roupas">Lojas de roupa no mapa</Link>.
+        (uso autorizado). Quer ver onde fica cada loja? <Link prefetch={false} href="/?categoria=roupas">Lojas de roupa no mapa</Link>.
       </p>
     </Pagina>
   );

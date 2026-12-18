@@ -95,7 +95,7 @@ export function ListaConquistas({ conquistas }: { conquistas: Conquista[] }) {
                       <p>{c.requisito}</p>
                       {c.comoConseguir && <p className="dica">{c.comoConseguir}</p>}
                       {c.categoriaMapa && (
-                        <Link className="chip chip-mini" href={`/?categoria=${c.categoriaMapa}`}>
+                        <Link prefetch={false} className="chip chip-mini" href={`/?categoria=${c.categoriaMapa}`}>
                           <MapPin size={14} aria-hidden /> Ver no mapa
                         </Link>
                       )}

@@ -74,7 +74,7 @@ export default function PerguntasFrequentes() {
                   {p.links && (
                     <p className="filtros">
                       {p.links.map((l) => (
-                        <Link key={l.href + l.texto} className="chip chip-mini" href={l.href}>
+                        <Link prefetch={false} key={l.href + l.texto} className="chip chip-mini" href={l.href}>
                           {l.texto}
                         </Link>
                       ))}

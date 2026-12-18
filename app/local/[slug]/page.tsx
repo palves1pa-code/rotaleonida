@@ -74,7 +74,7 @@ export default async function PaginaLocal({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <JsonLd dados={trilha([["Categorias", "/categorias"], [cat.nome, `/categoria/${cat.id}`], [p.nome ?? cat.singular]])} />
       <p className="migalhas">
-        <Link href="/categorias">Categorias</Link> › <Link href={`/categoria/${cat.id}`}>{cat.nome}</Link> › {p.nome}
+        <Link prefetch={false} href="/categorias">Categorias</Link> › <Link prefetch={false} href={`/categoria/${cat.id}`}>{cat.nome}</Link> › {p.nome}
       </p>
       <h1>{p.nome}</h1>
       <p style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -94,7 +94,7 @@ export default async function PaginaLocal({ params }: Props) {
         </div>
       )}
       <p>
-        <Link className="btn btn-principal" href={`/?p=${p.slug}`}>
+        <Link prefetch={false} className="btn btn-principal" href={`/?p=${p.slug}`}>
           <Map size={16} aria-hidden /> Ver no mapa
         </Link>
       </p>
@@ -120,7 +120,7 @@ export default async function PaginaLocal({ params }: Props) {
           )}
           {cidade && (
             <p>
-              <Link href={`/inspirado-em/${slugCidade(cidade)}`}>Mais lugares de {cidade} no GTA 6 →</Link>
+              <Link prefetch={false} href={`/inspirado-em/${slugCidade(cidade)}`}>Mais lugares de {cidade} no GTA 6 →</Link>
             </p>
           )}
         </section>
@@ -186,7 +186,7 @@ export default async function PaginaLocal({ params }: Props) {
           <ul className="lista-locais">
             {vizinhos.map((v) => (
               <li key={v.id}>
-                <Link href={`/local/${v.slug}`}>{v.nome}</Link> <small>· {CATEGORIA_POR_ID[v.categoria].singular}</small>
+                <Link prefetch={false} href={`/local/${v.slug}`}>{v.nome}</Link> <small>· {CATEGORIA_POR_ID[v.categoria].singular}</small>
               </li>
             ))}
           </ul>

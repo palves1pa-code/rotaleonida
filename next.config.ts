@@ -55,9 +55,18 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Dados mudam a cada publicação: o navegador sempre confere se há versão nova (a CDN é renovada no deploy)
+        // Dados: o endereço leva a versão da publicação (?v=, lib/versao.ts), então o navegador guarda sem perguntar de novo
         source: "/data/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate, s-maxage=86400" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // Imagens da marca e letras do mapa: quase nunca mudam; o navegador guarda e não pede de novo à Vercel
+        source: "/brand/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
+      {
+        source: "/glyphs/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, immutable" }],
       },
       // Páginas de item (milhares): renderizadas no servidor e guardadas no CDN por 1 dia, sem ISR
       ...["/onde-fica/:slug", "/en/location/:slug", "/local/:slug", "/roupas/:grupo/:slug"].map((source) => ({

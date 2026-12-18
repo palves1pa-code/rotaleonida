@@ -37,10 +37,10 @@ export function ConteudoColecao({ c, en }: { c: Colecao; en: boolean }) {
         ]}
       />
       <p className="migalhas">
-        <Link href={indice}>{en ? "Collections" : "Coleções"}</Link> ›{" "}
+        <Link prefetch={false} href={indice}>{en ? "Collections" : "Coleções"}</Link> ›{" "}
         {pai && (
           <>
-            <Link href={en ? urlColecaoEn(pai) : urlColecao(pai)}>{en ? pai.nomeEn : pai.nome}</Link> ›{" "}
+            <Link prefetch={false} href={en ? urlColecaoEn(pai) : urlColecao(pai)}>{en ? pai.nomeEn : pai.nome}</Link> ›{" "}
           </>
         )}
         {nome}
@@ -53,7 +53,7 @@ export function ConteudoColecao({ c, en }: { c: Colecao; en: boolean }) {
           : `${c.itens.length} locais em ${regioes.size} áreas de ${condados.size} condados.${comFoto ? ` ${comFoto} com foto.` : ""}`}
       </p>
       <div className="item-acoes">
-        <Link className="btn btn-principal" href={urlRota(c, en)}>
+        <Link prefetch={false} className="btn btn-principal" href={urlRota(c, en)}>
           <Route size={16} aria-hidden /> {en ? `Route through all ${c.itens.length}` : `Rota pelos ${c.itens.length}`}
         </Link>
       </div>
@@ -63,7 +63,7 @@ export function ConteudoColecao({ c, en }: { c: Colecao; en: boolean }) {
       {filhas.length > 0 && (
         <p className="colecao-filhas">
           {filhas.map((f) => (
-            <Link key={f.slug} className="chip" href={en ? urlColecaoEn(f) : urlColecao(f)}>
+            <Link prefetch={false} key={f.slug} className="chip" href={en ? urlColecaoEn(f) : urlColecao(f)}>
               {en ? f.nomeEn : f.nome} <small>{f.itens.length}</small>
             </Link>
           ))}
@@ -85,7 +85,7 @@ export function ConteudoColecao({ c, en }: { c: Colecao; en: boolean }) {
               <div className="colecao-item__texto">
                 <h2>
                   <span className="colecao-item__num">{i + 1}</span>
-                  <Link href={hrefs[i]}>{nomeItem(p, en)}</Link>
+                  <Link prefetch={false} href={hrefs[i]}>{nomeItem(p, en)}</Link>
                 </h2>
                 <small>
                   {localDoItem(p)}
@@ -93,7 +93,7 @@ export function ConteudoColecao({ c, en }: { c: Colecao; en: boolean }) {
                 </small>
                 {onde && <p>{onde.split("\n")[0]}</p>}
                 <div className="colecao-item__acoes">
-                  <Link className="chip chip-mini" href={`/?p=${p.slug}${en ? "&lang=en" : ""}`}>
+                  <Link prefetch={false} className="chip chip-mini" href={`/?p=${p.slug}${en ? "&lang=en" : ""}`}>
                     <IconeMapa size={12} aria-hidden /> {en ? "Map" : "Mapa"}
                   </Link>
                   <MarcarAchado id={p.id} textos={en ? ["Mark as found", "Found"] : undefined} />
@@ -109,7 +109,7 @@ export function ConteudoColecao({ c, en }: { c: Colecao; en: boolean }) {
           : "Localizações: Map Genie (uso autorizado), traduzidas pela Rota Leonida. Contorno do mapa: gtadb.org (CC BY 4.0)."}
       </p>
       <p className="troca-idioma">
-        <Link href={en ? urlColecao(c) : urlColecaoEn(c)} hrefLang={en ? "pt-BR" : "en"}>
+        <Link prefetch={false} href={en ? urlColecao(c) : urlColecaoEn(c)} hrefLang={en ? "pt-BR" : "en"}>
           {en ? "Ler em português" : "Read in English"}
         </Link>
       </p>

@@ -115,7 +115,7 @@ function Guias({ ativo }: { ativo: string }) {
           onPointerLeave={(e) => e.pointerType === "mouse" && sairDepois()}
         >
           {GUIAS.map((g) => (
-            <Link
+            <Link prefetch={false}
               key={g.href}
               href={g.href}
               className="nav-guias__item"
@@ -138,7 +138,7 @@ export function NavTopo() {
   const base = "/" + (rota.split("/")[1] ?? "");
   const ativo = PAI[base] ?? base;
   const item = (i: { href: string; nome: string }) => (
-    <Link key={i.href} href={i.href} className="nav-topo__item" aria-current={ativo === i.href ? "page" : undefined}>
+    <Link prefetch={false} key={i.href} href={i.href} className="nav-topo__item" aria-current={ativo === i.href ? "page" : undefined}>
       {i.nome}
     </Link>
   );
@@ -146,7 +146,7 @@ export function NavTopo() {
     <nav className="nav-topo" aria-label="Seções do site">
       <div className="nav-recursos">
         {RECURSOS.map((i) => (
-          <Link
+          <Link prefetch={false}
             key={i.href}
             href={i.href}
             className="nav-topo__item nav-recurso"

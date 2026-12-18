@@ -21,7 +21,7 @@ export default function Sessao() {
       </p>
       <PlanejadorSessao />
       <p>
-        <Link href="/conquistas">Checklist dos 100% com rota por condado →</Link>
+        <Link prefetch={false} href="/conquistas">Checklist dos 100% com rota por condado →</Link>
       </p>
     </Pagina>
   );

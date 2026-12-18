@@ -12,7 +12,7 @@ export function Pagina({ children }: { children: React.ReactNode }) {
     <div className="pagina">
       <header className="pagina-topo">
         <span className="pagina-topo__brilho" aria-hidden />
-        <Link href="/" aria-label="Rota Leonida, ir para o mapa" className="topo-logo">
+        <Link prefetch={false} href="/" aria-label="Rota Leonida, ir para o mapa" className="topo-logo">
           <LogoCabecalho />
         </Link>
         <NavTopo />
@@ -22,13 +22,13 @@ export function Pagina({ children }: { children: React.ReactNode }) {
       <main className="conteudo">{children}</main>
       <footer className="rodape-site">
         <p>
-          <Link href="/" className="btn btn-principal">
+          <Link prefetch={false} href="/" className="btn btn-principal">
             <Map size={18} aria-hidden /> Abrir o mapa
           </Link>
         </p>
         <p style={{ marginTop: "var(--rl-space-5)" }}>{CREDITO_MAPA}</p>
         <p>
-          <Link href="/novidades">Novidades</Link> · <Link href="/indicar">Indique e ganhe</Link> · <Link href="/sobre">Sobre e créditos</Link> · <Link href="/privacidade">Política de Privacidade</Link> · <Link href="/termos">Termos de uso</Link>
+          <Link prefetch={false} href="/novidades">Novidades</Link> · <Link prefetch={false} href="/indicar">Indique e ganhe</Link> · <Link prefetch={false} href="/sobre">Sobre e créditos</Link> · <Link prefetch={false} href="/privacidade">Política de Privacidade</Link> · <Link prefetch={false} href="/termos">Termos de uso</Link>
         </p>
         <p className="aviso-legal">{AVISO_LEGAL}</p>
       </footer>

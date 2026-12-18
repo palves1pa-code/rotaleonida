@@ -43,7 +43,7 @@ export default function PaginaOutfit() {
         <a href="https://gtafits.com/pt-br/items" target="_blank" rel="noopener noreferrer">
           GTAFits
         </a>{" "}
-        (uso autorizado). A rota é em linha reta entre as lojas. Veja também o <Link href="/roupas">catálogo de roupas</Link>.
+        (uso autorizado). A rota é em linha reta entre as lojas. Veja também o <Link prefetch={false} href="/roupas">catálogo de roupas</Link>.
       </p>
     </Pagina>
   );

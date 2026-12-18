@@ -208,7 +208,7 @@ export function OutfitApp({ grupos }: { grupos: GrupoMin[] }) {
 
             <div className="outfit-acoes">
               {hrefRota && (
-                <Link className="btn btn-principal" href={hrefRota}>
+                <Link prefetch={false} className="btn btn-principal" href={hrefRota}>
                   {visitas.paradas.length >= 2 ? <Route size={18} aria-hidden /> : <IconeMapa size={18} aria-hidden />}
                   {visitas.paradas.length >= 2 ? "Traçar rota no mapa" : "Ver a loja no mapa"}
                 </Link>

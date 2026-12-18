@@ -28,7 +28,7 @@ export function PostFlagra() {
 
   return (
     <div className="flagra flagra--post">
-      <Link href="/flagra" className="flagra-voltar"><ArrowLeft size={18} aria-hidden /> <MarcaFlagra tamanho={22} /></Link>
+      <Link prefetch={false} href="/flagra" className="flagra-voltar"><ArrowLeft size={18} aria-hidden /> <MarcaFlagra tamanho={22} /></Link>
       {apagado ? (
         <div className="galera-vazio"><p><b>Post apagado.</b></p></div>
       ) : posts === null ? (

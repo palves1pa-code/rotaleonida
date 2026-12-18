@@ -27,7 +27,7 @@ export default async function PaginaDica({ params }: Props) {
     <Pagina>
       <ConteudoDica dica={d} idioma="pt" />
       <p className="troca-idioma">
-        <Link href={urlDica(d, "en")} hrefLang="en">
+        <Link prefetch={false} href={urlDica(d, "en")} hrefLang="en">
           Read in English
         </Link>
       </p>

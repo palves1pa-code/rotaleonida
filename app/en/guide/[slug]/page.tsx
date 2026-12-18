@@ -43,7 +43,7 @@ export default async function GuideEn({ params }: Props) {
         ]}
       />
       <p className="migalhas">
-        <Link href="/en/guides">Checklists</Link> › {nome}
+        <Link prefetch={false} href="/en/guides">Checklists</Link> › {nome}
       </p>
       <h1>GTA 6 {nome}: all locations</h1>
       <p>
@@ -51,7 +51,7 @@ export default async function GuideEn({ params }: Props) {
         shared with the map.
       </p>
       <p>
-        <Link className="btn btn-principal" href={`/?categoria=${c.id}&lang=en`}>
+        <Link prefetch={false} className="btn btn-principal" href={`/?categoria=${c.id}&lang=en`}>
           <Map size={16} aria-hidden /> Show all on the map
         </Link>
       </p>

@@ -70,7 +70,7 @@ export default function Termos() {
       <h2>Informações do jogo</h2>
       <p>
         As informações do mapa vêm de fontes da comunidade e de observação do jogo, creditadas em{" "}
-        <Link href="/sobre">Sobre e créditos</Link>. Fazemos o possível para mantê-las corretas, mas podem conter erros ou
+        <Link prefetch={false} href="/sobre">Sobre e créditos</Link>. Fazemos o possível para mantê-las corretas, mas podem conter erros ou
         mudar com atualizações do jogo.
       </p>
 
@@ -82,7 +82,7 @@ export default function Termos() {
 
       <h2>Contato</h2>
       <p>
-        <a href={`mailto:${CONTATO}`}>{CONTATO}</a> · <Link href="/privacidade">Política de Privacidade</Link>
+        <a href={`mailto:${CONTATO}`}>{CONTATO}</a> · <Link prefetch={false} href="/privacidade">Política de Privacidade</Link>
       </p>
     </Pagina>
   );

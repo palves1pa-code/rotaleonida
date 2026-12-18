@@ -33,7 +33,7 @@ export default async function CidadeReal({ params }: Props) {
     <Pagina>
       <JsonLd dados={trilha([["Prédios reais da Flórida", "/inspirado-em"], [c.nome]])} />
       <p className="migalhas">
-        <Link href="/inspirado-em">Prédios reais da Flórida</Link> › {c.nome}
+        <Link prefetch={false} href="/inspirado-em">Prédios reais da Flórida</Link> › {c.nome}
       </p>
       <h1>{c.nome} no GTA 6</h1>
       <p>
@@ -48,7 +48,7 @@ export default async function CidadeReal({ params }: Props) {
             <li key={p.id}>
               {i < LIMITE_FOTOS && <Comparativo ponto={p} />}
               <p>
-                <Link href={destino}>
+                <Link prefetch={false} href={destino}>
                   <b>{titulo}</b>
                 </Link>
                 {p.bairro || p.regiao ? ` (${[p.bairro, p.regiao].filter(Boolean).join(", ")})` : ""}

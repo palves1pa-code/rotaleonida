@@ -31,7 +31,7 @@ export function IndiceColecoes({ en }: { en: boolean }) {
               const foto = c.itens.map((p) => fotosDoItem(p)[0]).find(Boolean);
               return (
                 <li key={c.slug}>
-                  <Link href={en ? urlColecaoEn(c) : urlColecao(c)}>
+                  <Link prefetch={false} href={en ? urlColecaoEn(c) : urlColecao(c)}>
                     {foto ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={foto} width={800} height={450} loading="lazy" alt="" />
