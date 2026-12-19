@@ -29,6 +29,7 @@ const GUIAS = [
 /** Demais páginas, sem destaque, em ordem alfabética (o menu Guias entra entre Dúvidas e Sobre) */
 const ANTES = [
   { href: "/codigos", nome: "Códigos" },
+  { href: "/controles", nome: "Controles" },
   { href: "/indicar", nome: "Indique e ganhe" },
   { href: "/conquistas", nome: "Conquistas" },
   { href: "/perguntas-frequentes", nome: "Dúvidas" },
