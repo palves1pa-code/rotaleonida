@@ -47,7 +47,7 @@ const plano = <T extends object>(l: ComPerfil<T>) => {
   const { perfis, ...resto } = l;
   return { ...resto, usuario: perfis?.usuario ?? null } as T & { usuario: string | null };
 };
-const CAMPOS = "id,user_id,foto,legenda,status,motivo,curtidas,comentarios,criado_em,perfis(usuario)";
+const CAMPOS = "id,user_id,foto,legenda,status,motivo,curtidas,comentarios,criado_em,perfis!posts_user_id_fkey(usuario)";
 export const POR_PAGINA = 12;
 
 const sb = () => {

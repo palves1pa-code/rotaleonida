@@ -27,6 +27,7 @@ export const MAPA: Dicionario = {
   Armeiro: { en: "Gunsmith", es: "Armero" },
   "Armeiro (em breve)": { en: "Gunsmith (coming soon)", es: "Armero (próximamente)" },
   "Armeiro: monte a arma, veja o custo e as lojas": { en: "Gunsmith: build the weapon, see the cost and the stores", es: "Armero: arma tu arma, mira el costo y las tiendas" },
+  "Flagra: a rede de prints de Leonida": { en: "Flagra: the Leonida screenshot feed", es: "Flagra: la red de capturas de Leonida" },
   Oficina: { en: "Garage", es: "Taller" },
   "Oficina (em breve)": { en: "Garage (coming soon)", es: "Taller (próximamente)" },
   "Oficina: monte o carro, veja o custo e as oficinas": { en: "Garage: build the car, see the cost and the shops", es: "Taller: arma tu auto, mira el costo y los talleres" },

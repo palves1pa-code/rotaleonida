@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Crown, Egg, Layers, Watch, KeyRound, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, ChevronDown, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
+import { Camera, Crown, Egg, Layers, Watch, KeyRound, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, ChevronDown, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -486,6 +486,9 @@ export function AppMapa() {
           <Link prefetch={false} href="/outfit" className="btn-arsenal btn-recurso" aria-label={t("Montar outfit")} title={t("Montar outfit: preço total, lojas e rota")}>
             <Shirt size={18} aria-hidden /> <span>Outfit</span>
             {pecasOutfit > 0 && <b className="btn-topo-conta">{pecasOutfit}</b>}
+          </Link>
+          <Link prefetch={false} href="/flagra" className="btn-arsenal btn-recurso" aria-label="Flagra" title={t("Flagra: a rede de prints de Leonida")}>
+            <Camera size={18} aria-hidden /> <span>Flagra</span>
           </Link>
           <Link prefetch={false} href="/armeiro" className="btn-arsenal btn-recurso" aria-label={t("Armeiro (em breve)")} title={t("Armeiro: monte a arma, veja o custo e as lojas")}>
             <Crosshair size={18} aria-hidden /> <span>{t("Armeiro")}</span>

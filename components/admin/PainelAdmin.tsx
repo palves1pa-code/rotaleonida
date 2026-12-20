@@ -9,6 +9,8 @@ import { ModeracaoSugestoes } from "./ModeracaoSugestoes";
 import { AdminIndicacoes } from "./AdminIndicacoes";
 import { ModeracaoLooks } from "./ModeracaoLooks";
 import { ModeracaoFlagra } from "./ModeracaoFlagra";
+import { LigarNotificacoes } from "./AvisoPendencias";
+import { clienteSupabase } from "@/lib/nuvem";
 
 type Usuario = {
   id: string;
@@ -64,6 +66,24 @@ export function PainelAdmin() {
     if (conta.usuario) carregar();
   }, [conta.usuario, carregar]);
 
+  // números das abas já na abertura do painel (antes de abrir cada aba)
+  useEffect(() => {
+    if (!conta.usuario) return;
+    clienteSupabase()
+      ?.rpc("admin_pendencias")
+      .then(({ data }) => {
+        if (!data) return;
+        const c = data as { sugestoes: number; looks: number; flagra: number };
+        setPendentesSug(c.sugestoes);
+        setPendentesLooks(c.looks);
+        setPendentesFlagra(c.flagra);
+      });
+  }, [conta.usuario]);
+  // depois de moderar, o aviso do topo e o título da aba se atualizam
+  useEffect(() => {
+    window.dispatchEvent(new Event("rl:pendencias"));
+  }, [pendentesSug, pendentesLooks, pendentesFlagra]);
+
   const mudarPasse = async (u: Usuario, ativo: boolean) => {
     const observacao = ativo
       ? window.prompt(`Liberar o Passe para ${u.email}? Anote o motivo (ex.: comprovante Pix pelo WhatsApp):`, "Comprovante pelo WhatsApp")
@@ -110,6 +130,9 @@ export function PainelAdmin() {
     return (
       <section className="admin">
         <h1>Painel</h1>
+      <div className="admin-notif">
+        <LigarNotificacoes />
+      </div>
         <p>Entre com a conta Google de administrador.</p>
         <button className="btn btn-principal" onClick={() => entrarComGoogle()}>
           Entrar com o Google

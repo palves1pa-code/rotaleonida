@@ -97,8 +97,15 @@ export async function listarSugestoes(): Promise<Sugestao[]> {
   return (data ?? []).map(({ ip_hash: _ip, user_id, ...s }) => ({ ...s, email: user_id ? emails.get(user_id) ?? null : null })) as Sugestao[];
 }
 
-export async function moderarSugestao(id: string, status: Sugestao["status"], admin: string, observacao: string | null, categoria: string | null) {
-  const extra = categoria && CATEGORIA_POR_ID[categoria] ? { categoria } : {};
+export async function moderarSugestao(
+  id: string, status: Sugestao["status"], admin: string, observacao: string | null, categoria: string | null,
+  edicao: { nome?: unknown; descricao?: unknown } = {},
+) {
+  const extra: Record<string, string> = categoria && CATEGORIA_POR_ID[categoria] ? { categoria } : {};
+  const nome = texto(edicao.nome, 120);
+  const descricao = texto(edicao.descricao, 1000);
+  if (nome) extra.nome = nome;
+  if (descricao.length >= 3) extra.descricao = descricao;
   const { error } = await db()
     .from("sugestoes")
     .update({ status, moderado_por: admin, moderado_em: new Date().toISOString(), observacao, ...extra })

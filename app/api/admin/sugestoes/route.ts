@@ -13,16 +13,16 @@ export async function GET(req: Request) {
   }
 }
 
-/** POST /api/admin/sugestoes { id, status, observacao?, categoria? } — aprova ou recusa */
+/** POST /api/admin/sugestoes { id, status, observacao?, categoria?, nome?, descricao? } — aprova ou recusa */
 export async function POST(req: Request) {
   const a = await exigirAdmin(req);
   if (a.erro) return a.erro;
-  const { id, status, observacao, categoria } = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const { id, status, observacao, categoria, nome, descricao } = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id) || !["pendente", "aprovada", "recusada"].includes(status as string)) {
     return Response.json({ erro: "pedido_invalido" }, { status: 400 });
   }
   try {
-    await moderarSugestao(id, status as "aprovada", a.user.email ?? a.user.id, typeof observacao === "string" ? observacao.slice(0, 500) : null, typeof categoria === "string" ? categoria : null);
+    await moderarSugestao(id, status as "aprovada", a.user.email ?? a.user.id, typeof observacao === "string" ? observacao.slice(0, 500) : null, typeof categoria === "string" ? categoria : null, { nome, descricao });
     return Response.json({ ok: true });
   } catch (e) {
     console.error("admin moderar", e);

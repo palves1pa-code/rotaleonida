@@ -1,7 +1,7 @@
 "use client";
 // Fila de moderação das sugestões da comunidade (local novo ou erro num local).
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Check, ExternalLink, RefreshCw, X } from "lucide-react";
+import { Check, ExternalLink, Pencil, RefreshCw, X } from "lucide-react";
 import { token } from "@/lib/nuvem";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 
@@ -29,6 +29,7 @@ export function ModeracaoSugestoes({ onPendentes }: { onPendentes?(n: number): v
   const [erro, setErro] = useState<string | null>(null);
   const [filtro, setFiltro] = useState<Filtro>("pendente");
   const [ocupado, setOcupado] = useState<string | null>(null);
+  const [edicao, setEdicao] = useState<{ id: string; nome: string; descricao: string } | null>(null);
 
   const carregar = useCallback(async () => {
     setErro(null);
@@ -56,10 +57,14 @@ export function ModeracaoSugestoes({ onPendentes }: { onPendentes?(n: number): v
     const r = await fetch("/api/admin/sugestoes", {
       method: "POST",
       headers: { Authorization: `Bearer ${tk}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ id: s.id, status, observacao }),
+      body: JSON.stringify({
+        id: s.id, status, observacao,
+        ...(edicao?.id === s.id ? { nome: edicao.nome, descricao: edicao.descricao } : {}),
+      }),
     });
     setOcupado(null);
     if (!r.ok) return window.alert("Não deu certo. Tente de novo.");
+    setEdicao(null);
     carregar();
   };
 
@@ -106,12 +111,31 @@ export function ModeracaoSugestoes({ onPendentes }: { onPendentes?(n: number): v
                   {data(s.criado_em)} · {s.email ?? "anônimo"}
                 </small>
               </div>
-              <p>{s.descricao}</p>
+              {edicao?.id === s.id ? (
+                <div className="admin-sugestao__edicao">
+                  <label>
+                    Nome no mapa
+                    <input value={edicao.nome} maxLength={120} onChange={(e) => setEdicao({ ...edicao, nome: e.target.value })} />
+                  </label>
+                  <label>
+                    Onde fica (texto do mapa)
+                    <textarea value={edicao.descricao} maxLength={1000} rows={3} onChange={(e) => setEdicao({ ...edicao, descricao: e.target.value })} />
+                  </label>
+                  <small>As mudanças são salvas quando você aprova (ou recusa).</small>
+                </div>
+              ) : (
+                <p>{s.descricao}</p>
+              )}
               <div className="admin-sugestao__acoes">
                 {linkMapa && (
                   <a className="chip" href={linkMapa} target="_blank" rel="noreferrer">
                     <ExternalLink size={14} aria-hidden /> Ver no mapa
                   </a>
+                )}
+                {s.tipo === "novo" && s.status === "pendente" && edicao?.id !== s.id && (
+                  <button className="chip" onClick={() => setEdicao({ id: s.id, nome: s.nome ?? "", descricao: s.descricao })}>
+                    <Pencil size={14} aria-hidden /> Editar texto
+                  </button>
                 )}
                 {s.status !== "aprovada" && (
                   <button className="chip liberar" disabled={ocupado === s.id} onClick={() => moderar(s, "aprovada")}>
