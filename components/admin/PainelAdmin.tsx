@@ -1,6 +1,7 @@
 "use client";
 // Painel do dono: usuários cadastrados, quem tem o Passe e liberação manual.
 // Os dados vêm de /api/admin/* e só chegam para quem está na tabela public.admins.
+import { ResultadoEnquete } from "./ResultadoEnquete";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Crown, RefreshCw } from "lucide-react";
 import { entrarComGoogle, token, useConta } from "@/lib/nuvem";
@@ -43,7 +44,7 @@ export function PainelAdmin() {
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [ocupado, setOcupado] = useState<string | null>(null);
-  const [aba, setAba] = useState<"usuarios" | "sugestoes" | "looks" | "flagra" | "indicacoes">("usuarios");
+  const [aba, setAba] = useState<"usuarios" | "sugestoes" | "looks" | "flagra" | "indicacoes" | "enquete">("usuarios");
   const [pendentesLooks, setPendentesLooks] = useState<number | null>(null);
   const [pendentesFlagra, setPendentesFlagra] = useState<number | null>(null);
   const [pendentesSug, setPendentesSug] = useState<number | null>(null);
@@ -134,6 +135,9 @@ export function PainelAdmin() {
           <button role="tab" className={`chip ${aba === "flagra" ? "ativo" : ""}`} aria-selected={aba === "flagra"} onClick={() => setAba("flagra")}>
             Flagra{pendentesFlagra ? ` (${pendentesFlagra} em análise)` : ""}
           </button>
+          <button role="tab" className={`chip ${aba === "enquete" ? "ativo" : ""}`} aria-selected={aba === "enquete"} onClick={() => setAba("enquete")}>
+            Enquete
+          </button>
           <button role="tab" className={`chip ${aba === "indicacoes" ? "ativo" : ""}`} aria-selected={aba === "indicacoes"} onClick={() => setAba("indicacoes")}>
             Indicações e saques
           </button>
@@ -143,6 +147,7 @@ export function PainelAdmin() {
       {usuarios && aba === "looks" && <ModeracaoLooks onPendentes={setPendentesLooks} />}
       {usuarios && aba === "flagra" && <ModeracaoFlagra onPendentes={setPendentesFlagra} />}
       {usuarios && aba === "indicacoes" && <AdminIndicacoes />}
+      {usuarios && aba === "enquete" && <ResultadoEnquete />}
       {usuarios && aba === "usuarios" && (
         <>
           <div className="admin-cards">
