@@ -2533,3 +2533,13 @@ select option:checked { background-color: var(--rl-noite-3); }
 .ctl-macetes { padding-left: 1.6em; display: grid; gap: var(--rl-space-2); }
 .ctl-macetes li span { display: block; color: var(--rl-text-muted); font-size: var(--rl-text-sm); }
 @media (max-width: 520px) { .ctl-legenda__botao { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.ctl-linha { fill: none; stroke: var(--rl-noite-3); stroke-width: 2; }
+.ctl-tracejada { stroke-dasharray: 4 5; }
+.ctl-deco-pt { fill: var(--rl-noite-3); }
+.ctl-btn .ctl-topo-borda { fill: none; stroke: var(--rl-noite-3); stroke-width: 1.5; }
+.ctl-btn path { fill: var(--rl-noite); stroke: var(--rl-noite-3); stroke-width: 2; transition: fill .15s, stroke .15s; }
+.ctl-btn--ativo path { stroke: var(--rl-texto-2); }
+.ctl-btn--ativo:hover path { stroke: var(--rl-manga); }
+.ctl-btn--sel path { fill: var(--rl-manga); stroke: var(--rl-manga); }
+.ctl-btn:focus-visible path { stroke: var(--rl-focus); stroke-width: 3; }
+.ctl-btn:focus { outline: none; }
