@@ -38,7 +38,7 @@ export const CATEGORIAS_MG = {
   29062: "garagens", 29063: "garagens",
 };
 // Categorias antigas (veículos e armas raras) guardam até 3 fotos; as novas, 1 (tamanho do site).
-const ANTIGAS = new Set(["veiculos-raros", "veiculos-randy", "veiculos-moses", "carros-wyman", "armas-unicas", "lojas-armas", "easter-eggs", "cartas"]);
+const ANTIGAS = new Set(["visuais-unicos", "veiculos-raros", "veiculos-randy", "veiculos-moses", "carros-wyman", "armas-unicas", "lojas-armas", "easter-eggs", "cartas"]);
 const EXTRAS = { 29037: { Towable: "Yes" } };
 // Cartas colecionáveis: uma categoria nossa, com a coleção (time, série) guardada no item
 export const COLECOES_CARTAS = {
