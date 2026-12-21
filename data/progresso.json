@@ -1,0 +1,3604 @@
+{
+ "_fonte": "Menu Progresso do jogo (prints enviados por jogador, versão PT-BR). Itens bloqueados no save gravado não têm nome.",
+ "_notas": {
+  "menu": "Ordem dos 12 cartões do menu Progresso: Estatísticas, Veículos, Armas, Animais, Equipamento, Coleções, Atividades, Contatos, Gangues, Roubos, Desafios, Resumo da história (este último fica em outro arquivo).",
+  "nivelCorrida": "[off-road, asfalto]",
+  "progresso": "Rótulo do contador -> total máximo (N de \"x / N\"); valores do save foram removidos.",
+  "contadores": "Rótulos de estatísticas pessoais exibidas no item (valores do save removidos)."
+ },
+ "secoes": [
+  {
+   "id": "estatisticas",
+   "nome": "Estatísticas",
+   "abas": [
+    {
+     "id": "geral",
+     "nome": "Geral",
+     "total": null,
+     "descricao": null,
+     "paginas": [
+      "100% de conclusão",
+      "Jason e Lucia",
+      "Ganhos",
+      "Gastos",
+      "Pressão e Nível de Procurado",
+      "Roubo de veículos e combate",
+      "Mortes e perdas",
+      "Favoritos"
+     ],
+     "itens": [
+      {
+       "nome": "100% de conclusão",
+       "descricao": "Termine a história do Jason e da Lucia para desbloquear 100% de conclusão."
+      },
+      {
+       "nome": "Veículos distintos encontrados",
+       "total": 280
+      },
+      {
+       "nome": "Variantes notáveis de armas encontradas",
+       "total": 130
+      },
+      {
+       "nome": "Afiliações de academia adquiridas",
+       "total": 8
+      }
+     ]
+    },
+    {
+     "id": "jason",
+     "nome": "Jason",
+     "total": null,
+     "descricao": null,
+     "paginas": [
+      "Tempo e dinheiro",
+      "Bem-estar",
+      "Crime",
+      "Procurado",
+      "Favoritos"
+     ],
+     "itens": []
+    },
+    {
+     "id": "lucia",
+     "nome": "Lucia",
+     "total": null,
+     "descricao": null,
+     "paginas": [
+      "Tempo e dinheiro",
+      "Bem-estar",
+      "Crime",
+      "Procurada",
+      "Favoritos"
+     ],
+     "itens": []
+    }
+   ]
+  },
+  {
+   "id": "veiculos",
+   "nome": "Veículos",
+   "abas": [
+    {
+     "id": "carros",
+     "nome": "Carros",
+     "total": 157,
+     "totalCategorias": 9,
+     "descricao": null,
+     "categorias": [
+      {
+       "id": "coupes",
+       "nome": "Coupés",
+       "posicao": 1,
+       "descricao": "Carros de passeio compactos e ágeis.",
+       "total": 18,
+       "itens": [
+        {
+         "nome": "Dinka Blista (1985)",
+         "posicao": 4,
+         "descricao": "Hatchback compacto de três portas. Ágil, aerodinâmico e discreto.",
+         "campos": {
+          "Estilo": "Compacto",
+          "Geração": "1980 Clássico",
+          "Oficina especializada": "Tunado"
+         },
+         "estatisticas": {
+          "Velocidade": 4.5,
+          "Aceleração": 4.7,
+          "Manuseio no asfalto": 3.8,
+          "Manuseio off-road": 4.2,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          291,
+          437
+         ]
+        },
+        {
+         "nome": "Übermacht Cypher",
+         "posicao": 5,
+         "descricao": "Coupé esportivo ágil e com linhas modernas. Pode ter recursos modernos de segurança.",
+         "campos": {
+          "Estilo": "Esportivo",
+          "Geração": "2020 Atual",
+          "Oficina especializada": "Tunado"
+         },
+         "estatisticas": {
+          "Velocidade": 6.5,
+          "Aceleração": 7.2,
+          "Manuseio no asfalto": 4.9,
+          "Manuseio off-road": 4.5,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          369,
+          622
+         ]
+        },
+        {
+         "nome": "Maibatsu Penumbra",
+         "posicao": 13,
+         "descricao": "Coupé esportivo ágil e moderno com estilo arredondado. Perfeito para curvas acentuadas.",
+         "campos": {
+          "Estilo": "Esportivo",
+          "Geração": "2000 Moderno",
+          "Oficina especializada": "Tunado"
+         },
+         "estatisticas": {
+          "Velocidade": 5.3,
+          "Aceleração": 5.7,
+          "Manuseio no asfalto": 4.2,
+          "Manuseio off-road": 4.3,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          331,
+          512
+         ]
+        },
+        {
+         "nome": "Imponte Ruiner (1982)",
+         "posicao": 15,
+         "descricao": "Coupé emblemático com design inconfundível dos anos 1980 e faróis retráteis.",
+         "campos": {
+          "Estilo": "Potente",
+          "Geração": "1980 Clássico",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 4.5,
+          "Aceleração": 4.6,
+          "Manuseio no asfalto": 3.7,
+          "Manuseio off-road": 4.1,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          280,
+          431
+         ]
+        }
+       ]
+      },
+      {
+       "id": "carros-potentes",
+       "nome": "Carros potentes",
+       "posicao": 2,
+       "descricao": "Carros barulhentos e poderosos, estilizados com ousadia.",
+       "total": 26,
+       "itens": [
+        {
+         "nome": "Declasse Tulip (1972)",
+         "posicao": 3,
+         "descricao": "Coupé americano clássico, com linhas icônicas dos anos 1970. Pode ter recursos modernos de segurança.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "1970 Antigo",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 5.1,
+          "Aceleração": 4.8,
+          "Manuseio no asfalto": 3.4,
+          "Manuseio off-road": 3.9,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          250,
+          439
+         ]
+        },
+        {
+         "nome": "Dundreary Chino (1965)",
+         "posicao": 4,
+         "descricao": "Sedan elegante dos anos 1960 com um design alongado e angular. Pode estar protegido por sistemas de segurança modernos.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "1960 Antigo",
+          "Oficina especializada": "Lowrider"
+         },
+         "estatisticas": {
+          "Velocidade": 3.9,
+          "Aceleração": 4.2,
+          "Manuseio no asfalto": 3.3,
+          "Manuseio off-road": 4.0,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          265,
+          384
+         ]
+        },
+        {
+         "nome": "Vapid Dominator",
+         "posicao": 6,
+         "descricao": "Carro potente popular de perfil imponente e acompanhado de muita potência.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2000 Moderno",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 5.6,
+          "Aceleração": 6.0,
+          "Manuseio no asfalto": 4.4,
+          "Manuseio off-road": 3.9,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          275,
+          537
+         ]
+        },
+        {
+         "nome": "Vapid Dominator ASP",
+         "posicao": 7,
+         "descricao": "Versão elegante e aerodinâmica da popular série Dominator. É provável que tenha recursos modernos de segurança.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2000 Moderno",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 5.7,
+          "Aceleração": 6.2,
+          "Manuseio no asfalto": 4.6,
+          "Manuseio off-road": 4.4,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          337,
+          552
+         ]
+        },
+        {
+         "nome": "Vapid Dominator (1965)",
+         "posicao": 9,
+         "descricao": "Carro potente conversível antigo, com uma silhueta icônica dos anos 1960. Um clássico atemporal.",
+         "campos": {
+          "Estilo": "Conversível",
+          "Geração": "1960 Antigo",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 5.1,
+          "Aceleração": 5.6,
+          "Manuseio no asfalto": 3.7,
+          "Manuseio off-road": 4.5,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          343,
+          481
+         ]
+        },
+        {
+         "nome": "Vapid Ganado (1970)",
+         "posicao": 11,
+         "descricao": "Caminhonete potente característica, com perfil agressivo e caçamba longa.",
+         "campos": {
+          "Estilo": "Picape",
+          "Geração": "1970 Antigo",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 4.7,
+          "Aceleração": 5.3,
+          "Manuseio no asfalto": 3.6,
+          "Manuseio off-road": 4.5,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          330,
+          458
+         ]
+        },
+        {
+         "nome": "Bravado Gauntlet Hellfire",
+         "posicao": 12,
+         "descricao": "Carro potente moderno em estilo retrô. É provável que venha com recursos modernos de segurança.",
+         "campos": {
+          "Estilo": "Esportivo",
+          "Geração": "2010 Moderno",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 7.8,
+          "Aceleração": 7.8,
+          "Manuseio no asfalto": 5.7,
+          "Manuseio off-road": 3.6,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          240,
+          705
+         ]
+        },
+        {
+         "nome": "Imponte Phoenix (1977)",
+         "posicao": 16,
+         "descricao": "Carro potente dos anos 1970 de popularidade duradoura. Fluido e potente. Às vezes possui sistemas modernos de segurança.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "1970 Clássico",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 4.3,
+          "Aceleração": 4.7,
+          "Manuseio no asfalto": 3.4,
+          "Manuseio off-road": 4.3,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          294,
+          417
+         ]
+        }
+       ]
+      },
+      {
+       "id": "veiculos-off-road",
+       "nome": "Veículos off-road",
+       "posicao": 3,
+       "descricao": "Veículos reforçados projetados para enfrentar terrenos irregulares.",
+       "total": 8,
+       "itens": [
+        {
+         "nome": "BF Bandito (1977)",
+         "posicao": 1,
+         "descricao": "Buggy leve, rebaixado e off-road. Projetado especificamente para lama, areia e superfícies semelhantes.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "1970 Clássico",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 3.6,
+          "Aceleração": 6.0,
+          "Manuseio no asfalto": 3.5,
+          "Manuseio off-road": 7.6,
+          "Durabilidade": 3.5
+         },
+         "nivelCorrida": [
+          714,
+          459
+         ]
+        },
+        {
+         "nome": "Vapid Dominator Buggy (1967)",
+         "posicao": 2,
+         "descricao": "Carro potente clássico, convertido para corridas off-road com suspensão elevada.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "1960 Antigo",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 5.0,
+          "Aceleração": 6.1,
+          "Manuseio no asfalto": 3.5,
+          "Manuseio off-road": 6.7,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          672,
+          493
+         ]
+        },
+        {
+         "nome": "Mer-Can Blast",
+         "posicao": 3,
+         "descricao": "Veículo off-road especializado e versátil. Pequeno, mas resistente e com grande capacidade de manobra.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2020 Moderno",
+          "Oficina especializada": "Nenhuma"
+         },
+         "estatisticas": {
+          "Velocidade": 2.0,
+          "Aceleração": 3.4,
+          "Manuseio no asfalto": 2.5,
+          "Manuseio off-road": 6.5,
+          "Durabilidade": 3.5
+         },
+         "nivelCorrida": [
+          516,
+          283
+         ]
+        },
+        {
+         "nome": "Mer-Can Outlaw",
+         "posicao": 6,
+         "descricao": "Buggy off-road ágil. Sua suspensão especializada o torna ideal para off-road e saltos.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 3.3,
+          "Aceleração": 5.8,
+          "Manuseio no asfalto": 3.2,
+          "Manuseio off-road": 8.4,
+          "Durabilidade": 3.5
+         },
+         "nivelCorrida": [
+          727,
+          433
+         ]
+        }
+       ]
+      },
+      {
+       "id": "picapes",
+       "nome": "Picapes",
+       "posicao": 4,
+       "descricao": "Caminhonetes com uma plataforma traseira para transportar cargas.",
+       "total": 17,
+       "itens": [
+        {
+         "nome": "Bravado Bison",
+         "posicao": 1,
+         "descricao": "Picape confiável com um compartimento de carga de bom tamanho. Linhas fluidas e aerodinâmicas.",
+         "campos": {
+          "Geração": "2000 Moderno",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 4.2,
+          "Aceleração": 4.6,
+          "Manuseio no asfalto": 3.8,
+          "Manuseio off-road": 5.0,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          355,
+          427
+         ]
+        },
+        {
+         "nome": "Bravado Bison 900 (1995)",
+         "posicao": 4,
+         "descricao": "Picape americana tradicional com durabilidade comprovada. Simples e confiável.",
+         "campos": {
+          "Geração": "1990 Clássico",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 4.1,
+          "Aceleração": 4.6,
+          "Manuseio no asfalto": 2.8,
+          "Manuseio off-road": 6.7,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          580,
+          386
+         ]
+        },
+        {
+         "nome": "Vapid Caracara 4x4",
+         "posicao": 6,
+         "descricao": "Picape potente com silhueta ampla, geralmente protegida por recursos modernos de segurança.",
+         "campos": {
+          "Geração": "2010 Moderno",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 4.2,
+          "Aceleração": 5.1,
+          "Manuseio no asfalto": 3.3,
+          "Manuseio off-road": 6.7,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          611,
+          428
+         ]
+        },
+        {
+         "nome": "Karin Contender",
+         "posicao": 7,
+         "descricao": "Picape moderna com design robusto e boa distância do solo, às vezes é protegida por sistemas avançados de segurança.",
+         "campos": {
+          "Geração": "2010 Moderno",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 4.5,
+          "Aceleração": 5.5,
+          "Manuseio no asfalto": 3.4,
+          "Manuseio off-road": 6.7,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          631,
+          456
+         ]
+        },
+        {
+         "nome": "Declasse Rancher (1986)",
+         "posicao": 9,
+         "descricao": "Picape emblemática dos anos 1980, facilmente reconhecível por seu perfil alto e angular e pelas rodas largas.",
+         "campos": {
+          "Geração": "1980 Clássico",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 3.1,
+          "Aceleração": 3.1,
+          "Manuseio no asfalto": 3.1,
+          "Manuseio off-road": 6.6,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          481,
+          315
+         ]
+        },
+        {
+         "nome": "Vapid Riata",
+         "posicao": 13,
+         "descricao": "Caminhonete moderna e compacta com perfil alto e robusto. Pode estar protegida por recursos modernos de segurança.",
+         "campos": {
+          "Geração": "2010 Moderno",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 4.4,
+          "Aceleração": 5.7,
+          "Manuseio no asfalto": 3.8,
+          "Manuseio off-road": 6.6,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          631,
+          474
+         ]
+        },
+        {
+         "nome": "Declasse Yosemite 1500",
+         "posicao": 17,
+         "descricao": "Picape moderna e descomplicada, robusta e ideal para diversas funções.",
+         "campos": {
+          "Geração": "2000 Moderno",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 4.3,
+          "Aceleração": 4.5,
+          "Manuseio no asfalto": 3.7,
+          "Manuseio off-road": 4.7,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          323,
+          423
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sedans",
+       "nome": "Sedans",
+       "posicao": 5,
+       "descricao": "Carros de passeio de tamanho médio com porta-malas padrão.",
+       "total": 29,
+       "itens": [
+        {
+         "nome": "Bravado Buffalo (2019)",
+         "posicao": 5,
+         "descricao": "Sedan esportivo com silhueta imponente, geralmente protegido por recursos modernos de segurança.",
+         "campos": {
+          "Estilo": "Esportivo",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Tunado"
+         },
+         "estatisticas": {
+          "Velocidade": 5.5,
+          "Aceleração": 6.4,
+          "Manuseio no asfalto": 4.7,
+          "Manuseio off-road": 4.4,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          358,
+          557
+         ]
+        },
+        {
+         "nome": "Dinka Chavos XS",
+         "posicao": 6,
+         "descricao": "Sedan multifuncional eficiente e com espaço de sobra. Elegante e confortável.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Nenhum"
+         },
+         "estatisticas": {
+          "Velocidade": 5.2,
+          "Aceleração": 5.7,
+          "Manuseio no asfalto": 3.9,
+          "Manuseio off-road": 4.2,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          315,
+          497
+         ]
+        },
+        {
+         "nome": "BF Greta",
+         "posicao": 9,
+         "descricao": "Sedan esportivo compacto com design discreto e minimalista. Ideal para dirigir em centros urbanos.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2010 Moderno",
+          "Oficina especializada": "Tunado"
+         },
+         "estatisticas": {
+          "Velocidade": 4.3,
+          "Aceleração": 4.7,
+          "Manuseio no asfalto": 4.1,
+          "Manuseio off-road": 4.3,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          283,
+          445
+         ]
+        },
+        {
+         "nome": "Willard Grouse (1992)",
+         "posicao": 10,
+         "descricao": "Sedan elegante dos anos 1990, com uma silhueta característica em forma de cunha. Confortável e espaçoso.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "1990 Clássico",
+          "Oficina especializada": "Nenhum"
+         },
+         "estatisticas": {
+          "Velocidade": 4.1,
+          "Aceleração": 3.8,
+          "Manuseio no asfalto": 3.1,
+          "Manuseio off-road": 3.6,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          214,
+          365
+         ]
+        },
+        {
+         "nome": "Vapid Lowline",
+         "posicao": 16,
+         "descricao": "Sedan comum e moderno, com design robusto e espaço de sobra. Forte e confiável.",
+         "campos": {
+          "Estilo": "Esportivo",
+          "Geração": "2010 Moderno",
+          "Oficina especializada": "Tunado"
+         },
+         "estatisticas": {
+          "Velocidade": 4.8,
+          "Aceleração": 5.6,
+          "Manuseio no asfalto": 4.5,
+          "Manuseio off-road": 4.4,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          318,
+          508
+         ]
+        },
+        {
+         "nome": "Declasse Parkland (1971)",
+         "posicao": 17,
+         "descricao": "Perua luxuosa dos anos 1970. Espaçosa e muito apreciada pelas famílias. Um clássico dos EUA.",
+         "campos": {
+          "Estilo": "Perua",
+          "Geração": "1970 Antigo",
+          "Oficina especializada": "Potente"
+         },
+         "estatisticas": {
+          "Velocidade": 3.5,
+          "Aceleração": 3.3,
+          "Manuseio no asfalto": 3.2,
+          "Manuseio off-road": 3.1,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          179,
+          337
+         ]
+        },
+        {
+         "nome": "Vapid Stanier (1998)",
+         "posicao": 22,
+         "descricao": "Grande sedan dos anos 1990 com interior espaçoso e design típico do período.",
+         "campos": {
+          "Estilo": "Potente",
+          "Geração": "1990 Clássico",
+          "Oficina especializada": "Nenhuma"
+         },
+         "estatisticas": {
+          "Velocidade": 4.5,
+          "Aceleração": 4.6,
+          "Manuseio no asfalto": 4.0,
+          "Manuseio off-road": 4.2,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          284,
+          438
+         ]
+        },
+        {
+         "nome": "Willard Transient",
+         "posicao": 27,
+         "descricao": "Sedan popular de luxo com design moderno e esportivo, além de ter muito espaço para passageiros.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Nenhum"
+         },
+         "estatisticas": {
+          "Velocidade": 4.8,
+          "Aceleração": 5.2,
+          "Manuseio no asfalto": 3.9,
+          "Manuseio off-road": 4.3,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          312,
+          465
+         ]
+        }
+       ]
+      },
+      {
+       "id": "carros-esportivos",
+       "nome": "Carros esportivos",
+       "posicao": 6,
+       "descricao": "Carros estilosos com foco em velocidade, aceleração e manuseio.",
+       "total": 13,
+       "itens": [
+        {
+         "nome": "Pfister Comet S2",
+         "posicao": 3,
+         "descricao": "Versão moderna de um carro esportivo clássico, que preserva as curvas características de seu antecessor. Pode contar com sistemas avançados de segurança.",
+         "campos": {
+          "Estilo": "Conversível",
+          "Geração": "2020 Atual",
+          "Oficina especializada": "Luxo"
+         },
+         "estatisticas": {
+          "Velocidade": 7.7,
+          "Aceleração": 8.0,
+          "Manuseio no asfalto": 7.6,
+          "Manuseio off-road": 3.6,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          240,
+          780
+         ]
+        },
+        {
+         "nome": "Declasse Mamba GT (1964)",
+         "posicao": 8,
+         "descricao": "Carro esportivo elegante dos anos 1960, com silhueta fluida e curvilínea. Geralmente vem com sistemas avançados de segurança.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "1960 Antigo",
+          "Oficina especializada": "Luxo"
+         },
+         "estatisticas": {
+          "Velocidade": 6.9,
+          "Aceleração": 7.2,
+          "Manuseio no asfalto": 6.3,
+          "Manuseio off-road": 3.2,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          199,
+          683
+         ]
+        },
+        {
+         "nome": null,
+         "posicao": 13,
+         "descricao": "Recompensa da Ultimate Edition não descoberta.",
+         "ultimate": true
+        }
+       ]
+      },
+      {
+       "id": "supercarros",
+       "nome": "Supercarros",
+       "posicao": 7,
+       "descricao": "Carros esportivos de luxo com velocidade e aceleração excepcionais.",
+       "total": 9,
+       "itens": [
+        {
+         "nome": "Granforma Zorrusso",
+         "posicao": 9,
+         "descricao": "Supercarro italiano de luxo, reconhecível por suas grandes saídas de ar. Rápido e ágil, geralmente tem sistemas avançados de segurança.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Luxo"
+         },
+         "estatisticas": {
+          "Velocidade": 7.5,
+          "Aceleração": 7.8,
+          "Manuseio no asfalto": 7.1,
+          "Manuseio off-road": 3.8,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          301,
+          749
+         ]
+        }
+       ]
+      },
+      {
+       "id": "suvs",
+       "nome": "SUVs",
+       "posicao": 8,
+       "descricao": "Carros versáteis adequados para dirigir na cidade e off-road.",
+       "total": 23,
+       "itens": [
+        {
+         "nome": "Karin Allander",
+         "posicao": 2,
+         "descricao": "SUV compacto e aerodinâmico, ideal tanto para deslocamentos urbanos quanto para terrenos mais acidentados.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Tunado"
+         },
+         "estatisticas": {
+          "Velocidade": 3.6,
+          "Aceleração": 4.4,
+          "Manuseio no asfalto": 3.9,
+          "Manuseio off-road": 4.6,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          322,
+          411
+         ]
+        },
+        {
+         "nome": "Pfister Astron",
+         "posicao": 3,
+         "descricao": "SUV esportivo e compacto, com uma silhueta fluida e arredondada. É provável que tenha sistemas de segurança modernos.",
+         "campos": {
+          "Estilo": "Esportivo",
+          "Geração": "2020 Atual",
+          "Oficina especializada": "Luxo"
+         },
+         "estatisticas": {
+          "Velocidade": 5.3,
+          "Aceleração": 6.5,
+          "Manuseio no asfalto": 5.1,
+          "Manuseio off-road": 4.5,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          352,
+          576
+         ]
+        },
+        {
+         "nome": "Canis Crawler (1982)",
+         "posicao": 7,
+         "descricao": "Compacto de dois assentos com um design resistente dos anos 1980. Um verdadeiro burro de carga.",
+         "campos": {
+          "Estilo": "Off-road",
+          "Geração": "1980 Clássico",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 2.7,
+          "Aceleração": 3.0,
+          "Manuseio no asfalto": 3.3,
+          "Manuseio off-road": 6.6,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          475,
+          313
+         ]
+        },
+        {
+         "nome": "Bravado Gresley XT",
+         "posicao": 12,
+         "descricao": "SUV potente e esportivo com espaço interior amplo. Em geral, conta com sistemas modernos de segurança.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Nenhuma"
+         },
+         "estatisticas": {
+          "Velocidade": 4.3,
+          "Aceleração": 5.6,
+          "Manuseio no asfalto": 4.0,
+          "Manuseio off-road": 4.9,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          391,
+          476
+         ]
+        },
+        {
+         "nome": "Vapid Montagne XL",
+         "posicao": 19,
+         "descricao": "SUV compacto da virada do século. Compensa a falta de peso com manobrabilidade.",
+         "campos": {
+          "Estilo": "Nenhum",
+          "Geração": "2000 Moderno",
+          "Oficina especializada": "Off-road"
+         },
+         "estatisticas": {
+          "Velocidade": 3.8,
+          "Aceleração": 3.7,
+          "Manuseio no asfalto": 3.5,
+          "Manuseio off-road": 4.2,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          282,
+          370
+         ]
+        },
+        {
+         "nome": "Übermacht Rebla GTS",
+         "posicao": 20,
+         "descricao": "SUV esportivo e luxuoso com postura agressiva. É provável que tenha sistemas de segurança modernos.",
+         "campos": {
+          "Estilo": "Luxo",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Tunado"
+         },
+         "estatisticas": {
+          "Velocidade": 4.7,
+          "Aceleração": 5.8,
+          "Manuseio no asfalto": 4.5,
+          "Manuseio off-road": 5.0,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          404,
+          510
+         ]
+        },
+        {
+         "nome": "Benefactor XLS",
+         "posicao": 22,
+         "descricao": "SUV espaçoso e multifuncional que não abre mão do luxo nem da potência. É provável que tenha sistemas modernos de segurança.",
+         "campos": {
+          "Estilo": "Luxo",
+          "Geração": "2010 Moderno",
+          "Oficina especializada": "Luxo"
+         },
+         "estatisticas": {
+          "Velocidade": 4.4,
+          "Aceleração": 5.3,
+          "Manuseio no asfalto": 4.2,
+          "Manuseio off-road": 4.8,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          376,
+          474
+         ]
+        },
+        {
+         "nome": null,
+         "posicao": 23,
+         "descricao": "Recompensa da Ultimate Edition não descoberta.",
+         "ultimate": true
+        }
+       ]
+      },
+      {
+       "id": "vans",
+       "nome": "Vans",
+       "posicao": 9,
+       "descricao": "Veículos espaçosos, usados para transportar passageiros e pequenas cargas.",
+       "total": 14,
+       "itens": [
+        {
+         "nome": "Brute Boxville",
+         "posicao": 1,
+         "descricao": "Van popular utilizada para diversos tipos de entregas. Suas portas de comprimento total permitem que o motorista entre e saia rapidamente.",
+         "campos": {
+          "Estilo": "Comercial",
+          "Geração": "2000 Moderno",
+          "Oficina especializada": "Nenhuma"
+         },
+         "estatisticas": {
+          "Velocidade": 2.6,
+          "Aceleração": 2.7,
+          "Manuseio no asfalto": 2.7,
+          "Manuseio off-road": 3.4,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          189,
+          276
+         ]
+        },
+        {
+         "nome": "Declasse Burrito (1998)",
+         "posicao": 2,
+         "descricao": "Van multifuncional confiável com amplo espaço de carga. Utilizada para diversos fins comerciais.",
+         "campos": {
+          "Estilo": "Comercial",
+          "Geração": "1990 Clássico",
+          "Oficina especializada": "Nenhuma"
+         },
+         "estatisticas": {
+          "Velocidade": 3.4,
+          "Aceleração": 3.8,
+          "Manuseio no asfalto": 3.4,
+          "Manuseio off-road": 3.3,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          203,
+          361
+         ]
+        },
+        {
+         "nome": "Vapid Rumpo",
+         "posicao": 5,
+         "descricao": "Van comercial confiável com compartimento de carga totalmente fechado e uma variedade de usos comerciais.",
+         "campos": {
+          "Estilo": "Comercial",
+          "Geração": "2000 Moderno",
+          "Oficina especializada": "Nenhuma"
+         },
+         "estatisticas": {
+          "Velocidade": 3.2,
+          "Aceleração": 3.7,
+          "Manuseio no asfalto": 3.1,
+          "Manuseio off-road": 3.3,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          203,
+          345
+         ]
+        },
+        {
+         "nome": "Vapid Shuttle",
+         "posicao": 7,
+         "descricao": "Veículo multiuso projetado para transportar grupos pequenos de passageiros.",
+         "campos": {
+          "Estilo": "Passageiro",
+          "Geração": "2010 Atual",
+          "Oficina especializada": "Nenhuma"
+         },
+         "estatisticas": {
+          "Velocidade": 2.9,
+          "Aceleração": 3.1,
+          "Manuseio no asfalto": 3.6,
+          "Manuseio off-road": 3.1,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          181,
+          332
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "motos-e-outros",
+     "nome": "Motos e outros",
+     "total": 29,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Maibatsu Boomazoom",
+       "posicao": 4,
+       "descricao": "Scooter elétrico de três rodas, projetado para auxiliar na mobilidade.",
+       "campos": {
+        "Estilo": "Scooter",
+        "Geração": "2000 Moderno",
+        "Oficina especializada": "Nenhuma"
+       },
+       "estatisticas": {
+        "Velocidade": 0.2,
+        "Aceleração": 0.1,
+        "Manuseio no asfalto": 0.2,
+        "Manuseio off-road": 0.7,
+        "Durabilidade": 4.0
+       },
+       "nivelCorrida": [
+        31,
+        17
+       ]
+      },
+      {
+       "nome": "LCC Avarus",
+       "posicao": 6,
+       "descricao": "Chopper de grande porte com garfo alongado, assento baixo e roda traseira extralarga.",
+       "campos": {
+        "Estilo": "Chopper",
+        "Geração": "2000 Moderno",
+        "Oficina especializada": "Chopper"
+       },
+       "estatisticas": {
+        "Velocidade": 3.6,
+        "Aceleração": 4.7,
+        "Manuseio no asfalto": 4.8,
+        "Manuseio off-road": 2.7,
+        "Durabilidade": 4.0
+       },
+       "nivelCorrida": [
+        146,
+        457
+       ]
+      },
+      {
+       "nome": "Nagasaki Carbon RS",
+       "posicao": 8,
+       "descricao": "Supermoto de alto desempenho. Elegante, barulhenta e incrivelmente rápida. Pode vir com recursos modernos de segurança.",
+       "campos": {
+        "Estilo": "Supermoto",
+        "Geração": "2010 Moderno",
+        "Oficina especializada": "Moto esportiva"
+       }
+      },
+      {
+       "nome": "Walter Cruiser",
+       "posicao": 10,
+       "descricao": "Bicicleta cruiser vintage dos anos 1970. Sua construção robusta garante o conforto no percurso.",
+       "campos": {
+        "Estilo": "Bicicleta",
+        "Geração": "1970 Clássico",
+        "Oficina especializada": "Nenhuma"
+       }
+      },
+      {
+       "nome": "Dinka Enduro (1972)",
+       "posicao": 14,
+       "descricao": "Moto antiga com design clássico dos anos 1970. Tem bom controle, tanto off-road quanto no asfalto.",
+       "campos": {
+        "Estilo": "Moto de trilha",
+        "Geração": "1970 Antigo",
+        "Oficina especializada": "Moto de trilha"
+       }
+      },
+      {
+       "nome": "Maibatsu Manchez",
+       "posicao": 20,
+       "descricao": "Moto de trilha leve, ideal para corridas cross-country. Tem grande capacidade de manobra.",
+       "campos": {
+        "Estilo": "Moto de trilha",
+        "Geração": "2010 Atual",
+        "Oficina especializada": "Moto de trilha"
+       },
+       "estatisticas": {
+        "Velocidade": 3.9,
+        "Aceleração": 5.8,
+        "Manuseio no asfalto": 5.2,
+        "Manuseio off-road": 7.7,
+        "Durabilidade": 4.0
+       },
+       "nivelCorrida": [
+        712,
+        521
+       ]
+      }
+     ]
+    },
+    {
+     "id": "veiculos-aquaticos",
+     "nome": "Veículos aquáticos",
+     "total": 28,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Airgator Aerobarco 09",
+       "posicao": 1,
+       "descricao": "Barco movido a hélice de base achatada. A melhor forma de navegar pela região pantanosa.",
+       "campos": {
+        "Estilo": "Barco fluvial",
+        "Geração": "2010 Atual"
+       }
+      },
+      {
+       "nome": "Clarion",
+       "posicao": 5,
+       "descricao": "Lancha bimotor aerodinâmica fabricada pela Clarion. Seu perfil esguio a torna ideal para corridas.",
+       "campos": {
+        "Estilo": "Lancha",
+        "Geração": "2010 Atual"
+       }
+      },
+      {
+       "nome": "Seashark Hydroblast",
+       "posicao": 12,
+       "descricao": "Veículo aquático pessoal de alto desempenho, ideal para atravessar canais estreitos em velocidade.",
+       "campos": {
+        "Estilo": "Veículo aquático pessoal",
+        "Geração": "2010 Moderno"
+       }
+      },
+      {
+       "nome": "Lure Predator L20S",
+       "posicao": 17,
+       "descricao": "Barco de base achatada pequeno, criado para navegar águas rasas. Ideal para viagens de pesca curtas.",
+       "campos": {
+        "Estilo": "Barco fluvial",
+        "Geração": "2010 Atual"
+       }
+      },
+      {
+       "nome": "Lure Predator L35P",
+       "posicao": 18,
+       "descricao": "Lancha bimotor veloz. Pequena, mas confiável, comumente usada para pesca esportiva.",
+       "campos": {
+        "Estilo": "Barco motorizado",
+        "Geração": "2000 Moderno"
+       }
+      },
+      {
+       "nome": "Bombora S23 CCS",
+       "posicao": 20,
+       "descricao": "Barco de passageiros pequeno de base achatada. Perfeito para pesca em águas rasas.",
+       "campos": {
+        "Estilo": "Barco fluvial",
+        "Geração": "2010 Atual"
+       }
+      },
+      {
+       "nome": "Hulls Sea Enchantress",
+       "posicao": 21,
+       "descricao": "Lancha média comumente usada para expedições de mergulho na costa de Leonida.",
+       "campos": {
+        "Estilo": "Barco motorizado",
+        "Geração": "1990 Clássico"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aeronaves",
+     "nome": "Aeronaves",
+     "total": 16,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Mammoth Dodo",
+       "posicao": 5,
+       "descricao": "Hidroavião monomotor leve, capaz de pousar na água. Ideal para a geografia de Leonida.",
+       "campos": {
+        "Estilo": "Avião",
+        "Geração": "1940 Antigo"
+       }
+      },
+      {
+       "nome": "Nagasaki Sea Sparrow",
+       "posicao": 11,
+       "descricao": "Helicóptero anfíbio capaz de pousar na água. Reconhecido pela cabine em formato de bolha.",
+       "campos": {
+        "Estilo": "Helicóptero",
+        "Geração": "1990 Clássico"
+       }
+      }
+     ]
+    },
+    {
+     "id": "servico",
+     "nome": "Serviço",
+     "total": 47,
+     "totalCategorias": 6,
+     "descricao": null,
+     "categorias": [
+      {
+       "id": "caminhoes",
+       "nome": "Caminhões",
+       "posicao": 1,
+       "descricao": "Veículos de carga, projetados para levar cargas pesadas.",
+       "total": 11
+      },
+      {
+       "id": "veiculos-utilitarios",
+       "nome": "Veículos utilitários",
+       "posicao": 2,
+       "descricao": "Veículos especializados para lazer ou comércio.",
+       "total": 9
+      },
+      {
+       "id": "veiculos-de-emergencia",
+       "nome": "Veículos de emergência",
+       "posicao": 3,
+       "descricao": "Veículos usados por serviços de emergência e forças policiais.",
+       "total": 7,
+       "itens": [
+        {
+         "nome": "Declasse Ambulância",
+         "posicao": 1,
+         "descricao": "Ambulância usada por serviços de emergência para tratar e transportar pacientes. Vem com sistemas de segurança avançados.",
+         "campos": {
+          "Geração": "1990 Clássico"
+         },
+         "estatisticas": {
+          "Velocidade": 3.0,
+          "Aceleração": 2.6,
+          "Manuseio no asfalto": 2.9,
+          "Manuseio off-road": 2.9,
+          "Durabilidade": 3.0
+         }
+        }
+       ]
+      },
+      {
+       "id": "veiculos-militares",
+       "nome": "Veículos militares",
+       "posicao": 4,
+       "descricao": "Veículos de transporte e combate usados pelo Exército.",
+       "total": 8
+      },
+      {
+       "id": "veiculos-industriais",
+       "nome": "Veículos industriais",
+       "posicao": 5,
+       "descricao": "Veículos de grande porte, usados em indústrias e na agricultura.",
+       "total": 6
+      },
+      {
+       "id": "veiculos-de-transporte",
+       "nome": "Veículos de transporte",
+       "posicao": 6,
+       "descricao": "Veículos comerciais usados para transportar passageiros.",
+       "total": 6,
+       "itens": [
+        {
+         "nome": "Táxi",
+         "posicao": 6,
+         "descricao": "Vários modelos de táxi particular disponíveis para corridas por toda Leonida.",
+         "campos": {
+          "Estilo": "Sedan",
+          "Geração": "2000 Moderno"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "distintos",
+     "nome": "Distintos",
+     "total": 280,
+     "totalCategorias": 25,
+     "descricao": null,
+     "categorias": [
+      {
+       "id": "ultraluxuosos",
+       "nome": "Ultraluxuosos",
+       "posicao": 1,
+       "descricao": "Veículos raros de altíssimo padrão, acessíveis apenas para os mais privilegiados de Leonida.",
+       "total": 19,
+       "itens": [
+        {
+         "nome": null,
+         "posicao": 19,
+         "descricao": "Recompensa da Ultimate Edition não descoberta.",
+         "ultimate": true
+        }
+       ]
+      },
+      {
+       "id": "corrida-de-rua",
+       "nome": "Corrida de rua",
+       "posicao": 2,
+       "descricao": "Carros de corrida personalizados, tunados e modificados para corridas de rua ilegais em Vice City.",
+       "total": 16
+      },
+      {
+       "id": "stock-car",
+       "nome": "Stock car",
+       "posicao": 3,
+       "descricao": "Carros para corridas em pistas, tunados e modificados para obter um desempenho competitivo.",
+       "total": 7
+      },
+      {
+       "id": "motos-de-corrida",
+       "nome": "Motos de corrida",
+       "posicao": 4,
+       "descricao": "Motos personalizadas para corridas, equipadas para os circuitos asfaltados e off-road de Leonida.",
+       "total": 11
+      },
+      {
+       "id": "corrida-de-demolicao",
+       "nome": "Corrida de demolição",
+       "posicao": 5,
+       "descricao": "Carros reforçados e com partes removidas, usados em corridas de pista destrutivas nas quais não há garantia de sobrevivência.",
+       "total": 6
+      },
+      {
+       "id": "lamaceiros",
+       "nome": "Lamaceiros",
+       "posicao": 6,
+       "descricao": "Veículos singulares, modificados especialmente para arrasar no Clube de Lama Caipiração.",
+       "total": 6,
+       "itens": [
+        {
+         "nome": "Dominator Buggy (1967) do Wyman",
+         "posicao": 6,
+         "descricao": "Vapid Dominator Buggy (1967) personalizado, com lift de suspensão e modificado pelo Wyman para competir no clube de lama. Recompensa da Ultimate Edition.",
+         "estatisticas": {
+          "Velocidade": 4.9,
+          "Aceleração": 6.0,
+          "Manuseio no asfalto": 3.3,
+          "Manuseio off-road": 7.3,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          732,
+          480
+         ],
+         "ultimate": true
+        }
+       ]
+      },
+      {
+       "id": "donks",
+       "nome": "Donks",
+       "posicao": 7,
+       "descricao": "Hi-risers extravagantes, fortemente modificados e com rodas gigantescas.",
+       "total": 5
+      },
+      {
+       "id": "lowriders",
+       "nome": "Lowriders",
+       "posicao": 8,
+       "descricao": "Carros personalizados especiais de suspensão rebaixada e estampa notável.",
+       "total": 5
+      },
+      {
+       "id": "hot-rods",
+       "nome": "Hot rods",
+       "posicao": 9,
+       "descricao": "Veículos inspirados na cultura de hot rods. Conhecidos pelos motores expostos, adesivos de chamas e velocidade.",
+       "total": 10
+      },
+      {
+       "id": "poderosos-e-turbinados",
+       "nome": "Poderosos e turbinados",
+       "posicao": 10,
+       "descricao": "Veículos potentes distintos, modificados especificamente para obter mais potência, desempenho e agressão.",
+       "total": 13,
+       "itens": [
+        {
+         "nome": "Dominator Piromania",
+         "posicao": 9,
+         "descricao": "Vapid Dominator personalizado que foi achado em um hotel abandonado ocupado pela Kolt e Associados. Com supercompressor para obter mais propulsão.",
+         "estatisticas": {
+          "Velocidade": 6.5,
+          "Aceleração": 7.2,
+          "Manuseio no asfalto": 5.2,
+          "Manuseio off-road": 4.1,
+          "Durabilidade": 3.0
+         },
+         "nivelCorrida": [
+          305,
+          632
+         ]
+        }
+       ]
+      },
+      {
+       "id": "retros",
+       "nome": "Retrôs",
+       "posicao": 11,
+       "descricao": "Eternos clássicos, com modificações e personalizações distintas para o século XXI.",
+       "total": 20
+      },
+      {
+       "id": "todos-os-terrenos",
+       "nome": "Todos os terrenos",
+       "posicao": 12,
+       "descricao": "Veículos off-road especializados, ideais para corridas e aventuras pelo país.",
+       "total": 17
+      },
+      {
+       "id": "famosos-da-driveshaft",
+       "nome": "Famosos da DriveShaft",
+       "posicao": 13,
+       "descricao": "Veículos que ganharam fama nas páginas da revista DriveShaft.",
+       "total": 8
+      },
+      {
+       "id": "choppers",
+       "nome": "Choppers",
+       "posicao": 14,
+       "descricao": "Choppers personalizadas, especialmente modificadas para viajar nas rodovias de Leonida.",
+       "total": 7
+      },
+      {
+       "id": "promocionais",
+       "nome": "Promocionais",
+       "posicao": 15,
+       "descricao": "Veículos promocionais com decorações publicitárias no topo.",
+       "total": 6
+      },
+      {
+       "id": "ostentacao",
+       "nome": "Ostentação",
+       "posicao": 16,
+       "descricao": "Veículos personalizados espalhafatosos com muito dourado.",
+       "total": 15
+      },
+      {
+       "id": "poder-rosa",
+       "nome": "Poder rosa",
+       "posicao": 17,
+       "descricao": "Veículos singulares em todos os tons de rosa.",
+       "total": 16
+      },
+      {
+       "id": "patriotas",
+       "nome": "Patriotas",
+       "posicao": 18,
+       "descricao": "Veículos surpreendentes que exibem abertamente o amor pelo país.",
+       "total": 12
+      },
+      {
+       "id": "estilo-do-pantano",
+       "nome": "Estilo do pântano",
+       "posicao": 19,
+       "descricao": "Veículos singulares especificamente adaptados para a vida no pântano.",
+       "total": 10
+      },
+      {
+       "id": "homem-de-leonida",
+       "nome": "Homem de Leonida",
+       "posicao": 20,
+       "descricao": "Veículos incomuns que certamente chamam atenção. Só em Leonida.",
+       "total": 30
+      },
+      {
+       "id": "belas-artes",
+       "nome": "Belas artes",
+       "posicao": 21,
+       "descricao": "Veículos transformados em obras de arte móveis.",
+       "total": 17
+      },
+      {
+       "id": "lei-e-ordem",
+       "nome": "Lei e ordem",
+       "posicao": 22,
+       "descricao": "Veículos singulares usados pelas forças policiais de Leonida.",
+       "total": 5
+      },
+      {
+       "id": "sede-de-fama",
+       "nome": "Sede de fama",
+       "posicao": 23,
+       "descricao": "Veículos estampados com slogans e marcas populares de Leonida.",
+       "total": 8
+      },
+      {
+       "id": "pedaladas-potentes",
+       "nome": "Pedaladas potentes",
+       "posicao": 24,
+       "descricao": "Bicicletas distintas com pinturas e personalizações notáveis.",
+       "total": 6
+      },
+      {
+       "id": "saudosistas",
+       "nome": "Saudosistas",
+       "posicao": 25,
+       "descricao": "Há coisas que nunca saem de moda.",
+       "total": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "armas",
+   "nome": "Armas",
+   "abas": [
+    {
+     "id": "armas",
+     "nome": "Armas",
+     "total": 53,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Klose K17",
+       "posicao": 2,
+       "descricao": "Pistola popular e confiável usada tanto por civis quanto por policiais.",
+       "campos": {
+        "Tamanho do carregador": "17",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Klose",
+        "Calibre": "9 mm"
+       },
+       "estatisticas": {
+        "Dano": 4.0,
+        "Precisão": 4.2,
+        "Manuseio": 8.5,
+        "Alcance": 3.8
+       }
+      },
+      {
+       "nome": "Duke 1922",
+       "posicao": 3,
+       "descricao": "Um clássico atemporal americano fabricado pela Duke que conta com poder de parada adicional.",
+       "campos": {
+        "Tamanho do carregador": "8",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Duke",
+        "Calibre": ".45"
+       },
+       "estatisticas": {
+        "Dano": 5.5,
+        "Precisão": 4.8,
+        "Manuseio": 8.0,
+        "Alcance": 4.6
+       }
+      },
+      {
+       "nome": "Girardi ES9",
+       "posicao": 4,
+       "descricao": "Um clássico italiano da Girardi. Excelente tanto para se defender quanto para atacar.",
+       "campos": {
+        "Tamanho do carregador": "15",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Girardi",
+        "Calibre": "9 mm"
+       },
+       "estatisticas": {
+        "Dano": 4.2,
+        "Precisão": 5.2,
+        "Manuseio": 8.4,
+        "Alcance": 4.4
+       }
+      },
+      {
+       "nome": "Hawk & Little .38",
+       "posicao": 9,
+       "descricao": "Revólver Hawk & Little clássico. Uma tradição norte-americana.",
+       "campos": {
+        "Tamanho do carregador": "6",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Hawk & Little",
+        "Calibre": ".38 Special"
+       },
+       "estatisticas": {
+        "Dano": 2.5,
+        "Precisão": 5.0,
+        "Manuseio": 8.6,
+        "Alcance": 4.5
+       }
+      },
+      {
+       "nome": "Wortham WCR1",
+       "posicao": 11,
+       "descricao": "Revólver pequeno de cano curto fabricado pela Wortham. Fácil de esconder.",
+       "campos": {
+        "Tamanho do carregador": "5",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Wortham",
+        "Calibre": ".38 Special"
+       },
+       "estatisticas": {
+        "Dano": 2.2,
+        "Precisão": 3.8,
+        "Manuseio": 9.0,
+        "Alcance": 4.5
+       }
+      },
+      {
+       "nome": "Vom Feuer VF5",
+       "posicao": 13,
+       "descricao": "Submetralhadora icônica fabricada pela Vom Feuer. Uma arma longa que é usada pela SWAT há décadas.",
+       "campos": {
+        "Tamanho do carregador": "30",
+        "Estilo de disparo": "Automático",
+        "Marca": "Vom Feuer",
+        "Calibre": "9 mm"
+       },
+       "estatisticas": {
+        "Dano": 4.2,
+        "Precisão": 5.0,
+        "Manuseio": 6.7,
+        "Alcance": 4.5
+       }
+      },
+      {
+       "nome": "Wortham W-10",
+       "posicao": 14,
+       "descricao": "Submetralhadora leve fabricada pela Wortham. Saque rápido e disparos ainda mais rápidos.",
+       "campos": {
+        "Tamanho do carregador": "20",
+        "Estilo de disparo": "Automático",
+        "Marca": "Wortham",
+        "Calibre": "9 mm"
+       },
+       "estatisticas": {
+        "Dano": 4.2,
+        "Precisão": 3.2,
+        "Manuseio": 7.5,
+        "Alcance": 3.5
+       }
+      },
+      {
+       "nome": "Mason & Keen Longshot",
+       "posicao": 21,
+       "descricao": "Escopeta de caça britânica da Mason & Keen. Elegante e refinada.",
+       "campos": {
+        "Tamanho do carregador": "2",
+        "Estilo de disparo": "Ação basculante",
+        "Marca": "Mason & Keen",
+        "Calibre": "12"
+       },
+       "estatisticas": {
+        "Dano": 8.0,
+        "Precisão": 4.1,
+        "Manuseio": 5.0,
+        "Alcance": 2.5
+       }
+      },
+      {
+       "nome": "Fortune & Son Moreland 850",
+       "posicao": 22,
+       "descricao": "Escopeta pump-action clássica fabricada pela Fortune & Son. Perfeita para proteção domiciliar.",
+       "campos": {
+        "Tamanho do carregador": "5",
+        "Estilo de disparo": "Pump-action",
+        "Marca": "Fortune & Son",
+        "Calibre": "12"
+       },
+       "estatisticas": {
+        "Dano": 7.5,
+        "Precisão": 4.2,
+        "Manuseio": 5.6,
+        "Alcance": 2.5
+       }
+      },
+      {
+       "nome": "Shrewsbury Hobo",
+       "posicao": 27,
+       "descricao": "Escopeta de caça modificada da Shrewsbury. Serrada e curta o suficiente para mirar em ambientes apertados.",
+       "campos": {
+        "Tamanho do carregador": "2",
+        "Estilo de disparo": "Ação basculante",
+        "Marca": "Shrewsbury",
+        "Calibre": "12"
+       },
+       "estatisticas": {
+        "Dano": 8.0,
+        "Precisão": 3.6,
+        "Manuseio": 6.4,
+        "Alcance": 2.0
+       }
+      },
+      {
+       "nome": "Kozlov KZ-59",
+       "posicao": 32,
+       "descricao": "Fuzil de assalto poderoso e confiável fabricado pela Kozlov. Usado por militares e milícias do mundo todo.",
+       "campos": {
+        "Tamanho do carregador": "30",
+        "Estilo de disparo": "Automático",
+        "Marca": "Kozlov",
+        "Calibre": "7,62 × 39 mm"
+       },
+       "estatisticas": {
+        "Dano": 5.4,
+        "Precisão": 5.2,
+        "Manuseio": 5.2,
+        "Alcance": 6.5
+       }
+      },
+      {
+       "nome": "Duke 556",
+       "posicao": 34,
+       "descricao": "O fuzil favorito dos Estados Unidos. Uma opção confiável dentro e fora da lei.",
+       "campos": {
+        "Tamanho do carregador": "30",
+        "Estilo de disparo": "Automático",
+        "Marca": "Duke",
+        "Calibre": "5,56 × 45 mm"
+       },
+       "estatisticas": {
+        "Dano": 5.0,
+        "Precisão": 6.0,
+        "Manuseio": 5.8,
+        "Alcance": 6.2
+       }
+      },
+      {
+       "nome": "Wortham W-22",
+       "posicao": 38,
+       "descricao": "Rifle para caça pequena da Wortham. Perfeito para caçar animais de pequeno porte.",
+       "campos": {
+        "Tamanho do carregador": "15",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Wortham",
+        "Calibre": ".22 LR"
+       },
+       "estatisticas": {
+        "Dano": 1.5,
+        "Precisão": 8.0,
+        "Manuseio": 5.8,
+        "Alcance": 7.0
+       }
+      },
+      {
+       "nome": "Hawk & Little Mediator",
+       "posicao": 40,
+       "descricao": "Carabina moderna de 9 mm da Hawk & Little. Excelente versatilidade.",
+       "campos": {
+        "Tamanho do carregador": "17",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Hawk & Little",
+        "Calibre": "9 mm"
+       },
+       "estatisticas": {
+        "Dano": 4.8,
+        "Precisão": 7.8,
+        "Manuseio": 5.6,
+        "Alcance": 7.0
+       }
+      },
+      {
+       "nome": "Wortham W-14",
+       "posicao": 41,
+       "descricao": "Fuzil tático miniatura produzido pela Wortham. Preciso e robusto.",
+       "campos": {
+        "Tamanho do carregador": "20",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Wortham",
+        "Calibre": "5,56 × 45 mm"
+       },
+       "estatisticas": {
+        "Dano": 5.8,
+        "Precisão": 7.5,
+        "Manuseio": 5.2,
+        "Alcance": 7.2
+       }
+      },
+      {
+       "nome": "Hawk & Little Morgan",
+       "posicao": 53,
+       "descricao": "Edição limitada do Magnum .44 produzida pela Hawk & Little. Elegante e com qualidade atemporal. Recompensa da Ultimate Edition.",
+       "campos": {
+        "Tamanho do carregador": "6",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Hawk & Little",
+        "Calibre": ".44 Magnum"
+       },
+       "estatisticas": {
+        "Dano": 5.7,
+        "Precisão": 5.4,
+        "Manuseio": 7.8,
+        "Alcance": 6.0
+       },
+       "ultimate": true
+      }
+     ]
+    },
+    {
+     "id": "corpo-a-corpo",
+     "nome": "Corpo a corpo",
+     "total": 9,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Taco de beisebol",
+       "posicao": 1,
+       "descricao": "Maciço, confiável e fácil de balançar."
+      },
+      {
+       "nome": "Soco-inglês",
+       "posicao": 2,
+       "descricao": "É discreto e aumenta a força do seu soco."
+      },
+      {
+       "nome": "Martelo",
+       "posicao": 3,
+       "descricao": "Martelo básico que desfere uma força considerável."
+      },
+      {
+       "nome": "Faca",
+       "posicao": 5,
+       "descricao": "Faca simples. Pequena e afiada."
+      },
+      {
+       "nome": "Taco de sinuca",
+       "posicao": 8,
+       "descricao": "Taco comprido com um bom alcance."
+      }
+     ]
+    },
+    {
+     "id": "explosivos",
+     "nome": "Explosivos",
+     "total": 4,
+     "descricao": null,
+     "itens": []
+    },
+    {
+     "id": "variantes",
+     "nome": "Variantes",
+     "total": 130,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "H&L .38 do Donnie",
+       "posicao": 31,
+       "descricao": "O revólver de confiança do Donnie, guardado no porta-malas do carro dele em Key Lento.",
+       "campos": {
+        "Tamanho do carregador": "6",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Hawk & Little",
+        "Calibre": ".38 Special"
+       },
+       "estatisticas": {
+        "Dano": 2.5,
+        "Precisão": 5.0,
+        "Manuseio": 9.0,
+        "Alcance": 4.1
+       },
+       "tipoEstatisticas": "Estatísticas da variante"
+      },
+      {
+       "nome": "ES9 Signature do Duval",
+       "posicao": 128,
+       "descricao": "Pistola clássica com empunhadura personalizada que traz o nome do Jason gravado. Recompensa da Ultimate Edition.",
+       "campos": {
+        "Tamanho do carregador": "15",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Girardi",
+        "Calibre": "9 mm"
+       },
+       "estatisticas": {
+        "Dano": 4.2,
+        "Precisão": 5.5,
+        "Manuseio": 8.2,
+        "Alcance": 4.7
+       },
+       "ultimate": true,
+       "tipoEstatisticas": "Estatísticas da variante"
+      },
+      {
+       "nome": "K17 Signature da Caminos",
+       "posicao": 129,
+       "descricao": "Pistola personalizada com empunhadura notável que traz o nome da Lucia gravado. Recompensa da Ultimate Edition.",
+       "campos": {
+        "Tamanho do carregador": "17",
+        "Estilo de disparo": "Semiautomático",
+        "Marca": "Klose",
+        "Calibre": "9 mm"
+       },
+       "estatisticas": {
+        "Dano": 4.0,
+        "Precisão": 4.2,
+        "Manuseio": 8.5,
+        "Alcance": 3.8
+       },
+       "ultimate": true,
+       "tipoEstatisticas": "Estatísticas da variante"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animais",
+   "nome": "Animais",
+   "abas": [
+    {
+     "id": "caca",
+     "nome": "Caça",
+     "total": 61,
+     "descricao": null,
+     "dicaBloqueado": "Analise para obter mais detalhes. Use binóculos ou uma mira para avistar alvos distantes.",
+     "itens": []
+    },
+    {
+     "id": "pesca",
+     "nome": "Pesca",
+     "total": 35,
+     "descricao": null,
+     "dicaBloqueado": "Pesque esse peixe para obter mais detalhes.",
+     "itens": []
+    },
+    {
+     "id": "mamiferos",
+     "nome": "Mamíferos",
+     "total": 18,
+     "descricao": null,
+     "dicaBloqueado": "Analise para obter mais detalhes. Use binóculos ou uma mira para avistar alvos distantes.",
+     "itens": []
+    },
+    {
+     "id": "caes-e-gatos",
+     "nome": "Cães e gatos",
+     "total": 34,
+     "descricao": null,
+     "dicaBloqueado": "Analise para obter mais detalhes. Use binóculos ou uma mira para avistar alvos distantes.",
+     "itens": [
+      {
+       "nome": "Pelo longo laranja",
+       "posicao": 10,
+       "descricao": "Identificável pela pelagem longa e ruiva, este gato costuma ser visto em centros urbanos e além, prosperando na maioria dos ambientes.",
+       "contadores": [
+        "Elogiados",
+        "Acariciados",
+        "Alimentados",
+        "Repreendidos"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "repteis-e-anfibios",
+     "nome": "Répteis e anfíbios",
+     "total": 6,
+     "descricao": null,
+     "dicaBloqueado": "Analise para obter mais detalhes. Use binóculos ou uma mira para avistar alvos distantes.",
+     "itens": []
+    },
+    {
+     "id": "aves",
+     "nome": "Aves",
+     "total": 60,
+     "descricao": null,
+     "dicaBloqueado": "Analise para obter mais detalhes. Use binóculos ou uma mira para avistar alvos distantes.",
+     "itens": [
+      {
+       "nome": "Pombo-comum",
+       "posicao": 47,
+       "descricao": "Poucas regiões continuam intocadas pelo pombo-comum, e Leonida não é exceção. Ele se adaptou particularmente bem às áreas urbanas."
+      }
+     ]
+    },
+    {
+     "id": "animais-aquaticos",
+     "nome": "Animais aquáticos",
+     "total": 18,
+     "descricao": null,
+     "dicaBloqueado": "Analise para obter mais detalhes. Use binóculos ou uma mira para avistar alvos distantes.",
+     "itens": []
+    },
+    {
+     "id": "outros",
+     "nome": "Outros",
+     "total": 23,
+     "descricao": null,
+     "dicaBloqueado": "Analise para obter mais detalhes. Use binóculos ou uma mira para avistar alvos distantes.",
+     "itens": []
+    }
+   ]
+  },
+  {
+   "id": "equipamento",
+   "nome": "Equipamento",
+   "abas": [
+    {
+     "id": "equipamento",
+     "nome": "Equipamento",
+     "total": 12,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Binóculos",
+       "posicao": 1,
+       "descricao": "Usados para observar alvos distantes, incluindo inimigos e locais de roubos. Também podem ser usados para analisar animais à distância.",
+       "contadores": [
+        "Tempo usando"
+       ]
+      },
+      {
+       "nome": "Lanterna",
+       "posicao": 2,
+       "descricao": "Ilumina ambientes escuros, mas não substitui uma arma.",
+       "contadores": [
+        "Tempo de uso"
+       ]
+      },
+      {
+       "nome": "Bolsa de pano",
+       "posicao": 3,
+       "descricao": "Útil para levar itens valiosos até um local de entrega, como cédulas marcadas, joias e narcóticos.",
+       "contadores": [
+        "Vezes usada"
+       ]
+      },
+      {
+       "nome": "Fones de ouvido",
+       "posicao": 4,
+       "descricao": "Permitem que você ouça diversos tipos de entretenimento de áudio enquanto estiver a pé, incluindo rádios ao vivo, playlists e podcasts. Disponíveis em lojas de eletrônicos.",
+       "contadores": [
+        "Tempo de uso"
+       ]
+      },
+      {
+       "nome": "Pé-de-cabra",
+       "posicao": 5,
+       "descricao": "Usado para abrir caixas seladas. Pode ajudar você a faturar mais em certos roubos.",
+       "contadores": [
+        "Caixas abertas"
+       ]
+      },
+      {
+       "nome": "Máscara",
+       "posicao": 6,
+       "descricao": "Útil para esconder o seu rosto da polícia. Só não se esqueça de tirá-la quando estiver fora de vista.",
+       "contadores": [
+        "Máscaras equipadas"
+       ]
+      },
+      {
+       "nome": "Detector de metal",
+       "posicao": 7,
+       "descricao": "Localiza objetos metálicos a curto alcance e funciona debaixo d'água. Ferramenta essencial ao caçar tesouros para o Kenton.",
+       "contadores": [
+        "Itens achados"
+       ]
+      },
+      {
+       "nome": "Slim Jim",
+       "posicao": 8,
+       "descricao": "Usado para arrombar veículos sem chamar muita atenção. Mais discreto do que força bruta, mas também mais devagar.",
+       "contadores": [
+        "Portas de veículos abertas"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colecoes",
+   "nome": "Coleções",
+   "abas": [
+    {
+     "id": "tesouros-do-kenton",
+     "nome": "Tesouros do Kenton",
+     "total": 3,
+     "descricao": null,
+     "categorias": [
+      {
+       "id": "nuestra-senora-del-ocio",
+       "nome": "Nuestra Señora del Ocio",
+       "posicao": 1,
+       "descricao": "Navio de carga espanhol naufragado na costa de Key Lento.",
+       "total": 10,
+       "progresso": {
+        "Dobrões encontrados": 10
+       }
+      },
+      {
+       "id": "nuestra-senora-de-la-etica-laxa",
+       "nome": "Nuestra Señora de la Ética Laxa",
+       "posicao": 2,
+       "descricao": "Galeão espanhol que afundou nas Leonida Keys.",
+       "total": 5,
+       "progresso": {
+        "Tesouros encontrados": 5,
+        "Tesouros vendidos": 5
+       }
+      },
+      {
+       "id": "nuestra-senora-de-la-noche",
+       "nome": "Nuestra Señora de la Noche",
+       "posicao": 3,
+       "descricao": "Naufrágio popular em Leonida proveniente do Império Espanhol.",
+       "total": 7,
+       "progresso": {
+        "Tesouros encontrados": 7,
+        "Tesouros vendidos": 7
+       }
+      }
+     ]
+    },
+    {
+     "id": "cartas-colecionaveis",
+     "nome": "Cartas colecionáveis",
+     "total": 18,
+     "descricao": null,
+     "categorias": [
+      {
+       "id": "los-santos-corkers",
+       "nome": "Los Santos Corkers",
+       "posicao": 8,
+       "descricao": "Conjunto de cartas colecionáveis de beisebol que retratam o Los Santos Corkers.",
+       "total": 24,
+       "itens": [
+        {
+         "nome": "Victor Maravilla",
+         "posicao": 2,
+         "descricao": "Carta ilustrada do Victor Maravilla, jogador de beisebol do Los Santos Corkers.",
+         "campos": {
+          "Posição": "P",
+          "Número": "66",
+          "MED": ".293",
+          "HR": "11",
+          "SO": "656",
+          "CI": "5"
+         }
+        }
+       ]
+      },
+      {
+       "id": "artistas-do-delights",
+       "nome": "Artistas do Delights",
+       "posicao": 13,
+       "descricao": "Conjunto de cartas colecionáveis que retratam as dançarinas e dançarinos do Delights Cabaret em Port Gellhorn.",
+       "total": 18,
+       "itens": [
+        {
+         "nome": "Vicki",
+         "posicao": 1,
+         "descricao": "Carta da Vicki, uma das dançarinas do Delights."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "locais-de-waink",
+     "nome": "Locais de WAiNK",
+     "total": 5,
+     "descricao": null,
+     "categorias": [
+      {
+       "id": "pontos-de-interesse",
+       "nome": "Pontos de interesse",
+       "posicao": 1,
+       "descricao": "Pontos de interesse localizados em Leonida e escaneados com o aplicativo WAiNK.",
+       "total": 31
+      },
+      {
+       "id": "curiosidades",
+       "nome": "Curiosidades",
+       "posicao": 2,
+       "descricao": "Curiosidades localizadas em Leonida e escaneadas com o aplicativo WAiNK.",
+       "total": 35
+      },
+      {
+       "id": "esculturas",
+       "nome": "Esculturas",
+       "posicao": 3,
+       "descricao": "Esculturas localizadas em Leonida e escaneadas com o aplicativo WAiNK.",
+       "total": 23
+      }
+     ]
+    },
+    {
+     "id": "exploracao",
+     "nome": "Exploração",
+     "total": 9,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Descobertas subaquáticas",
+       "posicao": 1,
+       "descricao": "Ache e explore lugares inusitados no fundo do mar.",
+       "total": 33,
+       "progresso": {
+        "Descobertas feitas": 33
+       }
+      },
+      {
+       "nome": "Revistas, livros e gibis",
+       "posicao": 2,
+       "descricao": "Ache e leia revistas, livros e gibis que estão espalhados por Leonida.",
+       "total": 27,
+       "progresso": {
+        "Revistas, livros e gibis encontrados": 27
+       }
+      },
+      {
+       "nome": "Meditações",
+       "posicao": 4,
+       "descricao": "Ache e conclua meditações.",
+       "total": 18,
+       "progresso": {
+        "Locais de meditação encontrados": 18
+       },
+       "contadores": [
+        "Meditações solo do Jason",
+        "Meditações solo da Lucia",
+        "Meditações conjuntas"
+       ]
+      },
+      {
+       "nome": "Carros do Wyman",
+       "posicao": 9,
+       "descricao": "Ajude o Wyman a encontrar partes para reconstruir carros clássicos. Recompensas da Ultimate Edition.",
+       "ultimate": true,
+       "total": 5,
+       "subitens": [
+        {
+         "nome": "Transgressor (1967)"
+        },
+        {
+         "nome": "Riata (1970)"
+        },
+        {
+         "nome": "Mamba GT (1964)"
+        },
+        {
+         "nome": "Reynolds Kit Car"
+        },
+        {
+         "nome": "Deviant (1972)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "atividades",
+   "nome": "Atividades",
+   "abas": [
+    {
+     "id": "esportes",
+     "nome": "Esportes",
+     "total": 9,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Pesca",
+       "posicao": 1,
+       "descricao": "Pesque peixes nos mares, rios e lagos de Leonida.",
+       "progresso": {
+        "Espécies pescadas": 35
+       },
+       "contadores": [
+        "Peixes pescados",
+        "Peixes perdidos",
+        "Maior peixe pescado",
+        "Peixe mais pesado"
+       ]
+      },
+      {
+       "nome": "Minigolfe King Gator",
+       "posicao": 3,
+       "descricao": "Um campo de minigolfe com tema de pântano no Distrito Kelly. Jogue 9 ou 18 buracos.",
+       "total": 18,
+       "contadores": [
+        "Jogos de 9 buracos concluídos",
+        "Melhor pontuação - 9 buracos",
+        "Jogos de 18 buracos concluídos",
+        "Melhor pontuação - 18 buracos",
+        "Holes in one"
+       ],
+       "subitens": [
+        {
+         "nome": "Buraco 1 - Flamingos rosa"
+        },
+        {
+         "nome": "Buraco 2 - Passeio de aerobarco"
+        },
+        {
+         "nome": "Buraco 3 - Coro de sapos"
+        },
+        {
+         "nome": "Buraco 4 - Abrigo no pântano"
+        },
+        {
+         "nome": "Buraco 5 - Loop de loop"
+        },
+        {
+         "nome": "Buraco 6 - Espiral de palmeiras"
+        },
+        {
+         "nome": "Buraco 7 - Toca do jacaré"
+        },
+        {
+         "nome": "Buraco 8 - Destroços de navio"
+        },
+        {
+         "nome": "Buraco 9 - Tiro ao alvo"
+        },
+        {
+         "nome": "Buraco 10 - Estrada rochosa"
+        },
+        {
+         "nome": "Buraco 11 - Pedregulho no caminho"
+        },
+        {
+         "nome": "Buraco 12 - Ravina serpenteante"
+        },
+        {
+         "nome": "Buraco 13 - O pelicano elegante"
+        },
+        {
+         "nome": "Buraco 14 - A jaula"
+        },
+        {
+         "nome": "Buraco 15 - Hora da comida"
+        },
+        {
+         "nome": "Buraco 16 - Bifurcação"
+        },
+        {
+         "nome": "Buraco 17 - Fosso de serpentes"
+        },
+        {
+         "nome": "Buraco 18 - King Gator"
+        }
+       ]
+      },
+      {
+       "nome": "Minigolfe Frontier",
+       "posicao": 4,
+       "descricao": "Um campo de minigolfe com tema de velho oeste no Distrito Leonard. Jogue 9 ou 18 buracos.",
+       "total": 18,
+       "contadores": [
+        "Jogos de 9 buracos concluídos",
+        "Melhor pontuação - 9 buracos",
+        "Jogos de 18 buracos concluídos",
+        "Melhor pontuação - 18 buracos",
+        "Holes in one"
+       ],
+       "subitens": [
+        {
+         "nome": "Buraco 1 - Sol a pino"
+        },
+        {
+         "nome": "Buraco 2 - Morro da forca"
+        },
+        {
+         "nome": "Buraco 3 - Fenda da mina"
+        },
+        {
+         "nome": "Buraco 4 - Trem desgovernado"
+        },
+        {
+         "nome": "Buraco 5 - Zona da explosão"
+        },
+        {
+         "nome": "Buraco 6 - Montanha rochosa"
+        },
+        {
+         "nome": "Buraco 7 - Fontes apodrecidas"
+        },
+        {
+         "nome": "Buraco 8 - Forte do Bill Matreiro"
+        },
+        {
+         "nome": "Buraco 9 - Baía do farol"
+        },
+        {
+         "nome": "Buraco 10 - Passeio de barco no rio"
+        },
+        {
+         "nome": "Buraco 11 - Passagem por duas estacas"
+        },
+        {
+         "nome": "Buraco 12 - Saindo de fininho"
+        },
+        {
+         "nome": "Buraco 13 - Morro da ferradura"
+        },
+        {
+         "nome": "Buraco 14 - Saloon na fronteira"
+        },
+        {
+         "nome": "Buraco 15 - O velho poço"
+        },
+        {
+         "nome": "Buraco 16 - Expediente no cemitério"
+        },
+        {
+         "nome": "Buraco 17 - Rua principal"
+        },
+        {
+         "nome": "Buraco 18 - O apostador"
+        }
+       ]
+      },
+      {
+       "nome": "Desafio de golfe - Minigolfe Dino",
+       "posicao": 5,
+       "descricao": "Minigolfe abandonado com tema de dinossauro, localizado no Distrito Kelly. Jogue os buracos na ordem que quiser ou experimente o campo de treino.",
+       "total": 18,
+       "contadores": [
+        "Desafio totalmente concluído",
+        "Melhor pontuação",
+        "Holes in one",
+        "Recorde do treino de golfe"
+       ],
+       "subitens": [
+        {
+         "nome": "Buraco 1 - Ossos opulentos"
+        },
+        {
+         "nome": "Buraco 2 - Canto carnívoro"
+        },
+        {
+         "nome": "Buraco 3 - Turno do tricerátops"
+        },
+        {
+         "nome": "Buraco 4 - Slalom sinuoso"
+        },
+        {
+         "nome": "Buraco 5 - Bronto bronca"
+        },
+        {
+         "nome": "Buraco 6 - Estegorregador"
+        },
+        {
+         "nome": "Buraco 7 - Magma maluco"
+        },
+        {
+         "nome": "Buraco 8 - Descida doida"
+        },
+        {
+         "nome": "Buraco 9 - Loop do lagarto"
+        },
+        {
+         "nome": "Buraco 10 - Vale vulcânico"
+        },
+        {
+         "nome": "Buraco 11 - Passagem pré-histórica"
+        },
+        {
+         "nome": "Buraco 12 - Relevo rapinante"
+        },
+        {
+         "nome": "Buraco 13 - Picos primais"
+        },
+        {
+         "nome": "Buraco 14 - Choque do casco"
+        },
+        {
+         "nome": "Buraco 15 - Monstro marinho"
+        },
+        {
+         "nome": "Buraco 16 - Penhasco primordial"
+        },
+        {
+         "nome": "Buraco 17 - Destino diplodoco"
+        },
+        {
+         "nome": "Buraco 18 - Grande geleira"
+        }
+       ]
+      },
+      {
+       "nome": "Desafio de golfe - Leaf Links",
+       "posicao": 6,
+       "descricao": "Um clube de golfe exclusivo em Vice Beach. Jogue os buracos na ordem que quiser.",
+       "total": 9,
+       "contadores": [
+        "Desafio totalmente concluído",
+        "Melhor pontuação",
+        "Holes in one"
+       ],
+       "subitens": [
+        {
+         "nome": "Buraco 1"
+        },
+        {
+         "nome": "Buraco 2"
+        },
+        {
+         "nome": "Buraco 3"
+        },
+        {
+         "nome": "Buraco 4"
+        },
+        {
+         "nome": "Buraco 5"
+        },
+        {
+         "nome": "Buraco 6"
+        },
+        {
+         "nome": "Buraco 7"
+        },
+        {
+         "nome": "Buraco 8"
+        },
+        {
+         "nome": "Buraco 9"
+        }
+       ]
+      },
+      {
+       "nome": "Desafio de golfe - Monte Hailes",
+       "posicao": 7,
+       "descricao": "Um campo de golfe vasto em um country club, localizado no Distrito Leonard. Jogue os buracos na ordem que quiser ou experimente o campo de treino.",
+       "total": 18,
+       "contadores": [
+        "Desafio totalmente concluído",
+        "Melhor pontuação",
+        "Holes in one",
+        "Recorde do treino de golfe"
+       ],
+       "subitens": [
+        {
+         "nome": "Buraco 1"
+        },
+        {
+         "nome": "Buraco 2"
+        },
+        {
+         "nome": "Buraco 3"
+        },
+        {
+         "nome": "Buraco 4"
+        },
+        {
+         "nome": "Buraco 5"
+        },
+        {
+         "nome": "Buraco 6"
+        },
+        {
+         "nome": "Buraco 7"
+        },
+        {
+         "nome": "Buraco 8"
+        },
+        {
+         "nome": "Buraco 9"
+        },
+        {
+         "nome": "Buraco 10"
+        },
+        {
+         "nome": "Buraco 11"
+        },
+        {
+         "nome": "Buraco 12"
+        },
+        {
+         "nome": "Buraco 13"
+        },
+        {
+         "nome": "Buraco 14"
+        },
+        {
+         "nome": "Buraco 15"
+        },
+        {
+         "nome": "Buraco 16"
+        },
+        {
+         "nome": "Buraco 17"
+        },
+        {
+         "nome": "Buraco 18"
+        }
+       ]
+      },
+      {
+       "nome": "Basquete",
+       "posicao": 8,
+       "descricao": "Há cestas de Basquete por toda parte em Leonida. Fique de olho em oportunidades para testar suas habilidades em quadras, parques e residências privadas.",
+       "total": 100,
+       "progresso": {
+        "Cestas marcadas": 100
+       },
+       "contadores": [
+        "Arremessos com salto",
+        "Bandejas",
+        "Maior sequência de cestas",
+        "Arremessos",
+        "Desafio Eris concluído"
+       ],
+       "subitens": [
+        {
+         "nome": "Distrito Lummox",
+         "total": 5
+        },
+        {
+         "nome": "Distrito Mariana",
+         "total": 18
+        },
+        {
+         "nome": "Distrito Vice-Dale",
+         "total": 49
+        },
+        {
+         "nome": "Distrito Kelly",
+         "total": 14
+        },
+        {
+         "nome": "Distrito Leonard",
+         "total": 14
+        }
+       ]
+      },
+      {
+       "nome": "Sinuca",
+       "posicao": 9,
+       "descricao": "Jogue sinuca em bares e pubs em todo o estado.",
+       "progresso": {
+        "Mesas em que jogou": 17,
+        "Oponentes derrotados": 7
+       },
+       "contadores": [
+        "Vitórias",
+        "Jogos com parceiro"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "corridas",
+     "nome": "Corridas",
+     "total": 6,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Biscoiteiros Animais",
+       "posicao": 2,
+       "descricao": "Teste suas habilidades contra os Biscoiteiros Animais, entusiastas off-road, e ganhe prêmios em dinheiro pelas rotas mais desafiadoras da natureza em Leonida.",
+       "progresso": {
+        "Corridas notáveis disputadas": 8,
+        "Corridas notáveis vencidas": 8
+       },
+       "contadores": [
+        "Total de corridas",
+        "Corridas vencidas",
+        "Dinheiro obtido",
+        "Corridas perdidas"
+       ],
+       "total": 8
+      },
+      {
+       "nome": "Pista Internacional de Gellhorn",
+       "posicao": 3,
+       "descricao": "Queime os pneus na pista de corrida mais longa de Leonida e ganhe prêmios em dinheiro por derrotar seus rivais em eventos de alto desempenho.",
+       "progresso": {
+        "Corridas notáveis disputadas": 11,
+        "Corridas notáveis vencidas": 11
+       },
+       "contadores": [
+        "Total de corridas",
+        "Corridas vencidas",
+        "Dinheiro obtido",
+        "Corridas perdidas"
+       ],
+       "total": 11
+      },
+      {
+       "nome": "Circuito Boone",
+       "posicao": 4,
+       "descricao": "Acelere na pista oval de lama com um buggy de corrida ultraleve e ganhe prêmios em dinheiro por derrotar seus rivais.",
+       "progresso": {
+        "Corridas notáveis disputadas": 2,
+        "Corridas notáveis vencidas": 2
+       },
+       "contadores": [
+        "Total de corridas",
+        "Corridas vencidas",
+        "Dinheiro obtido",
+        "Corridas perdidas"
+       ],
+       "total": 2
+      },
+      {
+       "nome": "Clube de Lama Caipiração",
+       "posicao": 6,
+       "descricao": "Espalhe lama por aí e ganhe prêmios em dinheiro nos parques de corrida off-road mais insanos de Leonida.",
+       "progresso": {
+        "Corridas notáveis disputadas": 8,
+        "Corridas notáveis vencidas": 8
+       },
+       "contadores": [
+        "Total de corridas",
+        "Corridas vencidas",
+        "Dinheiro obtido",
+        "Corridas perdidas"
+       ],
+       "total": 8
+      }
+     ]
+    },
+    {
+     "id": "desafios-de-corrida",
+     "nome": "Desafios de corrida",
+     "total": 13,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Desafio do Circuito Boone",
+       "posicao": 3,
+       "descricao": "Prova de tempo no Circuito Boone. Cruze a linha de chegada o mais rápido possível.",
+       "contadores": [
+        "Melhor tempo",
+        "Medalha"
+       ]
+      },
+      {
+       "nome": "Desafio da Pista de Gellhorn",
+       "posicao": 4,
+       "descricao": "Prova de tempo na Pista Internacional de Gellhorn. Conclua as voltas o mais rápido possível.",
+       "contadores": [
+        "Melhor tempo",
+        "Medalha"
+       ]
+      },
+      {
+       "nome": "Percurso de manobras de tempo aéreo do Clube de Lama",
+       "posicao": 7,
+       "descricao": "Percurso de manobras no Clube de Lama Caipiração. Fique no ar pelo máximo de tempo possível para elevar sua pontuação.",
+       "contadores": [
+        "Salto mais alto",
+        "Melhor pontuação",
+        "Medalha"
+       ]
+      },
+      {
+       "nome": "Desafio de arrancada do Clube de Lama",
+       "posicao": 8,
+       "descricao": "Prova de tempo na pista de arrancada do Clube de Lama Caipiração. Cruze a linha de chegada o mais rápido possível.",
+       "contadores": [
+        "Melhor tempo",
+        "Medalha"
+       ]
+      },
+      {
+       "nome": "Desafio de subida de colina do Clube de Lama",
+       "posicao": 9,
+       "descricao": "Dispute uma prova de tempo no Clube de Lama Caipiração. Dirija até o topo da colina no menor tempo possível.",
+       "contadores": [
+        "Melhor tempo",
+        "Medalha"
+       ]
+      },
+      {
+       "nome": "Desafio de pista de terra do Clube de Lama",
+       "posicao": 10,
+       "descricao": "Prova de tempo na pista de terra do Clube de Lama Caipiração. Conclua as voltas o mais rápido possível.",
+       "contadores": [
+        "Melhor tempo",
+        "Medalha"
+       ]
+      },
+      {
+       "nome": "Desafio oval do Clube de Lama",
+       "posicao": 11,
+       "descricao": "Prova de tempo na pista oval do Clube de Lama Caipiração. Conclua as voltas o mais rápido possível.",
+       "contadores": [
+        "Melhor tempo",
+        "Medalha"
+       ]
+      },
+      {
+       "nome": "Desafio de corrida no pântano do Clube de Lama",
+       "posicao": 12,
+       "descricao": "Corrida a pé pelo pântano no Clube de Lama Caipiração. Cruze a linha de chegada o mais rápido possível.",
+       "contadores": [
+        "Melhor tempo",
+        "Medalha"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "estandes-de-tiro",
+     "nome": "Estandes de tiro",
+     "total": 14,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Rancho e Estande de Tiro Rodgers",
+       "posicao": 1,
+       "descricao": "Estande na área rural perto de Port Gellhorn, conta com seis galerias de tiro temáticas.",
+       "progresso": {
+        "Estandes desbloqueados": 6,
+        "Medalhas": 72
+       },
+       "contadores": [
+        "Tempo no estande",
+        "Disparos"
+       ]
+      },
+      {
+       "nome": "Estande de saloon (Rancho Rodgers)",
+       "posicao": 2,
+       "descricao": "Estande temático de velho oeste, cheio de bandidos futuristas. Conclua com a maior pontuação possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor pontuação",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de caça (Rancho Rodgers)",
+       "posicao": 3,
+       "descricao": "Estande florestal onde você pode testar suas habilidades de caça. Conclua com a maior pontuação possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor pontuação",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de zumbis (Rancho Rodgers)",
+       "posicao": 4,
+       "descricao": "Estande que retrata um apocalipse zumbi. Conclua com a maior pontuação possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor pontuação",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de polícia e ladrão (Rancho Rodgers)",
+       "posicao": 5,
+       "descricao": "Estande localizado em um posto de gasolina com um roubo acontecendo. Conclua com a maior pontuação possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor pontuação",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de feira (Rancho Rodgers)",
+       "posicao": 6,
+       "descricao": "Estande que parece uma feira cheia de produtos frescos. Conclua no menor tempo possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor tempo",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de alienígenas (Rancho Rodgers)",
+       "posicao": 7,
+       "descricao": "Estande que retrata a visita de seres de outro mundo. Conclua com a maior pontuação possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor pontuação",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de Tiro Griffin",
+       "posicao": 8,
+       "descricao": "Estande de tiro profissional em Balsero. Oferece seis estandes com percurso tático e um estande de tiro livre.",
+       "progresso": {
+        "Estandes desbloqueados": 6,
+        "Medalhas": 54
+       },
+       "contadores": [
+        "Tempo no estande",
+        "Disparos"
+       ]
+      },
+      {
+       "nome": "Estande de 3 pontos (Griffin)",
+       "posicao": 9,
+       "descricao": "Ande em linha reta e passe por três pontos, eliminando os alvos de cada um deles. Conclua no menor tempo possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor tempo",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande curvado (Griffin)",
+       "posicao": 10,
+       "descricao": "Elimine os alvos de quatro pontos de tiro, fazendo uma curva à direita ao avançar. Conclua no menor tempo possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor tempo",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande cíclico (Griffin)",
+       "posicao": 11,
+       "descricao": "Mova-se em um círculo pequeno, eliminando os alvos de sete pontos de tiro. Conclua no menor tempo possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor tempo",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de labirinto (Griffin)",
+       "posicao": 12,
+       "descricao": "Siga um circuito longo e atire nos alvos de quatro pontos de tiro. Conclua no menor tempo possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor tempo",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de reduto (Griffin)",
+       "posicao": 13,
+       "descricao": "Participe de um confronto em um reduto fortificado e elimine os alvos lá dentro. Conclua no menor tempo possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor tempo",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      },
+      {
+       "nome": "Estande de vila (Griffin)",
+       "posicao": 14,
+       "descricao": "Passe por uma vila de casinhas eliminando os alvos. Conclua no menor tempo possível.",
+       "contadores": [
+        "Medalha",
+        "Melhor tempo",
+        "Acertos na mosca",
+        "Precisão"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "jogos",
+     "nome": "Jogos",
+     "total": 4,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Street Trash 3: Dezombifier",
+       "posicao": 2,
+       "descricao": "Um surto de Korax-66 está acabando com Freedom City e, agora que o home office foi cancelado, você foi promovido a sobrevivente essencial. Lute para fugir desse pesadelo com mortos-vivos: cada partida é uma nova chance de construir o seu personagem, criando sinergias poderosas e imprevisíveis que os desenvolvedores não ousaram testar direito.",
+       "subitens": [
+        {
+         "nome": "Extração bem-sucedida"
+        },
+        {
+         "nome": "Extração enquanto \"Confia no processo\""
+        },
+        {
+         "nome": "Extração após sequência de 666 eliminações"
+        },
+        {
+         "nome": "Extração usando apenas a pistola e sem usar ressorteio"
+        },
+        {
+         "nome": "Extração no modo 666"
+        },
+        {
+         "nome": "Extração no modo 666 enquanto \"Confia no processo\""
+        }
+       ]
+      },
+      {
+       "nome": "Tenebrae Lux",
+       "posicao": 3,
+       "descricao": "Simulador de caminhada criado pelo evasivo designer Johannes \"GØITR\" Zuch em que você precisa resolver enigmas de quebrar a cabeça em uma ilha misteriosa para alcançar um farol distante.",
+       "subitens": [
+        {
+         "nome": "Entrar na porta para o além"
+        },
+        {
+         "nome": "Páginas de caderno descobertas",
+         "total": 11
+        },
+        {
+         "nome": "Quebrar a quarta parede"
+        },
+        {
+         "nome": "Enigmas resolvidos",
+         "total": 12
+        },
+        {
+         "nome": "Contemplar \"O fim\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "acrobacias",
+     "nome": "Acrobacias",
+     "total": 4,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Saltos acrobáticos",
+       "posicao": 1,
+       "descricao": "Salte de rampas, pontes, canteiros de obras e mais. Teste suas habilidades com veículos específicos e tente fazer manobras aéreas.\n\nVerifique o mapa para ver os detalhes de cada desafio.",
+       "progresso": {
+        "Descobertos": 130,
+        "Concluídos": 130,
+        "Desafios concluídos": 130
+       },
+       "total": 130
+      },
+      {
+       "nome": "Ponte aérea",
+       "posicao": 2,
+       "descricao": "Passe com sua aeronave por aberturas estreitas sob as pontes e saia do outro lado com ela intacta.",
+       "progresso": {
+        "Descobertos": 202,
+        "Concluídos": 202
+       },
+       "total": 202
+      },
+      {
+       "nome": "Voos de faca",
+       "posicao": 3,
+       "descricao": "Gire seu avião em 90 graus e passe por espaços estreitos entre os prédios altos de Vice City.",
+       "progresso": {
+        "Descobertos": 40,
+        "Concluídos": 40
+       },
+       "total": 40
+      },
+      {
+       "nome": "Base jumps",
+       "posicao": 4,
+       "descricao": "Pule dos picos e prédios mais altos de Leonida. Na queda, passe pelos checkpoints o mais rápido possível até pousar de paraquedas no alvo.",
+       "progresso": {
+        "Descobertos": 25,
+        "Concluídos": 25,
+        "Tempos de referência superados": 25
+       },
+       "total": 25
+      }
+     ]
+    },
+    {
+     "id": "drones-da-top-fun",
+     "nome": "Drones da Top Fun",
+     "total": 14,
+     "descricao": null,
+     "itens": []
+    }
+   ]
+  },
+  {
+   "id": "contatos",
+   "nome": "Contatos",
+   "abas": [
+    {
+     "id": "contatos",
+     "nome": "Contatos",
+     "total": 10,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Donnie Carter",
+       "posicao": 3,
+       "descricao": "Piloto de Key Lento que trabalha para o Brian junto com o Jason. Também cuida das mercadorias roubadas.",
+       "contadores": [
+        "Sinais de drogas perdidas rastreados",
+        "Dinheiro de entregas"
+       ]
+      },
+      {
+       "nome": "Dunk Porter",
+       "posicao": 4,
+       "descricao": "Traficante de pequena escala que compra narcóticos no trailer dele em Port Gellhorn.",
+       "contadores": [
+        "Dicas concluídas",
+        "Narcóticos vendidos para receptador",
+        "Joias vendidas para receptador",
+        "Cédulas marcadas vendidas para receptador",
+        "Dinheiro recebido"
+       ]
+      },
+      {
+       "nome": "Kenton Rees",
+       "posicao": 5,
+       "descricao": "Dono do Aluguel de Barcos Island Dreams em Key Lento. Compra tesouros descobertos no fundo do mar.",
+       "progresso": {
+        "Naufrágios investigados": 7,
+        "Dobrões vendidos": 99
+       },
+       "contadores": [
+        "Meteoritos vendidos",
+        "Dinheiro recebido"
+       ]
+      },
+      {
+       "nome": "Moses Watkins",
+       "posicao": 6,
+       "descricao": "Mecânico que cuida de uma oficina em Port Gellhorn. Por baixo dos panos, compra veículos roubados.",
+       "contadores": [
+        "Veículos vendidos para receptador",
+        "Dinheiro recebido"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gangues",
+   "nome": "Gangues",
+   "abas": [
+    {
+     "id": "gangues",
+     "nome": "Gangues",
+     "total": 9,
+     "descricao": null,
+     "categorias": [
+      {
+       "id": "kingfishers",
+       "nome": "Kingfishers",
+       "posicao": 1,
+       "descricao": "Nascidos e criados nos Grassrivers, os Kingfishers raramente são vistos fora dessa região. O nome e a reputação deles se devem ao conhecimento único que têm dos pântanos, que usam para contrabandear drogas e outros produtos ilegais da costa direto para o coração do sul de Leonida.",
+       "total": 3,
+       "progresso": {
+        "Operações descobertas": 3,
+        "Operações eliminadas": 3
+       },
+       "contadores": [
+        "Mercadorias roubadas de operações",
+        "Encontros",
+        "Membros mortos"
+       ],
+       "itens": [
+        {
+         "nome": "Parque de Trailers Sunrise",
+         "posicao": 1,
+         "descricao": "Parque de trailers no lago usado pelos Kingfishers para criação ilegal de animais exóticos e tráfico de drogas. Há cocaína e dinheiro guardados neste local.",
+         "progresso": {
+          "Itens valiosos encontrados": 3
+         },
+         "contadores": [
+          "Ataques bem-sucedidos"
+         ]
+        },
+        {
+         "nome": "Hotel Manatee",
+         "posicao": 2,
+         "descricao": "Motel caindo aos pedaços à margem da reserva natural onde os Kingfishers encontram clientes que compram animais exóticos criados ilegalmente pagando em dinheiro. Há dinheiro guardado neste local.",
+         "progresso": {
+          "Itens valiosos encontrados": 2
+         },
+         "contadores": [
+          "Ataques bem-sucedidos"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "kolt-e-associados",
+       "nome": "Kolt e Associados",
+       "posicao": 2,
+       "descricao": "Quadrilha criminosa de bandidos e degenerados com base em Port Gellhorn. É responsável pela maior parte da venda ilegal de analgésicos por toda a costa do Golfo de Leonida, além de metade das denúncias de embriaguez em público, indecência e violência gratuita no Distrito Kelly.",
+       "total": 5,
+       "progresso": {
+        "Operações descobertas": 5,
+        "Operações eliminadas": 5
+       },
+       "contadores": [
+        "Mercadorias roubadas de operações",
+        "Encontros",
+        "Membros mortos"
+       ],
+       "itens": [
+        {
+         "nome": "Manutenção de Barcos Brooks",
+         "posicao": 1,
+         "descricao": "Doca em Port Gellhorn usada pela Kolt e Associados para transformar os carregamentos de opioides brutos e medicamentos de prescrição em pílulas. Há dinheiro e produtos farmacêuticos guardados neste local.",
+         "progresso": {
+          "Itens valiosos encontrados": 4
+         },
+         "contadores": [
+          "Ataques bem-sucedidos"
+         ]
+        },
+        {
+         "nome": "Boliche Kingpin",
+         "posicao": 2,
+         "descricao": "Pista de boliche no coração da operação de tráfico de drogas da Kolt e Associados, onde carregamentos regulares são prensados em pílulas para distribuição. Há drogas, dinheiro e produtos farmacêuticos guardados neste local.",
+         "progresso": {
+          "Itens valiosos encontrados": 3
+         },
+         "contadores": [
+          "Ataques bem-sucedidos"
+         ]
+        },
+        {
+         "nome": "Motel La Cascara",
+         "posicao": 3,
+         "descricao": "Motel abandonado onde a Kolt e Associados mantém uma grande operação de tráfico de drogas em diversos andares. Há dinheiro e produtos farmacêuticos guardados neste local.",
+         "progresso": {
+          "Itens valiosos encontrados": 3
+         },
+         "contadores": [
+          "Ataques bem-sucedidos"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "capitulo-final",
+       "nome": "Capítulo Final",
+       "posicao": 5,
+       "descricao": "O clube de motoqueiros Capítulo Final mantém uma imagem pública de uma organização respeitável e voltada para famílias: profundamente patriota e dentro da lei, o clube realiza eventos de caridade para veteranos de guerra e necessitados. A portas fechadas, o grupo é brutalmente violento, composto de traficantes de metanfetamina, extorsionários e chantagistas.",
+       "total": 4,
+       "progresso": {
+        "Operações descobertas": 4,
+        "Operações eliminadas": 4
+       },
+       "contadores": [
+        "Mercadorias roubadas de operações",
+        "Encontros",
+        "Membros mortos"
+       ]
+      },
+      {
+       "id": "criminosos",
+       "nome": "Criminosos",
+       "posicao": 9,
+       "descricao": "A atividade criminosa não se limita a gangues consolidadas. Em qualquer canto de Leonida, você encontra bandidos, ladrões e vagabundos querendo criar a própria reputação. Fique de olho nas operações deles e prepare-se para roubar o que eles tiverem.",
+       "total": 13,
+       "progresso": {
+        "Operações descobertas": 13,
+        "Operações eliminadas": 13
+       },
+       "contadores": [
+        "Mercadorias roubadas de operações",
+        "Encontros",
+        "Criminosos mortos"
+       ],
+       "itens": [
+        {
+         "nome": "Fachada de animais exóticos",
+         "posicao": 9,
+         "descricao": "Loja de bebidas em Key Lento com uma operação ilegal de animais exóticos escondida nos fundos. Há dinheiro guardado neste local.",
+         "progresso": {
+          "Itens valiosos encontrados": 1
+         },
+         "contadores": [
+          "Ataques bem-sucedidos"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roubos",
+   "nome": "Roubos",
+   "abas": [
+    {
+     "id": "roubos",
+     "nome": "Roubos",
+     "total": 11,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Lojas de conveniência",
+       "posicao": 1,
+       "descricao": "As lojas de conveniência de Leonida variam de mercadinhos em postos de gasolina a mercearias de bairros, e sempre há uma caixa registradora por perto.",
+       "progresso": {
+        "Locais totalmente assaltados": 72
+       },
+       "contadores": [
+        "Dinheiro roubado",
+        "Total de roubos"
+       ],
+       "total": 72
+      },
+      {
+       "nome": "Lojas de bebidas",
+       "posicao": 2,
+       "descricao": "Lojas de bebidas geram bastante lucro, e a segurança mínima delas as tornam bons alvos de roubos.",
+       "progresso": {
+        "Locais totalmente assaltados": 14
+       },
+       "contadores": [
+        "Dinheiro roubado",
+        "Total de roubos"
+       ],
+       "total": 14
+      },
+      {
+       "nome": "Lanchonetes de fast-food",
+       "posicao": 3,
+       "descricao": "Lanchonetes de fast-food estão por todo lado em Leonida. Graças à popularidade delas, sempre tem dinheiro no caixa.",
+       "progresso": {
+        "Locais totalmente assaltados": 23
+       },
+       "contadores": [
+        "Dinheiro roubado",
+        "Total de roubos"
+       ],
+       "total": 23
+      },
+      {
+       "nome": "Joalherias",
+       "posicao": 4,
+       "descricao": "Em termos de preço, joalherias variam de acessíveis a de altíssimo padrão. Alvos lucrativos de ladrões, muitas contratam seguranças para proteger as mercadorias.",
+       "progresso": {
+        "Locais totalmente assaltados": 20
+       },
+       "contadores": [
+        "Joias roubadas",
+        "Total de roubos"
+       ],
+       "total": 20
+      },
+      {
+       "nome": "Lojas de penhores",
+       "posicao": 5,
+       "descricao": "Lojas de penhores prestam um serviço valioso para moradores de Leonida. Elas também são um alvo atraente para quem estiver com pressa para roubar dinheiro e joias.",
+       "progresso": {
+        "Locais totalmente assaltados": 15
+       },
+       "contadores": [
+        "Joias roubadas",
+        "Total de roubos"
+       ],
+       "total": 15
+      },
+      {
+       "nome": "Agências de empréstimo",
+       "posicao": 7,
+       "descricao": "Agências de empréstimo costumam ser estabelecimentos pequenos e independentes, mas guardam quantias consideráveis em cédulas marcadas.",
+       "progresso": {
+        "Locais totalmente assaltados": 7
+       },
+       "contadores": [
+        "Cédulas marcadas roubadas",
+        "Total de roubos"
+       ],
+       "total": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "desafios",
+   "nome": "Desafios",
+   "abas": [
+    {
+     "id": "combate",
+     "nome": "Combate",
+     "total": 10,
+     "descricao": null,
+     "itens": [
+      {
+       "nome": "Eliminações rápidas",
+       "posicao": 1,
+       "descricao": "Mate 3 inimigos em menos de 30 segundos."
+      },
+      {
+       "nome": "Combate corpo a corpo",
+       "posicao": 2,
+       "descricao": "Mate ou nocauteie 5 inimigos em sequência com armas brancas sem morrer."
+      },
+      {
+       "nome": "Combate explosivo",
+       "posicao": 3,
+       "descricao": "Mate ou machuque 3 inimigos com um único explosivo."
+      },
+      {
+       "nome": "Tiros na cabeça",
+       "posicao": 4,
+       "descricao": "Mate 4 inimigos com tiros na cabeça em um único uso do Foco de Combate."
+      },
+      {
+       "nome": "Tiros de veículo",
+       "posicao": 5,
+       "descricao": "Mate 5 inimigos com tiros de veículo em menos de 1 minuto sem sair dele."
+      },
+      {
+       "nome": "Tiros de precisão furtivos",
+       "posicao": 6,
+       "descricao": "Mate 7 inimigos que não foram alertados com um rifle de precisão com mira telescópica sem morrer ou ser preso."
+      },
+      {
+       "nome": "Piromania",
+       "posicao": 7,
+       "descricao": "Mate ou machuque 5 inimigos com dano de fogo em menos de 15 segundos."
+      },
+      {
+       "nome": "Tiros na cabeça com revólver",
+       "posicao": 8,
+       "descricao": "Mate 6 inimigos com tiros na cabeça com um revólver sem recarregar ou alternar entre armas."
+      },
+      {
+       "nome": "Tiros de precisão distantes",
+       "posicao": 9,
+       "descricao": "Mate 3 inimigos em menos de 10 segundos com um rifle de precisão com mira telescópica a 91,5 metros."
+      },
+      {
+       "nome": "Alta explosividade",
+       "posicao": 10,
+       "descricao": "Mate ou machuque 8 inimigos com explosivos em menos de 20 segundos sem receber dano."
+      }
+     ]
+    },
+    {
+     "id": "criminalidade",
+     "nome": "Criminalidade",
+     "total": null,
+     "descricao": null,
+     "itens": []
+    },
+    {
+     "id": "exploracao",
+     "nome": "Exploração",
+     "total": null,
+     "descricao": null,
+     "itens": []
+    },
+    {
+     "id": "exercicios",
+     "nome": "Exercícios",
+     "total": null,
+     "descricao": null,
+     "itens": []
+    },
+    {
+     "id": "compras",
+     "nome": "Compras",
+     "total": null,
+     "descricao": null,
+     "itens": []
+    },
+    {
+     "id": "esportes",
+     "nome": "Esportes",
+     "total": null,
+     "descricao": null,
+     "itens": []
+    },
+    {
+     "id": "sobre",
+     "nome": null,
+     "nomeParcial": "Sobre…",
+     "total": null,
+     "descricao": null,
+     "observacao": "Nome da aba cortado na tela; só o início \"SOBRE\" aparece.",
+     "itens": []
+    }
+   ]
+  }
+ ]
+}

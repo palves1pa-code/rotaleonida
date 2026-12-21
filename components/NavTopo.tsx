@@ -3,10 +3,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Camera, ChevronDown, Crosshair, Shirt, Wrench } from "lucide-react";
+import { Camera, ChevronDown, Crosshair, LayoutGrid, Shirt, Wrench } from "lucide-react";
 
 /** Recursos: sempre juntos, no começo e em destaque */
 const RECURSOS = [
+  { href: "/progresso", nome: "Progresso", Icone: LayoutGrid },
   { href: "/outfit", nome: "Outfit", Icone: Shirt },
   { href: "/flagra", nome: "Flagra", Icone: Camera },
   { href: "/armeiro", nome: "Armeiro", Icone: Crosshair, breve: true },
@@ -14,13 +15,10 @@ const RECURSOS = [
 ];
 /** Listagens: dentro do menu "Guias", em ordem alfabética */
 const GUIAS = [
-  { href: "/arsenal", nome: "Arsenal" },
   { href: "/categorias", nome: "Categorias" },
-  { href: "/colecoes", nome: "Coleções" },
   { href: "/dicas", nome: "Dicas" },
   { href: "/guias", nome: "Checklists" },
   { href: "/sessao", nome: "O que fazer hoje" },
-  { href: "/garagem", nome: "Garagem ideal" },
   { href: "/retrospectiva", nome: "Retrospectiva 2026" },
   { href: "/inspirado-em", nome: "Jogo × Real" },
   { href: "/regioes", nome: "Regiões" },
@@ -31,13 +29,12 @@ const ANTES = [
   { href: "/codigos", nome: "Códigos" },
   { href: "/controles", nome: "Controles" },
   { href: "/indicar", nome: "Indique e ganhe" },
-  { href: "/conquistas", nome: "Conquistas" },
   { href: "/perguntas-frequentes", nome: "Dúvidas" },
 ];
 const DEPOIS = [{ href: "/sobre", nome: "Sobre" }];
 
 // Páginas filhas que acendem o item do menu
-const PAI: Record<string, string> = { "/regiao": "/regioes", "/categoria": "/categorias", "/local": "/categorias", "/guia": "/guias", "/onde-fica": "/guias", "/dicas": "/dicas" };
+const PAI: Record<string, string> = { "/arsenal": "/progresso", "/colecoes": "/progresso", "/colecao": "/progresso", "/garagem": "/progresso", "/conquistas": "/progresso", "/easter-eggs": "/progresso", "/regiao": "/regioes", "/categoria": "/categorias", "/local": "/categorias", "/guia": "/guias", "/onde-fica": "/guias", "/dicas": "/dicas" };
 
 function Guias({ ativo }: { ativo: string }) {
   const [aberto, setAberto] = useState(false);

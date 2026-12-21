@@ -16,6 +16,9 @@ export const favoritos: ProgressoStore = new LocalStorageProgresso("rotaleonida:
 /** "Minha rota": locais que o jogador escolheu para visitar (recurso do Passe) */
 export const minhaRota: ProgressoStore = new LocalStorageProgresso("rotaleonida:minha-rota:v1");
 
+/** Página Progresso: veículos, armas e outros itens do menu do jogo que o jogador já tem */
+export const colecaoJogo: ProgressoStore = new LocalStorageProgresso("rotaleonida:progresso-jogo:v1");
+
 function useConjunto(store: ProgressoStore) {
   return useSyncExternalStore(
     (fn) => store.assinar(fn),
@@ -26,3 +29,4 @@ function useConjunto(store: ProgressoStore) {
 export const useAchados = () => useConjunto(progresso);
 export const useFavoritos = () => useConjunto(favoritos);
 export const useMinhaRota = () => useConjunto(minhaRota);
+export const useColecaoJogo = () => useConjunto(colecaoJogo);
