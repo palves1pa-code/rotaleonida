@@ -1,7 +1,7 @@
 "use client";
 // Campanha "Passe liberado de graça para todo mundo" até FIM_LIBERADO (lib/passe.ts): 15/12/2026 23:59.
 // Tela que substitui a de compra, faixa fixa no rodapé e cartão no painel, com contagem regressiva
-// e a opção de garantir o Passe (R$ 9,90 / US$ 5,90, pagamento único) antes de acabar.
+// e a opção de garantir o Passe (R$ 7,90 / US$ 2,90, pagamento único) antes de acabar.
 import { useEffect, useState } from "react";
 import { Check, Crown, Share2, Timer, Unlock, X } from "lucide-react";
 import { evento } from "@/lib/eventos";
