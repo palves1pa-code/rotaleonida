@@ -11,7 +11,7 @@ export interface LocalMissao {
 }
 export interface Missao {
   id: string;
-  /** Título em português (tradução nossa) */
+  /** Título em português: o oficial do jogo quando já transcrito (menu Progresso), senão tradução nossa */
   titulo: string;
   /** Título original em inglês, como na fonte */
   original: string;
@@ -20,6 +20,8 @@ export interface Missao {
   protagonistas: string[] | null;
   contato: string | null;
   resumo: string | null;
+  /** resumo oficial do jogo (menu Progresso), quando transcrito */
+  resumoJogo?: string;
   locais: LocalMissao[];
   /** Escolha da missão e o que ela muda (só com fonte) */
   escolha: string | null;

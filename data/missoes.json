@@ -177,7 +177,7 @@
   },
   {
    "id": "m-gone-fishing",
-   "titulo": "Saiu para Pescar",
+   "titulo": "Tá nervoso? Vai pescar",
    "capitulo": 1,
    "ordem": 1,
    "protagonistas": [
@@ -199,11 +199,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Gone Fishing"
+   "original": "Gone Fishing",
+   "tituloSite": "Saiu para Pescar",
+   "resumoJogo": "Quando uma operação de contrabando dá errado, o Jason precisa resgatar o Donnie dos Kingfishers no Vale Pelican. Ele volta para casa nas Keys e recebe uma ligação da Lucia, dizendo que será solta mais cedo."
   },
   {
    "id": "m-gear-up",
-   "titulo": "Hora de se Armar",
+   "titulo": "Preparativos",
    "capitulo": 1,
    "ordem": 2,
    "protagonistas": [
@@ -225,11 +227,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Gear Up"
+   "original": "Gear Up",
+   "tituloSite": "Hora de se Armar",
+   "resumoJogo": "O Jason vai até a Ammu-Nation local para pegar uma arma longa."
   },
   {
    "id": "m-just-a-scratch",
-   "titulo": "Só um Arranhão",
+   "titulo": "Só um arranhão",
    "capitulo": 1,
    "ordem": 3,
    "protagonistas": [
@@ -251,11 +255,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Just a Scratch"
+   "original": "Just a Scratch",
+   "tituloSite": "Só um Arranhão",
+   "resumoJogo": "O Jason leva o Ganado dele até o Joey na Cuidados Automotivos Coastal para fazer consertos indispensáveis."
   },
   {
    "id": "m-lab-fees",
-   "titulo": "Taxa do Laboratório",
+   "titulo": "Pendência química",
    "capitulo": 1,
    "ordem": 4,
    "protagonistas": [
@@ -277,11 +283,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Lab Fees"
+   "original": "Lab Fees",
+   "tituloSite": "Taxa do Laboratório",
+   "resumoJogo": "O Jason vai até uma loja de presentes (que é um negócio de fachada para um laboratório de ácido) para coletar aluguel para o Brian. Eles não têm dinheiro, então o Jason leva o produto."
   },
   {
    "id": "m-unwanted-attention",
-   "titulo": "Atenção Indesejada",
+   "titulo": "Atenção indesejada",
    "capitulo": 1,
    "ordem": 5,
    "protagonistas": [
@@ -303,11 +311,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Unwanted Attention"
+   "original": "Unwanted Attention",
+   "tituloSite": "Atenção Indesejada",
+   "resumoJogo": "Cal e Jason dirigem até Hamlet para recuperar um pagamento para o Brian. O pagamento está no porta-malas de um Imponte Phoenix no pátio de apreensões. O Jason recupera o carro, leva para uma Pay 'n' Spray e deixa no depósito do Brian."
   },
   {
    "id": "m-pipework",
-   "titulo": "Encanamento",
+   "titulo": "Vê se desencana",
    "capitulo": 1,
    "ordem": 6,
    "protagonistas": [
@@ -341,7 +351,9 @@
       "url": "https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/"
      }
     }
-   ]
+   ],
+   "tituloSite": "Encanamento",
+   "resumoJogo": "Enquanto cobra o aluguel da Mandy, uma das inquilinas do Brian, o Jason ajuda a fazer consertos na casa."
   },
   {
    "id": "m-hey-arnold",
@@ -364,7 +376,8 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Hey Arnold!"
+   "original": "Hey Arnold!",
+   "resumoJogo": "Como repercussão do encontro com os Kingfishers, o Brian é ignorado por Arnold, atravessador dele de longa data. Jason e Cal ajudam a rastreá-lo, o que leva a um confronto."
   },
   {
    "id": "m-island-dreams",
@@ -392,7 +405,8 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Island Dreams"
+   "original": "Island Dreams",
+   "resumoJogo": "O Jason ajuda o Kenton levando uma despedida de solteiro para um mergulho em um naufrágio para encobrir uma caça ao tesouro. O mergulho dá errado, mas o Jason encontra um tesouro e concorda em trabalhar com o Kenton."
   },
   {
    "id": "m-feng-shui",
@@ -415,11 +429,12 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Feng Shui"
+   "original": "Feng Shui",
+   "resumoJogo": "Jason e Cal passam um tempo em casa enquanto arrumam os móveis para a chegada da Lucia. Jason passa o que pode ser sua última noite como solteirão."
   },
   {
    "id": "m-coming-home",
-   "titulo": "De Volta para Casa",
+   "titulo": "De volta pra casa",
    "capitulo": 1,
    "ordem": 10,
    "protagonistas": [
@@ -440,39 +455,15 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Coming Home"
-  },
-  {
-   "id": "m-clean-up-after-donnie",
-   "titulo": "Limpando a Bagunça do Donnie",
-   "capitulo": 1,
-   "ordem": 11,
-   "protagonistas": [
-    "Jason Duval"
-   ],
-   "contato": "Donnie",
-   "resumo": "Depois de mais uma entrega malsucedida, Donnie perde um pacote em Grassrivers. Cal localiza o sinal, e Jason recupera a droga de um grupo de pescadores e a entrega no trailer de Donnie.",
-   "locais": [
-    {
-     "tipo": "area",
-     "nome": "Grassrivers",
-     "rotulo": "area"
-    }
-   ],
-   "escolha": null,
-   "spoiler": false,
-   "fonte": {
-    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
-   },
-   "premium": false,
-   "edicao": null,
-   "original": "Clean Up After Donnie"
+   "original": "Coming Home",
+   "tituloSite": "De Volta para Casa",
+   "resumoJogo": "Quando a Lucia é solta da prisão, o Jason a leva até o Rusty Anchor para comemorar com amigos. Kat, a antiga colega de cela da Lucia, chega com Mattia, o namorado rico dela. A Lucia quer que o Jason trabalhe com o Mattia, mas uma briga atrapalha a noite. Jason e Lucia vão para casa dormir."
   },
   {
    "id": "m-buck-me",
-   "titulo": "Buck Me",
+   "titulo": "BuckMe",
    "capitulo": 1,
-   "ordem": 12,
+   "ordem": 11,
    "protagonistas": [
     "Jason Duval"
    ],
@@ -495,11 +486,41 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Buck Me"
+   "original": "Buck Me",
+   "tituloSite": "Buck Me",
+   "resumoJogo": "Jason e Lucia tentam abrir uma conta conjunta no banco, mas a análise de crédito dos dois não é boa o suficiente. Então, eles acabam usando o aplicativo BuckMe."
+  },
+  {
+   "id": "m-clean-up-after-donnie",
+   "titulo": "Limpando a bagunça do Donnie",
+   "capitulo": 1,
+   "ordem": 12,
+   "protagonistas": [
+    "Jason Duval"
+   ],
+   "contato": "Donnie",
+   "resumo": "Depois de mais uma entrega malsucedida, Donnie perde um pacote em Grassrivers. Cal localiza o sinal, e Jason recupera a droga de um grupo de pescadores e a entrega no trailer de Donnie.",
+   "locais": [
+    {
+     "tipo": "area",
+     "nome": "Grassrivers",
+     "rotulo": "area"
+    }
+   ],
+   "escolha": null,
+   "spoiler": false,
+   "fonte": {
+    "url": "https://gta.fandom.com/wiki/Missions_in_Grand_Theft_Auto_VI"
+   },
+   "premium": false,
+   "edicao": null,
+   "original": "Clean Up After Donnie",
+   "tituloSite": "Limpando a Bagunça do Donnie",
+   "resumoJogo": "O Jason recupera um pacote que o Donnie entregou por engano nos Grassrivers quando estava bêbado."
   },
   {
    "id": "m-down-to-earth",
-   "titulo": "Pé no Chão",
+   "titulo": "Caindo na real",
    "capitulo": 1,
    "ordem": 13,
    "protagonistas": null,
@@ -532,7 +553,9 @@
       "url": "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
      }
     }
-   ]
+   ],
+   "tituloSite": "Pé no Chão",
+   "resumoJogo": "O Jason leva a Lucia em uma operação de contrabando no hidroavião do Brian, mas eles têm problemas com os novos fornecedores do Brian. Depois de entregar os pacotes com o avião, a Lucia percebe que perdeu ligações do agente da condicional. Ela e Jason voltam para casa bem a tempo."
   },
   {
    "id": "m-deposit-cash-into-buckme",
@@ -581,7 +604,7 @@
   },
   {
    "id": "m-clear-skies",
-   "titulo": "Céu Limpo",
+   "titulo": "Tempo bom",
    "capitulo": 1,
    "ordem": 16,
    "protagonistas": null,
@@ -600,7 +623,9 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Clear Skies"
+   "original": "Clear Skies",
+   "tituloSite": "Céu Limpo",
+   "resumoJogo": "Depois de escoltar furtivamente a mando do Brian um avião de contrabando chegando em Leonida, o Donnie convence o Jason a fazer uma parada não programada para vender produtos roubados para uma gangue de motoqueiros local. O plano do Donnie dá muito errado, mas o Jason os tira de lá com vida."
   },
   {
    "id": "m-building-a-life",
@@ -636,7 +661,7 @@
   },
   {
    "id": "m-day-release",
-   "titulo": "Saidinha",
+   "titulo": "Curtindo a liberdade",
    "capitulo": 1,
    "ordem": 18,
    "protagonistas": null,
@@ -672,11 +697,13 @@
       "url": "https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/"
      }
     }
-   ]
+   ],
+   "tituloSite": "Saidinha",
+   "resumoJogo": "O Mattia encontra Jason e Lucia no Rusty Anchor e um dos associados dele remove a tornozeleira da Lucia. Eles saem para se encontrar com a Kat e vários amigos do Mattia em um iate em Vice City e, depois, vão para a boate NINE1NINE. Na manhã seguinte, o Mattia oferece um serviço bem pago que envolve pegar uma bolsa em um armário no Centro de Informações dos Grassrivers, mas o Jason está desconfiado."
   },
   {
    "id": "m-swamped",
-   "titulo": "Atolados",
+   "titulo": "Foi pro brejo",
    "capitulo": 1,
    "ordem": 19,
    "protagonistas": null,
@@ -693,11 +720,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Swamped"
+   "original": "Swamped",
+   "tituloSite": "Atolados",
+   "resumoJogo": "O Jason se junta a Brian e Lori para resolver o conflito do Donnie com os Kingfishers. A reunião é uma emboscada. O Jason encontra o corpo do Donnie e, no tiroteio que se segue, a Lori é sequestrada. Brian e Jason atravessam os Grassrivers em perseguição, salvando a Lori. O Brian anuncia que vai se aposentar dos esquemas de contrabando. O Jason pensa se contará para a Lucia."
   },
   {
    "id": "m-don-gone",
-   "titulo": "O Sumiço do Donnie",
+   "titulo": "Don sumiu",
    "capitulo": 1,
    "ordem": 20,
    "protagonistas": null,
@@ -711,7 +740,9 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Don Gone"
+   "original": "Don Gone",
+   "tituloSite": "O Sumiço do Donnie",
+   "resumoJogo": "Com o Donnie morto, o Brian pede para que o Jason passe no trailer do Donnie e faça parecer que o Donnie fugiu da cidade."
   },
   {
    "id": "m-recalibration",
@@ -734,11 +765,12 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Recalibration"
+   "original": "Recalibration",
+   "resumoJogo": "O Cal está deprimido após a morte do Donnie. Jason e Lucia o levam para pescar para animá-lo e prestar homenagem ao amigo falecido."
   },
   {
    "id": "m-tourist-trap",
-   "titulo": "Armadilha para Turista",
+   "titulo": "Armadilha de turista",
    "capitulo": 1,
    "ordem": 22,
    "protagonistas": null,
@@ -752,11 +784,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Tourist Trap"
+   "original": "Tourist Trap",
+   "tituloSite": "Armadilha para Turista",
+   "resumoJogo": "O Mattia diz que está tudo pronto para o serviço de coleta. Jason e Lucia, disfarçados de Mattia e Kat, pegam a bolsa em um armário no Centro de Informações dos Grassrivers, mas logo são presos. Todos são atacados por policiais corruptos e o Jason é ferido gravemente. Eles conseguem escapar com a bolsa e o Cal leva o Jason para o hospital."
   },
   {
    "id": "m-home-sweet-home",
-   "titulo": "Lar, Doce Lar",
+   "titulo": "Nossa casa, nossa vida",
    "capitulo": 1,
    "ordem": 23,
    "protagonistas": null,
@@ -775,11 +809,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Home Sweet Home"
+   "original": "Home Sweet Home",
+   "tituloSite": "Lar, Doce Lar",
+   "resumoJogo": "Com o Jason a caminho do hospital, a Lucia volta para casa para buscar as coisas dele, mas é atacada por homens mascarados à procura da bolsa que estava no armário. Ela escapa, mas a casa deles é incendiada."
   },
   {
    "id": "m-discharge-time",
-   "titulo": "Hora da Alta",
+   "titulo": "Paciente impaciente",
    "capitulo": 1,
    "ordem": 24,
    "protagonistas": null,
@@ -799,11 +835,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Discharge Time"
+   "original": "Discharge Time",
+   "tituloSite": "Hora da Alta",
+   "resumoJogo": "A Lucia corre para ver o Jason no Hospital de Vice City, mas os policiais corruptos e os homens mascarados estão lá e os querem mortos. Eles lutam para sair do local e fogem para o oeste, rumo ao Distrito Kelly."
   },
   {
    "id": "m-whats-in-the-bag",
-   "titulo": "O que Tem na Bolsa?",
+   "titulo": "O que tem na bolsa?",
    "capitulo": 2,
    "ordem": 1,
    "protagonistas": [
@@ -827,11 +865,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "What's in the Bag?"
+   "original": "What's in the Bag?",
+   "tituloSite": "O que Tem na Bolsa?",
+   "resumoJogo": "O Jason acorda em um quarto de motel em Port Gellhorn, no qual a Lucia os hospedou. O policial corrupto do Centro de Informações, capitão Méndez, aparece no noticiário culpando a dupla pelo ataque. Eles olham dentro da bolsa que roubaram do armário e descobrem que ela contém uma estátua antiga e um disco rígido."
   },
   {
    "id": "m-ambulance-chaser",
-   "titulo": "Advogado de Porta de Hospital",
+   "titulo": "Caça-ambulância",
    "capitulo": 2,
    "ordem": 2,
    "protagonistas": [
@@ -856,7 +896,9 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Ambulance Chaser"
+   "original": "Ambulance Chaser",
+   "tituloSite": "Advogado de Porta de Hospital",
+   "resumoJogo": "A Lucia quer se livrar da ambulância que ela usou para fugir do hospital e se depara com uma gangue tentando roubá-la."
   },
   {
    "id": "m-play-nurse",
@@ -912,7 +954,7 @@
   },
   {
    "id": "m-just-moved-in",
-   "titulo": "Recém-Chegados",
+   "titulo": "Recém-chegados",
    "capitulo": 2,
    "ordem": 5,
    "protagonistas": [
@@ -936,11 +978,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Just Moved In"
+   "original": "Just Moved In",
+   "tituloSite": "Recém-Chegados",
+   "resumoJogo": "Com o Jason incapacitado, a Lucia pega alguns suprimentos em um posto de gasolina perto do motel."
   },
   {
    "id": "m-girls-trip",
-   "titulo": "Viagem das Garotas",
+   "titulo": "Viagem das garotas",
    "capitulo": 2,
    "ordem": 6,
    "protagonistas": [
@@ -974,7 +1018,9 @@
       "url": "https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/"
      }
     }
-   ]
+   ],
+   "tituloSite": "Viagem das Garotas",
+   "resumoJogo": "O Jason está sofrendo por ter sido baleado e precisa de analgésicos. Depois de perguntar pelo motel, Lucia encontra Vicki, uma dançarina do Delights Cabaret, que pode ajudar. A Vicki mostra Port Gellhorn para a Lucia e a apresenta ao Dunk, um traficante e usuário local que diz poder ajudá-las a conseguir o que precisam."
   },
   {
    "id": "m-moses",
@@ -1003,7 +1049,8 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Moses"
+   "original": "Moses",
+   "resumoJogo": "A Lucia conhece Moses Watkins, um mecânico local que dá um Slim Jim para ela e diz que pode negociar carros sem rastreador que ela levar para ele."
   },
   {
    "id": "m-new-look",
@@ -1070,7 +1117,7 @@
   },
   {
    "id": "m-daily-driver",
-   "titulo": "Carro do Dia a Dia",
+   "titulo": "Motorista da rodada",
    "capitulo": 2,
    "ordem": 11,
    "protagonistas": [
@@ -1089,7 +1136,9 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Daily Driver"
+   "original": "Daily Driver",
+   "tituloSite": "Carro do Dia a Dia",
+   "resumoJogo": "O Moses está de olho em um Canis Crawler e paga a Lucia para roubar o veículo para ele."
   },
   {
    "id": "m-behind-on-payments",
@@ -1119,7 +1168,7 @@
   },
   {
    "id": "m-slam-dunk",
-   "titulo": "Enterrada",
+   "titulo": "É Dunk que se recebe",
    "capitulo": 2,
    "ordem": 13,
    "protagonistas": [
@@ -1147,11 +1196,13 @@
       "url": "https://fandomwire.com/gta-6-all-missables-checklist-every-chapter/"
      }
     }
-   ]
+   ],
+   "tituloSite": "Enterrada",
+   "resumoJogo": "Dunk e Lucia sequestram o Dr. Bill, um médico local suspeito, para encontrar analgésicos seguros e legítimos para o Jason. O Dr. Bill marca uma reunião com os traficantes locais, Kolt e Associados, mas as coisas logo dão errado. O Dr. Bill morre e há um confronto com os Kolts. Eles levam os remédios para o Jason, que começa a se recuperar. O Dunk vira um contato para vendas locais de narcóticos."
   },
   {
    "id": "m-breakfast-run",
-   "titulo": "Café da Manhã",
+   "titulo": "Café da manhã pra viagem",
    "capitulo": 2,
    "ordem": 14,
    "protagonistas": [
@@ -1170,11 +1221,13 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Breakfast Run"
+   "original": "Breakfast Run",
+   "tituloSite": "Café da Manhã",
+   "resumoJogo": "Depois de passar um tempo em recuperação, Jason e Lucia saem para comer waffles no café da manhã. Depois de discutir a situação em que se encontram, os dois decidem roubar o restaurante, dando início a uma série de assaltos e roubos na zona rural de Leonida."
   },
   {
    "id": "m-coffee-break",
-   "titulo": "Pausa para o Café",
+   "titulo": "Pausa pro café",
    "capitulo": 2,
    "ordem": 15,
    "protagonistas": [
@@ -1194,7 +1247,9 @@
    },
    "premium": false,
    "edicao": null,
-   "original": "Coffee Break"
+   "original": "Coffee Break",
+   "tituloSite": "Pausa para o Café",
+   "resumoJogo": "Depois de vários assaltos, Jason e Lucia decidem continuar agindo juntos e roubar algo maior para se mudarem para Vice City e se hospedarem com o Dre'Quan, um amigo do Jason da época do ensino médio. Na cozinha do motel, eles discutem que pistas seguir quando saírem para fazer mais dinheiro no Distrito Kelly."
   },
   {
    "id": "m-prepare-for-vice-city",
@@ -5004,5 +5059,6 @@
   "Pick Up Shayna: o GTABase põe no Cap. III (depois de South Leonida Real Estate) e diz que também pode aparecer no Cap. IV; a FandomWire e a eGamers põem no Cap. IV, depois de Child's Play.",
   "Troféu Positive Mental Attitude: o GTABase diz que talvez dependa da meditação do Cap. I; a PowerPyx afirma que foi confirmado que não depende. Registrado como divergência no perdível de Down to Earth.",
   "Perdíveis x 100%: PowerPyx, GTABase e eGamers dizem que nada exigido para os 100% é perdível. Os perdíveis listados aqui são conteúdo único (armas, diálogos, missões com prazo), não requisitos."
- ]
+ ],
+ "_resumosJogo": "Títulos e resumos oficiais em PT-BR (campo resumoJogo) transcritos do menu Progresso > Resumo da história do jogo; ver data/resumos-jogo.json."
 }

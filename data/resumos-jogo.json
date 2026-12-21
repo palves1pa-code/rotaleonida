@@ -1,0 +1,303 @@
+{
+  "_fonte": "Resumo da história do jogo (menu Progresso, PT-BR), transcrito de vídeos enviados por jogador.",
+  "capitulos": {
+    "1": {
+      "titulo": null,
+      "total": 22
+    },
+    "2": {
+      "titulo": null,
+      "total": 10
+    }
+  },
+  "missoes": [
+    {
+      "id": null,
+      "capitulo": 1,
+      "posicao": 1,
+      "titulo": null,
+      "resumo": null,
+      "confianca": "baixa",
+      "motivo": "Item 1/22 nunca foi selecionado no vídeo; título e texto não visíveis (provavelmente anterior a Gone Fishing)."
+    },
+    {
+      "id": "m-gone-fishing",
+      "capitulo": 1,
+      "posicao": 2,
+      "titulo": "Tá nervoso? Vai pescar",
+      "resumo": "Quando uma operação de contrabando dá errado, o Jason precisa resgatar o Donnie dos Kingfishers no Vale Pelican. Ele volta para casa nas Keys e recebe uma ligação da Lucia, dizendo que será solta mais cedo.",
+      "confianca": "alta",
+      "motivo": "Gone Fishing: resgate de Donnie dos Kingfishers e ligação de Lucia"
+    },
+    {
+      "id": "m-gear-up",
+      "capitulo": 1,
+      "posicao": 3,
+      "titulo": "Preparativos",
+      "resumo": "O Jason vai até a Ammu-Nation local para pegar uma arma longa.",
+      "confianca": "alta",
+      "motivo": "Gear Up: Ammu-Nation para pegar arma longa"
+    },
+    {
+      "id": "m-just-a-scratch",
+      "capitulo": 1,
+      "posicao": 4,
+      "titulo": "Só um arranhão",
+      "resumo": "O Jason leva o Ganado dele até o Joey na Cuidados Automotivos Coastal para fazer consertos indispensáveis.",
+      "confianca": "alta",
+      "motivo": "Just a Scratch: Ganado na Coastal Auto Care"
+    },
+    {
+      "id": "m-lab-fees",
+      "capitulo": 1,
+      "posicao": 5,
+      "titulo": "Pendência química",
+      "resumo": "O Jason vai até uma loja de presentes (que é um negócio de fachada para um laboratório de ácido) para coletar aluguel para o Brian. Eles não têm dinheiro, então o Jason leva o produto.",
+      "confianca": "alta",
+      "motivo": "Lab Fees: aluguel de Brian na loja de souvenirs, fachada de laboratório"
+    },
+    {
+      "id": "m-unwanted-attention",
+      "capitulo": 1,
+      "posicao": 6,
+      "titulo": "Atenção indesejada",
+      "resumo": "Cal e Jason dirigem até Hamlet para recuperar um pagamento para o Brian. O pagamento está no porta-malas de um Imponte Phoenix no pátio de apreensões. O Jason recupera o carro, leva para uma Pay 'n' Spray e deixa no depósito do Brian.",
+      "confianca": "alta",
+      "motivo": "Unwanted Attention: Cal, Hamlet, pátio de apreensões"
+    },
+    {
+      "id": "m-pipework",
+      "capitulo": 1,
+      "posicao": 7,
+      "titulo": "Vê se desencana",
+      "resumo": "Enquanto cobra o aluguel da Mandy, uma das inquilinas do Brian, o Jason ajuda a fazer consertos na casa.",
+      "confianca": "alta",
+      "motivo": "Pipework: aluguel de Mandy e consertos na casa"
+    },
+    {
+      "id": "m-hey-arnold",
+      "capitulo": 1,
+      "posicao": 8,
+      "titulo": "Ei, Arnold!",
+      "resumo": "Como repercussão do encontro com os Kingfishers, o Brian é ignorado por Arnold, atravessador dele de longa data. Jason e Cal ajudam a rastreá-lo, o que leva a um confronto.",
+      "confianca": "alta",
+      "motivo": "Hey Arnold!: Arnold ignora Brian, Jason e Cal o rastreiam"
+    },
+    {
+      "id": "m-island-dreams",
+      "capitulo": 1,
+      "posicao": 9,
+      "titulo": "Island Dreams",
+      "resumo": "O Jason ajuda o Kenton levando uma despedida de solteiro para um mergulho em um naufrágio para encobrir uma caça ao tesouro. O mergulho dá errado, mas o Jason encontra um tesouro e concorda em trabalhar com o Kenton.",
+      "confianca": "alta",
+      "motivo": "Island Dreams: mergulho com Kenton em naufrágio"
+    },
+    {
+      "id": "m-feng-shui",
+      "capitulo": 1,
+      "posicao": 10,
+      "titulo": "Feng Shui",
+      "resumo": "Jason e Cal passam um tempo em casa enquanto arrumam os móveis para a chegada da Lucia. Jason passa o que pode ser sua última noite como solteirão.",
+      "confianca": "alta",
+      "motivo": "Feng Shui: Jason e Cal arrumam móveis para Lucia"
+    },
+    {
+      "id": "m-coming-home",
+      "capitulo": 1,
+      "posicao": 11,
+      "titulo": "De volta pra casa",
+      "resumo": "Quando a Lucia é solta da prisão, o Jason a leva até o Rusty Anchor para comemorar com amigos. Kat, a antiga colega de cela da Lucia, chega com Mattia, o namorado rico dela. A Lucia quer que o Jason trabalhe com o Mattia, mas uma briga atrapalha a noite. Jason e Lucia vão para casa dormir.",
+      "confianca": "alta",
+      "motivo": "Coming Home: Lucia solta, Rusty Anchor, Kat e Mattia"
+    },
+    {
+      "id": "m-buck-me",
+      "capitulo": 1,
+      "posicao": 12,
+      "titulo": "BuckMe",
+      "resumo": "Jason e Lucia tentam abrir uma conta conjunta no banco, mas a análise de crédito dos dois não é boa o suficiente. Então, eles acabam usando o aplicativo BuckMe.",
+      "confianca": "alta",
+      "motivo": "Buck Me: conta conjunta negada, app BuckMe"
+    },
+    {
+      "id": "m-clean-up-after-donnie",
+      "capitulo": 1,
+      "posicao": 13,
+      "titulo": "Limpando a bagunça do Donnie",
+      "resumo": "O Jason recupera um pacote que o Donnie entregou por engano nos Grassrivers quando estava bêbado.",
+      "confianca": "alta",
+      "motivo": "Clean Up After Donnie: pacote perdido nos Grassrivers"
+    },
+    {
+      "id": "m-down-to-earth",
+      "capitulo": 1,
+      "posicao": 14,
+      "titulo": "Caindo na real",
+      "resumo": "O Jason leva a Lucia em uma operação de contrabando no hidroavião do Brian, mas eles têm problemas com os novos fornecedores do Brian. Depois de entregar os pacotes com o avião, a Lucia percebe que perdeu ligações do agente da condicional. Ela e Jason voltam para casa bem a tempo.",
+      "confianca": "alta",
+      "motivo": "Down to Earth: contrabando no hidroavião com Lucia, agente da condicional"
+    },
+    {
+      "id": "m-clear-skies",
+      "capitulo": 1,
+      "posicao": 15,
+      "titulo": "Tempo bom",
+      "resumo": "Depois de escoltar furtivamente a mando do Brian um avião de contrabando chegando em Leonida, o Donnie convence o Jason a fazer uma parada não programada para vender produtos roubados para uma gangue de motoqueiros local. O plano do Donnie dá muito errado, mas o Jason os tira de lá com vida.",
+      "confianca": "alta",
+      "motivo": "Clear Skies: escolta de contrabando com Donnie, parada com motoqueiros"
+    },
+    {
+      "id": "m-day-release",
+      "capitulo": 1,
+      "posicao": 16,
+      "titulo": "Curtindo a liberdade",
+      "resumo": "O Mattia encontra Jason e Lucia no Rusty Anchor e um dos associados dele remove a tornozeleira da Lucia. Eles saem para se encontrar com a Kat e vários amigos do Mattia em um iate em Vice City e, depois, vão para a boate NINE1NINE. Na manhã seguinte, o Mattia oferece um serviço bem pago que envolve pegar uma bolsa em um armário no Centro de Informações dos Grassrivers, mas o Jason está desconfiado.",
+      "confianca": "alta",
+      "motivo": "Day Release: Rusty Anchor, iate de Mattia, oferta do armário"
+    },
+    {
+      "id": "m-swamped",
+      "capitulo": 1,
+      "posicao": 17,
+      "titulo": "Foi pro brejo",
+      "resumo": "O Jason se junta a Brian e Lori para resolver o conflito do Donnie com os Kingfishers. A reunião é uma emboscada. O Jason encontra o corpo do Donnie e, no tiroteio que se segue, a Lori é sequestrada. Brian e Jason atravessam os Grassrivers em perseguição, salvando a Lori. O Brian anuncia que vai se aposentar dos esquemas de contrabando. O Jason pensa se contará para a Lucia.",
+      "confianca": "alta",
+      "motivo": "Swamped: emboscada dos Kingfishers, morte de Donnie"
+    },
+    {
+      "id": "m-don-gone",
+      "capitulo": 1,
+      "posicao": 18,
+      "titulo": "Don sumiu",
+      "resumo": "Com o Donnie morto, o Brian pede para que o Jason passe no trailer do Donnie e faça parecer que o Donnie fugiu da cidade.",
+      "confianca": "alta",
+      "motivo": "Don Gone: trailer de Donnie, simular fuga"
+    },
+    {
+      "id": "m-recalibration",
+      "capitulo": 1,
+      "posicao": 19,
+      "titulo": "Recalibrando",
+      "resumo": "O Cal está deprimido após a morte do Donnie. Jason e Lucia o levam para pescar para animá-lo e prestar homenagem ao amigo falecido.",
+      "confianca": "alta",
+      "motivo": "Recalibration: pescaria com Cal após morte de Donnie"
+    },
+    {
+      "id": "m-tourist-trap",
+      "capitulo": 1,
+      "posicao": 20,
+      "titulo": "Armadilha de turista",
+      "resumo": "O Mattia diz que está tudo pronto para o serviço de coleta. Jason e Lucia, disfarçados de Mattia e Kat, pegam a bolsa em um armário no Centro de Informações dos Grassrivers, mas logo são presos. Todos são atacados por policiais corruptos e o Jason é ferido gravemente. Eles conseguem escapar com a bolsa e o Cal leva o Jason para o hospital.",
+      "confianca": "alta",
+      "motivo": "Tourist Trap: bolsa no armário do centro de informações, Jason ferido"
+    },
+    {
+      "id": "m-home-sweet-home",
+      "capitulo": 1,
+      "posicao": 21,
+      "titulo": "Nossa casa, nossa vida",
+      "resumo": "Com o Jason a caminho do hospital, a Lucia volta para casa para buscar as coisas dele, mas é atacada por homens mascarados à procura da bolsa que estava no armário. Ela escapa, mas a casa deles é incendiada.",
+      "confianca": "alta",
+      "motivo": "Home Sweet Home: Lucia volta para casa, mascarados, casa incendiada"
+    },
+    {
+      "id": "m-discharge-time",
+      "capitulo": 1,
+      "posicao": 22,
+      "titulo": "Paciente impaciente",
+      "resumo": "A Lucia corre para ver o Jason no Hospital de Vice City, mas os policiais corruptos e os homens mascarados estão lá e os querem mortos. Eles lutam para sair do local e fogem para o oeste, rumo ao Distrito Kelly.",
+      "confianca": "alta",
+      "motivo": "Discharge Time: fuga do hospital de Vice City"
+    },
+    {
+      "id": "m-whats-in-the-bag",
+      "capitulo": 2,
+      "posicao": 1,
+      "titulo": "O que tem na bolsa?",
+      "resumo": "O Jason acorda em um quarto de motel em Port Gellhorn, no qual a Lucia os hospedou. O policial corrupto do Centro de Informações, capitão Méndez, aparece no noticiário culpando a dupla pelo ataque. Eles olham dentro da bolsa que roubaram do armário e descobrem que ela contém uma estátua antiga e um disco rígido.",
+      "confianca": "alta",
+      "motivo": "What's in the Bag?: motel, estátua e disco rígido na bolsa"
+    },
+    {
+      "id": "m-ambulance-chaser",
+      "capitulo": 2,
+      "posicao": 2,
+      "titulo": "Caça-ambulância",
+      "resumo": "A Lucia quer se livrar da ambulância que ela usou para fugir do hospital e se depara com uma gangue tentando roubá-la.",
+      "confianca": "alta",
+      "motivo": "Ambulance Chaser: livrar-se da ambulância da fuga"
+    },
+    {
+      "id": "m-just-moved-in",
+      "capitulo": 2,
+      "posicao": 3,
+      "titulo": "Recém-chegados",
+      "resumo": "Com o Jason incapacitado, a Lucia pega alguns suprimentos em um posto de gasolina perto do motel.",
+      "confianca": "alta",
+      "motivo": "Just Moved In: Lucia compra suprimentos perto do motel"
+    },
+    {
+      "id": "m-girls-trip",
+      "capitulo": 2,
+      "posicao": 4,
+      "titulo": "Viagem das garotas",
+      "resumo": "O Jason está sofrendo por ter sido baleado e precisa de analgésicos. Depois de perguntar pelo motel, Lucia encontra Vicki, uma dançarina do Delights Cabaret, que pode ajudar. A Vicki mostra Port Gellhorn para a Lucia e a apresenta ao Dunk, um traficante e usuário local que diz poder ajudá-las a conseguir o que precisam.",
+      "confianca": "alta",
+      "motivo": "Girls' Trip: analgésicos, Vicki e Dunk"
+    },
+    {
+      "id": "m-moses",
+      "capitulo": 2,
+      "posicao": 5,
+      "titulo": "Moses",
+      "resumo": "A Lucia conhece Moses Watkins, um mecânico local que dá um Slim Jim para ela e diz que pode negociar carros sem rastreador que ela levar para ele.",
+      "confianca": "alta",
+      "motivo": "Moses: mecânico que negocia carros sem rastreador"
+    },
+    {
+      "id": "m-daily-driver",
+      "capitulo": 2,
+      "posicao": 6,
+      "titulo": "Motorista da rodada",
+      "resumo": "O Moses está de olho em um Canis Crawler e paga a Lucia para roubar o veículo para ele.",
+      "confianca": "alta",
+      "motivo": "Daily Driver: Moses quer um Canis Crawler roubado"
+    },
+    {
+      "id": "m-slam-dunk",
+      "capitulo": 2,
+      "posicao": 7,
+      "titulo": "É Dunk que se recebe",
+      "resumo": "Dunk e Lucia sequestram o Dr. Bill, um médico local suspeito, para encontrar analgésicos seguros e legítimos para o Jason. O Dr. Bill marca uma reunião com os traficantes locais, Kolt e Associados, mas as coisas logo dão errado. O Dr. Bill morre e há um confronto com os Kolts. Eles levam os remédios para o Jason, que começa a se recuperar. O Dunk vira um contato para vendas locais de narcóticos.",
+      "confianca": "alta",
+      "motivo": "Slam Dunk: Dunk, Dr. Bill e os Kolts"
+    },
+    {
+      "id": "m-breakfast-run",
+      "capitulo": 2,
+      "posicao": 8,
+      "titulo": "Café da manhã pra viagem",
+      "resumo": "Depois de passar um tempo em recuperação, Jason e Lucia saem para comer waffles no café da manhã. Depois de discutir a situação em que se encontram, os dois decidem roubar o restaurante, dando início a uma série de assaltos e roubos na zona rural de Leonida.",
+      "confianca": "alta",
+      "motivo": "Breakfast Run: café da manhã e roubo do restaurante"
+    },
+    {
+      "id": "m-coffee-break",
+      "capitulo": 2,
+      "posicao": 9,
+      "titulo": "Pausa pro café",
+      "resumo": "Depois de vários assaltos, Jason e Lucia decidem continuar agindo juntos e roubar algo maior para se mudarem para Vice City e se hospedarem com o Dre'Quan, um amigo do Jason da época do ensino médio. Na cozinha do motel, eles discutem que pistas seguir quando saírem para fazer mais dinheiro no Distrito Kelly.",
+      "confianca": "alta",
+      "motivo": "Coffee Break: após assaltos, plano de ir a Vice City com Dre'Quan"
+    },
+    {
+      "id": null,
+      "capitulo": 2,
+      "posicao": 10,
+      "titulo": "Caipiração",
+      "resumo": "O Wyman, um mecânico local, disse que há um grande prêmio em dinheiro no Clube de Lama Caipiração. Jason e Lucia vão até lá e conhecem um corredor local chamado Billy, que diz ter serviços para eles caso provem as habilidades deles em uma corrida.",
+      "confianca": "baixa",
+      "motivo": "Sem correspondente em missoes.json: Clube de Lama Caipiração, Wyman e Billy não aparecem na nossa lista"
+    }
+  ]
+}

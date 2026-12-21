@@ -38,7 +38,24 @@ export function CartaoMissao({ missao: m, concluida, onFechar, onAlternar, onVer
           {[m.protagonistas?.join(` ${t("e")} `), m.contato && t("Contato: {nome}", { nome: m.contato })].filter(Boolean).join(" · ")}
         </p>
       )}
-      {m.resumo ? <p>{m.resumo}</p> : <p className="dica">{t("Detalhes desta missão ainda não confirmados pelas nossas fontes.")}</p>}
+      {m.resumoJogo && idioma === "pt" && (
+        <div className="resumo-jogo">
+          <span className="rotulo-placa">{t("Resumo do jogo")}</span>
+          <p>{m.resumoJogo}</p>
+        </div>
+      )}
+      {m.resumo ? (
+        m.resumoJogo && idioma === "pt" ? (
+          <details className="resumo-mais">
+            <summary>{t("Mais detalhes")}</summary>
+            <p>{m.resumo}</p>
+          </details>
+        ) : (
+          <p>{m.resumo}</p>
+        )
+      ) : (
+        !m.resumoJogo && <p className="dica">{t("Detalhes desta missão ainda não confirmados pelas nossas fontes.")}</p>
+      )}
       {m.escolha && (
         <p className="selos">
           <span className="selo-escolha">{t("Escolha:")} {m.escolha}</span>
