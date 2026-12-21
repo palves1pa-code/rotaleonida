@@ -550,7 +550,7 @@ function secaoAtividades(): SecaoPg {
 }
 
 function secaoRoubos(): SecaoPg {
-  const abas = abasDoJogo("roubos", { roubos: [mapa("bancos"), mapa("cofres"), mapa("caixas-eletronicos")] });
+  const abas = abasDoJogo("roubos", { roubos: [mapa("bancos"), mapa("cofres"), mapa("caixas-eletronicos"), mapa("containers-scoop"), mapa("caixas-scoop")] });
   ligar(abas, {
     "Lojas de conveniência": ["lojas-assalto"], "Lojas de bebidas": ["lojas-assalto"], "Lanchonetes de fast-food": ["lojas-assalto", "lanchonetes"],
     Joalherias: ["joalherias"], "Lojas de penhores": ["penhores"], "Agências de empréstimo": ["agiotas"],

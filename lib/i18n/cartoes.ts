@@ -32,6 +32,11 @@ export const CARTOES: Dicionario = {
   "O que fazer aqui": { en: "What to do here", es: "Qué hacer aquí" },
   "Onde encontrar": { en: "Where to find it", es: "Dónde encontrarlo" },
   "Ver no Map Genie": { en: "View on Map Genie", es: "Ver en Map Genie" },
+  "Ver na GTABase": { en: "View on GTABase", es: "Ver en GTABase" },
+  "(gtabase.com), traduzido e usado com autorização. Mapa base: gtadb.org (CC BY 4.0)": {
+    en: "(gtabase.com), translated and used with permission. Base map: gtadb.org (CC BY 4.0)",
+    es: "(gtabase.com), traducido y usado con autorización. Mapa base: gtadb.org (CC BY 4.0)",
+  },
   "Missões aqui": { en: "Missions here", es: "Misiones aquí" },
   "Ampliar foto: {tipo}": { en: "Enlarge photo: {tipo}", es: "Ampliar foto: {tipo}" },
   "Foto: {tipo}": { en: "Photo: {tipo}", es: "Foto: {tipo}" },

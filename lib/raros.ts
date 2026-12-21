@@ -10,6 +10,8 @@ export interface FichaRaro {
   link: string;
   /** quantas fotos existem em /midia/r/{id}-{n}.webp */
   fotos?: number;
+  /** de onde vem a ficha (padrão: Map Genie) */
+  fonte?: "gtabase";
 }
 
 export const urlFotoRaro = (id: string, n = 1) => midia(`/midia/r/${id}-${n}.webp`);

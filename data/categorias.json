@@ -520,6 +520,34 @@
      "url": "https://mapgenie.io/grand-theft-auto-6/maps/leonida"
     },
     "ocultaPorPadrao": false
+   },
+   {
+    "id": "containers-scoop",
+    "nome": "Containers SCOOP",
+    "singular": "Container SCOOP",
+    "icone": "container",
+    "tags": [],
+    "palavras": [],
+    "oQueFazer": "Containers amarelos da SCOOP trancados com cadeado. Abrem com o Cut-Off Tool, liberado na história no capítulo 3. Alguns guardam veículos e armas únicas; outros, itens para vender. A ficha mostra o que a galera já achou dentro e quanto vale.",
+    "fonteOQueFazer": {
+     "titulo": "GTABase (gtabase.com), usado com autorização",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=scoop-container"
+    },
+    "ocultaPorPadrao": true
+   },
+   {
+    "id": "caixas-scoop",
+    "nome": "Caixas SCOOP",
+    "singular": "Caixa SCOOP",
+    "icone": "package",
+    "tags": [],
+    "palavras": [],
+    "oQueFazer": "Caixas de madeira da SCOOP: é só quebrar, sem ferramenta. O conteúdo é aleatório; a ficha mostra o que a galera já achou.",
+    "fonteOQueFazer": {
+     "titulo": "GTABase (gtabase.com), usado com autorização",
+     "url": "https://www.gtabase.com/gta-6/map/?feature=scoop-container"
+    },
+    "ocultaPorPadrao": true
    }
   ]
  },

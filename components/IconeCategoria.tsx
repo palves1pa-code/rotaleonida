@@ -1,5 +1,5 @@
 import type React from "react";
-import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Egg, Layers, Sparkles, Bird, Coins, ShipWheel, Watch, BookOpen, Radio, Paintbrush, Flower2, Rocket, Waves, Wind, Mountain, CreditCard, Vault, Siren, FlaskConical, Flag, Drone, Gamepad2, Fish, Dribbble, CircleDot, FlagTriangleRight, Warehouse, type LucideIcon } from "lucide-react";
+import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Egg, Layers, Sparkles, Bird, Coins, ShipWheel, Watch, BookOpen, Radio, Paintbrush, Flower2, Rocket, Waves, Wind, Mountain, CreditCard, Vault, Siren, FlaskConical, Flag, Drone, Gamepad2, Fish, Dribbble, CircleDot, FlagTriangleRight, Warehouse, Container, Package, type LucideIcon } from "lucide-react";
 import { CATEGORIA_POR_ID, corDaCategoria } from "@/lib/categorias";
 import type { CategoriaId } from "@/lib/tipos";
 
@@ -30,6 +30,8 @@ export const ICONES: Record<string, LucideIcon> = {
   "circle-dot": CircleDot,
   "flag-triangle-right": FlagTriangleRight,
   "warehouse": Warehouse,
+  "container": Container,
+  "package": Package,
   "anchor": Anchor,
   "banknote": Banknote,
   "beer": Beer,

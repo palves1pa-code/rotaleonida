@@ -288,6 +288,69 @@ for (const it of itensMG) {
   };
 }
 
+// ---- Containers e caixas SCOOP (GTABase, uso autorizado) ----
+// data/gtabase/scoop-bruto.json: pontos do mapa da GTABase (coordenadas do jogo, mesmas do gtadb).
+// data/gtabase/scoop.json: tradução, tipo, conteúdo achado pela comunidade e valor citado.
+// Fotos em public/midia/r/rv-sc-{id}-1.webp (mesmo esquema das fichas de raros).
+{
+  let bruto = [];
+  let trad = [];
+  try {
+    bruto = JSON.parse(await readFile(new URL("data/gtabase/scoop-bruto.json", raiz), "utf8"));
+    trad = JSON.parse(await readFile(new URL("data/gtabase/scoop.json", raiz), "utf8")).itens;
+  } catch {
+    /* sem dados da GTABase */
+  }
+  const tPorId = new Map(trad.map((t) => [t.id, t]));
+  const nomeVeic = new Map((await ler("data/veiculos.json")).veiculos.map((v) => [v.id, v]));
+  const pontoMG = new Map(pontos.filter((p) => p.id.startsWith("rv-")).map((p) => [p.id, p]));
+  const dolar = (n) => "$" + n.toLocaleString("pt-BR");
+  let n = 0;
+  for (const b of bruto) {
+    const t = tPorId.get(b.id);
+    if (!t) continue;
+    const categoria = t.tipo === "caixa" ? "caixas-scoop" : "containers-scoop";
+    const id = `rv-sc-${b.id}`;
+    const { x, y } = b;
+    const poligono = areaDoPonto(x, y);
+    const base = slugify(`${t.tipo === "caixa" ? "caixa-scoop" : "container-scoop"}-${poligono?.name ?? poligono?.municipality ?? "leonida"}`);
+    const k = (slugsUsados.get(base) ?? 0) + 1;
+    slugsUsados.set(base, k);
+    pontos.push({
+      id, origemId: id, slug: k === 1 ? base : `${base}-${k}`, nome: t.nome, rua: null,
+      bairro: poligono && poligono.name !== poligono.municipality ? poligono.name : null,
+      regiao: poligono?.municipality ?? poligono?.name ?? null, condado: poligono?.county ?? null,
+      area: poligono?.name ?? null, categoria, camada: "leonida",
+      coords: { x, y }, lngLat: jogoParaLngLat(x, y), lugarReal: null,
+      status: { interior: false, demolido: false, fechado: false, naoConfirmado: false },
+      descricao: t.descricao, fotos: [], capitulo: categoria === "containers-scoop" ? 3 : null, spoiler: 0,
+      premium: false, temPagina: false, fonte: "gtabase", atualizadoEm: null,
+    });
+    const ficha = [];
+    ficha.push(["Como abrir", categoria === "containers-scoop" ? "Cut-Off Tool (alicate liberado no capítulo 3)" : "Quebrar a caixa (sem ferramenta)"]);
+    if (t.conteudo?.length) ficha.push([t.aleatorio ? "Já acharam dentro" : "Dentro", t.conteudo.join(", ")]);
+    else if (t.aleatorio) ficha.push(["Dentro", "Conteúdo aleatório"]);
+    const v = t.veiculo ? nomeVeic.get(t.veiculo) : null;
+    if (v) {
+      ficha.push(["Veículo", v.nome]);
+      if (v.venda) ficha.push(["Venda do veículo", dolar(v.venda)]);
+    }
+    if (t.arma && pontoMG.get(t.arma)) ficha.push(["Arma", pontoMG.get(t.arma).nome]);
+    if (t.valor) ficha.push(["Valor citado", `até ${dolar(t.valor)}`]);
+    if (b.shot_by) ficha.push(["Foto", `${b.shot_by} (GTABase)`]);
+    const temFoto = existsSync(new URL(`public/midia/r/${id}-1.webp`, raiz));
+    raros[id] = {
+      onde: t.descricao,
+      ficha,
+      link: `https://www.gtabase.com/gta-6/map/?feature=scoop-container`,
+      fonte: "gtabase",
+      ...(temFoto ? { fotos: 1 } : {}),
+    };
+    n++;
+  }
+  if (bruto.length) console.log(`GTABase SCOOP: ${n} de ${bruto.length} pontos`);
+}
+
 // ---- Lojas de armas: estoque, serviços e armas exclusivas vendidas em cada uma ----
 // A loja do Map Genie é ligada ao nosso ponto de loja de armas/penhores mais próximo
 // (até 90 unidades); sem ponto por perto, vira um ponto novo na categoria "armas".

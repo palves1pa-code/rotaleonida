@@ -1,0 +1,4693 @@
+{
+  "itens": [
+    {
+      "id": "weapon-spawn-010",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "No fim do prédio destruído, atrás do negócio de drogas que deu errado. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram bombas adesivas, coquetéis molotov, granadas de fragmentação e dinheiro.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Coquetéis molotov",
+        "Granadas de fragmentação",
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "weapon-spawn-053",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armas e explosivos)",
+      "descricao": "Caixa de madeira que dá para quebrar. Conteúdo aleatório: jogadores encontraram uma Hillinger Boomer, um Hauners H-AT, bombas adesivas, granadas ou só munição.",
+      "conteudo": [
+        "Hillinger Boomer",
+        "Hauners H-AT",
+        "Bombas adesivas",
+        "Granadas",
+        "Munição"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-003",
+      "tipo": "container",
+      "nome": "Container SCOOP (ilha)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Um container amarelo na ilha.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-004",
+      "tipo": "container",
+      "nome": "Container SCOOP (arsenal)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Um container cheio de armas na ilha.",
+      "conteudo": [
+        "Armas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "yellow-loot-box-037",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP: Lummox County #5",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou 4 pacotes de ácido (cerca de $190 cada).",
+      "conteudo": [
+        "4 pacotes de ácido"
+      ],
+      "aleatorio": true,
+      "valor": 760,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "yellow-loot-box-039",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP: Lummox County #6",
+      "descricao": "Na beira d'água. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram coquetéis molotov, bombas adesivas, Zombix, adrenalina e cigarros.",
+      "conteudo": [
+        "Coquetéis molotov",
+        "Bombas adesivas",
+        "Zombix",
+        "Adrenalina",
+        "Cigarros"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-005",
+      "tipo": "container",
+      "nome": "Container SCOOP (kit car do Wyman)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Com o Wyman's Classic Cars (Ultimate Edition), há um Reynolds Kit Car dentro; caso contrário, ele guarda só fliperamas e máquinas de venda quebrados, que não dá para saquear.",
+      "conteudo": [
+        "Reynolds Kit Car (veículo, com Wyman's Classic Cars)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": "reynolds-revival-kit-car",
+      "arma": null
+    },
+    {
+      "id": "scoop-container-006",
+      "tipo": "container",
+      "nome": "Container SCOOP: Mariana County",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-007",
+      "tipo": "container",
+      "nome": "Container SCOOP (cais)",
+      "descricao": "No cais. Abra com o Cut-Off Tool (alicate do capítulo 3); um jogador encontrou bombas adesivas dentro. Também há uma caixa de saque amarela lá dentro, sobre a mesa.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Caixa de saque amarela"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-008",
+      "tipo": "container",
+      "nome": "Container SCOOP (barco)",
+      "descricao": "No barco. Abra com o Cut-Off Tool (alicate do capítulo 3); um jogador encontrou cocaína dentro. O barco com o container nem sempre aparece.",
+      "conteudo": [
+        "Cocaína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "hidden-package-090",
+      "tipo": "container",
+      "nome": "Container SCOOP: Kelly County",
+      "descricao": "Container de carga SCOOP: abra com o Cut-Off Tool (alicate do capítulo 3). Liberado no capítulo 3 (Cut-Off Tool).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-009",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP: Hamlet",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou coquetéis molotov.",
+      "conteudo": [
+        "Coquetéis molotov"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-010",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP: Kelly County #2",
+      "descricao": "Atrás do container vermelho. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "weapon-spawn-092",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma caixa de madeira marrom debaixo do galpão aberto, entre os prédios. Conteúdo aleatório: jogadores encontraram charutos, suprimentos médicos, coquetéis molotov ou bombas adesivas.",
+      "conteudo": [
+        "Charutos",
+        "Suprimentos médicos",
+        "Coquetéis molotov",
+        "Bombas adesivas"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-011",
+      "tipo": "container",
+      "nome": "Container SCOOP (armazém de iates)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "hidden-package-116",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (debaixo da ponte)",
+      "descricao": "Debaixo da ponte, ao lado do container azul.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-012",
+      "tipo": "container",
+      "nome": "Containers SCOOP (trator de esteira)",
+      "descricao": "Use o trator de esteira para mover os outros containers de carga.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-013",
+      "tipo": "container",
+      "nome": "Containers SCOOP (dois)",
+      "descricao": "Abra-os com o Cut-Off Tool (alicate do capítulo 3). Um deles está bloqueado com madeira: avance com um veículo contra ela para conseguir entrar.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-014",
+      "tipo": "container",
+      "nome": "Container SCOOP: Ambrosia",
+      "descricao": "No terreno logo ao lado do esconderijo. Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-015",
+      "tipo": "container",
+      "nome": "Container SCOOP: Hamlet #2",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "hidden-package-126",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (ao lado do galpão)",
+      "descricao": "Uma caixa de madeira SCOOP depois da esquina, ao lado de um galpão. Conteúdo aleatório: jogadores encontraram cocaína.",
+      "conteudo": [
+        "Cocaína"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-016",
+      "tipo": "container",
+      "nome": "Container SCOOP: Ambrosia #2",
+      "descricao": "No pátio atrás dos tratores, ao lado do galpão vermelho. Abra com o Cut-Off Tool (alicate do capítulo 3). Há uma pilha de caminhões na frente do container.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-017",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Atrás dos prédios, no canto. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-018",
+      "tipo": "container",
+      "nome": "Container SCOOP: Gellhorn International Raceway",
+      "descricao": "Escondido atrás de alguns fardos grandes: mova-os com um veículo.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-019",
+      "tipo": "container",
+      "nome": "Container SCOOP (campo de futebol)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-020",
+      "tipo": "container",
+      "nome": "Container SCOOP (sobre os containers azuis)",
+      "descricao": "Em cima de alguns containers azuis: você precisa de um veículo maior para subir. Um jogador encontrou uma moto retrô, drogas e uma revista dentro.",
+      "conteudo": [
+        "Moto retrô (veículo)",
+        "Drogas",
+        "Revista"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-021",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP: Balsero",
+      "descricao": "No andar de cima. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-024",
+      "tipo": "container",
+      "nome": "Container SCOOP: Ambrosia #3",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-025",
+      "tipo": "container",
+      "nome": "Containers SCOOP (2)",
+      "descricao": "Dois containers próximos um do outro. Abra-os com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-026",
+      "tipo": "container",
+      "nome": "Container SCOOP: Thrillbilly Mud Club",
+      "descricao": "Do outro lado do rio, em frente à rampa de salto.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-027",
+      "tipo": "container",
+      "nome": "Container SCOOP: Kelly County #3",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-028",
+      "tipo": "container",
+      "nome": "Container SCOOP: Hamlet #3",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Caixas bloqueiam a porta: avance com um veículo contra elas. Lá dentro, empurre o que estiver na frente e pule por cima dos paletes de Pisswasser: há uma caixa de saque amarela no fundo.",
+      "conteudo": [
+        "Caixa de saque amarela"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-030",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP: Thrillbilly Mud Club #2",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou um pouco de dinheiro.",
+      "conteudo": [
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-031",
+      "tipo": "container",
+      "nome": "Container SCOOP: Mariana County #2",
+      "descricao": "Mova alguns caixotes com a empilhadeira.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-022",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP: Lummox County",
+      "descricao": "Na beira d'água. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: pode conter equipamento de mergulho.",
+      "conteudo": [
+        "Equipamento de mergulho"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-032",
+      "tipo": "container",
+      "nome": "Container SCOOP: Lummox County #3",
+      "descricao": "Cheio de armas e munição.",
+      "conteudo": [
+        "Armas",
+        "Munição"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-033",
+      "tipo": "container",
+      "nome": "Container SCOOP (muscle car)",
+      "descricao": "Há um muscle car clássico dentro. Jogadores relatam um Bravado Bullion Gauntlet dentro.",
+      "conteudo": [
+        "Bravado Bullion Gauntlet (veículo)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-034",
+      "tipo": "container",
+      "nome": "Container SCOOP (drogas)",
+      "descricao": "Um estoque de drogas dentro.",
+      "conteudo": [
+        "Drogas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-035",
+      "tipo": "container",
+      "nome": "Container SCOOP: Port Gellhorn",
+      "descricao": "Ao lado do prédio grande no aeroporto.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-036",
+      "tipo": "container",
+      "nome": "Container SCOOP: Decor District",
+      "descricao": "Ao lado do prédio. Muitas joias dentro.",
+      "conteudo": [
+        "Joias"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-037",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP: Lummox County #4",
+      "descricao": "Na praia. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-038",
+      "tipo": "container",
+      "nome": "Container SCOOP: Kelly County #4",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-039",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (prédio com a lareira)",
+      "descricao": "Atrás do prédio com a lareira. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou munição de foguete.",
+      "conteudo": [
+        "Munição de foguete"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-040",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás do prédio)",
+      "descricao": "Nos fundos do prédio, em frente à van. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram coquetéis molotov.",
+      "conteudo": [
+        "Coquetéis molotov"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-041",
+      "tipo": "container",
+      "nome": "Container SCOOP (esconderijo de armas)",
+      "descricao": "Mova a caçamba verde com um trator de esteira e abra o container com o Cut-Off Tool (alicate do capítulo 3): um enorme esconderijo de armas.",
+      "conteudo": [
+        "Armas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-042",
+      "tipo": "container",
+      "nome": "Container SCOOP: Port Gellhorn #2",
+      "descricao": "Um jogador encontrou um Monster Futo dentro.",
+      "conteudo": [
+        "Monster Futo (veículo)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": "karin-monster-futo",
+      "arma": null
+    },
+    {
+      "id": "scoop-container-043",
+      "tipo": "container",
+      "nome": "Container SCOOP: Kelly County #5",
+      "descricao": "Nos fundos do prédio.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-044",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-045",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (Hillinger Boomer)",
+      "descricao": "Na praia. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou uma Hillinger Boomer.",
+      "conteudo": [
+        "Hillinger Boomer"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-049",
+      "tipo": "container",
+      "nome": "Container SCOOP: Dalton Island",
+      "descricao": "No telhado do prédio.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-050",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (quintal do Dunk)",
+      "descricao": "No quintal do Dunk. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram uma escopeta Shrewsbury Hobo, um lança-granadas Deever Tech GLR40 e um AT-T.",
+      "conteudo": [
+        "Escopeta Shrewsbury Hobo",
+        "Lança-granadas Deever Tech GLR40",
+        "AT-T"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-051",
+      "tipo": "container",
+      "nome": "Container SCOOP: Hamlet #4",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-052",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Conteúdo aleatório: jogadores encontraram bombas adesivas, coquetéis molotov, um buggy, uma Maibatsu Sanchez ou um Dinka Verus.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Coquetéis molotov",
+        "Buggy (veículo)",
+        "Maibatsu Sanchez (veículo)",
+        "Dinka Verus (veículo)"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-053",
+      "tipo": "container",
+      "nome": "Container SCOOP: Mount Kalaga",
+      "descricao": "Atrás do celeiro.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-054",
+      "tipo": "container",
+      "nome": "Container SCOOP (ácido)",
+      "descricao": "Ácido (droga) dentro.",
+      "conteudo": [
+        "Ácido"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-055",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (lançador HAT)",
+      "descricao": "Entre os dois prédios atrás da loja. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [
+        "Lançador HAT"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-057",
+      "tipo": "container",
+      "nome": "Container SCOOP (canteiro de obras)",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-058",
+      "tipo": "container",
+      "nome": "Container SCOOP: Crosstown",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-059",
+      "tipo": "container",
+      "nome": "Container SCOOP (equipamento de mergulho)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Equipamento de mergulho e uma chave inglesa dentro. Há coisas bloqueando a porta: empurre-as com um carro.",
+      "conteudo": [
+        "Equipamento de mergulho",
+        "Chave inglesa"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-060",
+      "tipo": "container",
+      "nome": "Container SCOOP: Ambrosia #4",
+      "descricao": "Escondido por prédios abandonados.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-061",
+      "tipo": "container",
+      "nome": "Container SCOOP: Port Gellhorn #3",
+      "descricao": "Debaixo de outros containers; caixas bloqueiam a porta: mova-as com o trator de esteira que fica ali perto.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-062",
+      "tipo": "container",
+      "nome": "Container SCOOP: Bayside",
+      "descricao": "Em cima de outros containers.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-063",
+      "tipo": "container",
+      "nome": "Container SCOOP: Thrillbilly Mud Club #3",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Lá dentro, no galpão de tijolos (a baia mais à direita), numa prateleira de servidores, um jogador encontrou a carta Chico Bonez (Backyard Wrestling).",
+      "conteudo": [
+        "Carta Chico Bonez (Backyard Wrestling)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-064",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "Dentro do armazém. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou coquetéis molotov.",
+      "conteudo": [
+        "Coquetéis molotov"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-065",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-067",
+      "tipo": "container",
+      "nome": "Container SCOOP (Big Pine)",
+      "descricao": "Fora da estrada, na zona de construção abandonada. Dentro: uma cela de tortura e um espaço de moradia.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-068",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Um jogador encontrou drogas dentro.",
+      "conteudo": [
+        "Drogas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-069",
+      "tipo": "container",
+      "nome": "Container SCOOP (plataforma tesoura)",
+      "descricao": "Use a plataforma tesoura para alcançá-lo; ele fica do outro lado. Um jogador encontrou uma arma, colete à prova de balas e explosivos dentro.",
+      "conteudo": [
+        "Arma",
+        "Colete à prova de balas",
+        "Explosivos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-070",
+      "tipo": "container",
+      "nome": "Container SCOOP ($330)",
+      "descricao": "Só uma pequena caixa amarela com dinheiro dentro.",
+      "conteudo": [
+        "Dinheiro"
+      ],
+      "aleatorio": false,
+      "valor": 330,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-071",
+      "tipo": "caixa",
+      "nome": "Caixa de madeira (dinheiro)",
+      "descricao": "Um jogador encontrou dinheiro na caixa.",
+      "conteudo": [
+        "Dinheiro"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-072",
+      "tipo": "container",
+      "nome": "Container SCOOP (VCIA)",
+      "descricao": "Container amarelo: use a empilhadeira para mover as caixas e abri-lo.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-073",
+      "tipo": "container",
+      "nome": "Container SCOOP (pátio de apreensão)",
+      "descricao": "À direita, ao lado dos outros containers.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-074",
+      "tipo": "container",
+      "nome": "Container SCOOP (atrás do entulho)",
+      "descricao": "Primeiro tire algumas coisas do caminho. Lá dentro, exploda o botijão de propano: aí dá para pegar o dinheiro dos caixas eletrônicos. Conteúdo aleatório: jogadores também encontraram cogumelos e maconha.",
+      "conteudo": [
+        "Dinheiro (caixas eletrônicos)",
+        "Cogumelos",
+        "Maconha"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-075",
+      "tipo": "container",
+      "nome": "Container SCOOP (atrás do bar)",
+      "descricao": "Atrás do bar. Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-076",
+      "tipo": "container",
+      "nome": "Container SCOOP (barco)",
+      "descricao": "No barco, bem em frente ao canteiro de obras.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-077",
+      "tipo": "container",
+      "nome": "Container SCOOP (operários)",
+      "descricao": "No canteiro de obras na ponta leste da ilha, ao lado da casa sobre rodas. Se entulho de obra bloquear as portas, tire-o com o trator de esteira estacionado no terreno. Jogadores encontraram várias armas dentro, incluindo um lança-granadas.",
+      "conteudo": [
+        "Armas",
+        "Lança-granadas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-078",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás da loja de armas)",
+      "descricao": "Nos fundos da loja de armas. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou um lança-granadas no capítulo 2.",
+      "conteudo": [
+        "Lança-granadas"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-080",
+      "tipo": "container",
+      "nome": "Container SCOOP (ferrovia)",
+      "descricao": "Nos trilhos, atrás dos vagões de carga.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-081",
+      "tipo": "container",
+      "nome": "Container SCOOP ($332)",
+      "descricao": "Um jogador encontrou $332 dentro. Outro jogador encontrou bombas adesivas e uma chave inglesa.",
+      "conteudo": [
+        "Dinheiro ($332)",
+        "Bombas adesivas",
+        "Chave inglesa"
+      ],
+      "aleatorio": false,
+      "valor": 332,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-082",
+      "tipo": "container",
+      "nome": "Container SCOOP (canteiro de obras)",
+      "descricao": "Na zona de construção.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-083",
+      "tipo": "container",
+      "nome": "Container SCOOP (Decor District)",
+      "descricao": "À direita do grande prédio branco, dentro do terreno cercado, ao lado de um container vermelho. Conteúdo aleatório: jogadores encontraram muitas cartas diferentes aqui, além de um pouco de dinheiro.",
+      "conteudo": [
+        "Cartas colecionáveis",
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-084",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (garagem)",
+      "descricao": "Uma caixa de madeira SCOOP numa garagem grande em que dá para entrar.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-086",
+      "tipo": "container",
+      "nome": "Container SCOOP (container azul)",
+      "descricao": "Atrás do container azul.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-087",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (vagão de trem)",
+      "descricao": "No vagão de trem. Disponível no capítulo 2.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-088",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram ácido e maconha.",
+      "conteudo": [
+        "Ácido",
+        "Maconha"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-089",
+      "tipo": "container",
+      "nome": "Container SCOOP (canteiro de obras)",
+      "descricao": "No canteiro de obras.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-093",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Mova o objeto que bloqueia a porta.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-095",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (granadas de fragmentação)",
+      "descricao": "Encostada no container do outro lado do estacionamento. Um jogador encontrou granadas de fragmentação dentro.",
+      "conteudo": [
+        "Granadas de fragmentação"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-099",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (madeireira)",
+      "descricao": "Na madeireira. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram bombas adesivas e coquetéis molotov. Disponível no capítulo 2.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Coquetéis molotov"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-100",
+      "tipo": "container",
+      "nome": "Container SCOOP (posto de gasolina)",
+      "descricao": "Ao lado do posto de gasolina.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-102",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (estufa)",
+      "descricao": "Na estufa. Um jogador encontrou dinheiro.",
+      "conteudo": [
+        "Dinheiro"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-101",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (vagão de trem)",
+      "descricao": "Dentro do vagão de trem azul abandonado. Um jogador encontrou 3 vapes Driip.",
+      "conteudo": [
+        "3 vapes Driip"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-098",
+      "tipo": "container",
+      "nome": "Container SCOOP (empilhadeira)",
+      "descricao": "Coisas pesadas o bloqueiam: tire-as com a empilhadeira.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-097",
+      "tipo": "container",
+      "nome": "Container SCOOP (barcaça)",
+      "descricao": "Na barcaça.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-096",
+      "tipo": "container",
+      "nome": "Container SCOOP (caçamba)",
+      "descricao": "Ao lado da caçamba.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-094",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (garagem)",
+      "descricao": "Abra a garagem e entre.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-092",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (fechada)",
+      "descricao": "Uma caixa de madeira fechada.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-091",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (Pawn & Gun)",
+      "descricao": "Nos fundos da Pawn & Gun.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-090",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (drogas)",
+      "descricao": "Uma caixa de madeira fechada com algumas drogas.",
+      "conteudo": [
+        "Drogas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-103",
+      "tipo": "container",
+      "nome": "Container SCOOP (estacionamento)",
+      "descricao": "Há um container SCOOP encostado no lado leste do prédio, no estacionamento. Tem um Oubliette Coquette dentro.",
+      "conteudo": [
+        "Oubliette Coquette (veículo)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": "invetero-oubliette-coquette",
+      "arma": null
+    },
+    {
+      "id": "scoop-container-105",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (maconha, armazém)",
+      "descricao": "Num armazém. Um jogador encontrou maconha.",
+      "conteudo": [
+        "Maconha"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-107",
+      "tipo": "caixa",
+      "nome": "Caixas SCOOP (2)",
+      "descricao": "Duas caixas lá dentro.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-106",
+      "tipo": "container",
+      "nome": "Container SCOOP (empilhadeira)",
+      "descricao": "Alguns paletes na frente dele podem ser movidos com a empilhadeira (ou o caminhão) que fica ali perto. Conteúdo aleatório: jogadores encontraram maconha, ácido, cocaína, joias e dinheiro.",
+      "conteudo": [
+        "Maconha",
+        "Ácido",
+        "Cocaína",
+        "Joias",
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-104",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (beco)",
+      "descricao": "No beco.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-109",
+      "tipo": "container",
+      "nome": "Container SCOOP (estação de tratamento de água)",
+      "descricao": "Use uma empilhadeira ou uma escavadeira para tirar os objetos do caminho. Um jogador encontrou fuzis e munição dentro.",
+      "conteudo": [
+        "Fuzis",
+        "Munição"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-114",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Um jogador encontrou aqui um Cypher com pintura de chamas.",
+      "conteudo": [
+        "Cypher com pintura de chamas (veículo)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-116",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-115",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (fazenda)",
+      "descricao": "Ao lado das máquinas agrícolas. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-108",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "No lado esquerdo do galpão, ao lado dos paletes. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-113",
+      "tipo": "container",
+      "nome": "Container SCOOP (plataforma flutuante)",
+      "descricao": "Na plataforma flutuante, atrás de todos os containers.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-112",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Entre dois containers. Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-111",
+      "tipo": "container",
+      "nome": "Container SCOOP (igreja)",
+      "descricao": "No mato, à direita da entrada da igreja. Abra com o Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou joias dentro.",
+      "conteudo": [
+        "Joias"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-117",
+      "tipo": "container",
+      "nome": "Container SCOOP (cais)",
+      "descricao": "Container perto da água, com alguns objetos na frente da porta que precisam ser movidos com a empilhadeira ou de outro jeito.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-118",
+      "tipo": "container",
+      "nome": "Container SCOOP (cais, segundo)",
+      "descricao": "Há um segundo container entre as armadilhas de lagosta e a caçamba; encontrei joias nos dois containers desta área.",
+      "conteudo": [
+        "Joias"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-119",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (fundos da loja)",
+      "descricao": "Nos fundos da loja; contém Drip Vape (3).",
+      "conteudo": [
+        "3 Drip Vapes"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-120",
+      "tipo": "container",
+      "nome": "Container SCOOP (navio amarelo, Crude Islands)",
+      "descricao": "Contém um fliperama e 2 tijolos de cocaína dentro de uma máquina de lavar.",
+      "conteudo": [
+        "Fliperama",
+        "2 tijolos de cocaína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-121",
+      "tipo": "caixa",
+      "nome": "Container SCOOP (navio amarelo, caixote de joias)",
+      "descricao": "No grande navio amarelo em Crude Islands. Contém um caixote de madeira com joias.",
+      "conteudo": [
+        "Joias"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-122",
+      "tipo": "container",
+      "nome": "Container SCOOP (precisa de empilhadeira)",
+      "descricao": "Você vai precisar de uma empilhadeira.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-123",
+      "tipo": "container",
+      "nome": "Container SCOOP (lança-granadas)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Tinha um lança-granadas.",
+      "conteudo": [
+        "Lança-granadas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-124",
+      "tipo": "container",
+      "nome": "Container SCOOP (explosivos)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Tinha explosivos.",
+      "conteudo": [
+        "Explosivos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-125",
+      "tipo": "container",
+      "nome": "Container SCOOP (Cut-Off Tool)",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Tinha remédios.",
+      "conteudo": [
+        "Remédios"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-126",
+      "tipo": "container",
+      "nome": "Container SCOOP (kits médicos)",
+      "descricao": "Tinha só kits médicos.",
+      "conteudo": [
+        "Kits médicos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-127",
+      "tipo": "container",
+      "nome": "Container SCOOP (fábrica)",
+      "descricao": "À direita da escavadeira amarela.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-128",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (ao lado da bancada)",
+      "descricao": "Lá dentro, perto da bancada.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-129",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (cigarros)",
+      "descricao": "Cigarros dentro.",
+      "conteudo": [
+        "Cigarros"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-130",
+      "tipo": "container",
+      "nome": "Container SCOOP (sobre a pilha de containers)",
+      "descricao": "Em cima de uma pilha de containers. Tinha um Western Sandblasted Cliffhanger.",
+      "conteudo": [
+        "Western Sandblasted Cliffhanger (veículo)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-131",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-132",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "Lá dentro, ao lado do tanque IBC.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-133",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (garagem, joias)",
+      "descricao": "Na garagem; joias dentro.",
+      "conteudo": [
+        "Joias"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-134",
+      "tipo": "container",
+      "nome": "Containers SCOOP (2)",
+      "descricao": "Há 2 containers aqui. Os operários vão chamar a polícia e atacar você.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-135",
+      "tipo": "container",
+      "nome": "Container SCOOP (arma rara)",
+      "descricao": "Tinha uma arma rara.",
+      "conteudo": [
+        "Arma rara"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-136",
+      "tipo": "container",
+      "nome": "Container SCOOP (canteiro de obras)",
+      "descricao": "Seguranças atacam você aqui. Conteúdo aleatório: jogadores encontraram bombas adesivas, C4, coquetéis molotov, joias, um Cliffhanger '72 ou nada.",
+      "conteudo": [
+        "Bombas adesivas",
+        "C4",
+        "Coquetéis molotov",
+        "Joias",
+        "Cliffhanger '72 (veículo)"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-137",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém da marina)",
+      "descricao": "Dentro do armazém.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-138",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (entrada do armazém da marina)",
+      "descricao": "Perto da entrada.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-139",
+      "tipo": "container",
+      "nome": "Container SCOOP ($3.000)",
+      "descricao": "Dá para atirar no botijão de propano para tirar os destroços. Você vai ganhar 3 estrelas de procurado, mas há $3.000 em ácido dentro.",
+      "conteudo": [
+        "Ácido ($3.000)"
+      ],
+      "aleatorio": false,
+      "valor": 3000,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-140",
+      "tipo": "container",
+      "nome": "Container SCOOP (guindaste)",
+      "descricao": "Você precisa esperar que o abaixem com o guindaste.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-141",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (doca de carga da Sahara Arena)",
+      "descricao": "Dentro da Sahara Arena, na doca de carga.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-142",
+      "tipo": "container",
+      "nome": "Container SCOOP (barras de chocolate)",
+      "descricao": "Tem barras de chocolate dentro.",
+      "conteudo": [
+        "Barras de chocolate"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-143",
+      "tipo": "container",
+      "nome": "Container SCOOP (3 tijolos de cocaína)",
+      "descricao": "Você precisa usar o elevador ou fazer parkour pelos containers ao lado. Encontrei um revólver especial Cargo H&L .38 e 3 tijolos de cocaína dentro.",
+      "conteudo": [
+        "Revólver Cargo H&L .38",
+        "3 tijolos de cocaína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": "rv-eec6c764a2"
+    },
+    {
+      "id": "scoop-container-144",
+      "tipo": "container",
+      "nome": "Container SCOOP (equipamento de mergulho)",
+      "descricao": "Tem equipamento de mergulho dentro.",
+      "conteudo": [
+        "Equipamento de mergulho"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-145",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (garagem do carro de drift)",
+      "descricao": "Na garagem com o carro de drift. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou bombas adesivas.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-146",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (visível da água)",
+      "descricao": "Ao pé da rocha, visível da água. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-147",
+      "tipo": "container",
+      "nome": "Containers SCOOP",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-148",
+      "tipo": "container",
+      "nome": "Containers SCOOP (terreno baldio)",
+      "descricao": "No extremo do terreno baldio, em frente ao pontão.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-149",
+      "tipo": "container",
+      "nome": "Container SCOOP (North Dalton Island)",
+      "descricao": "Entre o trailer azul e o desafio de drone.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-150",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (North Dalton Island)",
+      "descricao": "Caixa SCOOP entre a van do drone e o container.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-151",
+      "tipo": "container",
+      "nome": "Container SCOOP (espalhador de esterco BF Bandito)",
+      "descricao": "Num container ao lado do Bravado.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-152",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás do galpão vermelho)",
+      "descricao": "Atrás do galpão vermelho. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-153",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (cocaína)",
+      "descricao": "Caixa com cocaína.",
+      "conteudo": [
+        "Cocaína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-154",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (beira da estrada)",
+      "descricao": "Na beira da estrada. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-155",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Um jogador encontrou remédios dentro.",
+      "conteudo": [
+        "Remédios"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-156",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Cocaína numa caixa dentro do container. Empurre as caixas com um veículo grande para entrar no container.",
+      "conteudo": [
+        "Cocaína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-157",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-158",
+      "tipo": "container",
+      "nome": "Container SCOOP (use o Cut-Off Tool)",
+      "descricao": "Precisa do Cut-Off Tool (alicate do capítulo 3); perto do estacionamento.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-160",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Perto do prédio azul.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-161",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Ao lado do estádio e do prédio dos Jackals. Perto do container azul.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-162",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (entrada dos fundos)",
+      "descricao": "Entre pelos fundos. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-164",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Perto do carro branco, entre os dois prédios.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-165",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-166",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Em frente aos containers de carga.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-167",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "No canteiro de obras.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-172",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram uma carta colecionável e um pouco de dinheiro dentro.",
+      "conteudo": [
+        "Carta colecionável",
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-168",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "No beco atrás do prédio. Um jogador encontrou um galão de combustível e uma barra de proteína.",
+      "conteudo": [
+        "Galão de combustível",
+        "Barra de proteína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-169",
+      "tipo": "container",
+      "nome": "Container SCOOP (explosivos)",
+      "descricao": "Container SCOOP perto dos paletes de madeira. Tinha uma caixa de granadas de fragmentação.",
+      "conteudo": [
+        "Granadas de fragmentação"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-170",
+      "tipo": "container",
+      "nome": "Container SCOOP (pátio ferroviário)",
+      "descricao": "Container SCOOP no pátio ferroviário. Para mim, tinha uma caixa de explosivos.",
+      "conteudo": [
+        "Explosivos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-173",
+      "tipo": "container",
+      "nome": "Container SCOOP (Gellhorn Raceway)",
+      "descricao": "Dentro do Gellhorn International Raceway, atrás da estação de recarga. Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-174",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "Dentro do armazém, ao lado das caixas de papelão perto das portas da garagem. Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-175",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (garagem)",
+      "descricao": "Na garagem. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-176",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Destrua os cilindros de gás para liberar a porta.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-178",
+      "tipo": "container",
+      "nome": "Container SCOOP (atrás do motel)",
+      "descricao": "No pátio atrás do motel.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-179",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás do celeiro)",
+      "descricao": "Atrás do celeiro. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-180",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (coquetéis molotov)",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou coquetéis molotov.",
+      "conteudo": [
+        "Coquetéis molotov"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-181",
+      "tipo": "container",
+      "nome": "Container SCOOP (parque de trailers)",
+      "descricao": "Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-182",
+      "tipo": "container",
+      "nome": "Container SCOOP (Peacock Estates)",
+      "descricao": "No canto sudeste do canteiro de obras.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-183",
+      "tipo": "container",
+      "nome": "Container SCOOP (bloqueado)",
+      "descricao": "Tire a escavadeira do caminho para liberar a porta.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-184",
+      "tipo": "container",
+      "nome": "Container SCOOP (no barco)",
+      "descricao": "No barco. Jogadores também encontraram caixas SCOOP com joias e com cocaína no navio e no cais aqui.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-185",
+      "tipo": "container",
+      "nome": "Container SCOOP (beira da estrada, Mount Kalaga)",
+      "descricao": "Na beira da estrada.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-186",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (praia)",
+      "descricao": "Na praia. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou a carta Lucky (Delights).",
+      "conteudo": [
+        "Carta Lucky (Delights)"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-187",
+      "tipo": "container",
+      "nome": "Container SCOOP (topo do prédio)",
+      "descricao": "No topo do prédio: use as escadas da obra.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-188",
+      "tipo": "container",
+      "nome": "Container SCOOP (joias)",
+      "descricao": "Joias dentro do container. A revista Trigger Happy também está aqui. Você precisa do Cut-Off Tool (alicate do capítulo 3) para abri-lo.",
+      "conteudo": [
+        "Joias",
+        "Revista Trigger Happy"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-189",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás da loja de cítricos)",
+      "descricao": "Atrás da loja de cítricos, no posto de gasolina.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-190",
+      "tipo": "container",
+      "nome": "Container SCOOP (centro comercial)",
+      "descricao": "No pátio do centro comercial.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-192",
+      "tipo": "container",
+      "nome": "Container SCOOP (cervejas e caixa de dinheiro)",
+      "descricao": "Um container SCOOP grande com cervejas e uma caixinha de dinheiro.",
+      "conteudo": [
+        "Cervejas",
+        "Dinheiro"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-193",
+      "tipo": "container",
+      "nome": "Container SCOOP (kits médicos)",
+      "descricao": "Um jogador encontrou itens de cura dentro.",
+      "conteudo": [
+        "Itens de cura"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-194",
+      "tipo": "container",
+      "nome": "Container SCOOP (carteira)",
+      "descricao": "Só uma carteira dentro, mas há uma caixa com um lança-granadas ali perto.",
+      "conteudo": [
+        "Carteira"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-195",
+      "tipo": "container",
+      "nome": "Container SCOOP (cocaína)",
+      "descricao": "Mova o caixote com uma empilhadeira: cocaína dentro.",
+      "conteudo": [
+        "Cocaína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-196",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (galpão)",
+      "descricao": "Dentro do galpão.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-198",
+      "tipo": "container",
+      "nome": "Container SCOOP (canteiro de obras, 14º andar)",
+      "descricao": "No 14º andar do prédio em construção.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-199",
+      "tipo": "caixa",
+      "nome": "Container SCOOP (bloqueado por caixotes)",
+      "descricao": "Perto da torre grande, bloqueado por caixotes. Use o Focus.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-200",
+      "tipo": "container",
+      "nome": "Container SCOOP (depósito de barcos)",
+      "descricao": "No depósito de barcos. Um jogador encontrou equipamento de mergulho dentro.",
+      "conteudo": [
+        "Equipamento de mergulho"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-201",
+      "tipo": "container",
+      "nome": "Container SCOOP (coquetéis molotov)",
+      "descricao": "Coquetéis molotov dentro. Use o trator de esteira do canteiro de obras.",
+      "conteudo": [
+        "Coquetéis molotov"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-202",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (placa de Marshland)",
+      "descricao": "Perto da placa de Marshland. Um jogador encontrou uma barra de proteína dentro.",
+      "conteudo": [
+        "Barra de proteína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-203",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (dois tijolos de cocaína)",
+      "descricao": "Uma caixa SCOOP com dois tijolos de cocaína de $1.200. Também é uma parada da missão Boobie Time: não pegue durante essa missão, porque dá bug e você perde o item.",
+      "conteudo": [
+        "2 tijolos de cocaína"
+      ],
+      "aleatorio": false,
+      "valor": 2400,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-204",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou uma carteira.",
+      "conteudo": [
+        "Carteira"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-205",
+      "tipo": "container",
+      "nome": "Container SCOOP (topo da pilha)",
+      "descricao": "Em cima dos containers, depois do salto acrobático.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-206",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (ilha)",
+      "descricao": "Na beira d'água, perto do ponto onde você leva um dardo de zarabatana. Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-207",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Fica a leste da Industrial Weed Grow, em cima de outros containers industriais. Destrua os destroços atirando no botijão de propano na frente.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-212",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (coquetéis molotov)",
+      "descricao": "Um jogador encontrou coquetéis molotov dentro.",
+      "conteudo": [
+        "Coquetéis molotov"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-209",
+      "tipo": "container",
+      "nome": "Container SCOOP (empilhadeira)",
+      "descricao": "Mova os caixotes na frente dele com a paleteira/empilhadeira que fica ao lado e depois abra. Um jogador encontrou comprimidos numa caixa dentro.",
+      "conteudo": [
+        "Comprimidos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-210",
+      "tipo": "container",
+      "nome": "Container SCOOP (bloqueado)",
+      "descricao": "Há coisas bloqueando: mova-as com um caminhão ou uma empilhadeira.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-213",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás dos degraus)",
+      "descricao": "Um pouco escondida atrás dos degraus.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-208",
+      "tipo": "container",
+      "nome": "Container SCOOP (armas)",
+      "descricao": "Cheio de armas. Perto da tenda da corrida de drones.",
+      "conteudo": [
+        "Armas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-214",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (oficina mecânica)",
+      "descricao": "Na parede, dentro da oficina mecânica.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-215",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-216",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (área de depósito)",
+      "descricao": "Uma caixa menor dentro da área de depósito.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-217",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (canteiro de obras)",
+      "descricao": "No canto do canteiro de obras.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-308",
+      "tipo": "container",
+      "nome": "Container SCOOP (cocaína)",
+      "descricao": "2 sacos de cocaína ($400 cada).",
+      "conteudo": [
+        "2 sacos de cocaína"
+      ],
+      "aleatorio": false,
+      "valor": 800,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-309",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Container SCOOP com dinheiro dentro.",
+      "conteudo": [
+        "Dinheiro"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-310",
+      "tipo": "container",
+      "nome": "Container SCOOP (carga)",
+      "descricao": "Dentro do container de carga.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-311",
+      "tipo": "container",
+      "nome": "Containers SCOOP 12.5",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-346",
+      "tipo": "container",
+      "nome": "Container SCOOP (convés do porta-containers)",
+      "descricao": "No convés do pequeno navio porta-containers, numa pilha com os outros containers. Nem sempre está lá: muitos jogadores encontraram o navio vazio.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-347",
+      "tipo": "container",
+      "nome": "Container SCOOP (6º andar)",
+      "descricao": "No 6º andar. Um jogador encontrou charutos Macizo dentro.",
+      "conteudo": [
+        "Charutos Macizo"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-313",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (doca de carga)",
+      "descricao": "Uma caixa SCOOP bem na doca de carga, com charutos.",
+      "conteudo": [
+        "Charutos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-314",
+      "tipo": "container",
+      "nome": "Container SCOOP (sala de tortura)",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-348",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (quintal dos fundos da Hog House)",
+      "descricao": "Caixa de madeira no quintal dos fundos, ao lado do container vermelho.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-349",
+      "tipo": "container",
+      "nome": "Container SCOOP (estacionamento a leste do cemitério)",
+      "descricao": "No pequeno estacionamento a leste do cemitério.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-315",
+      "tipo": "container",
+      "nome": "Container SCOOP (atrás de um barril de óleo)",
+      "descricao": "Empurre o barril de óleo para fora do caminho para alcançá-lo.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-316",
+      "tipo": "container",
+      "nome": "Containers SCOOP (atrás das toras)",
+      "descricao": "Na serraria, atrás das toras.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-317",
+      "tipo": "container",
+      "nome": "Container SCOOP (Southside)",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-318",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Na barcaça; bombas adesivas.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-319",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram um arpão e uma pistola sinalizadora.",
+      "conteudo": [
+        "Arpão",
+        "Pistola sinalizadora"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-320",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (na grama)",
+      "descricao": "Uma caixa de madeira SCOOP na grama. Conteúdo aleatório: um jogador encontrou adrenalina e kits médicos.",
+      "conteudo": [
+        "Adrenalina",
+        "Kits médicos"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-321",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Perto da cerca.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-350",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (celeiro)",
+      "descricao": "No celeiro, no canto direito dos fundos.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-322",
+      "tipo": "container",
+      "nome": "Container SCOOP (no topo da pilha)",
+      "descricao": "Em cima de outros 3 containers. Precisa de um helicóptero para chegar.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-323",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Muitas armas, munição, granadas de fragmentação e um colete à prova de balas.",
+      "conteudo": [
+        "Armas",
+        "Munição",
+        "Granadas de fragmentação",
+        "Colete à prova de balas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-324",
+      "tipo": "container",
+      "nome": "Container SCOOP (carro)",
+      "descricao": "Carro dentro do container.",
+      "conteudo": [
+        "Carro (veículo)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-325",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Fica atrás do caminhão mais próximo do prédio.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-326",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás da casa)",
+      "descricao": "Um jogador encontrou um lança-granadas aqui. Disponível a partir do capítulo 1.",
+      "conteudo": [
+        "Lança-granadas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-327",
+      "tipo": "container",
+      "nome": "Container SCOOP (barco)",
+      "descricao": "Do barco, a sudeste.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-328",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (garagem vermelha)",
+      "descricao": "Dentro da garagem de alumínio e vermelha. Conteúdo aleatório: jogadores encontraram bombas adesivas, coquetéis molotov ou dinheiro.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Coquetéis molotov",
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-329",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás dos containers)",
+      "descricao": "Atrás de alguns containers.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-330",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (garagem)",
+      "descricao": "Uma pequena caixa de madeira que dá para quebrar, à esquerda de quem entra na garagem. O conteúdo pode mudar: um jogador encontrou dois tijolos de cocaína.",
+      "conteudo": [
+        "2 tijolos de cocaína"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-331",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (cocaína)",
+      "descricao": "Pule a cerca ao lado do silo, para cima dos paletes: a caixa fica no meio do pátio. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou cocaína.",
+      "conteudo": [
+        "Cocaína"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-332",
+      "tipo": "container",
+      "nome": "Containers SCOOP (3)",
+      "descricao": "Há 3 aqui, e dá para ver todos da estrada. Todos os operários e seguranças vão atacar você.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-333",
+      "tipo": "container",
+      "nome": "Container SCOOP (3 caixas eletrônicos)",
+      "descricao": "Três caixas eletrônicos dentro: atire neles para arrombá-los.",
+      "conteudo": [
+        "3 caixas eletrônicos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-334",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (bombas adesivas)",
+      "descricao": "Encontrada nos fundos da garagem.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-335",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram bombas adesivas e um kit de trauma.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Kit de trauma"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-336",
+      "tipo": "container",
+      "nome": "Container SCOOP (ferro-velho de Over River)",
+      "descricao": "Contém um Dinka Donk Verus.",
+      "conteudo": [
+        "Dinka Donk Verus (veículo)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": "dinka-donk-verus",
+      "arma": null
+    },
+    {
+      "id": "scoop-container-352",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma caixa de madeira SCOOP com bombas adesivas dentro.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-338",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Atrás do prédio do outro lado da rua do Aunt Zola's Soul Food. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-353",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma caixa de madeira com bombas adesivas dentro.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-340",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Debaixo do viaduto, perto dos containers de carga amarelos. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-341",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Entre o poste de energia e o container verde. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-342",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "No estacionamento, numa pilha de containers.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-343",
+      "tipo": "container",
+      "nome": "Container SCOOP (Maibatsu Royal Sanchez)",
+      "descricao": "Container de carga com um veículo dentro.",
+      "conteudo": [
+        "Maibatsu Royal Sanchez (veículo)"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": "maibatsu-royal-sanchez",
+      "arma": null
+    },
+    {
+      "id": "scoop-container-344",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Atrás do prédio, ao lado de alguns blocos de pavimento.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-345",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Saque aleatório dentro.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-218",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-219",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-220",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-221",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-222",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-223",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-224",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-225",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (canteiro de obras)",
+      "descricao": "Uma pequena caixa de madeira que dá para quebrar: no canto nordeste do canteiro de obras, atrás dos tubos de concreto. Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-226",
+      "tipo": "caixa",
+      "nome": "Caixas SCOOP (pátio da prisão)",
+      "descricao": "Caixas de madeira na grama, em frente a um prédio dentro da prisão de Hamlet. Conteúdo aleatório: um jogador encontrou cocaína e barras de chocolate. Você ganha nível de procurado aqui.",
+      "conteudo": [
+        "Cocaína",
+        "Barras de chocolate"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-227",
+      "tipo": "caixa",
+      "nome": "Caixas SCOOP (3)",
+      "descricao": "Três caixas de madeira SCOOP: basta quebrá-las, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-229",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-230",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram granadas e uma granada de luz.",
+      "conteudo": [
+        "Granadas",
+        "Granada de luz"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-231",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-232",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-233",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás do mini mercado)",
+      "descricao": "Uma pequena caixa de madeira que dá para quebrar: no depósito atrás do mini mercado, ao lado dos caixotes de frutas. Conteúdo aleatório (jogadores encontraram uma barra de proteína).",
+      "conteudo": [
+        "Barra de proteína"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-234",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-235",
+      "tipo": "caixa",
+      "nome": "Caixas SCOOP (2)",
+      "descricao": "Duas caixas de madeira SCOOP: basta quebrá-las, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-236",
+      "tipo": "caixa",
+      "nome": "Caixas SCOOP (telhado da prisão)",
+      "descricao": "Duas caixas de madeira no telhado de um prédio dentro da prisão de Hamlet. Conteúdo aleatório: um jogador encontrou cristal e cigarros. Você ganha nível de procurado aqui.",
+      "conteudo": [
+        "Cristal",
+        "Cigarros"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-237",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-238",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-239",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-240",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-241",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "Uma caixa de madeira SCOOP dentro do armazém. Conteúdo aleatório: jogadores encontraram comprimidos, um kit de primeiros socorros e Zombix.",
+      "conteudo": [
+        "Comprimidos",
+        "Kit de primeiros socorros",
+        "Zombix"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-242",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Dentro de um container azul. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram coquetéis molotov e dinheiro.",
+      "conteudo": [
+        "Coquetéis molotov",
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-243",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-244",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-245",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-246",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "No primeiro andar do prédio em construção. Caixa SCOOP pequena: não precisa do Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-247",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-248",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-249",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório. Ela costuma ter coquetéis molotov.",
+      "conteudo": [
+        "Coquetéis molotov"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-250",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-251",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-252",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-253",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-254",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-255",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram bombas adesivas e dinheiro.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-256",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Na área de construção. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou bombas adesivas.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-257",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-258",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-259",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-261",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-262",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram uma escopeta Hobo e um lança-granadas.",
+      "conteudo": [
+        "Escopeta Hobo",
+        "Lança-granadas"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-263",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-264",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra), sem precisar do Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-265",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "A leste do avião. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram um lança-granadas e uma pistola sinalizadora.",
+      "conteudo": [
+        "Lança-granadas",
+        "Pistola sinalizadora"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-266",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-267",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-268",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-269",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-270",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-272",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou bombas adesivas.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-273",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-274",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (galpão)",
+      "descricao": "Uma pequena caixa de madeira debaixo do galpão, ao lado do campo. Jogadores encontraram um galão de combustível dentro.",
+      "conteudo": [
+        "Galão de combustível"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-276",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma caixa; não precisa do Cut-Off Tool (alicate do capítulo 3). Um jogador encontrou bombas adesivas dentro.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-277",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-278",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-279",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma pequena caixa de madeira no posto da Guarda Costeira: basta quebrá-la. Vá pelos fundos sem ser visto, porque há um guarda ao lado dela. Jogadores encontraram 3 tijolos de cocaína dentro.",
+      "conteudo": [
+        "3 tijolos de cocaína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-281",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram bombas adesivas e dinheiro.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Dinheiro"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-283",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-284",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-285",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-287",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-288",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma caixa de madeira SCOOP.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-289",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-290",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-291",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-292",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma caixa de madeira SCOOP. Conteúdo aleatório: jogadores encontraram dinheiro ou maçãs.",
+      "conteudo": [
+        "Dinheiro",
+        "Maçãs"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-293",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-294",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma caixa de madeira SCOOP na grama. Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-295",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-296",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-297",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la (por exemplo, com um pé de cabra), sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-298",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-299",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (pilhas de paletes)",
+      "descricao": "Uma caixa de madeira SCOOP perto das pilhas de paletes. Conteúdo aleatório: um jogador encontrou bombas adesivas.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-300",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Uma caixa de madeira SCOOP.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-301",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram bombas adesivas e coquetéis molotov.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Coquetéis molotov"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-302",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-303",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-304",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-305",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-306",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa SCOOP pequena: basta quebrá-la (por exemplo, com um pé de cabra).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-307",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Abra com o Cut-Off Tool (alicate do capítulo 3).",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-355",
+      "tipo": "container",
+      "nome": "Container SCOOP (trilhos do trem)",
+      "descricao": "Perto dos trilhos do trem.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "weapon-spawn-236",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (edifício-garagem)",
+      "descricao": "No edifício-garagem. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: jogadores encontraram bombas adesivas e coquetéis molotov.",
+      "conteudo": [
+        "Bombas adesivas",
+        "Coquetéis molotov"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-356",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "Uma pequena caixa de madeira que dá para quebrar: na ponta leste do armazém menor. Conteúdo aleatório (um jogador encontrou uma pistola sinalizadora).",
+      "conteudo": [
+        "Pistola sinalizadora"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-357",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (ao lado do prédio de metal)",
+      "descricao": "Ao lado do prédio de metal, perto do caminhão. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-358",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (peças de carro)",
+      "descricao": "Abra com uma alavanca. Debaixo de um abrigo à beira d'água, entre um barril azul e uma barreira de concreto amarela. Peças de carro e saque dentro.",
+      "conteudo": [
+        "Peças de carro",
+        "Saque"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-359",
+      "tipo": "container",
+      "nome": "Container SCOOP (caixa amarela e pá)",
+      "descricao": "Uma caixa amarela com dinheiro e uma pá dentro.",
+      "conteudo": [
+        "Dinheiro",
+        "Pá"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-360",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (hidroaviões de Flamingo Island)",
+      "descricao": "Dois sacos de maconha dentro.",
+      "conteudo": [
+        "2 sacos de maconha"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-361",
+      "tipo": "container",
+      "nome": "Container SCOOP (suprimentos médicos)",
+      "descricao": null,
+      "conteudo": [
+        "Suprimentos médicos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-362",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-363",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás do alambrado)",
+      "descricao": "No canto atrás do alambrado. Contém peças de quadriciclo.",
+      "conteudo": [
+        "Peças de quadriciclo"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-364",
+      "tipo": "container",
+      "nome": "Container SCOOP (sobre outros containers)",
+      "descricao": "Em cima de outros containers.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-366",
+      "tipo": "container",
+      "nome": "Container SCOOP (Cuban Hermes)",
+      "descricao": "O container SCOOP ao lado do Albany Cuban Hermes.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": "albany-cuban-hermes",
+      "arma": null
+    },
+    {
+      "id": "scoop-container-367",
+      "tipo": "container",
+      "nome": "Container SCOOP (madeireira)",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-368",
+      "tipo": "container",
+      "nome": "Container SCOOP (explosivos)",
+      "descricao": null,
+      "conteudo": [
+        "Explosivos"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-369",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "Dentro do armazém.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-370",
+      "tipo": "container",
+      "nome": "Container SCOOP (aeroporto)",
+      "descricao": null,
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-371",
+      "tipo": "container",
+      "nome": "Container SCOOP (Duke 556)",
+      "descricao": "Contém um fuzil de assalto Duke 556.",
+      "conteudo": [
+        "Fuzil de assalto Duke 556"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-372",
+      "tipo": "container",
+      "nome": "Container SCOOP (bombas adesivas)",
+      "descricao": "Principalmente bombas adesivas.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-373",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (munição de sniper)",
+      "descricao": "Munição de sniper.",
+      "conteudo": [
+        "Munição de sniper"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-374",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (baia do depósito de barcos)",
+      "descricao": "Atrás da terceira baia do depósito de barcos.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-375",
+      "tipo": "container",
+      "nome": "Container SCOOP (munição)",
+      "descricao": "Na lateral de um hangar.",
+      "conteudo": [
+        "Munição"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-376",
+      "tipo": "container",
+      "nome": "Container SCOOP (cerveja)",
+      "descricao": "Um container SCOOP cheio de cerveja.",
+      "conteudo": [
+        "Cerveja"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-378",
+      "tipo": "container",
+      "nome": "Container SCOOP (bombas adesivas)",
+      "descricao": "Um jogador encontrou bombas adesivas dentro.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-380",
+      "tipo": "container",
+      "nome": "Container SCOOP (barco)",
+      "descricao": "No barco.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-381",
+      "tipo": "container",
+      "nome": "Container SCOOP (barco, outro lado)",
+      "descricao": "Do outro lado do barco.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-382",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (praia)",
+      "descricao": "Na praia. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-383",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (cais)",
+      "descricao": "No cais. Um jogador encontrou cocaína nela.",
+      "conteudo": [
+        "Cocaína"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-384",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Um jogador encontrou um pouco de cocaína dentro (o conteúdo é aleatório).",
+      "conteudo": [
+        "Cocaína"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-385",
+      "tipo": "container",
+      "nome": "Container SCOOP",
+      "descricao": "Um jogador encontrou dois tijolos de cocaína dentro (o conteúdo é aleatório).",
+      "conteudo": [
+        "2 tijolos de cocaína"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-386",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "Em frente ao armazém.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-387",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (barco de carga)",
+      "descricao": "Uma pequena caixa SCOOP perto de um barco de carga, com um pouco de dinheiro dentro.",
+      "conteudo": [
+        "Dinheiro"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-390",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (telhado)",
+      "descricao": "No telhado.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-391",
+      "tipo": "caixa",
+      "nome": "Caixas SCOOP (2)",
+      "descricao": "Duas caixas SCOOP dentro do container.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-392",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (debaixo do escritório)",
+      "descricao": "Debaixo do escritório. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-393",
+      "tipo": "container",
+      "nome": "Container SCOOP (barco)",
+      "descricao": "No barco.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-394",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (charutos)",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório: um jogador encontrou charutos.",
+      "conteudo": [
+        "Charutos"
+      ],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-401",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém principal)",
+      "descricao": "No armazém principal: pela porta de enrolar da frente, perto das prateleiras à direita. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-396",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (bombas adesivas)",
+      "descricao": "Um jogador encontrou bombas adesivas nela.",
+      "conteudo": [
+        "Bombas adesivas"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-397",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (ao lado do carrinho de carga)",
+      "descricao": "Uma caixa de madeira SCOOP do lado de fora do prédio, ao lado de um carrinho de carga: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-416",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-398",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém do hospital, perto das lixeiras vermelhas)",
+      "descricao": "No armazém do hospital, atrás das lixeiras vermelhas. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-399",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (depósito do hospital, perto dos tambores)",
+      "descricao": "Dentro do depósito do hospital, atrás dos tambores amarelos de resíduos. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-400",
+      "tipo": "container",
+      "nome": "Container SCOOP (entrada do armazém)",
+      "descricao": "Na entrada do armazém. Abra com o Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-402",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-403",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (atrás das caçambas)",
+      "descricao": "No estacionamento abandonado, atrás das caçambas na extrema direita. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-404",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (estoque da loja)",
+      "descricao": "No estoque da loja. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-405",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-406",
+      "tipo": "caixa",
+      "nome": "Caixas SCOOP (2)",
+      "descricao": "Duas caixas de madeira SCOOP lado a lado: basta quebrá-las, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-407",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém da Guarda Nacional)",
+      "descricao": "Dentro do armazém, mais para o lado norte. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-417",
+      "tipo": "container",
+      "nome": "Container SCOOP (barcaça de carga)",
+      "descricao": "Na barcaça de carga, com uma cama dentro. Abra com o Cut-Off Tool (alicate do capítulo 3). Um jogador encontrou dinheiro dentro.",
+      "conteudo": [
+        "Dinheiro"
+      ],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-408",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-409",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém)",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-410",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (armazém da Lando Corp)",
+      "descricao": "Nos fundos do armazém, à direita da recepção. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-411",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (oficina)",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-412",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (ao norte do prédio)",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-413",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-418",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (portas de enrolar No Parking)",
+      "descricao": "Entre as portas de enrolar com placa de No Parking, atrás do caminhão com o barco. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-414",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (dentro de um container)",
+      "descricao": "Dentro do container no fundo do terreno. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-415",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (doca de carga)",
+      "descricao": "Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-419",
+      "tipo": "container",
+      "nome": "Containers SCOOP (2)",
+      "descricao": "Debaixo dos containers da Navitrak no pátio do porto. Abra-os com o Cut-Off Tool (alicate do capítulo 3). Operários e seguranças vão atacar você.",
+      "conteudo": [],
+      "aleatorio": false,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    },
+    {
+      "id": "scoop-container-420",
+      "tipo": "caixa",
+      "nome": "Caixa SCOOP (lixeiras azuis)",
+      "descricao": "Encostada na parede branca e azul, ao lado das lixeiras azuis. Caixa de madeira SCOOP: basta quebrá-la, sem precisar do Cut-Off Tool (alicate do capítulo 3). Conteúdo aleatório.",
+      "conteudo": [],
+      "aleatorio": true,
+      "valor": null,
+      "veiculo": null,
+      "arma": null
+    }
+  ]
+}

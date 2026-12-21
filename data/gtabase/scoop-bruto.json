@@ -1,0 +1,4123 @@
+[
+ {
+  "id": "weapon-spawn-010",
+  "name": "SCOOP Crate",
+  "x": -1826,
+  "y": -2855,
+  "description": "At the end of the destroyed building, behind the drug deal gone wrong. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found sticky bombs, Molotovs, frag grenades and cash.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-sticky-bombs-weapon-spawn-83fa1aba-320.webp",
+  "shot_by": "Gafgarion11",
+  "images": null
+ },
+ {
+  "id": "weapon-spawn-053",
+  "name": "SCOOP Crate (weapons and explosives)",
+  "x": -2657,
+  "y": 1363,
+  "description": "A wooden crate you can break open. Contents are random: members found a Hillinger Boomer, a Hauners H-AT, sticky bombs, grenades or just ammo.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-hillinger-boomer-weapon-spawn-f57090d0-320.webp",
+  "shot_by": "Luis Guerrero",
+  "images": null
+ },
+ {
+  "id": "scoop-container-003",
+  "name": "SCOOP Container (island)",
+  "x": -8091,
+  "y": -6793,
+  "description": "Open it with the Cut-Off Tool. A yellow container on the island.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-island-scoop-container-9e7af3e2-320.webp",
+  "shot_by": "KaltSchneller",
+  "images": null
+ },
+ {
+  "id": "scoop-container-004",
+  "name": "SCOOP Container (armory)",
+  "x": -7996,
+  "y": -6650,
+  "description": "Open it with the Cut-Off Tool. A container full of guns on the island.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-armory-scoop-container-1891f7f7-320.webp",
+  "shot_by": "KaltSchneller",
+  "images": null
+ },
+ {
+  "id": "yellow-loot-box-037",
+  "name": "SCOOP Crate: Lummox County #5",
+  "x": -5310,
+  "y": 7342,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found 4 acid packs (about $190 each).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-yellow-loot-box-yellow-loot-box-f03a8acb-320.webp",
+  "shot_by": "Blake McGuire",
+  "images": null
+ },
+ {
+  "id": "yellow-loot-box-039",
+  "name": "SCOOP Crate: Lummox County #6",
+  "x": -4240,
+  "y": 9415,
+  "description": "On the shore. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found Molotov cocktails, sticky bombs, Zombix, adrenaline and cigarettes.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-lummox-county-6-scoop-container-cb2e0f61-320.webp",
+  "shot_by": "Guyem Guyem",
+  "images": null
+ },
+ {
+  "id": "scoop-container-005",
+  "name": "SCOOP Container (Wyman kit car)",
+  "x": -7752,
+  "y": 3174,
+  "description": "Open it with the Cut-Off Tool. With Wyman's Classic Cars (Ultimate Edition) there is a Reynolds Kit Car inside: otherwise it holds only broken arcade and vending machines you can't loot.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-wyman-kit-car-scoop-container-7d004a24-320.webp",
+  "shot_by": "KaltSchneller",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-wyman-kit-car-scoop-container-5698138e.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-wyman-kit-car-scoop-container-5698138e-320.webp",
+    "shot_by": "Adel Al"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-006",
+  "name": "SCOOP Container: Mariana County",
+  "x": -3949,
+  "y": -4111,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-mariana-county-scoop-container-9a0f4b91-320.webp",
+  "shot_by": "Tarun",
+  "images": null
+ },
+ {
+  "id": "scoop-container-007",
+  "name": "SCOOP Container (dock)",
+  "x": -7735,
+  "y": -6554,
+  "description": "On the dock. Open it with the Cut-Off Tool; a member found sticky bombs inside. There is also a yellow loot box inside, on the table.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-dock-scoop-container-752ee45d-320.webp",
+  "shot_by": "KaltSchneller",
+  "images": null
+ },
+ {
+  "id": "scoop-container-008",
+  "name": "SCOOP Container (boat)",
+  "x": -7499,
+  "y": -6513,
+  "description": "On the boat. Open it with the Cut-Off Tool; a member found cocaine inside. The boat with the container does not always spawn.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-boat-scoop-container-dc78e990-320.webp",
+  "shot_by": "David Pires",
+  "images": null
+ },
+ {
+  "id": "hidden-package-090",
+  "name": "SCOOP Container: Kelly County",
+  "x": -3890,
+  "y": 3004,
+  "description": "SCOOP shipping container: open it with the cut-off tool.; Unlocked: Chapter 3 (cut-off tool)",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-shipping-container-hidden-package-51dafc63-320.webp",
+  "shot_by": "Cameron Salazar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-009",
+  "name": "SCOOP Crate: Hamlet",
+  "x": -2333,
+  "y": -3565,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found Molotov cocktails.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-69b3c61c-320.webp",
+  "shot_by": "RhetoricalGambit",
+  "images": null
+ },
+ {
+  "id": "scoop-container-010",
+  "name": "SCOOP Crate: Kelly County #2",
+  "x": -5711,
+  "y": 4252,
+  "description": "Behind the red container. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-kelly-county-2-scoop-container-e87ac469-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "weapon-spawn-092",
+  "name": "SCOOP Crate",
+  "x": -6383,
+  "y": -6246,
+  "description": "A brown wooden crate under the open shed, between the buildings. Contents are random: members found cigars, medical supplies, Molotovs or sticky bombs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-molotov-weapon-spawn-94c58b7c-320.webp",
+  "shot_by": "Esteban Martinez",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-crate-scoop-container-dbb966c7.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-crate-scoop-container-dbb966c7-320.webp",
+    "shot_by": "Kris"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-011",
+  "name": "SCOOP Container (yacht warehouse)",
+  "x": -1401,
+  "y": -133,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-yacht-warehouse-scoop-container-e39bd824-320.webp",
+  "shot_by": "Brenden",
+  "images": null
+ },
+ {
+  "id": "hidden-package-116",
+  "name": "SCOOP Crate (under the bridge)",
+  "x": -5964,
+  "y": 4765,
+  "description": "Under the bridge, next to the blue container.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-wooden-crate-scoop-container-e52b733f-320.webp",
+  "shot_by": "Conner Shaner",
+  "images": null
+ },
+ {
+  "id": "scoop-container-012",
+  "name": "SCOOP Containers (dozer)",
+  "x": -3946,
+  "y": -2057,
+  "description": "Use the dozer to move the other shipping containers.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-dozer-scoop-container-a3bc9e44-320.webp",
+  "shot_by": "ammetca",
+  "images": null
+ },
+ {
+  "id": "scoop-container-013",
+  "name": "SCOOP Containers (two)",
+  "x": -3290,
+  "y": -5200,
+  "description": "Open them with the Cut-Off Tool. One is blocked with wood: drive into it to get access.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-containers-two-scoop-container-4c3309df-320.webp",
+  "shot_by": "RhetoricalGambit",
+  "images": null
+ },
+ {
+  "id": "scoop-container-014",
+  "name": "SCOOP Container: Ambrosia",
+  "x": -3023,
+  "y": 4000,
+  "description": "In the lot right next to the hideout. Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-ad783380-320.webp",
+  "shot_by": "Conner Shaner",
+  "images": null
+ },
+ {
+  "id": "scoop-container-015",
+  "name": "SCOOP Container: Hamlet #2",
+  "x": -2839,
+  "y": -3526,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-hamlet-2-scoop-container-02eb8235-320.webp",
+  "shot_by": "Em Childers",
+  "images": null
+ },
+ {
+  "id": "hidden-package-126",
+  "name": "SCOOP Crate (by the shed)",
+  "x": -4134,
+  "y": 3128,
+  "description": "A wooden SCOOP crate around the corner, next to a shed. Random contents: members found cocaine.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-cocaine-wooden-box-hidden-package-ae041b00-320.webp",
+  "shot_by": "Yaroslav Kravchuk",
+  "images": null
+ },
+ {
+  "id": "scoop-container-016",
+  "name": "SCOOP Container: Ambrosia #2",
+  "x": -2466,
+  "y": 5883,
+  "description": "In the yard behind the tractors, next to the red shed. Open it with the Cut-Off Tool. A pile of trucks is in front of the container.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-ambrosia-2-scoop-container-803d137c-320.webp",
+  "shot_by": "MemeHub",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-ambrosia-2-scoop-container-03d4c27b.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-ambrosia-2-scoop-container-03d4c27b-320.webp",
+    "shot_by": "korfuzer"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-017",
+  "name": "SCOOP Crate",
+  "x": -972,
+  "y": 1053,
+  "description": "Behind the buildings, in the corner. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-wooden-box-scoop-container-7f927421-320.webp",
+  "shot_by": "Conner Shaner",
+  "images": null
+ },
+ {
+  "id": "scoop-container-018",
+  "name": "SCOOP Container: Gellhorn International Raceway",
+  "x": -6240,
+  "y": 1148,
+  "description": "Hidden behind some large bales: move them with a vehicle.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-gellhorn-international-raceway-scoop-c-2d6ccbb3-320.webp",
+  "shot_by": "Yorlethe Pérez",
+  "images": null
+ },
+ {
+  "id": "scoop-container-019",
+  "name": "SCOOP Container (football field)",
+  "x": -2742,
+  "y": 4767,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-football-field-scoop-container-a11c8b2c-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-020",
+  "name": "SCOOP Container (on the blue containers)",
+  "x": -7307.5,
+  "y": 5186,
+  "description": "On top of some blue containers: you need a bigger vehicle to climb up. A member found a retro bike, drugs and a magazine inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-shipping-container-scoop-container-708598a9-320.webp",
+  "shot_by": "Conner Shaner",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-on-the-blue-containers-scoop-container-816e8d2e.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-on-the-blue-containers-scoop-container-816e8d2e-320.webp",
+    "shot_by": "Tarun"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-021",
+  "name": "SCOOP Crate: Balsero",
+  "x": -2117,
+  "y": 314,
+  "description": "Upstairs. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-balsero-scoop-container-aebe7e4e-320.webp",
+  "shot_by": "jadecxoxo",
+  "images": null
+ },
+ {
+  "id": "scoop-container-024",
+  "name": "SCOOP Container: Ambrosia #3",
+  "x": -3372,
+  "y": 4445,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-ambrosia-3-scoop-container-682dde1e-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-025",
+  "name": "SCOOP Containers (2)",
+  "x": -677,
+  "y": -2876,
+  "description": "Two containers close to each other. Open them with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-containers-2-scoop-container-3cd3af63-320.webp",
+  "shot_by": "RhetoricalGambit",
+  "images": null
+ },
+ {
+  "id": "scoop-container-026",
+  "name": "SCOOP Container: Thrillbilly Mud Club",
+  "x": -4037,
+  "y": 5025,
+  "description": "Across the river from the jump ramp.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-027",
+  "name": "SCOOP Container: Kelly County #3",
+  "x": -5179,
+  "y": 4071,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-kelly-county-3-scoop-container-4b7a42c7-320.webp",
+  "shot_by": "Akkihico",
+  "images": null
+ },
+ {
+  "id": "scoop-container-028",
+  "name": "SCOOP Container: Hamlet #3",
+  "x": -3068,
+  "y": -3553,
+  "description": "Open it with the Cut-Off Tool. Boxes block the door: drive into them. Inside, push away what is in front and jump over the Pisswasser pallets: there is a yellow loot box at the back.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-a85eb4f8-320.webp",
+  "shot_by": "a.bqt",
+  "images": null
+ },
+ {
+  "id": "scoop-container-030",
+  "name": "SCOOP Crate: Thrillbilly Mud Club #2",
+  "x": -3879,
+  "y": 5357,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found some cash.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-thrillbilly-mud-club-2-scoop-container-0a473be5-320.webp",
+  "shot_by": "Juegos jime Juegos",
+  "images": null
+ },
+ {
+  "id": "scoop-container-031",
+  "name": "SCOOP Container: Mariana County #2",
+  "x": -3232,
+  "y": -6745,
+  "description": "Move a couple of crates with the forklift.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-mariana-county-2-scoop-container-238ed05b-320.webp",
+  "shot_by": "Sebastian Małek",
+  "images": null
+ },
+ {
+  "id": "scoop-container-022",
+  "name": "SCOOP Crate: Lummox County",
+  "x": -5355,
+  "y": 8087,
+  "description": "On the shore. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: it can hold scuba gear.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-lummox-county-scoop-container-3f7b63dd-320.webp",
+  "shot_by": "Conner Shaner",
+  "images": null
+ },
+ {
+  "id": "scoop-container-032",
+  "name": "SCOOP Container: Lummox County #3",
+  "x": -1098,
+  "y": 7602,
+  "description": "Full of weapons and ammunition.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-lummox-county-3-scoop-container-20e4ef0f-320.webp",
+  "shot_by": "Paco Nassa",
+  "images": null
+ },
+ {
+  "id": "scoop-container-033",
+  "name": "SCOOP Container (muscle car)",
+  "x": -826,
+  "y": 7111,
+  "description": "A classic muscle car is inside. Members report a Bravado Bullion Gauntlet inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-b5fe2636-320.webp",
+  "shot_by": "xMattTheLegendx",
+  "images": null
+ },
+ {
+  "id": "scoop-container-034",
+  "name": "SCOOP Container (drugs)",
+  "x": -683,
+  "y": 6638,
+  "description": "A stash of drugs inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-347fcee9-320.webp",
+  "shot_by": "xMattTheLegendx",
+  "images": null
+ },
+ {
+  "id": "scoop-container-035",
+  "name": "SCOOP Container: Port Gellhorn",
+  "x": -7225,
+  "y": 3463,
+  "description": "Next to the big building at the airport.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-5e252e92-320.webp",
+  "shot_by": "repaet",
+  "images": null
+ },
+ {
+  "id": "scoop-container-036",
+  "name": "SCOOP Container: Decor District",
+  "x": -167,
+  "y": 2016,
+  "description": "Next to the building. Lots of jewelry inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-decor-district-scoop-container-a5033d0d-320.webp",
+  "shot_by": "GotteGlou",
+  "images": null
+ },
+ {
+  "id": "scoop-container-037",
+  "name": "SCOOP Crate: Lummox County #4",
+  "x": -7512,
+  "y": 5764,
+  "description": "On the beach. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-ae478c16-320.webp",
+  "shot_by": "RhetoricalGambit",
+  "images": null
+ },
+ {
+  "id": "scoop-container-038",
+  "name": "SCOOP Container: Kelly County #4",
+  "x": -5078,
+  "y": 2706,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-kelly-county-4-scoop-container-704f7e09-320.webp",
+  "shot_by": "Cait Lorenzo-Mahon",
+  "images": null
+ },
+ {
+  "id": "scoop-container-039",
+  "name": "SCOOP Crate (building with the fireplace)",
+  "x": -5263,
+  "y": -2239,
+  "description": "Behind the building with the fireplace. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found rocket ammo.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-70efe06e-320.webp",
+  "shot_by": "Astro101",
+  "images": null
+ },
+ {
+  "id": "scoop-container-040",
+  "name": "SCOOP Crate (behind the building)",
+  "x": -6356,
+  "y": 4480,
+  "description": "Round the back of the building, in front of the van. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found Molotovs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-molotovs-scoop-container-7126aea7-320.webp",
+  "shot_by": "Massimo",
+  "images": null
+ },
+ {
+  "id": "scoop-container-041",
+  "name": "SCOOP Container (weapons cache)",
+  "x": -7836,
+  "y": 4121,
+  "description": "Move the green dumpster with a dozer and open the container with the Cut-Off Tool: a huge weapons cache.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-john-wicke-style-weapons-lock-u-scoop-container-d6cca0d0-320.webp",
+  "shot_by": "peteyflyboy",
+  "images": null
+ },
+ {
+  "id": "scoop-container-042",
+  "name": "SCOOP Container: Port Gellhorn #2",
+  "x": -6391,
+  "y": 3251,
+  "description": "A member found a Monster Futo inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-40574124-320.webp",
+  "shot_by": "repaet",
+  "images": null
+ },
+ {
+  "id": "scoop-container-043",
+  "name": "SCOOP Container: Kelly County #5",
+  "x": -4810,
+  "y": 1456,
+  "description": "At the back of the building.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-kelly-county-5-scoop-container-f39f96c3-320.webp",
+  "shot_by": "randy agramonte",
+  "images": null
+ },
+ {
+  "id": "scoop-container-044",
+  "name": "SCOOP Crate",
+  "x": 247,
+  "y": -323.4,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-create-scoop-container-21ffa4f5-320.webp",
+  "shot_by": "RhetoricalGambit",
+  "images": null
+ },
+ {
+  "id": "scoop-container-045",
+  "name": "SCOOP Crate (Hillinger Boomer)",
+  "x": -5245,
+  "y": 8094,
+  "description": "On the beach. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found a Hillinger Boomer.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-hillinger-boomer-scoop-container-d1d987ff-320.webp",
+  "shot_by": "Conner Shaner",
+  "images": null
+ },
+ {
+  "id": "scoop-container-049",
+  "name": "SCOOP Container: Dalton Island",
+  "x": 2016,
+  "y": -1150,
+  "description": "On the roof of the building.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-dalton-island-scoop-container-e3440315-320.webp",
+  "shot_by": "David Pires",
+  "images": null
+ },
+ {
+  "id": "scoop-container-050",
+  "name": "SCOOP Crate (Dunk's yard)",
+  "x": -6426,
+  "y": 3697,
+  "description": "In Dunk's yard. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found a Shrewsbury Hobo shotgun, a Deever Tech GLR40 grenade launcher and an AT-T.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-hobo-shotgun-scoop-container-fbd77337-320.webp",
+  "shot_by": "repaet",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-crate-dunks-yard-scoop-container-8e5e3674.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-dunks-yard-scoop-container-8e5e3674-320.webp",
+    "shot_by": "David Alberts"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-051",
+  "name": "SCOOP Container: Hamlet #4",
+  "x": -2649,
+  "y": -3615,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-hamlet-4-scoop-container-2feed859-320.webp",
+  "shot_by": "SunflowerDusk",
+  "images": null
+ },
+ {
+  "id": "scoop-container-052",
+  "name": "SCOOP Container",
+  "x": -6558,
+  "y": 3325,
+  "description": "Random contents: members found sticky bombs, Molotovs, a buggy, a Maibatsu Sanchez or a Dinka Verus.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-buggy-scoop-container-b63d72a0-320.webp",
+  "shot_by": "Yorlethe Pérez",
+  "images": null
+ },
+ {
+  "id": "scoop-container-053",
+  "name": "SCOOP Container: Mount Kalaga",
+  "x": -3702,
+  "y": 5647,
+  "description": "Behind the barn.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-mount-kalaga-scoop-container-ffe6ef08-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-054",
+  "name": "SCOOP Container (acid)",
+  "x": -1939,
+  "y": -5519,
+  "description": "Acid (drugs) inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-drugs-scoop-container-e3f40937-320.webp",
+  "shot_by": "Lewis",
+  "images": null
+ },
+ {
+  "id": "scoop-container-055",
+  "name": "SCOOP Crate (HAT launcher)",
+  "x": -6349,
+  "y": 2734,
+  "description": "Between the two buildings behind the store. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-hat-launcher-scoop-container-0983a07c-320.webp",
+  "shot_by": "Yorlethe Pérez",
+  "images": null
+ },
+ {
+  "id": "scoop-container-057",
+  "name": "SCOOP Container (construction site)",
+  "x": -5435,
+  "y": 3718,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-construction-site-scoop-container-ade50d30-320.webp",
+  "shot_by": "Cole",
+  "images": null
+ },
+ {
+  "id": "scoop-container-058",
+  "name": "SCOOP Container: Crosstown",
+  "x": -540,
+  "y": 1154,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-crosstown-scoop-container-66f50ada-320.webp",
+  "shot_by": "Antany Meed",
+  "images": null
+ },
+ {
+  "id": "scoop-container-059",
+  "name": "SCOOP Container (scuba gear)",
+  "x": -2554,
+  "y": -6153,
+  "description": "Open it with the Cut-Off Tool. Scuba gear and a wrench inside. Things block the door: push them away with a car.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scuba-gear-scoop-container-668144e1-320.webp",
+  "shot_by": "SunflowerDusk",
+  "images": null
+ },
+ {
+  "id": "scoop-container-060",
+  "name": "SCOOP Container: Ambrosia #4",
+  "x": -2831,
+  "y": 4106,
+  "description": "Hidden by abandoned buildings.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-220443c5-320.webp",
+  "shot_by": "Reminisce",
+  "images": null
+ },
+ {
+  "id": "scoop-container-061",
+  "name": "SCOOP Container: Port Gellhorn #3",
+  "x": -8517,
+  "y": 4838,
+  "description": "Under other containers; boxes block the door: move them with the bulldozer nearby.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-port-gellhorn-3-scoop-container-61c86546-320.webp",
+  "shot_by": "Yorlethe Pérez",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-port-gellhorn-3-scoop-container-af97f1a3.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-port-gellhorn-3-scoop-container-af97f1a3-320.webp",
+    "shot_by": "Tarun"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-062",
+  "name": "SCOOP Container: Bayside",
+  "x": -454,
+  "y": 1455,
+  "description": "On top of other containers.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-bayside-scoop-container-eff6772e-320.webp",
+  "shot_by": "Keeby",
+  "images": null
+ },
+ {
+  "id": "scoop-container-063",
+  "name": "SCOOP Container: Thrillbilly Mud Club #3",
+  "x": -4657,
+  "y": 4197,
+  "description": "Open it with the Cut-Off Tool. Inside, in the brick shed (rightmost stall) on a server-farm shelf, a member found the Chico Bonez card (Backyard Wrestling).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-container-treasure-40dd7963-320.webp",
+  "shot_by": "DeeDoubleU",
+  "images": null
+ },
+ {
+  "id": "scoop-container-064",
+  "name": "SCOOP Crate (warehouse)",
+  "x": -4400,
+  "y": 5587,
+  "description": "Inside the warehouse. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found Molotov cocktails.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-molotov-cocktails-scoop-container-32b7dd08-320.webp",
+  "shot_by": "Igor Yakovlev",
+  "images": null
+ },
+ {
+  "id": "scoop-container-065",
+  "name": "SCOOP Container",
+  "x": -3205,
+  "y": 1490,
+  "description": "Open it with the cut-off tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-caccfc79-320.webp",
+  "shot_by": "Flint1936",
+  "images": null
+ },
+ {
+  "id": "scoop-container-067",
+  "name": "SCOOP Container (Big Pine)",
+  "x": -5281,
+  "y": -1782,
+  "description": "Off-road in the abandoned construction zone. Inside: a torture cell and a living space.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-big-pine-scoop-container-6a623d13-320.webp",
+  "shot_by": "freddo5599",
+  "images": null
+ },
+ {
+  "id": "scoop-container-068",
+  "name": "SCOOP Container",
+  "x": -2429,
+  "y": 1155,
+  "description": "A member found drugs inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-df085fa2-320.webp",
+  "shot_by": "emikplay",
+  "images": null
+ },
+ {
+  "id": "scoop-container-069",
+  "name": "SCOOP Container (scissor lift)",
+  "x": 883,
+  "y": -194,
+  "description": "Use the scissor lift to reach it; it is on the other side. A member found a gun, body armor and explosives inside.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-070",
+  "name": "SCOOP Container ($330)",
+  "x": 145,
+  "y": 224,
+  "description": "Only a small yellow box with cash inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-330-scoop-container-c43703c1-320.webp",
+  "shot_by": "Tudor",
+  "images": null
+ },
+ {
+  "id": "scoop-container-071",
+  "name": "Wooden Crate (cash)",
+  "x": -3745,
+  "y": -655,
+  "description": "A member found money in the crate.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-wooden-crate-cash-scoop-container-eaf12ff0-320.webp",
+  "shot_by": "Sebastian Małek",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-wooden-crate-cash-scoop-container-0704f008.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-wooden-crate-cash-scoop-container-0704f008-320.webp",
+    "shot_by": "MemeHub"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-072",
+  "name": "SCOOP Container (VCIA)",
+  "x": -1875,
+  "y": -1504,
+  "description": "Yellow container: use the forklift to move the boxes and open it.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-vcia-scoop-container-b6f4290a-320.webp",
+  "shot_by": "Boby_ Bengal",
+  "images": null
+ },
+ {
+  "id": "scoop-container-073",
+  "name": "SCOOP Container (impound)",
+  "x": -4225,
+  "y": -369,
+  "description": "On the right, next to the other containers.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-impound-scoop-container-bbc8ad9e-320.webp",
+  "shot_by": "David Bedoya",
+  "images": null
+ },
+ {
+  "id": "scoop-container-074",
+  "name": "SCOOP Container (behind the junk)",
+  "x": -2422,
+  "y": -3112,
+  "description": "Move some things out of the way first. Inside, blow up the propane tank: the cash can then be taken from the ATMs. Random contents: members also found shrooms and weed.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-cash-scoop-container-a4983b4f-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-075",
+  "name": "SCOOP Container (behind the bar)",
+  "x": -1103,
+  "y": 6501,
+  "description": "Behind the bar. Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-behind-the-bar-scoop-container-bbc659b4-320.webp",
+  "shot_by": "Jeremy H",
+  "images": null
+ },
+ {
+  "id": "scoop-container-076",
+  "name": "SCOOP Container (boat)",
+  "x": -4002,
+  "y": 455,
+  "description": "On the boat right in front of the construction site.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-boat-scoop-container-28675f6f-320.webp",
+  "shot_by": "Sebastian Małek",
+  "images": null
+ },
+ {
+  "id": "scoop-container-077",
+  "name": "SCOOP Container (construction workers)",
+  "x": 1002,
+  "y": 545,
+  "description": "On the construction site at the eastern end of the island, next to the house on wheels. If construction junk blocks the doors, clear it with the bulldozer parked on the lot. Members found several guns inside, including a grenade launcher.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-construction-workers-scoop-container-8e62d7d1-320.webp",
+  "shot_by": "Aaron",
+  "images": null
+ },
+ {
+  "id": "scoop-container-078",
+  "name": "SCOOP Crate (behind the gun shop)",
+  "x": -6741,
+  "y": 4028,
+  "description": "Round the back of the gun shop. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found a grenade launcher in Chapter 2.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-grenade-launcher-in-container-scoop-container-4801b5bf-320.webp",
+  "shot_by": "Adam",
+  "images": null
+ },
+ {
+  "id": "scoop-container-080",
+  "name": "SCOOP Container (railroad)",
+  "x": -1647,
+  "y": 545,
+  "description": "On the tracks behind the boxcars.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-railroad-scoop-container-9202f70a-320.webp",
+  "shot_by": "Lorenzo",
+  "images": null
+ },
+ {
+  "id": "scoop-container-081",
+  "name": "SCOOP Container ($332)",
+  "x": -5072,
+  "y": -2514,
+  "description": "A member found $332 inside. Another member found sticky bombs and a wrench.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-332-scoop-container-77d6da6c-320.webp",
+  "shot_by": "Thomas FRETE",
+  "images": null
+ },
+ {
+  "id": "scoop-container-082",
+  "name": "SCOOP Container (construction site)",
+  "x": -6968,
+  "y": -111,
+  "description": "In the construction zone.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-construction-site-scoop-container-14007fff-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-083",
+  "name": "SCOOP Container (Decor District)",
+  "x": -399,
+  "y": 2272,
+  "description": "To the right of the big white building, inside the gated lot, next to a red container. Random contents: members found many different cards here, and some cash.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-decor-district-scoop-container-359f4f36-320.webp",
+  "shot_by": "RGC",
+  "images": null
+ },
+ {
+  "id": "scoop-container-084",
+  "name": "SCOOP Crate (garage)",
+  "x": -651,
+  "y": 1477,
+  "description": "A wooden SCOOP crate in a big garage you can enter.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-wood-crate-in-garage-scoop-container-82094d66-320.webp",
+  "shot_by": "ZaidGTA",
+  "images": null
+ },
+ {
+  "id": "scoop-container-086",
+  "name": "SCOOP Container (blue container)",
+  "x": -4309,
+  "y": 5584,
+  "description": "Behind the blue container.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-blue-container-scoop-container-2b6b2e73-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-087",
+  "name": "SCOOP Crate (train car)",
+  "x": -6651,
+  "y": 3643,
+  "description": "In the train car. Available in Chapter 2.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-container-scoop-container-3c00f708-320.webp",
+  "shot_by": "Carson Friden",
+  "images": null
+ },
+ {
+  "id": "scoop-container-088",
+  "name": "SCOOP Container",
+  "x": -2192,
+  "y": -5586,
+  "description": "Open it with the Cut-Off Tool. Random contents: members found acid and weed.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-acid-scoop-container-8fd11a0f-320.webp",
+  "shot_by": "SunflowerDusk",
+  "images": null
+ },
+ {
+  "id": "scoop-container-089",
+  "name": "SCOOP Container (construction site)",
+  "x": -6398,
+  "y": 3406,
+  "description": "At the construction site.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-construction-site-scoop-container-74efdf6e-320.webp",
+  "shot_by": "repaet",
+  "images": null
+ },
+ {
+  "id": "scoop-container-093",
+  "name": "SCOOP Container",
+  "x": -1880,
+  "y": -4050,
+  "description": "Move the object blocking the door.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-095",
+  "name": "SCOOP Crate (frag grenades)",
+  "x": -6516,
+  "y": -1244,
+  "description": "Against the container across from the parking lot. A member found frag grenades inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-ec45637c-320.webp",
+  "shot_by": "Stephanie",
+  "images": null
+ },
+ {
+  "id": "scoop-container-099",
+  "name": "SCOOP Crate (lumber yard)",
+  "x": -6398,
+  "y": 3529,
+  "description": "In the lumber yard. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found sticky bombs and Molotov cocktails. Available in Chapter 2.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-lumber-yard-scoop-container-78e598de-320.webp",
+  "shot_by": "Angela Delagrange",
+  "images": null
+ },
+ {
+  "id": "scoop-container-100",
+  "name": "SCOOP Container (gas station)",
+  "x": -3150,
+  "y": 7012,
+  "description": "Next to the gas station.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-014e62b1-320.webp",
+  "shot_by": "ZaidGTA",
+  "images": null
+ },
+ {
+  "id": "scoop-container-102",
+  "name": "SCOOP Crate (greenhouse)",
+  "x": -1460,
+  "y": 7332,
+  "description": "In the greenhouse. A member found cash.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-greenhouse-scoop-container-ef77390a-320.webp",
+  "shot_by": "Daniel",
+  "images": null
+ },
+ {
+  "id": "scoop-container-101",
+  "name": "SCOOP Crate (train wagon)",
+  "x": -1620,
+  "y": -13,
+  "description": "Inside the abandoned blue train wagon. A member found 3 Driip vapes.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-train-wagon-scoop-container-a43cdba6-320.webp",
+  "shot_by": "Tarun",
+  "images": null
+ },
+ {
+  "id": "scoop-container-098",
+  "name": "SCOOP Container (forklift)",
+  "x": -1263,
+  "y": -341,
+  "description": "Heavy things block it: clear them with the forklift.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-forklift-scoop-container-99bf1ebf-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-097",
+  "name": "SCOOP Container (barge)",
+  "x": -1320,
+  "y": -256,
+  "description": "On the barge.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-barge-scoop-container-ce82505d-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-096",
+  "name": "SCOOP Container (dumpster)",
+  "x": -7707,
+  "y": 1973,
+  "description": "Next to the dumpster.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-dumpster-scoop-container-2736da2c-320.webp",
+  "shot_by": "RGC",
+  "images": null
+ },
+ {
+  "id": "scoop-container-094",
+  "name": "SCOOP Crate (garage)",
+  "x": -965,
+  "y": 1144,
+  "description": "Open the garage and walk in.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-garage-scoop-container-60ed2162-320.webp",
+  "shot_by": "J Squire (Jsquire)",
+  "images": null
+ },
+ {
+  "id": "scoop-container-092",
+  "name": "SCOOP Crate (closed)",
+  "x": -1262,
+  "y": 7638,
+  "description": "A closed wooden crate.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-caja-de-madera-cerrada-hidden-package-5f74eb48-320.webp",
+  "shot_by": "David Villegas",
+  "images": null
+ },
+ {
+  "id": "scoop-container-091",
+  "name": "SCOOP Crate (Pawn & Gun)",
+  "x": -6353,
+  "y": 3362,
+  "description": "At the back of the Pawn & Gun.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-pawn-gun-scoop-container-13742c86-320.webp",
+  "shot_by": "repaet",
+  "images": null
+ },
+ {
+  "id": "scoop-container-090",
+  "name": "SCOOP Crate (drugs)",
+  "x": -1072,
+  "y": 7590,
+  "description": "A closed wooden crate with some drugs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-caja-de-madera-cerrada-hidden-package-9ab4c08a-320.webp",
+  "shot_by": "David Villegas",
+  "images": null
+ },
+ {
+  "id": "scoop-container-103",
+  "name": "SCOOP Container (parking lot)",
+  "x": -994,
+  "y": 1318,
+  "description": "There is a SCOOP container against the East side of the building, in the parking lot. It has an Oubliette Coquette inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-parking-lot-scoop-container-scoop-container-b2f9a851-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-105",
+  "name": "SCOOP Crate (weed, warehouse)",
+  "x": -2558,
+  "y": -3705,
+  "description": "In a warehouse. A member found weed.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-weed-warehouse-scoop-container-6ab6ce00-320.webp",
+  "shot_by": "M4RC0o0",
+  "images": null
+ },
+ {
+  "id": "scoop-container-107",
+  "name": "SCOOP Crates (2)",
+  "x": -2117,
+  "y": 421,
+  "description": "Two boxes inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crates-2-scoop-container-4c84a733-320.webp",
+  "shot_by": "Danny",
+  "images": null
+ },
+ {
+  "id": "scoop-container-106",
+  "name": "SCOOP Container (forklift)",
+  "x": -1388,
+  "y": -1831,
+  "description": "A couple of pallets in front of it can be moved with the forklift (or truck) nearby. Random contents: members found weed, acid, cocaine, jewelry and cash.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-demons-find-scoop-container-cfa7d508-320.webp",
+  "shot_by": "Damon OBrien",
+  "images": null
+ },
+ {
+  "id": "scoop-container-104",
+  "name": "SCOOP Crate (alley)",
+  "x": -1756,
+  "y": 416,
+  "description": "In the alley.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-alley-scoop-container-9ea4e40c-320.webp",
+  "shot_by": "Tarun",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-crate-alley-scoop-container-dd2f8d90.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-alley-scoop-container-dd2f8d90-320.webp",
+    "shot_by": "MedizinPumPer"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-109",
+  "name": "SCOOP Container (water treatment plant)",
+  "x": 453,
+  "y": -1328,
+  "description": "Use a forklift or an excavator to move the objects out of the way. A member found rifles and ammo inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-water-treatment-plant-scoop-container-scoop-container-29417fcd-320.webp",
+  "shot_by": "Em Childers",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-water-treatment-plant-scoop-container-d6b0a7c8.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-water-treatment-plant-scoop-container-d6b0a7c8-320.webp",
+    "shot_by": "benoit audéon"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-114",
+  "name": "SCOOP Container",
+  "x": -6376,
+  "y": 2960,
+  "description": "A member found a Cypher with a flames livery here.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-7bd948e3-320.webp",
+  "shot_by": "repaet",
+  "images": null
+ },
+ {
+  "id": "scoop-container-116",
+  "name": "SCOOP Container",
+  "x": -1660,
+  "y": 846,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-container-scoop-container-e69ee694-320.webp",
+  "shot_by": "Nicjordy",
+  "images": null
+ },
+ {
+  "id": "scoop-container-115",
+  "name": "SCOOP Crate (farm)",
+  "x": -2376,
+  "y": -2826,
+  "description": "Next to the farm machinery. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-farm-scoop-container-2ce977d5-320.webp",
+  "shot_by": "Eric Lee Fuenzalida Godoy",
+  "images": null
+ },
+ {
+  "id": "scoop-container-108",
+  "name": "SCOOP Crate (warehouse)",
+  "x": -796,
+  "y": 4421,
+  "description": "On the left side of the hall, next to the pallets. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-d4311798-320.webp",
+  "shot_by": "L S",
+  "images": null
+ },
+ {
+  "id": "scoop-container-113",
+  "name": "SCOOP Container (floating platform)",
+  "x": -2479,
+  "y": 4003,
+  "description": "On the floating platform behind all the containers.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-da46598c-320.webp",
+  "shot_by": "Tiago García",
+  "images": null
+ },
+ {
+  "id": "scoop-container-112",
+  "name": "SCOOP Container",
+  "x": -6645,
+  "y": 3720,
+  "description": "Between two containers. Open it with the cut-off tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-a5f2d192-320.webp",
+  "shot_by": "gamenola",
+  "images": null
+ },
+ {
+  "id": "scoop-container-111",
+  "name": "SCOOP Container (church)",
+  "x": -5445,
+  "y": 6922,
+  "description": "In the bushes, right of the church entrance. Open it with the Cut-Off Tool. Random contents: a member found jewelry inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-1976ae18-320.webp",
+  "shot_by": "Lolo",
+  "images": null
+ },
+ {
+  "id": "scoop-container-117",
+  "name": "SCOOP Container (dock)",
+  "x": -1121,
+  "y": -503,
+  "description": "Container located next to the water with some objects in front of the front door we must move with the forklift or other methods",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-dock-scoop-container-ee539450-320.webp",
+  "shot_by": "Damon OBrien",
+  "images": null
+ },
+ {
+  "id": "scoop-container-118",
+  "name": "SCOOP Container (dock, second)",
+  "x": -1115.9,
+  "y": -485.3,
+  "description": "There is a second container in between the lobster traps and the dumpster, both these containers in this area I found jewelry",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-dock-second-scoop-container-95d21a64-320.webp",
+  "shot_by": "Damon OBrien",
+  "images": null
+ },
+ {
+  "id": "scoop-container-119",
+  "name": "SCOOP Crate (back of the shop)",
+  "x": -6391,
+  "y": 3890,
+  "description": "In the back of the shop, contains Drip Vape (3)",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-wooden-box-back-of-the-shop-scoop-container-4856355a-320.webp",
+  "shot_by": "B1G TA1GER",
+  "images": null
+ },
+ {
+  "id": "scoop-container-120",
+  "name": "SCOOP Container (yellow ship, Crude Islands)",
+  "x": -8433,
+  "y": 2038,
+  "description": "Contains a video arcade game and 2 bricks of cocaine in washing machine",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-yellow-ship-crude-islands-scoop-contai-291088c3-320.webp",
+  "shot_by": "Nikolas Lb",
+  "images": null
+ },
+ {
+  "id": "scoop-container-121",
+  "name": "SCOOP Container (yellow ship, jewelry crate)",
+  "x": -8459,
+  "y": 1972,
+  "description": "On big yellow ship in Crude Islands. Contains wooden crate with Jewelry",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-yellow-ship-jewelry-crate-scoop-contai-9cd58dbf-320.webp",
+  "shot_by": "Nikolas Lb",
+  "images": null
+ },
+ {
+  "id": "scoop-container-122",
+  "name": "SCOOP Container (forklift needed)",
+  "x": -2815,
+  "y": 554,
+  "description": "You'll need a forklift.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-forklift-needed-scoop-container-73ede1c1-320.webp",
+  "shot_by": "lxdyylife",
+  "images": null
+ },
+ {
+  "id": "scoop-container-123",
+  "name": "SCOOP Container (grenade launcher)",
+  "x": -7354,
+  "y": -6258,
+  "description": "Open it with the Cut-off Tool. Contained a grenade launcher.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-grenade-launcher-scoop-container-22151735-320.webp",
+  "shot_by": "Boby_ Bengal",
+  "images": null
+ },
+ {
+  "id": "scoop-container-124",
+  "name": "SCOOP Container (explosives)",
+  "x": -7425,
+  "y": -6512,
+  "description": "Open it with the Cut-off Tool. Contained explosives.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-explosives-scoop-container-63736e01-320.webp",
+  "shot_by": "Boby_ Bengal",
+  "images": null
+ },
+ {
+  "id": "scoop-container-125",
+  "name": "SCOOP Container (Cut-off Tool)",
+  "x": -1842,
+  "y": -1032,
+  "description": "Open it with the Cut-off Tool. Contained medicine.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-cut-off-tool-scoop-container-378e1ce4-320.webp",
+  "shot_by": "Boby_ Bengal",
+  "images": null
+ },
+ {
+  "id": "scoop-container-126",
+  "name": "SCOOP Container (medkits)",
+  "x": -981,
+  "y": 7185,
+  "description": "Contained only medkits.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-medkits-scoop-container-ae7c5004-320.webp",
+  "shot_by": "Marv",
+  "images": null
+ },
+ {
+  "id": "scoop-container-127",
+  "name": "SCOOP Container (factory)",
+  "x": -4168,
+  "y": 6887,
+  "description": "To the right of the yellow excavator.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-factory-scoop-container-6ac2f6cc-320.webp",
+  "shot_by": "kinglouieger",
+  "images": null
+ },
+ {
+  "id": "scoop-container-128",
+  "name": "SCOOP Crate (by the workbench)",
+  "x": -1174,
+  "y": -583,
+  "description": "Inside, near the workbench.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-by-the-workbench-scoop-container-efd84825-320.webp",
+  "shot_by": "DeeDoubleU",
+  "images": null
+ },
+ {
+  "id": "scoop-container-129",
+  "name": "SCOOP Crate (cigarettes)",
+  "x": -539,
+  "y": 1375,
+  "description": "Cigarettes inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-cigarettes-scoop-container-b9ecbd63-320.webp",
+  "shot_by": "Vitalij Vypryazhkin",
+  "images": null
+ },
+ {
+  "id": "scoop-container-130",
+  "name": "SCOOP Container (on the container stack)",
+  "x": -4018,
+  "y": -1411,
+  "description": "On top of a pile of containers. Contained a Western Sandblasted Cliffhanger.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-on-the-container-stack-scoop-container-d572d286-320.webp",
+  "shot_by": "Gary Anderson",
+  "images": null
+ },
+ {
+  "id": "scoop-container-131",
+  "name": "SCOOP Container",
+  "x": -345,
+  "y": 5053,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-5ba64f91-320.webp",
+  "shot_by": "greg77610",
+  "images": null
+ },
+ {
+  "id": "scoop-container-132",
+  "name": "SCOOP Crate (warehouse)",
+  "x": -1344,
+  "y": -184,
+  "description": "Inside, next to the IBC tank.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-warehouse-scoop-container-1fac69f9-320.webp",
+  "shot_by": "DeeDoubleU",
+  "images": null
+ },
+ {
+  "id": "scoop-container-133",
+  "name": "SCOOP Crate (garage, jewelry)",
+  "x": -1582,
+  "y": 644,
+  "description": "In the garage, jewelry inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-garage-jewelry-scoop-container-67e9fc71-320.webp",
+  "shot_by": "Vitalij Vypryazhkin",
+  "images": null
+ },
+ {
+  "id": "scoop-container-134",
+  "name": "SCOOP Containers (2)",
+  "x": -640,
+  "y": -709,
+  "description": "There’s 2 containers here. The workers will call the cops and attack you.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-containers-2-scoop-container-727b7759-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-135",
+  "name": "SCOOP Container (rare weapon)",
+  "x": -926,
+  "y": 6887,
+  "description": "Contained a rare weapon.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-rare-weapon-scoop-container-81f0d236-320.webp",
+  "shot_by": "edyboy6",
+  "images": null
+ },
+ {
+  "id": "scoop-container-136",
+  "name": "SCOOP Container (construction site)",
+  "x": -160,
+  "y": -927,
+  "description": "Security guards attack you here. Random contents: members found sticky bombs, C4, Molotovs, jewelry, a '72 Cliffhanger or nothing at all.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-construction-site-72-cliffhanger-scoop-f36209bd-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-137",
+  "name": "SCOOP Crate (Marina warehouse)",
+  "x": -4563,
+  "y": -3222,
+  "description": "Inside the warehouse.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-marina-warehouse-scoop-container-488d0c3a-320.webp",
+  "shot_by": "Wilson Costa",
+  "images": null
+ },
+ {
+  "id": "scoop-container-138",
+  "name": "SCOOP Crate (Marina warehouse entrance)",
+  "x": -4585,
+  "y": -3252,
+  "description": "Near the entrance.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-marina-warehouse-entrance-scoop-container-137a830a-320.webp",
+  "shot_by": "Wilson Costa",
+  "images": null
+ },
+ {
+  "id": "scoop-container-139",
+  "name": "SCOOP Container ($3,000)",
+  "x": 1305,
+  "y": -649,
+  "description": "You can shoot the propane tank to clear the debris. You’ll get a 3 star wanted level but there’s $3,000 worth of Acid inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-3-000-scoop-container-68ac1e84-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-140",
+  "name": "SCOOP Container (crane)",
+  "x": 1158,
+  "y": -320,
+  "description": "You have to wait for them to lower it with the crane.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-crane-scoop-container-03814d7e-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-141",
+  "name": "SCOOP Crate (Sahara Arena loading bay)",
+  "x": -326,
+  "y": 449,
+  "description": "Inside the Sahara arena, in the loading bay",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-sahara-arena-loading-bay-scoop-container-453de535-320.webp",
+  "shot_by": "Ellie",
+  "images": null
+ },
+ {
+  "id": "scoop-container-142",
+  "name": "SCOOP Container (chocolate bars)",
+  "x": 1190,
+  "y": -488,
+  "description": "It has chocolate bars inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-chocolate-bars-scoop-container-53de0301-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-143",
+  "name": "SCOOP Container (3 bricks of cocaine)",
+  "x": 891,
+  "y": -354,
+  "description": "You have to use the lift or parkour from the containers next to it. I found a special Cargo H&L .38 revolver and 3 bricks of cocaine inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-3-bricks-of-cocaine-scoop-container-412f4358-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-144",
+  "name": "SCOOP Container (scuba gear)",
+  "x": 729,
+  "y": -490,
+  "description": "It has scuba gear inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scuba-gear-scoop-container-01774800-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-145",
+  "name": "SCOOP Crate (drift car garage)",
+  "x": -6742,
+  "y": 2503,
+  "description": "In the garage with the drift car. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found sticky bombs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-sticky-bombs-drift-car-garage-scoop-co-651505e7-320.webp",
+  "shot_by": "Tom Piddington",
+  "images": null
+ },
+ {
+  "id": "scoop-container-146",
+  "name": "SCOOP Crate (visible from the water)",
+  "x": -1983,
+  "y": 8333,
+  "description": "At the foot of the rock, visible from the water. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-visible-from-the-water-scoop-container-1a20e88d-320.webp",
+  "shot_by": "Francisco Javier",
+  "images": null
+ },
+ {
+  "id": "scoop-container-147",
+  "name": "SCOOP Containers",
+  "x": 156,
+  "y": -1825,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-containers-scoop-container-09ca90b7-320.webp",
+  "shot_by": "ctwo34",
+  "images": null
+ },
+ {
+  "id": "scoop-container-148",
+  "name": "SCOOP Containers (wasteland)",
+  "x": 858,
+  "y": 1433,
+  "description": "At the far end of the wasteland, in front of the pontoon.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-containers-wasteland-scoop-container-d5adf9c0-320.webp",
+  "shot_by": "PickleBall3r934",
+  "images": null
+ },
+ {
+  "id": "scoop-container-149",
+  "name": "SCOOP Container (North Dalton Island)",
+  "x": 1781,
+  "y": -925,
+  "description": "in between blue trailer and drone challenge",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-north-dalton-island-scoop-container-efd646b4-320.webp",
+  "shot_by": "Alex St.myers",
+  "images": null
+ },
+ {
+  "id": "scoop-container-150",
+  "name": "SCOOP Crate (North Dalton Island)",
+  "x": 1778,
+  "y": -898,
+  "description": "scoop crate between drone van and container",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-north-dalton-island-scoop-container-7284f12f-320.webp",
+  "shot_by": "Alex St.myers",
+  "images": null
+ },
+ {
+  "id": "scoop-container-151",
+  "name": "SCOOP Container (BF Bandito muck spreader)",
+  "x": -2927,
+  "y": -3529,
+  "description": "In a Container next to the Bravado",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-bf-bandito-muck-spreader-scoop-contain-4e94d46b-320.webp",
+  "shot_by": "Chris Leon",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-bf-bandito-muck-spreader-scoop-contain-6737171f.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-bf-bandito-muck-spreader-scoop-contain-6737171f-320.webp",
+    "shot_by": "Jackson Wigglesaw"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-152",
+  "name": "SCOOP Crate (behind the red shed)",
+  "x": -6744,
+  "y": 3922,
+  "description": "Behind the red shed. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-behind-the-red-shed-scoop-container-8d2ecdfd-320.webp",
+  "shot_by": "terricak",
+  "images": null
+ },
+ {
+  "id": "scoop-container-153",
+  "name": "SCOOP Crate (cocaine)",
+  "x": -2906,
+  "y": 6551,
+  "description": "Crate containing cocaine",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-cocaine-scoop-container-9b76a248-320.webp",
+  "shot_by": "Joseph",
+  "images": null
+ },
+ {
+  "id": "scoop-container-154",
+  "name": "SCOOP Crate (roadside)",
+  "x": -822,
+  "y": 446,
+  "description": "On the side of the road. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-roadside-scoop-container-675371a7-320.webp",
+  "shot_by": "lxdyylife",
+  "images": null
+ },
+ {
+  "id": "scoop-container-155",
+  "name": "SCOOP Crate",
+  "x": -3564,
+  "y": 3642,
+  "description": "A member found medicine inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-wooden-box-medicine-scoop-container-c0100232-320.webp",
+  "shot_by": "Kevin Flichet",
+  "images": null
+ },
+ {
+  "id": "scoop-container-156",
+  "name": "SCOOP Container",
+  "x": -828,
+  "y": 2237,
+  "description": "Cocaine in a box inside the container. Push the boxes away with a big vehicle to get into the container.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-koka-scoop-container-deaad20d-320.webp",
+  "shot_by": "Aleksa",
+  "images": null
+ },
+ {
+  "id": "scoop-container-157",
+  "name": "Scoop Container",
+  "x": -971,
+  "y": -271,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-1460d29e-320.webp",
+  "shot_by": "Tom Piddington",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-3e8ad78a.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-3e8ad78a-320.webp",
+    "shot_by": "أبُو صلاح"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-158",
+  "name": "Scoop container use cutting wheel",
+  "x": -3232,
+  "y": 4474,
+  "description": "Need cutting wheel close to car park",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-use-cutting-wheel-scoop-container-3aa30def-320.webp",
+  "shot_by": "Brock watkins",
+  "images": null
+ },
+ {
+  "id": "scoop-container-160",
+  "name": "Scoop container",
+  "x": -6348,
+  "y": -328,
+  "description": "Close to the blue building",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-91d4cba1-320.webp",
+  "shot_by": "ctwo34",
+  "images": null
+ },
+ {
+  "id": "scoop-container-161",
+  "name": "SCOOP Crate",
+  "x": -6261,
+  "y": -164,
+  "description": "Beside the sadium and the jackals building. Close to blue container",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-85ca1f1f-320.webp",
+  "shot_by": "ctwo34",
+  "images": null
+ },
+ {
+  "id": "scoop-container-162",
+  "name": "SCOOP Crate (rear entrance)",
+  "x": -1536,
+  "y": 720,
+  "description": "Go in from the rear. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-1564304a-320.webp",
+  "shot_by": "Jayden Jewell",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-crate-rear-entrance-scoop-container-1717f1f0.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-rear-entrance-scoop-container-1717f1f0-320.webp",
+    "shot_by": "RaveApe"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-164",
+  "name": "SCOOP Crate",
+  "x": -6037,
+  "y": -269,
+  "description": "Close to the white car, between the two bulding",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-c6ad98ea-320.webp",
+  "shot_by": "ctwo34",
+  "images": null
+ },
+ {
+  "id": "scoop-container-165",
+  "name": "SCOOP Container",
+  "x": -2351,
+  "y": 1485,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-conteneur-scoop-container-0dda0f18-320.webp",
+  "shot_by": "alexis bourgues",
+  "images": null
+ },
+ {
+  "id": "scoop-container-166",
+  "name": "SCOOP Crate",
+  "x": -2305,
+  "y": 510,
+  "description": "In front of cargo containers",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-e4c4deff-320.webp",
+  "shot_by": "SLXY3R",
+  "images": null
+ },
+ {
+  "id": "scoop-container-167",
+  "name": "SCOOP Crate",
+  "x": -5402,
+  "y": -73,
+  "description": "On the construction site",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-2c818bc7-320.webp",
+  "shot_by": "ctwo34",
+  "images": null
+ },
+ {
+  "id": "scoop-container-172",
+  "name": "SCOOP Container",
+  "x": -3694,
+  "y": 6946,
+  "description": "Open it with the Cut-Off Tool. Random contents: members found a collectible card and some cash inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-alex-hughes-scoop-container-yellow-loot-box-b78d2fcc-320.webp",
+  "shot_by": "theonlydroid",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-7c8d8b5d.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-7c8d8b5d-320.webp",
+    "shot_by": "Resko TV"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-168",
+  "name": "SCOOP Crate",
+  "x": -1470,
+  "y": 2775,
+  "description": "Down the alley behind the building. A member found a fuel tank and a protein bar.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-cigarettes-scoop-container-3b19a3d9-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-169",
+  "name": "Scoop Container - Explosives",
+  "x": -2410,
+  "y": 552,
+  "description": "Scoop Container near the pallets of wood. contained a box of frag grenades",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-explosives-scoop-container-d3702e46-320.webp",
+  "shot_by": "James",
+  "images": null
+ },
+ {
+  "id": "scoop-container-170",
+  "name": "Scoop Container - Train Yard",
+  "x": -2135,
+  "y": 645,
+  "description": "Scoop Container in the train yard - Contained Explosive box for myself.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-train-yard-scoop-container-bf460579-320.webp",
+  "shot_by": "James",
+  "images": null
+ },
+ {
+  "id": "scoop-container-173",
+  "name": "SCOOP Container (Gellhorn Raceway)",
+  "x": -6658,
+  "y": 2655,
+  "description": "Inside Gellhorn International Raceway, behind the charging station. Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-gellhorn-raceway-scoop-container-14884b90-320.webp",
+  "shot_by": "Max Van Der Linden",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-gellhorn-raceway-scoop-container-8753b33b.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-gellhorn-raceway-scoop-container-8753b33b-320.webp"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-174",
+  "name": "SCOOP Crate (warehouse)",
+  "x": -7566,
+  "y": 1948,
+  "description": "Inside the warehouse, next to the cardboard boxes near the garage doors. Contents are random.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-with-cocaine-scoop-container-27f4ab6f-320.webp",
+  "shot_by": "_ctpayc_",
+  "images": null
+ },
+ {
+  "id": "scoop-container-175",
+  "name": "SCOOP Crate (garage)",
+  "x": -582,
+  "y": 664,
+  "description": "In the garage. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-4c154fdf-320.webp",
+  "shot_by": "Vitalij Vypryazhkin",
+  "images": null
+ },
+ {
+  "id": "scoop-container-176",
+  "name": "SCOOP Container",
+  "x": -1685,
+  "y": 8444,
+  "description": "Destroy the gas cylinders to clear the door.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-conteneur-scoop-scoop-container-8c60b3ce-320.webp",
+  "shot_by": "knarek",
+  "images": null
+ },
+ {
+  "id": "scoop-container-178",
+  "name": "SCOOP Container (behind the motel)",
+  "x": -6076,
+  "y": 4359,
+  "description": "In the yard behind the motel.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-d54a4a01-320.webp",
+  "shot_by": "B1G TA1GER",
+  "images": null
+ },
+ {
+  "id": "scoop-container-179",
+  "name": "SCOOP Crate (behind the barn)",
+  "x": -3800,
+  "y": 4264,
+  "description": "Behind the barn. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-9c1325bc-320.webp",
+  "shot_by": "Wilson Costa",
+  "images": null
+ },
+ {
+  "id": "scoop-container-180",
+  "name": "SCOOP Crate (Molotovs)",
+  "x": -4820,
+  "y": -1673,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found Molotov cocktails.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-coquetel-molotov-scoop-container-d13a6a24-320.webp",
+  "shot_by": "Thiago Milanez",
+  "images": null
+ },
+ {
+  "id": "scoop-container-181",
+  "name": "SCOOP Container (RV park)",
+  "x": -4161,
+  "y": -2986,
+  "description": "Contents are random.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-rv-park-scoop-scoop-container-cbd352b2-320.webp",
+  "shot_by": "Brody Luebke",
+  "images": null
+ },
+ {
+  "id": "scoop-container-182",
+  "name": "SCOOP Container (Peacock Estates)",
+  "x": -1159,
+  "y": -2456,
+  "description": "In the south-east corner of the construction site.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-peacock-estates-scoop-container-8f862f2c-320.webp",
+  "shot_by": "Brad Purdie",
+  "images": null
+ },
+ {
+  "id": "scoop-container-183",
+  "name": "SCOOP Container (blocked)",
+  "x": -5773,
+  "y": -2608,
+  "description": "Move the excavator out of the way to clear the door.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-blocked-container-scoop-container-5efd6eda-320.webp",
+  "shot_by": "GER_MATSCHE86",
+  "images": null
+ },
+ {
+  "id": "scoop-container-184",
+  "name": "SCOOP Container (on the boat)",
+  "x": -1649,
+  "y": 771,
+  "description": "On the boat. Members also found SCOOP boxes with jewelry and with cocaine on the ship and on the dock here.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-sur-le-bateau-scoop-container-f7816e51-320.webp",
+  "shot_by": "alexis bourgues",
+  "images": null
+ },
+ {
+  "id": "scoop-container-185",
+  "name": "SCOOP Container (Mount Kalaga roadside)",
+  "x": -4569,
+  "y": 6861,
+  "description": "On the side of the road.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-mount-kalaga-national-park-scoop-container-25c1e427-320.webp",
+  "shot_by": "Miggi",
+  "images": null
+ },
+ {
+  "id": "scoop-container-186",
+  "name": "SCOOP Crate (beach)",
+  "x": -3150,
+  "y": 8620,
+  "description": "On the beach. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found the Lucky card (Delights).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-1fc3de7a-320.webp",
+  "shot_by": "ctwo34",
+  "images": null
+ },
+ {
+  "id": "scoop-container-187",
+  "name": "SCOOP Container (top of the building)",
+  "x": 1611,
+  "y": -50,
+  "description": "At the top of the building: use the construction stairs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-7bef0dfd-320.webp",
+  "shot_by": "Ellie",
+  "images": null
+ },
+ {
+  "id": "scoop-container-188",
+  "name": "SCOOP Container (jewelry)",
+  "x": -5492,
+  "y": -570,
+  "description": "Jewelry inside the container. The Trigger Happy magazine is in here too. You need a cutter to open it.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-jewelry-inside-the-container-scoop-container-3bb68c0f-320.webp",
+  "shot_by": "Vinicius Bmiguel",
+  "images": null
+ },
+ {
+  "id": "scoop-container-189",
+  "name": "SCOOP Crate (behind the citrus store)",
+  "x": -1277,
+  "y": 6399,
+  "description": "Behind the citrus store at the gas station.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-citrus-store-box-scoop-container-f3c3a461-320.webp",
+  "shot_by": "JoZi",
+  "images": null
+ },
+ {
+  "id": "scoop-container-190",
+  "name": "SCOOP Container (shopping plaza)",
+  "x": -287,
+  "y": 4084,
+  "description": "In the shopping plaza courtyard.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-c7747f5a-320.webp",
+  "shot_by": "albxrtn",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-shopping-plaza-scoop-container-2d5ee29c.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-shopping-plaza-scoop-container-2d5ee29c-320.webp",
+    "shot_by": "Jamie R."
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-192",
+  "name": "SCOOP Container (beers and a cash box)",
+  "x": -1939,
+  "y": 6480,
+  "description": "A big SCOOP container with beers and a small box of money.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-big-scoop-conntainers-scoop-container-64210bc6-320.webp",
+  "shot_by": "Gabriele Panicucci",
+  "images": null
+ },
+ {
+  "id": "scoop-container-193",
+  "name": "SCOOP Container (medkits)",
+  "x": -7329,
+  "y": -6200,
+  "description": "A member found health items inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-heal-scoop-container-60c94562-320.webp",
+  "shot_by": "Sébastien",
+  "images": null
+ },
+ {
+  "id": "scoop-container-194",
+  "name": "SCOOP Container (wallet)",
+  "x": -1616,
+  "y": -966,
+  "description": "Only a wallet inside, but a crate with a grenade launcher is nearby.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-wallet-grenade-laucher-scoop-container-2afd9b7d-320.webp",
+  "shot_by": "Boby_ Bengal",
+  "images": null
+ },
+ {
+  "id": "scoop-container-195",
+  "name": "SCOOP Container (cocaine)",
+  "x": -3284,
+  "y": -12,
+  "description": "Move the crate with a forklift: cocaine inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-containers-scoop-container-7809a722-320.webp",
+  "shot_by": "Boby_ Bengal",
+  "images": null
+ },
+ {
+  "id": "scoop-container-196",
+  "name": "SCOOP Crate (shed)",
+  "x": -2206.9,
+  "y": 6016.9,
+  "description": "Inside the shed.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-12e796e3-320.webp",
+  "shot_by": "DatManuel",
+  "images": null
+ },
+ {
+  "id": "scoop-container-198",
+  "name": "SCOOP Container (construction site, 14th floor)",
+  "x": 37,
+  "y": 2251,
+  "description": "On the 14th floor of the building under construction.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-top-construction-building-scoop-container-f96d9346-320.webp",
+  "shot_by": "Andrew Mauer",
+  "images": null
+ },
+ {
+  "id": "scoop-container-199",
+  "name": "SCOOP Container (blocked by crates)",
+  "x": -2579,
+  "y": -2165,
+  "description": "Near the big tower, blocked by crates. Use Focus.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-f2af2d94-320.webp",
+  "shot_by": "miles deville",
+  "images": null
+ },
+ {
+  "id": "scoop-container-200",
+  "name": "SCOOP Container (boat storage)",
+  "x": 464,
+  "y": 3284,
+  "description": "At the boat storage. A member found scuba gear inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-at-boat-storage-scoop-container-2c5a70d9-320.webp",
+  "shot_by": "Andrew Mauer",
+  "images": null
+ },
+ {
+  "id": "scoop-container-201",
+  "name": "SCOOP Container (Molotovs)",
+  "x": -448,
+  "y": 4759,
+  "description": "Molotovs inside. Use the bulldozer from the construction site.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-near-towable-atm-leonard-county-2-scoop-container-6dd20e31-320.webp",
+  "shot_by": "Andrew Mauer",
+  "images": null
+ },
+ {
+  "id": "scoop-container-202",
+  "name": "SCOOP Crate (Marshland sign)",
+  "x": -3572,
+  "y": -2937,
+  "description": "By the Marshland sign. A member found a protein bar inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-near-marshland-sign-scoop-container-b204b90c-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-203",
+  "name": "SCOOP Crate (two bricks of cocaine)",
+  "x": -1525,
+  "y": 256,
+  "description": "A SCOOP crate with two $1,200 bricks of cocaine. It is also a stop in Boobie Time: don't pick it up during that mission, it glitches and you lose it.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-little-cuba-scoop-crate-scoop-container-e184e3a1-320.webp",
+  "shot_by": "burkminipup",
+  "images": null
+ },
+ {
+  "id": "scoop-container-204",
+  "name": "SCOOP Crate",
+  "x": -7846,
+  "y": 4315,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found a wallet.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-caixa-vom-carteira-scoop-container-a47dadd9-320.webp",
+  "shot_by": "Gutierry Bueno",
+  "images": null
+ },
+ {
+  "id": "scoop-container-205",
+  "name": "SCOOP Container (top of the stack)",
+  "x": -7709,
+  "y": 5003,
+  "description": "On top of the containers, after the stunt jump.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-at-the-top-scoop-container-35d86736-320.webp",
+  "shot_by": "Nathan",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-top-of-the-stack-scoop-container-19c2d053.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-top-of-the-stack-scoop-container-19c2d053-320.webp",
+    "shot_by": "Tarun"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-206",
+  "name": "SCOOP Crate (island)",
+  "x": -1752,
+  "y": 9133,
+  "description": "On the shore, near the spot where you get shot by the blow dart. Contents are random.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-island-scoop-container-scoop-container-9a91eb77-320.webp",
+  "shot_by": "Heather Allsop",
+  "images": null
+ },
+ {
+  "id": "scoop-container-207",
+  "name": "SCOOP Container",
+  "x": -5474,
+  "y": -1094,
+  "description": "Located east of the Industrial Weed Grow, on top of some other industrial containers. Destroy the debris by shooting the propane tank in-front.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-next-to-the-tanks-in-the-stack-of-containers-scoop-con-32ae99bb-320.webp",
+  "shot_by": "DiscoBobulated",
+  "images": null
+ },
+ {
+  "id": "scoop-container-212",
+  "name": "SCOOP Crate (Molotovs)",
+  "x": -4813,
+  "y": -395,
+  "description": "A member found Molotov cocktails inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-box-scoop-scoop-container-b157b05a-320.webp",
+  "shot_by": "Antoine Laurent",
+  "images": null
+ },
+ {
+  "id": "scoop-container-209",
+  "name": "SCOOP Container (forklift)",
+  "x": 1946,
+  "y": -1057,
+  "description": "Move the crates in front of it with the pallet truck/forklift next to it, then open it. A member found pills in a box inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-962ff2ed-320.webp",
+  "shot_by": "Alfred",
+  "images": null
+ },
+ {
+  "id": "scoop-container-210",
+  "name": "SCOOP Container (blocked)",
+  "x": -2181,
+  "y": -2427,
+  "description": "Some stuff is blocking it: move it with a truck or a forklift.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-yellow-container-scoop-container-53639e86-320.webp",
+  "shot_by": "Lalo Garcia",
+  "images": null
+ },
+ {
+  "id": "scoop-container-213",
+  "name": "SCOOP Crate (behind the steps)",
+  "x": -6773,
+  "y": 508,
+  "description": "Tucked a little behind the steps.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-wodden-box-scoop-container-7a275ea7-320.webp",
+  "shot_by": "CannabisMan",
+  "images": null
+ },
+ {
+  "id": "scoop-container-208",
+  "name": "SCOOP Container (ARMS)",
+  "x": -3485,
+  "y": 7553,
+  "description": "Full of weapons. Near the drone racing tent.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-arms-scoop-container-49860166-320.webp",
+  "shot_by": "Brianna Aurelia",
+  "images": null
+ },
+ {
+  "id": "scoop-container-214",
+  "name": "SCOOP Crate (mechanic's workshop)",
+  "x": -3528,
+  "y": -2020,
+  "description": "On the wall inside the mechanic's workshop.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-a2fff9d5-320.webp",
+  "shot_by": "Marv",
+  "images": null
+ },
+ {
+  "id": "scoop-container-215",
+  "name": "SCOOP Crate",
+  "x": -1956,
+  "y": 6013,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-31e0135c-320.webp",
+  "shot_by": "juli",
+  "images": null
+ },
+ {
+  "id": "scoop-container-216",
+  "name": "SCOOP Crate (storage area)",
+  "x": -1396,
+  "y": 834,
+  "description": "A smaller crate inside the storage area.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-scoop-container-335dbb94-320.webp",
+  "shot_by": "Karl Hagman",
+  "images": null
+ },
+ {
+  "id": "scoop-container-217",
+  "name": "SCOOP Crate (construction site)",
+  "x": -851,
+  "y": 251,
+  "description": "In the corner of the construction site.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-b4e84e0d-320.webp",
+  "shot_by": "Thomas",
+  "images": null
+ },
+ {
+  "id": "scoop-container-308",
+  "name": "Cocaine container",
+  "x": -4249,
+  "y": 194,
+  "description": "2 bags of cocaine (400$ each)",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-cocaine-container-scoop-container-3e692e3f-320.webp",
+  "shot_by": "Maxime Bourgey",
+  "images": null
+ },
+ {
+  "id": "scoop-container-309",
+  "name": "SCOOP Container",
+  "x": 1989,
+  "y": 1762,
+  "description": "Scoop container with money in",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-8284d1a4-320.webp",
+  "shot_by": "Lee",
+  "images": null
+ },
+ {
+  "id": "scoop-container-310",
+  "name": "SCOOP Container (cargo)",
+  "x": -1023,
+  "y": 1148,
+  "description": "Inside the cargo container",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-molotov-scoop-container-45bf3a4f-320.webp",
+  "shot_by": "dahlek",
+  "images": null
+ },
+ {
+  "id": "scoop-container-311",
+  "name": "SCOOP Containers 12.5",
+  "x": -3299,
+  "y": -5216,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-containers-12-5-scoop-container-d716c31e-320.webp",
+  "shot_by": "dzzdz",
+  "images": null
+ },
+ {
+  "id": "scoop-container-346",
+  "name": "SCOOP Container (container ship deck)",
+  "x": -7014,
+  "y": 4669,
+  "description": "On the deck of the small container ship, in a stack with the other containers. It is not always there: many members found the ship empty.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-container-ship-deck-scoop-container-c27ee369-320.webp",
+  "shot_by": "Bradley Robinson",
+  "images": null
+ },
+ {
+  "id": "scoop-container-347",
+  "name": "SCOOP Container (6th floor)",
+  "x": -890,
+  "y": -1436,
+  "description": "On the 6th floor. A member found Macizo Cigars inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-6th-floor-scoop-container-32205477-320.webp",
+  "shot_by": "Joseph",
+  "images": null
+ },
+ {
+  "id": "scoop-container-313",
+  "name": "SCOOP Crate (loading bay)",
+  "x": -500,
+  "y": 331,
+  "description": "A scoop box that's right at the loading bay with cigars",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-loading-bay-box-scoop-container-b285552f-320.webp",
+  "shot_by": "Dawigster",
+  "images": null
+ },
+ {
+  "id": "scoop-container-314",
+  "name": "SCOOP Container (Torture Room)",
+  "x": -2900,
+  "y": -3531,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-torture-room-scoop-container-a30f50e6-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-348",
+  "name": "SCOOP Crate (Hog House back yard)",
+  "x": -5428,
+  "y": 1162,
+  "description": "Wooden crate in the back yard, next to the red shipping container.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-hog-house-back-yard-scoop-container-3f329663-320.webp",
+  "shot_by": "PR1D3",
+  "images": null
+ },
+ {
+  "id": "scoop-container-349",
+  "name": "SCOOP Container (car park east of the cemetery)",
+  "x": -2026,
+  "y": -2226,
+  "description": "In the small car park east of the cemetery.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-car-park-east-of-the-cemetery-scoop-co-b1328e48-320.webp",
+  "shot_by": "Paul Fryer",
+  "images": null
+ },
+ {
+  "id": "scoop-container-315",
+  "name": "SCOOP Container (behind an oil barrel)",
+  "x": 963,
+  "y": 2847,
+  "description": "Push the oil barrel out of the way to reach it.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-container-with-drugs-scoop-container-5670afdd-320.webp",
+  "shot_by": "Kayan Law",
+  "images": null
+ },
+ {
+  "id": "scoop-container-316",
+  "name": "SCOOP Containers (behind the logs)",
+  "x": -1032,
+  "y": 6588,
+  "description": "In the sawmill behind the logs",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-containers-behind-the-logs-scoop-container-9a0d5a29-320.webp",
+  "shot_by": "pepleg caine",
+  "images": null
+ },
+ {
+  "id": "scoop-container-317",
+  "name": "SCOOP Container (Southside)",
+  "x": -1691,
+  "y": -2410,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-southside-scoop-container-bb48e581-320.webp",
+  "shot_by": "Gabriele Venditto",
+  "images": null
+ },
+ {
+  "id": "scoop-container-318",
+  "name": "Scoop Crate",
+  "x": -3727,
+  "y": -760,
+  "description": "On the barge, sticky bombs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-6443c58a-320.webp",
+  "shot_by": "Kris",
+  "images": null
+ },
+ {
+  "id": "scoop-container-319",
+  "name": "SCOOP Crate",
+  "x": -1155,
+  "y": -394,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found a speargun and a flare gun.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-small-container-scoop-container-7614ff5b-320.webp",
+  "shot_by": "Samantha Snow",
+  "images": null
+ },
+ {
+  "id": "scoop-container-320",
+  "name": "SCOOP Crate (on the grass)",
+  "x": -5179,
+  "y": 2388,
+  "description": "A wooden SCOOP crate on the grass. Random contents: a member found adrenaline and medkits.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-scoop-container-af37cabd-320.webp",
+  "shot_by": "Renan lucas",
+  "images": null
+ },
+ {
+  "id": "scoop-container-321",
+  "name": "SCOOP Crate",
+  "x": -1911,
+  "y": -3413,
+  "description": "Near the fence",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-aa7ff3bc-320.webp",
+  "shot_by": "Wilson Costa",
+  "images": null
+ },
+ {
+  "id": "scoop-container-350",
+  "name": "SCOOP Crate (barn)",
+  "x": -2955,
+  "y": 7477,
+  "description": "In the barn, in the back right corner.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-barn-scoop-container-d7ab2616-320.webp",
+  "shot_by": "iikkumoi",
+  "images": null
+ },
+ {
+  "id": "scoop-container-322",
+  "name": "SCOOP Container (on top of the stack)",
+  "x": -966,
+  "y": 7110,
+  "description": "On top of 3 other containers. Need helicopter to get to.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-hard-scoop-container-57fd008a-320.webp",
+  "shot_by": "Lee",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-hard-scoop-container-da66a5cf.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-hard-scoop-container-da66a5cf-320.webp",
+    "shot_by": "Witoree"
+   },
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-hard-scoop-container-a9291d35.webp",
+    "slot": 3,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-hard-scoop-container-a9291d35-320.webp",
+    "shot_by": "dabou360"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-323",
+  "name": "SCOOP Container",
+  "x": -4727,
+  "y": -418,
+  "description": "Lot of Weapons, ammo, frag grenades and a body armour.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-bfed09cf-320.webp",
+  "shot_by": "Nicjordy",
+  "images": null
+ },
+ {
+  "id": "scoop-container-324",
+  "name": "Container car",
+  "x": 1539,
+  "y": 1068,
+  "description": "Carro dentro do conteiner",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-container-car-scoop-container-f9f0e3a0-320.webp",
+  "shot_by": "Guilherme Siqueira",
+  "images": null
+ },
+ {
+  "id": "scoop-container-325",
+  "name": "SCOOP Crate",
+  "x": 107,
+  "y": 3242,
+  "description": "Found behind the truck closest to the building",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-explosives-scoop-container-3223273a-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-326",
+  "name": "SCOOP Crate (behind the house)",
+  "x": -2517,
+  "y": -3918,
+  "description": "A member found a grenade launcher here. Available from Chapter 1.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-behind-the-house-scoop-container-e5ae3163-320.webp",
+  "shot_by": "Marv",
+  "images": null
+ },
+ {
+  "id": "scoop-container-327",
+  "name": "SCOOP Container (boat)",
+  "x": -1641,
+  "y": 735,
+  "description": "From the Boat South-East",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-contanier-chips-scoop-container-1af49b72-320.webp",
+  "shot_by": "derTintenkilla",
+  "images": null
+ },
+ {
+  "id": "scoop-container-328",
+  "name": "SCOOP Crate (red garage)",
+  "x": -6525,
+  "y": 3901,
+  "description": "Inside the aluminium and red garage. Random contents: members found sticky bombs, Molotovs or cash.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-ae8e4a83-320.webp",
+  "shot_by": "Henrique M Galante",
+  "images": null
+ },
+ {
+  "id": "scoop-container-329",
+  "name": "SCOOP Crate (behind the containers)",
+  "x": -4071,
+  "y": -14,
+  "description": "behind some containers",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-loot-box-scoop-container-28678c65-320.webp",
+  "shot_by": "shootilstk",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-loot-box-scoop-container-a5221794.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-loot-box-scoop-container-a5221794-320.webp",
+    "shot_by": "MemeHub"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-330",
+  "name": "SCOOP Crate (garage)",
+  "x": -5173,
+  "y": -3154,
+  "description": "A small wooden crate you can break open, on the left as you enter the garage. Contents may change: a member found two cocaine bricks.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-cocaine-scoop-container-5b24a9d5-320.webp",
+  "shot_by": "sirrosiss",
+  "images": null
+ },
+ {
+  "id": "scoop-container-331",
+  "name": "SCOOP Crate (Cocaine)",
+  "x": -5410,
+  "y": 6862,
+  "description": "Jump the fence next to the silo onto the pallets: the crate is in the middle of the yard. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found cocaine.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-cocaine-scoop-container-66823471-320.webp",
+  "shot_by": "Xanderlew",
+  "images": null
+ },
+ {
+  "id": "scoop-container-332",
+  "name": "3x SCOOP Containers",
+  "x": 514,
+  "y": -721,
+  "description": "There’s 3 here, you can see them all from the road. All the workers and security guards will attack you.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-3x-scoop-containers-scoop-container-dadd564b-320.webp",
+  "shot_by": "Lincoln Lear",
+  "images": null
+ },
+ {
+  "id": "scoop-container-333",
+  "name": "SCOOP Container (3 ATMs)",
+  "x": -7570,
+  "y": 5150,
+  "description": "Three ATMs inside: shoot them to break them open.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-l33f-jo3n1n-scoop-container-2948e887-320.webp",
+  "shot_by": "L33F JO3N1N",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-3-atms-scoop-container-dc49ce5c.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-3-atms-scoop-container-dc49ce5c-320.webp",
+    "shot_by": "Tarun"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-334",
+  "name": "SCOOP Crate (Sticky Bombs)",
+  "x": -6770,
+  "y": 2348,
+  "description": "Found in the back of the garage",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-sticky-bombs-scoop-container-dc3406af-320.webp",
+  "shot_by": "GrenadeCeption",
+  "images": null
+ },
+ {
+  "id": "scoop-container-335",
+  "name": "SCOOP Crate",
+  "x": -6118,
+  "y": 5227,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found sticky bombs and a trauma kit.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-sticky-bombs-scoop-box-scoop-container-249dc8f2-320.webp",
+  "shot_by": "normaican",
+  "images": null
+ },
+ {
+  "id": "scoop-container-336",
+  "name": "SCOOP Container (Over River scrapyard)",
+  "x": -1487,
+  "y": 647,
+  "description": "Contains a Dinka Donk Verus",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-over-river-scrapyard-scoop-container-1c5a0e1f-320.webp",
+  "shot_by": "Henri",
+  "images": null
+ },
+ {
+  "id": "scoop-container-352",
+  "name": "SCOOP Crate",
+  "x": -2939,
+  "y": 2305,
+  "description": "A wooden SCOOP box with sticky bombs inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-sticky-bombs-scoop-container-f644a523-320.webp",
+  "shot_by": "MoisesGamerPro",
+  "images": null
+ },
+ {
+  "id": "scoop-container-338",
+  "name": "SCOOP Crate",
+  "x": -947,
+  "y": 1251,
+  "description": "Behind the building across the street from Aunt Zola's Soul Food. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-6bae8b14-320.webp",
+  "shot_by": "lxdyylife",
+  "images": null
+ },
+ {
+  "id": "scoop-container-353",
+  "name": "SCOOP Crate",
+  "x": -2415,
+  "y": -1825,
+  "description": "A wooden crate with sticky bombs inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-sticky-bombs-scoop-container-795c3918-320.webp",
+  "shot_by": "Axel Krueger",
+  "images": null
+ },
+ {
+  "id": "scoop-container-340",
+  "name": "SCOOP Crate",
+  "x": -2236,
+  "y": -2869,
+  "description": "Under the overpass, near the yellow shipping containers. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-a7d7deb2-320.webp",
+  "shot_by": "V",
+  "images": null
+ },
+ {
+  "id": "scoop-container-341",
+  "name": "SCOOP Crate",
+  "x": -2043,
+  "y": -3020,
+  "description": "Between the power pole and the green shipping container. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-8f704f4f-320.webp",
+  "shot_by": "V",
+  "images": null
+ },
+ {
+  "id": "scoop-container-342",
+  "name": "SCOOP Container",
+  "x": -4763,
+  "y": 1865,
+  "description": "In the parking lot, in a pile of containers",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-8fd18975-320.webp",
+  "shot_by": "B1G TA1GER",
+  "images": null
+ },
+ {
+  "id": "scoop-container-343",
+  "name": "SCOOP Container (Maibatsu Royal Sanchez)",
+  "x": -3896,
+  "y": -2052,
+  "description": "Freight container with vehicle inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-royal-sanchez-scoop-container-9b8fa82a-320.webp",
+  "shot_by": "davut",
+  "images": null
+ },
+ {
+  "id": "scoop-container-344",
+  "name": "SCOOP Crate",
+  "x": 112,
+  "y": 4317,
+  "description": "Behind the building next to some pavers",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-explosives-scoop-container-55f08132-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-345",
+  "name": "SCOOP Crate",
+  "x": -2596,
+  "y": -2611,
+  "description": "Random loot inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-wood-box-scoop-container-c17b0b51-320.webp",
+  "shot_by": "Adrian",
+  "images": null
+ },
+ {
+  "id": "scoop-container-218",
+  "name": "SCOOP Crate",
+  "x": -4935,
+  "y": -293,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-219",
+  "name": "SCOOP Crate",
+  "x": -1554,
+  "y": 742,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-d7ad0199-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-220",
+  "name": "SCOOP Container",
+  "x": -1695,
+  "y": 786,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-c20a9d33-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-221",
+  "name": "SCOOP Crate",
+  "x": -2452,
+  "y": 5737,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-817e55cb-320.webp",
+  "shot_by": "Marcel Schweiger (Frezzzz)",
+  "images": null
+ },
+ {
+  "id": "scoop-container-222",
+  "name": "SCOOP Crate",
+  "x": -2245,
+  "y": -2542,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-da7f06d0-320.webp",
+  "shot_by": "Odyssee Skates",
+  "images": null
+ },
+ {
+  "id": "scoop-container-223",
+  "name": "SCOOP Crate",
+  "x": -3733,
+  "y": -2218,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-01cd13cf-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-224",
+  "name": "SCOOP Crate",
+  "x": -3001,
+  "y": 3069,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-225",
+  "name": "SCOOP Crate (construction site)",
+  "x": 48,
+  "y": 2114,
+  "description": "A small wooden crate you can break open: in the north-east corner of the construction site, behind the concrete pipes. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-85b41576-320.webp",
+  "shot_by": "speleofool",
+  "images": null
+ },
+ {
+  "id": "scoop-container-226",
+  "name": "SCOOP Crates (prison yard)",
+  "x": -2871,
+  "y": -2763,
+  "description": "Wooden crates on the grass in front of a building inside the Hamlet prison. Contents are random: a member found cocaine and candy bars. You get a wanted level here.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-86ca56d3-320.webp",
+  "shot_by": "Ryan B",
+  "images": null
+ },
+ {
+  "id": "scoop-container-227",
+  "name": "SCOOP Crates (3)",
+  "x": -5100,
+  "y": 1820,
+  "description": "Three wooden SCOOP crates: break them open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-3e36bc71-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-229",
+  "name": "SCOOP Crate",
+  "x": -4422,
+  "y": -2027,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-d5397b08-320.webp",
+  "shot_by": "Max",
+  "images": null
+ },
+ {
+  "id": "scoop-container-230",
+  "name": "SCOOP Crate",
+  "x": -2330,
+  "y": 685,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found grenades and a flash grenade.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-231",
+  "name": "SCOOP Container",
+  "x": -1476,
+  "y": -2658,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-232",
+  "name": "SCOOP Crate",
+  "x": -2525,
+  "y": 817,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-233",
+  "name": "SCOOP Crate (behind the mini mart)",
+  "x": -5164,
+  "y": -3187,
+  "description": "A small wooden crate you can break open: in the storage behind the mini mart, next to the fruit crates. Random contents (members found a protein bar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-4cb229f8-320.webp",
+  "shot_by": "Pietro Melo",
+  "images": null
+ },
+ {
+  "id": "scoop-container-234",
+  "name": "SCOOP Crate",
+  "x": -147,
+  "y": -899,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-2c139409-320.webp",
+  "shot_by": "Mimile",
+  "images": null
+ },
+ {
+  "id": "scoop-container-235",
+  "name": "SCOOP Crates (2)",
+  "x": -5099,
+  "y": 1609,
+  "description": "Two wooden SCOOP crates: break them open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-7ec513a6-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-236",
+  "name": "SCOOP Crates (prison roof)",
+  "x": -2813,
+  "y": -2880,
+  "description": "Two wooden crates on the roof of a building inside the Hamlet prison. Contents are random: a member found crystal and cigarettes. You get a wanted level here.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-b1d1fb5d-320.webp",
+  "shot_by": "Ryan B",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-f282c04c.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-f282c04c-320.webp",
+    "shot_by": "Ryan B"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-237",
+  "name": "SCOOP Crate",
+  "x": -1796,
+  "y": 2005,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-7c411818-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-238",
+  "name": "SCOOP Crate",
+  "x": -5865,
+  "y": -1044,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-239",
+  "name": "SCOOP Crate",
+  "x": 783,
+  "y": -1785,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-f839fa7b-320.webp",
+  "shot_by": "Cole",
+  "images": null
+ },
+ {
+  "id": "scoop-container-240",
+  "name": "SCOOP Crate",
+  "x": -1389,
+  "y": -29,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-6c26895e-320.webp",
+  "shot_by": "Cole",
+  "images": null
+ },
+ {
+  "id": "scoop-container-241",
+  "name": "SCOOP Crate (warehouse)",
+  "x": 943,
+  "y": 2169,
+  "description": "A wooden SCOOP crate inside the warehouse. Random contents: members found pills, a first aid kit and Zombix.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-34aa2f76-320.webp",
+  "shot_by": "Kris",
+  "images": null
+ },
+ {
+  "id": "scoop-container-242",
+  "name": "SCOOP Crate",
+  "x": -3540,
+  "y": -1050,
+  "description": "Inside a blue container. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found Molotov cocktails and cash.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-243",
+  "name": "SCOOP Crate",
+  "x": -1828,
+  "y": -1024,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-39a0908b-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-244",
+  "name": "SCOOP Crate",
+  "x": -5042,
+  "y": 2725,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-e3dad64c-320.webp",
+  "shot_by": "B1G TA1GER",
+  "images": null
+ },
+ {
+  "id": "scoop-container-245",
+  "name": "SCOOP Container",
+  "x": -5310,
+  "y": 1623,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-82441de5-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-246",
+  "name": "SCOOP Crate",
+  "x": -240,
+  "y": 2275,
+  "description": "On the first floor of the building under construction. A small SCOOP crate: no Cut-Off Tool needed.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-24888c6c-320.webp",
+  "shot_by": "Odyssee Skates",
+  "images": null
+ },
+ {
+  "id": "scoop-container-247",
+  "name": "SCOOP Crate",
+  "x": -5571,
+  "y": 5334,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-46571a70-320.webp",
+  "shot_by": "harvey",
+  "images": null
+ },
+ {
+  "id": "scoop-container-248",
+  "name": "SCOOP Container",
+  "x": -2386,
+  "y": 2555,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-2405eba4-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-249",
+  "name": "SCOOP Crate",
+  "x": -4992,
+  "y": -3084,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents. It often holds Molotov cocktails.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-706a98f7-320.webp",
+  "shot_by": "Jeremy H",
+  "images": null
+ },
+ {
+  "id": "scoop-container-250",
+  "name": "SCOOP Crate",
+  "x": -577,
+  "y": 2264,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-db5f274c-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-251",
+  "name": "SCOOP Crate",
+  "x": -2028,
+  "y": -2056,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-631e03f3-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-252",
+  "name": "SCOOP Crate",
+  "x": -1408,
+  "y": -3367,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-c169c45d-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-253",
+  "name": "SCOOP Crate",
+  "x": -1995,
+  "y": 440,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-4ecac6c6-320.webp",
+  "shot_by": "Mike_Mezzane",
+  "images": null
+ },
+ {
+  "id": "scoop-container-254",
+  "name": "SCOOP Container",
+  "x": -1037,
+  "y": 3660,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-4827752d-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-bb45ba07.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-bb45ba07-320.webp",
+    "shot_by": "MemeHub"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-255",
+  "name": "SCOOP Crate",
+  "x": -3122,
+  "y": -2205,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found sticky bombs and cash.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-2c560578-320.webp",
+  "shot_by": "Sebastian Małek",
+  "images": null
+ },
+ {
+  "id": "scoop-container-256",
+  "name": "SCOOP Crate",
+  "x": -3152,
+  "y": 2773,
+  "description": "In the construction area. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found sticky bombs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-520c1350-320.webp",
+  "shot_by": "Milan Lžička",
+  "images": null
+ },
+ {
+  "id": "scoop-container-257",
+  "name": "SCOOP Crate",
+  "x": -1139,
+  "y": -423,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-a42fa3ea-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-258",
+  "name": "SCOOP Crate",
+  "x": 402,
+  "y": -1394,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-00476477-320.webp",
+  "shot_by": "Coaster",
+  "images": null
+ },
+ {
+  "id": "scoop-container-259",
+  "name": "SCOOP Crate",
+  "x": 1605,
+  "y": -905,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-cf12db74-320.webp",
+  "shot_by": "Gedyon Girma",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-5596ceda.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-5596ceda-320.webp",
+    "shot_by": "MemeHub"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-261",
+  "name": "SCOOP Container",
+  "x": -2105,
+  "y": 920,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-262",
+  "name": "SCOOP Crate",
+  "x": -4978,
+  "y": -3304,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found a Hobo shotgun and a grenade launcher.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-4d97f1f3-320.webp",
+  "shot_by": "DatLuboš",
+  "images": null
+ },
+ {
+  "id": "scoop-container-263",
+  "name": "SCOOP Crate",
+  "x": -3030,
+  "y": -2069,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-8313f3ee-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-264",
+  "name": "SCOOP Crate",
+  "x": -9395,
+  "y": 2696,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar), no Cut-Off Tool needed.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-2eaeb9ea-320.webp",
+  "shot_by": "Tobias Weigel",
+  "images": null
+ },
+ {
+  "id": "scoop-container-265",
+  "name": "SCOOP Crate",
+  "x": -1582,
+  "y": -969,
+  "description": "To the east of the plane. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found a grenade launcher and a flare gun.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-531023a1-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-266",
+  "name": "SCOOP Crate",
+  "x": -6229,
+  "y": 3680,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-7bdac0bf-320.webp",
+  "shot_by": "RaveApe",
+  "images": null
+ },
+ {
+  "id": "scoop-container-267",
+  "name": "SCOOP Container",
+  "x": -2189,
+  "y": 1137,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-f78703cc-320.webp",
+  "shot_by": "MemeHub",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-99fcde45.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-99fcde45-320.webp",
+    "shot_by": "Jayden Jewell"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-268",
+  "name": "SCOOP Crate",
+  "x": -2232,
+  "y": 750,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-66c73a43-320.webp",
+  "shot_by": "Mike_Mezzane",
+  "images": null
+ },
+ {
+  "id": "scoop-container-269",
+  "name": "SCOOP Crate",
+  "x": -4994,
+  "y": 1618,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-29ef9338-320.webp",
+  "shot_by": "Amy Bradshaw",
+  "images": null
+ },
+ {
+  "id": "scoop-container-270",
+  "name": "SCOOP Crate",
+  "x": -5098,
+  "y": 1621,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-eded7bef-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-272",
+  "name": "SCOOP Crate",
+  "x": -3079,
+  "y": 3118,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found sticky bombs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-ba80ea81-320.webp",
+  "shot_by": "Milan Lžička",
+  "images": null
+ },
+ {
+  "id": "scoop-container-273",
+  "name": "SCOOP Crate",
+  "x": 579,
+  "y": -1223,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-4789bc6f-320.webp",
+  "shot_by": "Coaster",
+  "images": null
+ },
+ {
+  "id": "scoop-container-274",
+  "name": "SCOOP Crate (shed)",
+  "x": -5972,
+  "y": -593,
+  "description": "A small wooden crate under the shed, next to the field. Members found a fuel can inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-f059ee6d-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-276",
+  "name": "SCOOP Crate",
+  "x": -1532,
+  "y": -806,
+  "description": "A box, no Cut-Off Tool needed. A member found sticky bombs inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-ecef96a0-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-277",
+  "name": "SCOOP Crate",
+  "x": 384,
+  "y": -363,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-36772356-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-278",
+  "name": "SCOOP Crate",
+  "x": -4703,
+  "y": 1861,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-be2d33d0-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-279",
+  "name": "SCOOP Crate",
+  "x": -6269,
+  "y": -6781,
+  "description": "A small wooden crate in the Coast Guard outpost: break it open. Sneak around the back, a guard stands next to it. Members found 3 bricks of cocaine inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-a941d704-320.webp",
+  "shot_by": "mochi",
+  "images": null
+ },
+ {
+  "id": "scoop-container-281",
+  "name": "SCOOP Crate",
+  "x": -1931,
+  "y": -4085,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found sticky bombs and cash.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-ba35b5cf-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-283",
+  "name": "SCOOP Crate",
+  "x": -646,
+  "y": 235,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-0647f8a3-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-284",
+  "name": "SCOOP Container",
+  "x": -2864,
+  "y": 3245,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-285",
+  "name": "SCOOP Crate",
+  "x": -6027,
+  "y": 2183,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-de4812b3-320.webp",
+  "shot_by": "B1G TA1GER",
+  "images": null
+ },
+ {
+  "id": "scoop-container-287",
+  "name": "SCOOP Container",
+  "x": -1673,
+  "y": 797,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-b84fb4b0-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-288",
+  "name": "SCOOP Crate",
+  "x": -4097,
+  "y": 470,
+  "description": "A wooden SCOOP crate.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-a5873504-320.webp",
+  "shot_by": "Flint1936",
+  "images": null
+ },
+ {
+  "id": "scoop-container-289",
+  "name": "SCOOP Crate",
+  "x": -688,
+  "y": 3835,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-39d95886-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-653f0162.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-653f0162-320.webp",
+    "shot_by": "MemeHub"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-290",
+  "name": "SCOOP Container",
+  "x": -5034,
+  "y": -1086,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-1a9ec17d-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-291",
+  "name": "SCOOP Container",
+  "x": -870,
+  "y": 6612,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-292",
+  "name": "SCOOP Crate",
+  "x": -6242,
+  "y": -537,
+  "description": "A wooden SCOOP crate. Random contents: members found cash or apples.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-a074a82c-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-293",
+  "name": "SCOOP Crate",
+  "x": -1302,
+  "y": 1366,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-2a226262-320.webp",
+  "shot_by": "Arthur Fleck",
+  "images": null
+ },
+ {
+  "id": "scoop-container-294",
+  "name": "SCOOP Crate",
+  "x": -2319,
+  "y": 858,
+  "description": "A wooden SCOOP crate on the grass. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-794f3ac7-320.webp",
+  "shot_by": "Mike_Mezzane",
+  "images": null
+ },
+ {
+  "id": "scoop-container-295",
+  "name": "SCOOP Crate",
+  "x": -1583,
+  "y": 298,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-24bd06d8-320.webp",
+  "shot_by": "Sanza_MK",
+  "images": null
+ },
+ {
+  "id": "scoop-container-296",
+  "name": "SCOOP Crate",
+  "x": -2149,
+  "y": 456,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": null,
+  "shot_by": null,
+  "images": null
+ },
+ {
+  "id": "scoop-container-297",
+  "name": "SCOOP Crate",
+  "x": -1892,
+  "y": -2217,
+  "description": "A wooden SCOOP crate: break it open (e.g. with a crowbar), no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-0f60eaeb-320.webp",
+  "shot_by": "Custom",
+  "images": null
+ },
+ {
+  "id": "scoop-container-298",
+  "name": "SCOOP Container",
+  "x": -2643,
+  "y": -2845,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-90c58a14-320.webp",
+  "shot_by": "Ryan B",
+  "images": null
+ },
+ {
+  "id": "scoop-container-299",
+  "name": "SCOOP Crate (pallet stacks)",
+  "x": -5233,
+  "y": -2857,
+  "description": "A wooden SCOOP crate by the stacks of pallets. Random contents: a member found sticky bombs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-ae8abae4-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-300",
+  "name": "SCOOP Crate",
+  "x": -5714,
+  "y": -2699,
+  "description": "A wooden SCOOP crate.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-a7c0adc9-320.webp",
+  "shot_by": "l월광 하나",
+  "images": null
+ },
+ {
+  "id": "scoop-container-301",
+  "name": "SCOOP Crate",
+  "x": -2038,
+  "y": -2049,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found sticky bombs and Molotov cocktails.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-76db2685-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-302",
+  "name": "SCOOP Crate",
+  "x": -2019,
+  "y": -2034,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-6126ea7d-320.webp",
+  "shot_by": "Bob Lamar",
+  "images": null
+ },
+ {
+  "id": "scoop-container-303",
+  "name": "SCOOP Crate",
+  "x": -1195,
+  "y": -2984,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-2325428d-320.webp",
+  "shot_by": "Alejandro Barbosa",
+  "images": null
+ },
+ {
+  "id": "scoop-container-304",
+  "name": "SCOOP Crate",
+  "x": 783,
+  "y": -1775,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-6995f2d3-320.webp",
+  "shot_by": "ferolivia24",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-9001a3fc.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-9001a3fc-320.webp",
+    "shot_by": "Cole"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-305",
+  "name": "SCOOP Crate",
+  "x": -1431,
+  "y": 273,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-99491d38-320.webp",
+  "shot_by": "MemeHub",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-8dc9f1a3.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-8dc9f1a3-320.webp",
+    "shot_by": "Kayla H"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-306",
+  "name": "SCOOP Crate",
+  "x": -3578,
+  "y": 7850,
+  "description": "A small SCOOP crate: break it open (e.g. with a crowbar).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-c0fe781d-320.webp",
+  "shot_by": "TheIslandGoats",
+  "images": null
+ },
+ {
+  "id": "scoop-container-307",
+  "name": "SCOOP Container",
+  "x": -153,
+  "y": -911,
+  "description": "Open it with the Cut-Off Tool.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-ddfcc6cb-320.webp",
+  "shot_by": "Mimile",
+  "images": null
+ },
+ {
+  "id": "scoop-container-355",
+  "name": "SCOOP Container (train tracks)",
+  "x": -2896,
+  "y": 3184,
+  "description": "By the train tracks.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-train-tracks-scoop-container-847dd28c-320.webp",
+  "shot_by": "Sam Fox",
+  "images": null
+ },
+ {
+  "id": "weapon-spawn-236",
+  "name": "SCOOP Crate (parking garage)",
+  "x": -1050,
+  "y": 1600,
+  "description": "In the parking garage. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: members found sticky bombs and Molotovs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-sticky-bombs-weapon-spawn-54656069-320.webp",
+  "shot_by": "Emanuel",
+  "images": null
+ },
+ {
+  "id": "scoop-container-356",
+  "name": "SCOOP Crate (warehouse)",
+  "x": -2822,
+  "y": 4124,
+  "description": "A small wooden crate you can break open: at the east end of the smaller warehouse. Random contents (a member found a flare gun).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-fd7aa032-320.webp",
+  "shot_by": "kurt_c_hose7",
+  "images": null
+ },
+ {
+  "id": "scoop-container-357",
+  "name": "SCOOP Crate (beside the metal building)",
+  "x": -2500,
+  "y": -2675,
+  "description": "Beside the metal building, next to the truck. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-wood-box-behind-the-cabin-scoop-container-b14de27b-320.webp",
+  "shot_by": "Gallarn oliver",
+  "images": null
+ },
+ {
+  "id": "scoop-container-358",
+  "name": "SCOOP Crate (car parts)",
+  "x": -3388,
+  "y": -2258,
+  "description": "Pry it open. Under a shelter by the waterfront, between a blue barrel and a yellow concrete barrier. Car parts and loot inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-car-parts-scoop-container-9f9566c1-320.webp",
+  "shot_by": "NORSCINNI",
+  "images": null
+ },
+ {
+  "id": "scoop-container-359",
+  "name": "SCOOP Container (yellow box and shovel)",
+  "x": -528,
+  "y": 4416,
+  "description": "A yellow box with money and a shovel inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-yellow-box-and-shovel-scoop-container-d2187404-320.webp",
+  "shot_by": "Gabriel Tenguan",
+  "images": null
+ },
+ {
+  "id": "scoop-container-360",
+  "name": "SCOOP Crate (Flamingo Island seaplanes)",
+  "x": 1015,
+  "y": 3216,
+  "description": "Two bags of weed inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-flamingo-island-seaplanes-scoop-container-e0fd6e4e-320.webp",
+  "shot_by": "IA",
+  "images": null
+ },
+ {
+  "id": "scoop-container-361",
+  "name": "SCOOP Container (medical supplies)",
+  "x": 1036,
+  "y": 2222,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-medical-supplies-scoop-container-d45ad24b-320.webp",
+  "shot_by": "Altair1384",
+  "images": null
+ },
+ {
+  "id": "scoop-container-362",
+  "name": "SCOOP Container",
+  "x": -4343,
+  "y": -284,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-caae5e1e-320.webp",
+  "shot_by": "Kai Cotter",
+  "images": null
+ },
+ {
+  "id": "scoop-container-363",
+  "name": "SCOOP Crate (behind the chain-link fence)",
+  "x": 990,
+  "y": -250,
+  "description": "In the corner behind the chain-link fence. Contains quad parts.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-behind-the-chain-link-fence-scoop-containe-e797010e-320.webp",
+  "shot_by": "speleofool",
+  "images": null
+ },
+ {
+  "id": "scoop-container-364",
+  "name": "SCOOP Container (on top of containers)",
+  "x": -5256,
+  "y": -854,
+  "description": "On top of other containers.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-f3be003a-320.webp",
+  "shot_by": "Evelyn Harvey",
+  "images": null
+ },
+ {
+  "id": "scoop-container-366",
+  "name": "SCOOP Container (Cuban Hermes)",
+  "x": -7872,
+  "y": 4713,
+  "description": "The SCOOP container next to the Albany Cuban Hermes.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-for-hermes-50-scoop-container-e9572fc1-320.webp",
+  "shot_by": "Joe white",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-container-cuban-hermes-scoop-container-2b533f8f.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-cuban-hermes-scoop-container-2b533f8f-320.webp",
+    "shot_by": "Tarun"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-367",
+  "name": "SCOOP Container (lumber yard)",
+  "x": -4129,
+  "y": 6972,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoopmcontainer-lumber-yard-scoop-container-72b9bc0d-320.webp",
+  "shot_by": "DiscoBobulated",
+  "images": null
+ },
+ {
+  "id": "scoop-container-368",
+  "name": "SCOOP Container (explosives)",
+  "x": 1524,
+  "y": 319,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-explosives-scoop-container-a5b3024c-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-369",
+  "name": "SCOOP Crate (warehouse)",
+  "x": -2006,
+  "y": 343,
+  "description": "Inside the warehouse.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-warehouse-scoop-container-4fe65ec1-320.webp",
+  "shot_by": "Brandon Johnson",
+  "images": null
+ },
+ {
+  "id": "scoop-container-370",
+  "name": "SCOOP Container (airport)",
+  "x": -2787,
+  "y": -789,
+  "description": null,
+  "image_small": "/images/gta-6/maps/submissions/gta-6-airport-scoop-container-3f297c20-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-371",
+  "name": "SCOOP Container (Duke 556)",
+  "x": -7011,
+  "y": -6349,
+  "description": "Contains a Duke 556 assault rifle.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-weapon-container-scoop-container-e18d5c90-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-372",
+  "name": "SCOOP Container (sticky bombs)",
+  "x": -7184,
+  "y": -6281,
+  "description": "Mostly sticky bombs.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-sticky-bombs-scoop-container-67f2aa4f-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-373",
+  "name": "SCOOP Crate (sniper ammo)",
+  "x": -7216,
+  "y": -6414,
+  "description": "Sniper ammunition.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-d80c0429-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-374",
+  "name": "SCOOP Crate (boat storage bay)",
+  "x": 403,
+  "y": 3315,
+  "description": "Behind the third boat storage bay.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-164441cd-320.webp",
+  "shot_by": "Jack Scott",
+  "images": null
+ },
+ {
+  "id": "scoop-container-375",
+  "name": "SCOOP Container (ammunition)",
+  "x": -7046,
+  "y": -6795,
+  "description": "On the side of a hangar.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-ammunition-scoop-container-825995ef-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-376",
+  "name": "SCOOP Container (beer)",
+  "x": -6625,
+  "y": -6712,
+  "description": "A SCOOP container full of beer.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-beer-scoop-container-db785e64-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-378",
+  "name": "SCOOP Container (sticky bombs)",
+  "x": -1478,
+  "y": -3420,
+  "description": "A member found sticky bombs inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-sticky-bombs-scoop-container-09a23e16-320.webp",
+  "shot_by": "TDK ViruZ",
+  "images": null
+ },
+ {
+  "id": "scoop-container-380",
+  "name": "SCOOP Container (boat)",
+  "x": 783,
+  "y": -44,
+  "description": "On the boat.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-ba6b7173-320.webp",
+  "shot_by": "Ahmet",
+  "images": null
+ },
+ {
+  "id": "scoop-container-381",
+  "name": "SCOOP Container (boat, other side)",
+  "x": 817,
+  "y": -55,
+  "description": "On the other side of the boat.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-3dfcd52b-320.webp",
+  "shot_by": "Ahmet",
+  "images": null
+ },
+ {
+  "id": "scoop-container-382",
+  "name": "SCOOP Crate (beach)",
+  "x": -5491,
+  "y": 8079,
+  "description": "On the beach. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-e23d58d0-320.webp",
+  "shot_by": "Anja Stein",
+  "images": null
+ },
+ {
+  "id": "scoop-container-383",
+  "name": "SCOOP Crate (dock)",
+  "x": -7478,
+  "y": 1896,
+  "description": "On the dock. A member found cocaine in it.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-crate-scoop-container-1fe37578-320.webp",
+  "shot_by": "Altair1384",
+  "images": null
+ },
+ {
+  "id": "scoop-container-384",
+  "name": "SCOOP Container",
+  "x": -2239,
+  "y": 998,
+  "description": "A member found a bit of cocaine inside (contents are random).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-8e4e9611-320.webp",
+  "shot_by": "Yoyojen",
+  "images": null
+ },
+ {
+  "id": "scoop-container-385",
+  "name": "SCOOP Container",
+  "x": 1282,
+  "y": -475,
+  "description": "A member found two bricks of cocaine inside (contents are random).",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-cocaine-scoop-container-f70238ac-320.webp",
+  "shot_by": "Henry Knox",
+  "images": null
+ },
+ {
+  "id": "scoop-container-386",
+  "name": "SCOOP Crate (warehouse)",
+  "x": -2532,
+  "y": 592,
+  "description": "In front of the warehouse.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-crate-scoop-container-42c00356-320.webp",
+  "shot_by": "Benjamin",
+  "images": null
+ },
+ {
+  "id": "scoop-container-387",
+  "name": "SCOOP Crate (cargo boat)",
+  "x": 2030,
+  "y": -1100,
+  "description": "A small SCOOP crate near a cargo boat, with a small amount of money in it.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-9122cf9a-320.webp",
+  "shot_by": "BookBrooke",
+  "images": null
+ },
+ {
+  "id": "scoop-container-390",
+  "name": "SCOOP Crate (roof)",
+  "x": 1896,
+  "y": -1014,
+  "description": "On the roof.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-3d6888e1-320.webp",
+  "shot_by": "Robin Müller",
+  "images": null
+ },
+ {
+  "id": "scoop-container-391",
+  "name": "SCOOP Crates (2)",
+  "x": -8403,
+  "y": 4830,
+  "description": "Two SCOOP crates inside the container.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-two-scoop-containers-scoop-container-501ec18a-320.webp",
+  "shot_by": "DatLuboš",
+  "images": [
+   {
+    "image": "/images/gta-6/maps/submissions/gta-6-scoop-crates-2-scoop-container-8b490a3c.webp",
+    "slot": 2,
+    "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crates-2-scoop-container-8b490a3c-320.webp",
+    "shot_by": "Tarun"
+   }
+  ]
+ },
+ {
+  "id": "scoop-container-392",
+  "name": "SCOOP Crate (under the office)",
+  "x": -4020,
+  "y": 6857,
+  "description": "Under the office. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-wood-conteneur-scoop-container-de80f58f-320.webp",
+  "shot_by": "Benjamin Lecourtier",
+  "images": null
+ },
+ {
+  "id": "scoop-container-393",
+  "name": "SCOOP Container (boat)",
+  "x": -1079,
+  "y": 1663,
+  "description": "On the boat.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-la-perle-scoop-container-616f27a1-320.webp",
+  "shot_by": "superthrowedj",
+  "images": null
+ },
+ {
+  "id": "scoop-container-394",
+  "name": "SCOOP Crate (cigars)",
+  "x": -3202,
+  "y": 4711,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents: a member found cigars.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-container-scoop-container-8f66f48c-320.webp",
+  "shot_by": "Altair1384",
+  "images": null
+ },
+ {
+  "id": "scoop-container-401",
+  "name": "SCOOP Crate (main warehouse)",
+  "x": -1523,
+  "y": 737,
+  "description": "In the main warehouse: through the front roller door, by the shelves on the right. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-480ef033-320.webp",
+  "shot_by": "MemeHub",
+  "images": null
+ },
+ {
+  "id": "scoop-container-396",
+  "name": "SCOOP Crate (sticky bombs)",
+  "x": 986,
+  "y": 2776,
+  "description": "A member found sticky bombs in it.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-e7013c4a-320.webp",
+  "shot_by": "Einar Rafn",
+  "images": null
+ },
+ {
+  "id": "scoop-container-397",
+  "name": "SCOOP Crate (by the hand truck)",
+  "x": -6615,
+  "y": -6841,
+  "description": "A wooden SCOOP crate outside the building, next to a hand truck: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-box-scoop-container-b0481881-320.webp",
+  "shot_by": "DjStiefen87",
+  "images": null
+ },
+ {
+  "id": "scoop-container-416",
+  "name": "SCOOP Crate",
+  "x": -1324,
+  "y": -230,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-02d7595d-320.webp",
+  "shot_by": "PROGAMER-070",
+  "images": null
+ },
+ {
+  "id": "scoop-container-398",
+  "name": "SCOOP Crate (hospital warehouse, by the red bins)",
+  "x": 986,
+  "y": 2142,
+  "description": "In the hospital warehouse, behind the red rubbish bins. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-conyainer-penmarch-isle-scoop-container-39c69a2c-320.webp",
+  "shot_by": "Kris",
+  "images": null
+ },
+ {
+  "id": "scoop-container-399",
+  "name": "SCOOP Crate (hospital storage, by the drums)",
+  "x": 1048,
+  "y": 2165,
+  "description": "Inside the hospital storage, behind the yellow waste drums. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-conyainer-penmarch-isle-scoop-container-1c142f39-320.webp",
+  "shot_by": "Kris",
+  "images": null
+ },
+ {
+  "id": "scoop-container-400",
+  "name": "SCOOP Container (warehouse entrance)",
+  "x": -2886,
+  "y": 3215,
+  "description": "At the entrance of the warehouse. Open it with the Cut-Off Tool. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-entrance-of-building-scoop-container-9e973c81-320.webp",
+  "shot_by": "Peter Ciro (Peter Ciro Photography)",
+  "images": null
+ },
+ {
+  "id": "scoop-container-402",
+  "name": "SCOOP Crate",
+  "x": -2334,
+  "y": 773,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-scoop-container-f6045530-320.webp",
+  "shot_by": "Tote Lobo",
+  "images": null
+ },
+ {
+  "id": "scoop-container-403",
+  "name": "SCOOP Crate (behind the dumpsters)",
+  "x": -3150,
+  "y": -3045,
+  "description": "In the abandoned car park, behind the dumpsters on the far right. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-hamlet-abandoned-carpark-scoop-container-3b9d8f06-320.webp",
+  "shot_by": "CJ Huud",
+  "images": null
+ },
+ {
+  "id": "scoop-container-404",
+  "name": "SCOOP Crate (store storeroom)",
+  "x": -6369,
+  "y": -6417,
+  "description": "In the storeroom of the store. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-c5481e88-320.webp",
+  "shot_by": "B1G TA1GER",
+  "images": null
+ },
+ {
+  "id": "scoop-container-405",
+  "name": "SCOOP Crate",
+  "x": -1724,
+  "y": -2303,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-e97711bf-320.webp",
+  "shot_by": "Alessio .G",
+  "images": null
+ },
+ {
+  "id": "scoop-container-406",
+  "name": "SCOOP Crates (2)",
+  "x": -556,
+  "y": 1318,
+  "description": "Two wooden SCOOP crates next to each other: break them open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-2-containers-next-to-each-other-on-the-roof-scoop-cont-a80bf862-320.webp",
+  "shot_by": "PROGAMER-070",
+  "images": null
+ },
+ {
+  "id": "scoop-container-407",
+  "name": "SCOOP Crate (National Guard warehouse)",
+  "x": 1074,
+  "y": 9,
+  "description": "Inside the warehouse, towards the north end. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-container-national-guard-warehouse-scoop-contain-3f8f7d3d-320.webp",
+  "shot_by": "Zackyy",
+  "images": null
+ },
+ {
+  "id": "scoop-container-417",
+  "name": "SCOOP Container (cargo barge)",
+  "x": 1969,
+  "y": -1034,
+  "description": "On the cargo barge, with a bed inside. Open it with the Cut-Off Tool. A member found money inside.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-on-the-cargo-scoop-container-bb1f8379-320.webp",
+  "shot_by": "Alex",
+  "images": null
+ },
+ {
+  "id": "scoop-container-408",
+  "name": "SCOOP Crate",
+  "x": -1916,
+  "y": 421,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-inside-scoop-container-d4118833-320.webp",
+  "shot_by": "PROGAMER-070",
+  "images": null
+ },
+ {
+  "id": "scoop-container-409",
+  "name": "SCOOP Crate (warehouse)",
+  "x": -2007,
+  "y": 430,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-2-box-scoop-container-7b145b63-320.webp",
+  "shot_by": "PROGAMER-070",
+  "images": null
+ },
+ {
+  "id": "scoop-container-410",
+  "name": "SCOOP Crate (Lando Corp warehouse)",
+  "x": -6235,
+  "y": 3454,
+  "description": "At the back of the warehouse, to the right of the reception. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-lando-corp-warehouse-scoop-container-22741c74-320.webp",
+  "shot_by": "Matthew Marriott",
+  "images": null
+ },
+ {
+  "id": "scoop-container-411",
+  "name": "SCOOP Crate (workshop)",
+  "x": 805,
+  "y": -1782,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-crate-scoop-container-badf1773-320.webp",
+  "shot_by": "Barbara",
+  "images": null
+ },
+ {
+  "id": "scoop-container-412",
+  "name": "SCOOP Crate (north of the building)",
+  "x": -575,
+  "y": 1348,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-north-of-the-building-scoop-container-1fc0e1af-320.webp",
+  "shot_by": "Jamie Nitzsche",
+  "images": null
+ },
+ {
+  "id": "scoop-container-413",
+  "name": "SCOOP Crate",
+  "x": -99,
+  "y": 2130,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-crate-scoop-container-5ad0e3d1-320.webp",
+  "shot_by": "Thomas Lutz",
+  "images": null
+ },
+ {
+  "id": "scoop-container-418",
+  "name": "SCOOP Crate (No Parking shutters)",
+  "x": -1448,
+  "y": 577,
+  "description": "Between the No Parking shutters, behind the truck with the boat. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-caisse-scoop-scoop-container-60b876b2-320.webp",
+  "shot_by": "christophe theophile",
+  "images": null
+ },
+ {
+  "id": "scoop-container-414",
+  "name": "SCOOP Crate (inside a shipping container)",
+  "x": -3501,
+  "y": -2338,
+  "description": "Inside the shipping container at the far end of the lot. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-todd-broda-scoop-container-d214d9b8-320.webp",
+  "shot_by": "Todd Broda",
+  "images": null
+ },
+ {
+  "id": "scoop-container-415",
+  "name": "SCOOP Crate (loading bay)",
+  "x": -3160,
+  "y": -1169,
+  "description": "A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-scoop-box-scoop-container-2a420ac1-320.webp",
+  "shot_by": "Info Access",
+  "images": null
+ },
+ {
+  "id": "scoop-container-419",
+  "name": "2x SCOOP Containers",
+  "x": 569,
+  "y": -763,
+  "description": "Under the Navitrak containers in the port yard. Open them with the Cut-Off Tool. Workers and security guards will attack you.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-2-scoopcontainets-scoop-container-7d186e13-320.webp",
+  "shot_by": "PROGAMER-070",
+  "images": null
+ },
+ {
+  "id": "scoop-container-420",
+  "name": "SCOOP Crate (blue bins)",
+  "x": -1664,
+  "y": 55,
+  "description": "Against the white and blue wall, next to the blue bins. A wooden SCOOP crate: break it open, no Cut-Off Tool needed. Random contents.",
+  "image_small": "/images/gta-6/maps/submissions/gta-6-wooden-crate-scoop-container-e3293cd5-320.webp",
+  "shot_by": "xbored_vld",
+  "images": null
+ }
+]

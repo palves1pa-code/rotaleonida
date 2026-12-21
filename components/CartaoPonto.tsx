@@ -138,7 +138,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
             </dl>
           )}
           <a href={raro.link} target="_blank" rel="noopener noreferrer">
-            {t("Ver no Map Genie")} <ExternalLink size={12} aria-hidden />
+            {raro.fonte === "gtabase" ? t("Ver na GTABase") : t("Ver no Map Genie")} <ExternalLink size={12} aria-hidden />
           </a>
         </div>
       )}
@@ -298,7 +298,15 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
             <Link prefetch={false} href={`/local/${p.slug}`}>{t("Página do local")}</Link> ·{" "}
           </>
         )}
-        {p.id.startsWith("rv-") ? (
+        {p.id.startsWith("rv-sc-") ? (
+          <>
+            {t("Fonte:")}{" "}
+            <a href="https://www.gtabase.com/gta-6/map/?feature=scoop-container" target="_blank" rel="noopener noreferrer">
+              GTABase
+            </a>{" "}
+            {t("(gtabase.com), traduzido e usado com autorização. Mapa base: gtadb.org (CC BY 4.0)")}
+          </>
+        ) : p.id.startsWith("rv-") ? (
           <>
             {t("Fonte:")}{" "}
             <a href="https://mapgenie.io/grand-theft-auto-6/maps/leonida" target="_blank" rel="noopener noreferrer">

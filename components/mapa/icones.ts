@@ -5,7 +5,7 @@
 // - "marcador-achado" / "marcador-destaque" / "marcador-premium": arquivos da marca sem alteração.
 // - "cluster-36|44|52": o mesmo marcador padrão sem a ponta (quadrado verde com moldura branca),
 //   nos tamanhos 36 / 44 / 52 px descritos no BRAND.md.
-import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Flag, Bookmark, Egg, Layers, Sparkles, Bird, Coins, ShipWheel, Watch, BookOpen, Radio, Paintbrush, Flower2, Rocket, Waves, Wind, Mountain, CreditCard, Vault, Siren, FlaskConical, Drone, Gamepad2, Fish, Dribbble, CircleDot, FlagTriangleRight, Warehouse, Check, type IconNode } from "lucide";
+import { Anchor, Banknote, Beer, Briefcase, Building, Building2, Camera, Car, CarFront, Caravan, Cross, Crosshair, Droplets, Factory, FerrisWheel, Fuel, Gem, Handshake, Home, Hotel, House, Landmark, Lock, Music, Palmtree, PenTool, Plane, Sandwich, Scissors, Shield, Shirt, ShoppingBag, ShoppingBasket, Smartphone, SprayCan, Store, Target, TrainFront, Trees, Trophy, Truck, Utensils, Wrench, Flag, Bookmark, Egg, Layers, Sparkles, Bird, Coins, ShipWheel, Watch, BookOpen, Radio, Paintbrush, Flower2, Rocket, Waves, Wind, Mountain, CreditCard, Vault, Siren, FlaskConical, Drone, Gamepad2, Fish, Dribbble, CircleDot, FlagTriangleRight, Warehouse, Container, Package, Check, type IconNode } from "lucide";
 import { CATEGORIAS, GRUPO_POR_ID } from "@/lib/categorias";
 import { COR, MARCA } from "@/lib/marca";
 
@@ -35,6 +35,8 @@ const ICONES: Record<string, IconNode> = {
   "circle-dot": CircleDot,
   "flag-triangle-right": FlagTriangleRight,
   "warehouse": Warehouse,
+  "container": Container,
+  "package": Package,
   "anchor": Anchor,
   "banknote": Banknote,
   "beer": Beer,
