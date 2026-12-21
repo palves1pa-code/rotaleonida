@@ -596,6 +596,7 @@ export function secoesProgresso(): SecaoPg[] {
     { id: "conquistas", nome: "Conquistas", resumo: "Troféus e conquistas, com o caminho para a platina.", capa: capaDe("atracoes", "parques"), total: null, abas: [], href: "/conquistas" },
     { id: "easter-eggs", nome: "Easter eggs", resumo: "Curiosidades e segredos de Leonida, com onde ver cada um.", capa: capaDe("easter-eggs"), total: pontosDe("easter-eggs").length || null, rotuloTotal: "no mapa", abas: [], href: "/easter-eggs" },
   ];
+  // Capas próprias (fotos do jogo do site, 960×820, em /midia/progresso)
   return [
     secaoEstatisticas(),
     secaoVeiculos(),
@@ -615,5 +616,5 @@ export function secoesProgresso(): SecaoPg[] {
     secaoSimples("desafios", "Desafios de combate, crime, exploração, exercícios, compras e esportes.", capaDe("estandes-tiro", "armas", "atracoes"), "desafios de combate"),
     historia,
     ...extras,
-  ];
+  ].map((s) => ({ ...s, capa: midia(`/midia/progresso/capa-${s.id === "historia" ? "resumo-da-historia" : s.id}.webp`) }));
 }
