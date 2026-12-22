@@ -2807,3 +2807,7 @@ select option:checked { background-color: var(--rl-noite-3); }
 .calc-extras { display: flex; gap: 8px; align-items: center; font-size: var(--rl-text-sm); }
 .nav-passe { cursor: pointer; border: 1px solid var(--rl-manga); color: var(--rl-manga); background: none; gap: 5px; border-radius: 999px; }
 .nav-passe:hover { background: var(--rl-manga); color: var(--rl-noite); }
+/* Silhueta de arma (SVG de largura fixa) não pode passar da caixa da foto */
+.banco-foto--vazia { overflow: hidden; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.banco-foto--vazia .silhueta-arma { max-width: 78%; height: auto; max-height: 78%; aspect-ratio: 120 / 48; }
+.tier-item, .tier-linha li { min-width: 0; }
