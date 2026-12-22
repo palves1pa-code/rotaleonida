@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Calculator, Camera, ChevronDown, Crosshair, Crown, LayoutGrid, Shirt, Wrench } from "lucide-react";
-import { passe, useBloqueado } from "@/lib/passe";
+import { passe, useBloqueado, useTemPasse } from "@/lib/passe";
 
 /** Recursos: sempre juntos, no começo e em destaque */
 const RECURSOS: { href: string; nome: string; Icone: typeof LayoutGrid; breve?: boolean }[] = [
@@ -139,6 +139,7 @@ export function NavTopo() {
   const base = "/" + (rota.split("/")[1] ?? "");
   const ativo = PAI[base] ?? base;
   const bloqueado = useBloqueado();
+  const temPasse = useTemPasse();
   return (
     <nav className="nav-topo" aria-label="Seções do site">
       <div className="nav-recursos">
@@ -161,11 +162,11 @@ export function NavTopo() {
         <button type="button" className="nav-topo__item nav-passe" onClick={() => passe.abrir("menu")}>
           <Crown size={15} aria-hidden /> Passe
         </button>
-      ) : (
+      ) : temPasse ? (
         <span className="nav-topo__item nav-passe nav-passe--ativo" title="Seu Passe Leonida está ativo">
           <Crown size={15} aria-hidden /> Passe ativo
         </span>
-      )}
+      ) : null}
     </nav>
   );
 }
