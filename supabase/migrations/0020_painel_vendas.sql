@@ -40,61 +40,38 @@ alter table public.testes_passe add column if not exists reaberto_em timestamptz
 
 -- Janela aberta agora e se esta conta ainda pode reabrir o teste nela
 create or replace function public.janela_teste()
-returns jsonb
-language plpgsql
-security definer
-set search_path = ''
-stable
-as $$
+returns jsonb language plpgsql security definer set search_path = '' stable as $$
 declare
-  j record;
-  uid uuid := auth.uid();
-  t record;
+  j record; uid uuid := auth.uid(); t record; tem boolean := false;
 begin
   select * into j from public.janelas_teste where now() between inicio and fim order by fim limit 1;
-  if j is null then
-    return null;
-  end if;
+  if not found then return null; end if;
   if uid is not null then
     select * into t from public.testes_passe where user_id = uid;
+    tem := found;
   end if;
-  return jsonb_build_object(
-    'nome', j.nome,
-    'fim', j.fim,
-    'pode', uid is not null and (t is null or t.reaberto_em is null or t.reaberto_em < j.inicio) and (t is null or t.inicio < j.inicio)
-  );
-end;
-$$;
+  return jsonb_build_object('nome', j.nome, 'fim', j.fim,
+    'pode', uid is not null and (not tem or (t.inicio < j.inicio and (t.reaberto_em is null or t.reaberto_em < j.inicio))));
+end; $$;
 revoke all on function public.janela_teste() from public;
 grant execute on function public.janela_teste() to anon, authenticated;
 
 -- Reabre o teste (uma vez por janela) para quem já usou o teste ou o período liberado
 create or replace function public.reabrir_teste_passe()
-returns timestamptz
-language plpgsql
-security definer
-set search_path = ''
-as $$
+returns timestamptz language plpgsql security definer set search_path = '' as $$
 declare
-  uid uuid := auth.uid();
-  j record;
-  t record;
+  uid uuid := auth.uid(); j record; t record;
 begin
-  if uid is null then
-    raise exception 'login necessário';
-  end if;
+  if uid is null then raise exception 'login necessário'; end if;
   select * into j from public.janelas_teste where now() between inicio and fim order by fim limit 1;
-  if j is null then
-    raise exception 'sem_janela';
-  end if;
+  if not found then raise exception 'sem_janela'; end if;
   select * into t from public.testes_passe where user_id = uid;
-  if t is not null and (t.inicio >= j.inicio or (t.reaberto_em is not null and t.reaberto_em >= j.inicio)) then
+  if found and (t.inicio >= j.inicio or (t.reaberto_em is not null and t.reaberto_em >= j.inicio)) then
     return t.inicio;
   end if;
   insert into public.testes_passe (user_id, inicio, reaberto_em) values (uid, now(), now())
   on conflict (user_id) do update set inicio = now(), reaberto_em = now();
   return now();
-end;
-$$;
+end; $$;
 revoke all on function public.reabrir_teste_passe() from public;
 grant execute on function public.reabrir_teste_passe() to authenticated;

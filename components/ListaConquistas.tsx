@@ -2,8 +2,10 @@
 // Lista de conquistas/troféus com marcação (salva junto com o progresso) e proteção contra spoiler.
 import { useState } from "react";
 import Link from "next/link";
-import { Check, EyeOff, MapPin, Trophy } from "lucide-react";
+import { Check, Cloud, EyeOff, MapPin, Trophy } from "lucide-react";
 import { progresso, useAchados } from "@/lib/progresso";
+import { useLogado } from "@/lib/passe";
+import { entrarComGoogle } from "@/lib/nuvem";
 
 export interface Conquista {
   id: string;
@@ -34,6 +36,7 @@ const COR: Record<Conquista["trofeu"], string> = { platina: "#b9d6f2", ouro: "#f
 
 export function ListaConquistas({ conquistas }: { conquistas: Conquista[] }) {
   const achados = useAchados();
+  const logado = useLogado();
   const [ver, setVer] = useState<Set<string>>(new Set());
   const [filtro, setFiltro] = useState<string | null>(null);
   const [soFaltam, setSoFaltam] = useState(false);
@@ -51,6 +54,15 @@ export function ListaConquistas({ conquistas }: { conquistas: Conquista[] }) {
           {feitas} de {conquistas.length} conquistas · {pontos} de {total} pontos (Xbox)
         </small>
       </div>
+      {logado ? (
+        <p className="dica conquistas-nuvem">
+          <Cloud size={14} aria-hidden /> Seus troféus ficam salvos na sua conta: abra em qualquer aparelho e continue de onde parou.
+        </p>
+      ) : (
+        <button className="chip conquistas-nuvem" onClick={() => entrarComGoogle()}>
+          <Cloud size={15} aria-hidden /> Entrar com o Google para guardar seus troféus em qualquer aparelho
+        </button>
+      )}
       <div className="filtros">
         <button className="chip chip-mini" aria-pressed={!filtro} onClick={() => setFiltro(null)}>
           Todas

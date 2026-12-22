@@ -147,7 +147,7 @@ export function MotivosPasse({ pontos, achados }: { pontos: PontoCliente[] | nul
       ),
     });
 
-  if (janela?.pode && !testeAte)
+  if (janela?.pode && testeAte < Date.now())
     blocos.push({
       chave: "teste",
       peso: Infinity,

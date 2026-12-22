@@ -16,6 +16,7 @@ const RECURSOS: { href: string; nome: string; Icone: typeof LayoutGrid; breve?: 
 /** Listagens: dentro do menu "Guias", em ordem alfabética */
 const GUIAS = [
   { href: "/armas", nome: "Armas" },
+  { href: "/calculadora", nome: "Calculadora" },
   { href: "/categorias", nome: "Categorias" },
   { href: "/dicas", nome: "Dicas" },
   { href: "/guias", nome: "Checklists" },
@@ -24,6 +25,7 @@ const GUIAS = [
   { href: "/inspirado-em", nome: "Jogo × Real" },
   { href: "/regioes", nome: "Regiões" },
   { href: "/roupas", nome: "Roupas" },
+  { href: "/tier-list", nome: "Tier list" },
   { href: "/veiculos", nome: "Veículos" },
 ];
 /** Demais páginas, sem destaque, em ordem alfabética (o menu Guias entra entre Dúvidas e Sobre) */
