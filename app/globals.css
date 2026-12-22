@@ -2672,3 +2672,12 @@ select option:checked { background-color: var(--rl-noite-3); }
 /* Montador: encaixes de peças/acessórios em breve */
 .montador-breve__lista { list-style: none; margin: var(--rl-space-3) 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .montador-breve__lista li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px dashed rgb(255 255 255 / .18); color: var(--rl-texto-2, rgb(255 255 255 / .7)); font-size: .9rem; }
+
+/* Conteúdo do Passe borrado nos cartões, Garagem ideal e comparadores */
+.chip-passe { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--rl-space-2); }
+.chip-passe .passe-mini { margin-left: 2px; }
+.ficha-paga .plano-borrado { display: inline-block; }
+.onde-raro .plano-borrado { display: inline; }
+.garagem__passe { list-style: none; margin: 4px 0; }
+.comparador .chip-passe { margin: var(--rl-space-3) 0; }
+.montador-preco-base .chip-passe { margin-top: 0; }

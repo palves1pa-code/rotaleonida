@@ -25,6 +25,10 @@ const TITULO: Record<MotivoPasse, string> = {
   completo: "Libere a versão completa do Rota Leonida",
   plano: "O plano completo do teu capítulo é do Passe Leonida",
   teste: "Teu acesso grátis ao Passe acabou",
+  scoop: "O que tem dentro dos containers é do Passe Leonida",
+  valor: "Quanto o carro vale na venda é do Passe Leonida",
+  garagem: "A garagem ideal completa é do Passe Leonida",
+  comparar: "Comparar lado a lado é do Passe Leonida",
   liberado: "Passe liberado",
 };
 

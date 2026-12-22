@@ -2,7 +2,8 @@
 // Comparador lado a lado (carros na Oficina, armas no Armeiro): atributos reais do GTATracker, valor e onde achar.
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Car, MapPin, Trophy } from "lucide-react";
+import { Car, Lock, MapPin, Trophy } from "lucide-react";
+import { passe, useBloqueado } from "@/lib/passe";
 import { SilhuetaArma } from "@/components/arsenal/SilhuetaArma";
 import type { Atributo, Base } from "@/lib/montador";
 import { evento } from "@/lib/eventos";
@@ -42,6 +43,9 @@ export function Comparador({ bases: todas, atributos, tipo, fonte }: Props) {
       return novo;
     });
   };
+  // Sem o Passe: o 1º escolhido fica aberto; os outros e o veredito ficam borrados (como nos rankings)
+  const bloqueado = useBloqueado();
+  const fechado = (k: number) => bloqueado && k > 0;
   const soma = (b: Base) => atributos.reduce((s, a) => s + (b.stats[a.id] ?? 0), 0);
   const melhorGeral = escolhidos.length > 1 ? [...escolhidos].sort((a, b) => soma(b) - soma(a))[0] : null;
   const nomeTipo = tipo === "carro" ? "Carro" : "Arma";
@@ -94,10 +98,12 @@ export function Comparador({ bases: todas, atributos, tipo, fonte }: Props) {
           <div key={b.id} className="comparador__coluna" style={{ borderTopColor: CORES[k] }}>
             <Miniatura base={b} />
             <b className="comparador__nome">
-              {b.nome} {melhorGeral?.id === b.id && <Trophy size={14} aria-label="Melhor no geral" className="comparador__trofeu" />}
+              {b.nome} {!bloqueado && melhorGeral?.id === b.id && <Trophy size={14} aria-label="Melhor no geral" className="comparador__trofeu" />}
             </b>
-            <small>
-              {b.preco != null
+            <small className={fechado(k) || (bloqueado && b.precoRotulo === "Vale na venda") ? "plano-borrado" : undefined}>
+              {(fechado(k) || (bloqueado && b.precoRotulo === "Vale na venda")) && b.preco != null
+                ? `${b.precoRotulo}: $••.•••`
+                : b.preco != null
                 ? `${b.precoRotulo}: $${formatarNumero(b.preco)}`
                 : /confirmar/i.test(b.precoRotulo)
                   ? b.precoRotulo
@@ -125,11 +131,13 @@ export function Comparador({ bases: todas, atributos, tipo, fonte }: Props) {
               {escolhidos.map((b, k) => {
                 const v = valores[k];
                 return (
-                  <span key={b.id} className="comparador__linha">
+                  <span key={b.id} className={`comparador__linha ${fechado(k) ? "plano-borrado" : ""}`} aria-hidden={fechado(k) || undefined}>
                     <span className="montador-barra">
-                      <i style={{ width: `${v}%`, background: CORES[k] }} />
+                      <i style={{ width: `${fechado(k) ? 50 : v}%`, background: CORES[k] }} />
                     </span>
-                    <b className={escolhidos.length > 1 && unico && v === max ? "comparador__vence" : ""}>{v ? dez(v) : "—"}</b>
+                    <b className={!bloqueado && escolhidos.length > 1 && unico && v === max ? "comparador__vence" : ""}>
+                      {fechado(k) ? "•,•" : v ? dez(v) : "—"}
+                    </b>
                   </span>
                 );
               })}
@@ -137,7 +145,13 @@ export function Comparador({ bases: todas, atributos, tipo, fonte }: Props) {
           );
         })}
       </ul>
-      {melhorGeral && (
+      {bloqueado && escolhidos.length > 1 && (
+        <button className="chip chip-passe" onClick={() => passe.abrir("comparar")}>
+          <Lock size={13} strokeWidth={2.5} aria-hidden /> Ver a comparação completa e quem vence
+          <span className="passe-mini">Passe</span>
+        </button>
+      )}
+      {!bloqueado && melhorGeral && (
         <p className="dica">
           <Trophy size={14} aria-hidden /> No geral (soma dos atributos), o melhor é <b>{melhorGeral.nome}</b>.
         </p>

@@ -2,9 +2,10 @@
 // Garagem ideal: o jogador escolhe para que quer o carro e quanto pode gastar (registro + tunagem),
 // e a gente ordena os carros pelo que importa naquele uso, com onde achar cada um.
 import { midia } from "@/lib/site";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { MapPin, Wrench } from "lucide-react";
+import { Lock, MapPin, Wrench } from "lucide-react";
+import { passe, useBloqueado } from "@/lib/passe";
 import type { CarroGaragem, Cinco } from "@/lib/garagem";
 import { formatarNumero } from "@/lib/texto";
 import { evento } from "@/lib/eventos";
@@ -64,6 +65,9 @@ export function GaragemIdeal({ carros }: { carros: CarroGaragem[] }) {
     return out.sort((a, b) => b.nota - a.nota || (a.custo ?? 1e9) - (b.custo ?? 1e9));
   }, [carros, uso, orc, tunar, motos, def]);
 
+  // Sem o Passe: o 1º carro aparece, os seguintes ficam borrados (como nos rankings)
+  const bloqueado = useBloqueado();
+  const mostrar = bloqueado ? Math.min(lista.length, 4) : qtd;
   const comTunagem = useMemo(() => carros.filter((c) => c.mx).length, [carros]);
 
   return (
@@ -107,8 +111,20 @@ export function GaragemIdeal({ carros }: { carros: CarroGaragem[] }) {
       </p>
 
       <ol className="garagem__lista">
-        {lista.slice(0, qtd).map(({ c, at, tuning, custo, nota }, i) => (
-          <li key={c.id} className="garagem__carro">
+        {lista.slice(0, mostrar).map(({ c, at, tuning, custo, nota }, i) => (
+          <Fragment key={c.id}>
+          {bloqueado && i === 1 && (
+            <li className="garagem__passe">
+              <button className="chip chip-passe" onClick={() => passe.abrir("garagem")}>
+                <Lock size={13} strokeWidth={2.5} aria-hidden /> Ver os outros {lista.length - 1} da lista
+                <span className="passe-mini">Passe</span>
+              </button>
+            </li>
+          )}
+          <li
+            className={`garagem__carro ${bloqueado && i > 0 ? "plano-borrado" : ""}`}
+            inert={bloqueado && i > 0}
+          >
             <div className="garagem__topo">
               <span className="garagem__pos">{i + 1}º</span>
               {c.ft && (
@@ -152,7 +168,7 @@ export function GaragemIdeal({ carros }: { carros: CarroGaragem[] }) {
               ) : (
                 <>Custo de registro ainda não publicado{tunar ? ` · tunagem ${$(tuning)}` : ""}</>
               )}
-              {c.v ? ` · vale ${$(c.v)} na venda` : ""}
+              {c.v && !bloqueado ? ` · vale ${$(c.v)} na venda` : ""}
             </p>
             <p className="garagem__onde">
               {c.p ? (
@@ -167,9 +183,10 @@ export function GaragemIdeal({ carros }: { carros: CarroGaragem[] }) {
               {tunar && c.e ? <span> · Tune numa oficina {c.e}</span> : null}
             </p>
           </li>
+          </Fragment>
         ))}
       </ol>
-      {lista.length > qtd && (
+      {!bloqueado && lista.length > qtd && (
         <button className="chip" onClick={() => setQtd(qtd + 10)}>
           Ver mais {Math.min(10, lista.length - qtd)}
         </button>

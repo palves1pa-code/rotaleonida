@@ -215,6 +215,13 @@ export const CARTOES: Dicionario = {
   },
 
   // ---- Paywall / FaixaPrevia / SeloPasse ----
+  "O que tem dentro dos containers é do Passe Leonida": { en: "What's inside the containers is part of Passe Leonida", es: "Lo que hay dentro de los contenedores es del Passe Leonida" },
+  "Quanto o carro vale na venda é do Passe Leonida": { en: "How much the car sells for is part of Passe Leonida", es: "Cuánto vale el auto en la venta es del Passe Leonida" },
+  "A garagem ideal completa é do Passe Leonida": { en: "The full ideal garage is part of Passe Leonida", es: "El garaje ideal completo es del Passe Leonida" },
+  "Comparar lado a lado é do Passe Leonida": { en: "Side-by-side comparison is part of Passe Leonida", es: "Comparar lado a lado es del Passe Leonida" },
+  "Ver o que tem dentro e quanto vale": { en: "See what's inside and what it's worth", es: "Ver qué hay dentro y cuánto vale" },
+  "Conteúdo aleatório": { en: "Random contents", es: "Contenido aleatorio" },
+  "Ver quanto vale na venda": { en: "See how much it sells for", es: "Ver cuánto vale en la venta" },
   "Rotas são do Passe Leonida": { en: "Routes are part of Passe Leonida", es: "Las rutas son del Passe Leonida" },
   "Você já usou os {n} pinos grátis": { en: "You've used your {n} free pins", es: "Ya usaste tus {n} pines gratis" },
   "Mapa sem internet é do Passe Leonida": { en: "Offline map is part of Passe Leonida", es: "El mapa sin internet es del Passe Leonida" },

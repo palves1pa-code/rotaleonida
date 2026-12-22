@@ -10,6 +10,7 @@ import type { Base } from "@/lib/montador";
 import type { ConfigMontador } from "@/lib/montador";
 import { formatarNumero } from "@/lib/texto";
 import { evento } from "@/lib/eventos";
+import { passe, useBloqueado } from "@/lib/passe";
 
 interface Props {
   config: ConfigMontador;
@@ -58,6 +59,8 @@ export function Montador({ config, recurso, rotuloPecas }: Props) {
   const seletor = useRef<HTMLDialogElement>(null);
   const nomeTipo = config.bases[0]?.icone === "carro" ? "carro" : "arma";
   const [avisado, setAvisado] = useState(false);
+  // sem o Passe, o valor de venda do carro fica borrado (o preço da arma na loja continua aberto)
+  const bloqueado = useBloqueado();
   const chaveAviso = `rotaleonida:aviso:${recurso}`;
   useEffect(() => {
     try {
@@ -150,7 +153,18 @@ export function Montador({ config, recurso, rotuloPecas }: Props) {
           </div>
           <h2>{base.nome}</h2>
           <p className="montador-preco-base">
-            <small>{base.precoRotulo}</small> {base.preco != null && <b>{$(base.preco)}</b>}
+            <small>{base.precoRotulo}</small>{" "}
+            {base.preco != null &&
+              (bloqueado && base.precoRotulo === "Vale na venda" ? (
+                <button className="chip chip-passe" onClick={() => passe.abrir("valor")}>
+                  <b className="plano-borrado" aria-hidden>
+                    $••.•••
+                  </b>{" "}
+                  <Lock size={12} strokeWidth={2.5} aria-hidden /> Passe
+                </button>
+              ) : (
+                <b>{$(base.preco)}</b>
+              ))}
           </p>
           <h3 className="montador-sub">
             Atributos{" "}

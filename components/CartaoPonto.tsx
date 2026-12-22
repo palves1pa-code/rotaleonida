@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, ExternalLink, Navigation, NotebookPen, Route, RouteOff, Share2, Star, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, ExternalLink, Lock, Navigation, NotebookPen, Route, RouteOff, Share2, Star, X } from "lucide-react";
+import { passe, useBloqueado } from "@/lib/passe";
 import { NOTA_MAX, notas, useNotas } from "@/lib/notas";
 import { CATEGORIA_POR_ID } from "@/lib/categorias";
 import type { Missao } from "@/lib/missoes-cliente";
@@ -35,6 +36,12 @@ interface Props {
 }
 
 /** Grupos em que "o mais perto que falta" faz sentido (coleções e atividades) */
+// Sem o Passe: o que tem dentro dos containers SCOOP e quanto vale, e o valor de venda dos carros raros, ficam borrados
+const PAGO_SCOOP = new Set(["Dentro", "Já acharam dentro", "Veículo", "Venda do veículo", "Arma", "Valor citado"]);
+const PAGO_TODOS = new Set(["Valor de venda"]);
+const FRASE_CONTEUDO = /conte[úu]do|encontr|cheio|dentro|\$/i;
+const ocultar = (v: string) => v.replace(/[^\s]/g, "•").slice(0, 28);
+
 const GRUPOS_CACA = new Set(["raros", "colecionaveis", "manobras", "crime", "diversao"]);
 
 export function linkMapsReal(p: { realNome: string | null; realEndereco: string | null }) {
@@ -48,6 +55,14 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
   const cat = CATEGORIA_POR_ID[p.categoria];
   const [copiado, setCopiado] = useState(false);
   const raro = useFichaRaro(p.id);
+  const bloqueado = useBloqueado();
+  const ehScoop = p.id.startsWith("rv-sc-");
+  const pago = (k: string) => bloqueado && (PAGO_TODOS.has(k) || (ehScoop && PAGO_SCOOP.has(k)));
+  const motivoPago = ehScoop ? "scoop" : "valor";
+  // no texto do SCOOP, as frases sobre o conteúdo (o que acharam, quanto vale) também são do Passe
+  const ondeFrases = raro?.onde ? (bloqueado && ehScoop ? raro.onde.split(/(?<=\.)\s+/) : [raro.onde]) : [];
+  const ondeLivre = ondeFrases.filter((f) => !(bloqueado && ehScoop && FRASE_CONTEUDO.test(f))).join(" ");
+  const ondeTemPago = ondeFrases.length > 0 && ondeLivre.length < (raro?.onde?.length ?? 0) - 1;
   const [ampliada, setAmpliada] = useState<{ src: string; tipo: string } | null>(null);
   const todasNotas = useNotas();
   const nota = todasNotas[p.id] ?? "";
@@ -126,16 +141,42 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
       {raro && (
         <div className="cartao-real ficha-raro">
           <span className="rotulo-placa">{t("Onde encontrar")}</span>
-          {raro.onde && <span className="onde-raro">{raro.onde}</span>}
+          {raro.onde && (
+            <span className="onde-raro">
+              {ondeLivre}
+              {ondeTemPago && (
+                <>
+                  {" "}
+                  <span className="plano-borrado" aria-hidden>
+                    {t("Conteúdo aleatório")}: •••••••• •••••• ••••••••
+                  </span>
+                </>
+              )}
+            </span>
+          )}
           {raro.ficha.length > 0 && (
             <dl className="ficha-campos">
               {raro.ficha.map(([k, v]) => (
                 <div key={k}>
                   <dt>{t(k)}</dt>
-                  <dd>{t(v)}</dd>
+                  {pago(k) ? (
+                    <dd className="ficha-paga">
+                      <span className="plano-borrado" aria-hidden>
+                        {ocultar(t(v))}
+                      </span>
+                    </dd>
+                  ) : (
+                    <dd>{t(v)}</dd>
+                  )}
                 </div>
               ))}
             </dl>
+          )}
+          {(ondeTemPago || raro.ficha.some(([k]) => pago(k))) && (
+            <button className="chip chip-passe" onClick={() => passe.abrir(motivoPago)}>
+              <Lock size={13} strokeWidth={2.5} aria-hidden /> {t(ehScoop ? "Ver o que tem dentro e quanto vale" : "Ver quanto vale na venda")}
+              <span className="passe-mini">Passe</span>
+            </button>
           )}
           <a href={raro.link} target="_blank" rel="noopener noreferrer">
             {raro.fonte === "gtabase" ? t("Ver na GTABase") : t("Ver no Map Genie")} <ExternalLink size={12} aria-hidden />
