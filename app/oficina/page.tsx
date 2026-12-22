@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Clapperboard, ExternalLink, GitCompareArrows, LayoutGrid, Trophy, Wrench } from "lucide-react";
+import { BarChart3, Clapperboard, ExternalLink, GitCompareArrows, LayoutGrid, Trophy, Wrench } from "lucide-react";
 import { Estudio } from "@/components/estudio/Estudio";
 import { GaragemIdeal } from "@/components/garagem/GaragemIdeal";
 import { carrosGaragem } from "@/lib/garagem";
@@ -8,7 +8,6 @@ import { CARROS_FILME } from "@/lib/dicas";
 import catalogo from "@/data/veiculos.json";
 import { Pagina } from "@/components/Pagina";
 import { CarrosFilme } from "@/components/oficina/CarrosFilme";
-import { CatalogoVeiculos } from "@/components/oficina/CatalogoVeiculos";
 import { Comparador } from "@/components/montador/Comparador";
 import { Montador } from "@/components/montador/Montador";
 import { configOficina } from "@/lib/montador";
@@ -44,7 +43,8 @@ export default function PaginaOficina() {
           { id: "comparar", rotulo: "Comparar", desc: "Até 3 carros lado a lado, atributo por atributo", icone: <GitCompareArrows size={20} /> },
           { id: "garagem", rotulo: "Garagem ideal", desc: "O melhor carro para o seu uso e orçamento", icone: <Trophy size={20} /> },
           { id: "filme", rotulo: "Carros de filme", desc: "Clássicos do cinema recriados em Leonida, com rota", icone: <Clapperboard size={20} />, conta: String(nFilme) },
-          { id: "catalogo", rotulo: "Todos os veículos", desc: "Catálogo completo com Standouts, valores e região", icone: <LayoutGrid size={20} />, conta: String(nCatalogo) },
+          { id: "veiculos", rotulo: "Todos os veículos", desc: "Por classe, com atributos, ficha e valor de cada um", icone: <LayoutGrid size={20} />, conta: String(nCatalogo), href: "/veiculos" },
+          { id: "tier", rotulo: "Tier list", desc: "Os melhores carros e motos em S, A, B e C", icone: <BarChart3 size={20} />, href: "/tier-list" },
         ]}
         paineis={{
           tunar: (
@@ -59,7 +59,6 @@ export default function PaginaOficina() {
           comparar: <Comparador bases={config.bases} atributos={config.atributos} tipo="carro" fonte="GTATracker e da GTABase" />,
           garagem: <GaragemIdeal carros={carrosGaragem()} />,
           filme: <CarrosFilme />,
-          catalogo: <CatalogoVeiculos />,
         }}
       />
       <p className="fonte-dados">

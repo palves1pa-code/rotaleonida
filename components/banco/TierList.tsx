@@ -2,7 +2,7 @@
 // Tier list: todos os nomes abertos; o "por que está aqui" e o custo-benefício ficam com o Passe
 // (aberto no 1º de cada tier, como nos rankings).
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Lock } from "lucide-react";
 import type { ItemTier, Tier } from "@/lib/servidor/tier";
 import { passe, useBloqueado } from "@/lib/passe";
@@ -15,6 +15,9 @@ const COR: Record<Tier, string> = { S: "#FF3D9A", A: "#FFC145", B: "#3DDC97", C:
 export function TierList({ carros, armas }: { carros: Lista; armas: Lista }) {
   const bloqueado = useBloqueado();
   const [aba, setAba] = useState<"carros" | "armas">("carros");
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("tipo") === "armas") setAba("armas");
+  }, []);
   const l = aba === "carros" ? carros : armas;
   const base = aba === "carros" ? "/veiculos" : "/armas";
   const custo = armas.grupos.S.concat(armas.grupos.A, armas.grupos.B, armas.grupos.C)

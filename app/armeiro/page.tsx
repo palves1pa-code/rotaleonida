@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Crosshair, ExternalLink, GitCompareArrows, Swords } from "lucide-react";
+import { BarChart3, Crosshair, ExternalLink, GitCompareArrows, LayoutGrid, Swords } from "lucide-react";
+import { armasBanco } from "@/lib/servidor/catalogo";
 import { Estudio } from "@/components/estudio/Estudio";
 import { ArsenalApp } from "@/components/ArsenalApp";
 import { Pagina } from "@/components/Pagina";
@@ -32,7 +33,9 @@ export default function PaginaArmeiro() {
         abas={[
           { id: "montar", rotulo: "Ver arma", desc: "Atributos, ficha, preço e como conseguir (acessórios em breve)", icone: <Crosshair size={20} />, conta: String(config.bases.length) },
           { id: "comparar", rotulo: "Comparar", desc: "Até 3 armas lado a lado: dano, alcance, precisão", icone: <GitCompareArrows size={20} /> },
-          { id: "arsenal", rotulo: "Arsenal", desc: "Todas as armas, onde achar e seu loadout", icone: <Swords size={20} /> },
+          { id: "arsenal", rotulo: "Arsenal", desc: "Onde achar cada arma e seu loadout", icone: <Swords size={20} /> },
+          { id: "armas", rotulo: "Todas as armas", desc: "Por tipo, com atributos, ficha e preço de cada uma", icone: <LayoutGrid size={20} />, conta: String(armasBanco().length), href: "/armas" },
+          { id: "tier", rotulo: "Tier list", desc: "As melhores armas em S, A, B e C", icone: <BarChart3 size={20} />, href: "/tier-list?tipo=armas" },
         ]}
         paineis={{
           montar: (
