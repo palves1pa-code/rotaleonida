@@ -34,6 +34,7 @@ import { PainelHistoria } from "./painel/PainelHistoria";
 import { PlanoDeJogo } from "./painel/PlanoDeJogo";
 import { ComeceAqui } from "./painel/ComeceAqui";
 import { MotivosPasse } from "./painel/MotivosPasse";
+import { BuscaBanco } from "./painel/BuscaBanco";
 import { MetaDoDia } from "./painel/MetaDoDia";
 import { MelhoresCarros } from "./painel/MelhoresCarros";
 import { BotaoConta, ConviteConta } from "./BotaoConta";
@@ -1078,6 +1079,7 @@ export function AppMapa() {
                   {filtrados.length > resultados.length && <p className="dica">{t("Refine a busca para ver mais.")}</p>}
                 </section>
               ) : null}
+              {termo && <BuscaBanco termo={buscaAdiada} />}
             </>
           )}
 

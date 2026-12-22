@@ -2785,3 +2785,8 @@ select option:checked { background-color: var(--rl-noite-3); }
 .calc-plano li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--rl-noite-2); }
 .calc-plano small { display: block; color: var(--rl-text-muted); font-size: var(--rl-text-xs); }
 .calc-valor { color: var(--rl-manga); font-variant-numeric: tabular-nums; }
+.busca-banco li a { width: 100%; display: flex; align-items: center; gap: var(--rl-space-3); padding: var(--rl-space-2); border-radius: var(--rl-radius-chip); text-decoration: none; }
+.busca-banco li a:hover { background: var(--rl-surface); }
+.busca-banco li a svg { color: var(--rl-manga); flex: none; }
+.busca-banco li a span { display: flex; flex-direction: column; min-width: 0; }
+.busca-banco h2 { margin-top: var(--rl-space-3); }
