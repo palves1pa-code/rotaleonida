@@ -13,11 +13,10 @@ import { Montador } from "@/components/montador/Montador";
 import { configOficina } from "@/lib/montador";
 
 export const metadata: Metadata = {
-  title: "Oficina: monte seu carro no GTA 6 (em breve)",
+  title: "Oficina: atributos, valor e comparador de carros do GTA 6",
   description:
-    "Escolha entre centenas de carros e motos de Leonida, veja onde achar e quanto valem, compare os atributos, escolha motor, escapamento, rodas e mais, e consulte o catálogo de Standouts.",
+    "Centenas de carros e motos de Leonida com velocidade, aceleração e resistência, onde achar, quanto valem na venda, comparador, garagem ideal e catálogo de Standouts.",
   alternates: { canonical: "/oficina" },
-  robots: { index: false, follow: true }, // prévia com preços de peças estimados: fora do Google até ter dados reais
 };
 
 export default function PaginaOficina() {
@@ -28,16 +27,15 @@ export default function PaginaOficina() {
   const nCatalogo = (catalogo as { veiculos: unknown[] }).veiculos.length;
   return (
     <Pagina>
-      <span className="rotulo-placa">Em breve · Passe Leonida</span>
       <h1>Oficina</h1>
       <p className="h1-sub">
-        Escolha o carro, veja onde achar e quanto ele vale, troque motor, escapamento, rodas e o resto, e saiba na hora quanto
-        vai gastar e em quais oficinas ir. A rota passa pelo carro e pelas oficinas.
+        Escolha o carro, veja os atributos, onde achar e quanto ele vale, e compare com outros. A troca de peças chega quando o jogo
+        revelar as peças e os preços das oficinas.
       </p>
       <Estudio
         pagina="oficina"
         abas={[
-          { id: "tunar", rotulo: "Tunar carro", desc: "Escolha o carro e troque motor, turbo, rodas e mais", icone: <Wrench size={20} />, conta: String(n) },
+          { id: "tunar", rotulo: "Ver carro", desc: "Atributos, ficha, valor e onde achar (peças em breve)", icone: <Wrench size={20} />, conta: String(n) },
           { id: "comparar", rotulo: "Comparar", desc: "Até 3 carros lado a lado, atributo por atributo", icone: <GitCompareArrows size={20} /> },
           { id: "garagem", rotulo: "Garagem ideal", desc: "O melhor carro para o seu uso e orçamento", icone: <Trophy size={20} /> },
           { id: "filme", rotulo: "Carros de filme", desc: "Clássicos do cinema recriados em Leonida, com rota", icone: <Clapperboard size={20} />, conta: String(nFilme) },
@@ -46,11 +44,10 @@ export default function PaginaOficina() {
         paineis={{
           tunar: (
             <>
-              <Montador config={config} recurso="oficina" somarBase={false} rotuloPecas="Peças" seloPecas="preço estimado" />
+              <Montador config={config} recurso="oficina" rotuloPecas="Peças" />
               <p className="dica">
-                Prévia: {n} carros e motos ({n - nStandout} modelos e {nStandout} Standouts) com velocidade, aceleração, asfalto, fora
-                de estrada e resistência (de 0 a 10). As peças e seus preços são <b>preço estimado</b>: nenhuma fonte publicou ainda a
-                tabela de preços das oficinas do jogo.
+                {n} carros e motos ({n - nStandout} modelos e {nStandout} Standouts) com velocidade, aceleração, asfalto, fora de
+                estrada e resistência (de 0 a 10).
               </p>
             </>
           ),

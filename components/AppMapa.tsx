@@ -490,10 +490,10 @@ export function AppMapa() {
           <Link prefetch={false} href="/flagra" className="btn-arsenal btn-recurso" aria-label="Flagra" title={t("Flagra: a rede de prints de Leonida")}>
             <Camera size={18} aria-hidden /> <span>Flagra</span>
           </Link>
-          <Link prefetch={false} href="/armeiro" className="btn-arsenal btn-recurso" aria-label={t("Armeiro (em breve)")} title={t("Armeiro: monte a arma, veja o custo e as lojas")}>
+          <Link prefetch={false} href="/armeiro" className="btn-arsenal btn-recurso" aria-label={t("Armeiro")} title={t("Armeiro: atributos, ficha e comparador de armas")}>
             <Crosshair size={18} aria-hidden /> <span>{t("Armeiro")}</span>
           </Link>
-          <Link prefetch={false} href="/oficina" className="btn-arsenal btn-recurso" aria-label={t("Oficina (em breve)")} title={t("Oficina: monte o carro, veja o custo e as oficinas")}>
+          <Link prefetch={false} href="/oficina" className="btn-arsenal btn-recurso" aria-label={t("Oficina")} title={t("Oficina: atributos, valor e comparador de carros")}>
             <Wrench size={18} aria-hidden /> <span>{t("Oficina")}</span>
           </Link>
         </div>

@@ -8,38 +8,35 @@ import { Montador } from "@/components/montador/Montador";
 import { configArmeiro } from "@/lib/montador";
 
 export const metadata: Metadata = {
-  title: "Armeiro: monte sua arma no GTA 6 (em breve)",
-  description: "Escolha a arma, veja os atributos, coloque acessórios e saiba quanto custa e em quais lojas comprar, com a rota no mapa de Leonida.",
+  title: "Armeiro: atributos, preço e comparador de armas do GTA 6",
+  description: "Todas as armas de Leonida com dano, alcance, precisão e manuseio, preço na loja, como conseguir, comparador e seu arsenal.",
   alternates: { canonical: "/armeiro" },
-  robots: { index: false, follow: true }, // prévia com valores de exemplo: fora do Google até ter dados reais
 };
 
 export default function PaginaArmeiro() {
   const config = configArmeiro();
   return (
     <Pagina>
-      <span className="rotulo-placa">Em breve · Passe Leonida</span>
       <h1>Armeiro</h1>
       <p className="h1-sub">
-        Escolha a arma, veja os atributos, encaixe os acessórios e saiba na hora quanto a montagem vai custar e em quais lojas
-        comprar cada peça. Depois é só traçar a rota no mapa.
+        Escolha a arma, veja os atributos, o preço na loja e como conseguir, e compare com outras. Os acessórios chegam quando o
+        jogo revelar quais são e quanto custam.
       </p>
       <Estudio
         pagina="armeiro"
         abas={[
-          { id: "montar", rotulo: "Montar arma", desc: "Escolha a arma e encaixe cano, mira, carregador e mais", icone: <Crosshair size={20} />, conta: String(config.bases.length) },
+          { id: "montar", rotulo: "Ver arma", desc: "Atributos, ficha, preço e como conseguir (acessórios em breve)", icone: <Crosshair size={20} />, conta: String(config.bases.length) },
           { id: "comparar", rotulo: "Comparar", desc: "Até 3 armas lado a lado: dano, alcance, precisão", icone: <GitCompareArrows size={20} /> },
           { id: "arsenal", rotulo: "Arsenal", desc: "Todas as armas, onde achar e seu loadout", icone: <Swords size={20} /> },
         ]}
         paineis={{
           montar: (
             <>
-              <Montador config={config} recurso="armeiro" somarBase rotuloPecas="Acessórios" />
+              <Montador config={config} recurso="armeiro" rotuloPecas="Acessórios" />
               <p className="dica">
-                Prévia: {config.bases.length} armas com atributos do jogo (dano, alcance, precisão e manuseio, de 0 a 10) e preço na
-                loja segundo o GTABase. Nas 20 armas que o GTATracker publica, os números das duas fontes batem; nas demais, só o
-                GTABase tem o dado. Nenhuma fonte publica os acessórios do jogo: os da lista e seus preços são <b>preço estimado</b>,
-                só para ter ideia do total.
+                {config.bases.length} armas com atributos do jogo (dano, alcance, precisão e manuseio, de 0 a 10) e preço na loja
+                segundo o GTABase. Nas 20 armas que o GTATracker publica, os números das duas fontes batem; nas demais, só o GTABase
+                tem o dado.
               </p>
             </>
           ),

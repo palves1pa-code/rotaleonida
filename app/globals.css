@@ -2668,3 +2668,7 @@ select option:checked { background-color: var(--rl-noite-3); }
 .pg-nivel { font-size: 13px; color: var(--rl-texto-2); }
 .pg-nivel b { color: inherit; }
 .pg-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+
+/* Montador: encaixes de peças/acessórios em breve */
+.montador-breve__lista { list-style: none; margin: var(--rl-space-3) 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.montador-breve__lista li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px dashed rgb(255 255 255 / .18); color: var(--rl-texto-2, rgb(255 255 255 / .7)); font-size: .9rem; }

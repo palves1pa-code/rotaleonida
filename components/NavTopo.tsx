@@ -6,12 +6,12 @@ import { createPortal } from "react-dom";
 import { Camera, ChevronDown, Crosshair, LayoutGrid, Shirt, Wrench } from "lucide-react";
 
 /** Recursos: sempre juntos, no começo e em destaque */
-const RECURSOS = [
+const RECURSOS: { href: string; nome: string; Icone: typeof LayoutGrid; breve?: boolean }[] = [
   { href: "/progresso", nome: "Progresso", Icone: LayoutGrid },
   { href: "/outfit", nome: "Outfit", Icone: Shirt },
   { href: "/flagra", nome: "Flagra", Icone: Camera },
-  { href: "/armeiro", nome: "Armeiro", Icone: Crosshair, breve: true },
-  { href: "/oficina", nome: "Oficina", Icone: Wrench, breve: true },
+  { href: "/armeiro", nome: "Armeiro", Icone: Crosshair },
+  { href: "/oficina", nome: "Oficina", Icone: Wrench },
 ];
 /** Listagens: dentro do menu "Guias", em ordem alfabética */
 const GUIAS = [

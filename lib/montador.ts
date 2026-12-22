@@ -134,7 +134,7 @@ export function configArmeiro(): ConfigMontador {
       };
     })
     .sort((a, b) => a.nome.localeCompare(b.nome));
-  return { fonteAtributos: "GTABase e GTATracker", seloPecas: "preço estimado", bases, atributos: ATR_ARMA, slots: SLOTS_ARMA, lojas: lojasDa("armas") };
+  return { fonteAtributos: "GTABase e GTATracker", bases, atributos: ATR_ARMA, slots: SLOTS_ARMA, lojas: lojasDa("armas") };
 }
 
 // ---------- Oficina ----------

@@ -25,9 +25,9 @@ export const TUTORIAL: Dicionario = {
 
   // Estúdio (Oficina, Armeiro, Outfit)
   "Tudo da Oficina aqui em cima": { en: "Everything in the Garage up here", es: "Todo el Taller aquí arriba" },
-  "Tunar, comparar, garagem ideal, carros de filme e o catálogo completo. Toque num cartão para trocar de ferramenta.": {
-    en: "Tune, compare, ideal garage, movie cars and the full catalog. Tap a card to switch tools.",
-    es: "Tunear, comparar, garaje ideal, coches de película y el catálogo completo. Toca una tarjeta para cambiar de herramienta.",
+  "Ver carro, comparar, garagem ideal, carros de filme e o catálogo completo. Toque num cartão para trocar de ferramenta.": {
+    en: "View car, compare, ideal garage, movie cars and the full catalog. Tap a card to switch tools.",
+    es: "Ver auto, comparar, garaje ideal, coches de película y el catálogo completo. Toca una tarjeta para cambiar de herramienta.",
   },
   "Troque de carro": { en: "Switch car", es: "Cambia de coche" },
   "Abre a lista com busca e filtro por classe (sedã, muscle, moto, Standouts...).": {
@@ -44,9 +44,9 @@ export const TUTORIAL: Dicionario = {
     es: "Toca una opción para ponerla; tócala de nuevo para quitarla. El total aparece justo debajo.",
   },
   "Tudo do Armeiro aqui em cima": { en: "Everything in the Gunsmith up here", es: "Todo el Armero aquí arriba" },
-  "Montar, comparar e o seu Arsenal. Toque num cartão para trocar de ferramenta.": {
-    en: "Build, compare and your Arsenal. Tap a card to switch tools.",
-    es: "Montar, comparar y tu Arsenal. Toca una tarjeta para cambiar de herramienta.",
+  "Ver arma, comparar e o seu Arsenal. Toque num cartão para trocar de ferramenta.": {
+    en: "View weapon, compare and your Arsenal. Tap a card to switch tools.",
+    es: "Ver arma, comparar y tu Arsenal. Toca una tarjeta para cambiar de herramienta.",
   },
   "Troque de arma": { en: "Switch weapon", es: "Cambia de arma" },
   "Abre a lista com todas as armas e busca pelo nome.": { en: "Opens the list of all weapons with search by name.", es: "Abre la lista con todas las armas y búsqueda por nombre." },
