@@ -15,7 +15,7 @@ import { capituloSalvo, definirCapitulo } from "./missoes-cliente";
 import { evento } from "./eventos";
 import { assinarPinos, lerPinos, pinos, type Pino } from "./pinos";
 import { favoritos, minhaRota, progresso } from "./progresso";
-import { definirLogado, definirPasse, definirTeste, passe, FIM_LIBERADO, TESTE_MS } from "./passe";
+import { definirLogado, definirPasse, definirTeste, motivoPasseAtual, passe, FIM_LIBERADO, TESTE_MS } from "./passe";
 import type { Regiao } from "./passe-preco";
 
 const URL_SUPABASE = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -218,7 +218,7 @@ async function aoEntrar(sb: SupabaseClient, usuario: User) {
     regiaoPedida = v === "br" || v === "int" ? v : undefined;
     sessionStorage.removeItem(CHAVE_COMPRA);
   } catch {}
-  if (queriaComprar && !tem) comprarPasse(regiaoPedida);
+  if (queriaComprar && !tem) comprarPasse(regiaoPedida, true);
   // Voltou do login pelo botão "Testar grátis por 24 horas": começa o teste
   let queriaTestar = false;
   try {
@@ -320,13 +320,40 @@ export async function token() {
 
 export type ResultadoCompra = "redirecionando" | "login" | "ja-tem" | "erro" | "indisponivel";
 
+const CHAVE_ORIGEM_CLIQUE = "rotaleonida:origem-clique-passe";
+function origemClique() {
+  return { pagina: window.location.pathname.slice(0, 200) || "/", motivo: motivoPasseAtual() };
+}
+
+/** Guarda no Supabase de onde clicaram em "Liberar meu Passe" (página e motivo; sem dado pessoal) */
+function registrarClique(regiao: Regiao | undefined, logado: boolean, aposLogin: boolean) {
+  const sb = supabase();
+  if (!sb) return;
+  let o: { pagina: string; motivo: string | null } = origemClique();
+  if (aposLogin) {
+    try {
+      const v = sessionStorage.getItem(CHAVE_ORIGEM_CLIQUE);
+      if (v) o = JSON.parse(v);
+      sessionStorage.removeItem(CHAVE_ORIGEM_CLIQUE);
+    } catch {}
+  }
+  sb.from("cliques_passe")
+    .insert({ pagina: o.pagina, motivo: o.motivo, regiao: regiao ?? null, logado, apos_login: aposLogin })
+    .then(
+      () => {},
+      () => {},
+    );
+}
+
 /** Botão "Liberar meu Passe": exige login (o Passe fica na conta) e manda para o checkout (Mercado Pago no Brasil, Stripe fora) */
-export async function comprarPasse(regiao?: Regiao): Promise<ResultadoCompra> {
+export async function comprarPasse(regiao?: Regiao, aposLogin = false): Promise<ResultadoCompra> {
   evento("passe_compra_iniciada", regiao ? { regiao } : undefined);
   const tk = await token();
+  registrarClique(regiao, Boolean(tk), aposLogin);
   if (!tk) {
     try {
       sessionStorage.setItem(CHAVE_COMPRA, regiao ?? "1");
+      sessionStorage.setItem(CHAVE_ORIGEM_CLIQUE, JSON.stringify(origemClique()));
     } catch {}
     await entrarComGoogle();
     return "login";

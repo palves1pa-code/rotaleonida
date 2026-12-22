@@ -193,6 +193,11 @@ export const passe = {
   },
 };
 
+/** Motivo da tela do Passe aberta agora (para registrar de onde veio o clique) */
+export function motivoPasseAtual() {
+  return motivoAberto;
+}
+
 export function useMotivoPasse() {
   return useSyncExternalStore(assinar, () => motivoAberto, () => null);
 }
