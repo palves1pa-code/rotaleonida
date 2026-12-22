@@ -2,6 +2,118 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "3.6",
+      "data": "2026-12-22",
+      "titulo": "Calculadora, tier list e códigos no mapa",
+      "en": {
+        "titulo": "Calculator, tier list and codes on the map"
+      },
+      "es": {
+        "titulo": "Calculadora, tier list y códigos en el mapa"
+      },
+      "itens": [
+        {
+          "emoji": "🧮",
+          "texto": "Quanto falta pra comprar: diga o que quer e quanto tem, e a gente monta um plano com corridas, drones, assaltos, carros raros e SCOOP, do seu jeito de jogar",
+          "link": "/calculadora",
+          "en": {
+            "texto": "How much more to buy it: tell us what you want and what you have, and we plan it with races, drone races, robberies, rare cars and SCOOP, your way"
+          },
+          "es": {
+            "texto": "Cuánto falta para comprarlo: dinos qué quieres y cuánto tienes, y armamos un plan con carreras, drones, atracos, coches raros y SCOOP, a tu manera"
+          }
+        },
+        {
+          "emoji": "🏆",
+          "texto": "Tier list de 395 carros e 53 armas, de S a C, pelos atributos do jogo",
+          "link": "/tier-list",
+          "en": {
+            "texto": "Tier list of 395 cars and 53 weapons, S to C, from the in-game stats"
+          },
+          "es": {
+            "texto": "Tier list de 395 coches y 53 armas, de S a C, según los atributos del juego"
+          }
+        },
+        {
+          "emoji": "🚗",
+          "texto": "Banco de veículos e armas: atributos de 0 a 10, busca, classes e uma página por item",
+          "link": "/veiculos",
+          "en": {
+            "texto": "Vehicle and weapon database: stats from 0 to 10, search, classes and a page per item"
+          },
+          "es": {
+            "texto": "Base de vehículos y armas: atributos de 0 a 10, búsqueda, clases y una página por ítem"
+          }
+        },
+        {
+          "emoji": "🔐",
+          "texto": "Código do cofre direto na ficha do mapa, e a lista com 57 códigos",
+          "link": "/codigos",
+          "en": {
+            "texto": "Safe codes right on the map card, plus the list of 57 codes"
+          },
+          "es": {
+            "texto": "Código de la caja fuerte en la ficha del mapa y la lista de 57 códigos"
+          }
+        },
+        {
+          "emoji": "📦",
+          "texto": "Containers e caixas SCOOP no mapa, com o que já acharam dentro e quanto vale",
+          "link": "/?categoria=containers-scoop",
+          "en": {
+            "texto": "SCOOP containers and crates on the map, with what people found inside and what it is worth"
+          },
+          "es": {
+            "texto": "Contenedores y cajas SCOOP en el mapa, con lo que han encontrado dentro y cuánto vale"
+          }
+        },
+        {
+          "emoji": "🔥",
+          "texto": "Meta de hoje com sequência de dias jogando e seu recorde",
+          "link": "/",
+          "en": {
+            "texto": "Today's goal with your daily streak and record"
+          },
+          "es": {
+            "texto": "Meta de hoy con racha de días jugando y tu récord"
+          }
+        },
+        {
+          "emoji": "🔎",
+          "texto": "A busca do mapa agora acha também veículos e armas",
+          "link": "/",
+          "en": {
+            "texto": "Map search now finds vehicles and weapons too"
+          },
+          "es": {
+            "texto": "La búsqueda del mapa ahora también encuentra vehículos y armas"
+          }
+        },
+        {
+          "emoji": "🎮",
+          "texto": "Controles interativos de PlayStation e Xbox, por situação",
+          "link": "/controles",
+          "en": {
+            "texto": "Interactive PlayStation and Xbox controls, by situation"
+          },
+          "es": {
+            "texto": "Controles interactivos de PlayStation y Xbox, por situación"
+          }
+        },
+        {
+          "emoji": "📷",
+          "texto": "Flagra: poste seus prints de Leonida e veja os da galera",
+          "link": "/flagra",
+          "en": {
+            "texto": "Flagra: post your Leonida screenshots and see everyone else's"
+          },
+          "es": {
+            "texto": "Flagra: publica tus capturas de Leonida y mira las de los demás"
+          }
+        }
+      ]
+    },
+    {
       "versao": "3.5",
       "data": "2026-12-16",
       "titulo": "Planeje a sessão e monte a garagem",

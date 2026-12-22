@@ -227,6 +227,122 @@ export const TUTORIAIS: Record<string, Tutorial> = {
       AJUDA,
     ],
   },
+  "/calculadora": {
+    id: "calculadora-v1",
+    nome: "Calculadora",
+    passos: [
+      {
+        titulo: "Quanto falta pra comprar",
+        texto: "Escolha a arma ou o imóvel (ou digite um preço), diga quanto você tem e onde está no mapa.",
+        alvo: ".calc-campos",
+      },
+      {
+        titulo: "Do seu jeito de jogar",
+        texto: "Variado mistura corridas, drones, assaltos, carros raros e SCOOP. Sem crime fica só nas corridas. Menos paradas vai no que mais rende.",
+        alvo: ".calc-estilos",
+      },
+      {
+        titulo: "Seu plano",
+        texto: "As paradas vêm em ordem de caminho, pulando o que você já marcou, com os colecionáveis que ficam perto. Depois é só fazer a rota no mapa.",
+        alvo: ".calc-plano",
+      },
+      AJUDA,
+    ],
+  },
+  "/tier-list": {
+    id: "tier-list-v1",
+    nome: "Tier list",
+    passos: [
+      {
+        titulo: "Carros ou armas",
+        texto: "Troque entre carros e motos ou armas.",
+        alvo: ".filtro-tipos",
+      },
+      {
+        titulo: "De S a C",
+        texto: "A posição vem só dos atributos do jogo: S são os 10% do topo. Toque num item para ver a ficha completa.",
+        alvo: ".tier-lista",
+      },
+      AJUDA,
+    ],
+  },
+  "/veiculos": {
+    id: "veiculos-v1",
+    nome: "Veículos",
+    passos: [
+      {
+        titulo: "Todos os veículos",
+        texto: "Busque pelo nome, ordene por um atributo e troque entre grade e lista.",
+        alvo: ".banco-barra",
+      },
+      {
+        titulo: "Filtre por classe",
+        texto: "Muscle, esportivos, motos, barcos… Toque numa classe para ver só ela.",
+        alvo: ".banco-grupos",
+      },
+      {
+        titulo: "Ficha de cada um",
+        texto: "Toque num veículo para ver atributos de 0 a 10, especificações e onde achar.",
+        alvo: ".banco-grade, .banco-tabela",
+      },
+      AJUDA,
+    ],
+  },
+  "/armas": {
+    id: "armas-v1",
+    nome: "Armas",
+    passos: [
+      {
+        titulo: "Todas as armas",
+        texto: "Busque pelo nome, ordene por dano, precisão, manuseio ou alcance e troque entre grade e lista.",
+        alvo: ".banco-barra",
+      },
+      {
+        titulo: "Filtre por tipo",
+        texto: "Pistolas, fuzis, escopetas… Toque num tipo para ver só ele.",
+        alvo: ".banco-grupos",
+      },
+      {
+        titulo: "Ficha de cada uma",
+        texto: "Toque numa arma para ver atributos, preço e como conseguir.",
+        alvo: ".banco-grade, .banco-tabela",
+      },
+      AJUDA,
+    ],
+  },
+  "/codigos": {
+    id: "codigos-v1",
+    nome: "Códigos",
+    passos: [
+      {
+        titulo: "Ache o código",
+        texto: "Busque pelo lugar, pelo nome ou pela missão.",
+        alvo: ".codigos-busca",
+      },
+      {
+        titulo: "Por grupo",
+        texto: "Missões da história, operações ilegais e mundo aberto. Os cofres também mostram o código direto na ficha do mapa.",
+        alvo: ".codigos-filtros",
+      },
+      AJUDA,
+    ],
+  },
+  "/progresso": {
+    id: "progresso-v1",
+    nome: "Progresso",
+    passos: [
+      {
+        titulo: "Como no menu do jogo",
+        texto: "Veículos, armas, coleções, atividades, Platina e 100%: tudo que conta para o seu progresso, num lugar só.",
+      },
+      {
+        titulo: "Escolha uma seção",
+        texto: "Toque numa seção para ver cada item, marcar o que já tem e abrir no mapa.",
+        alvo: ".pg-grade, .pg-hub",
+      },
+      AJUDA,
+    ],
+  },
 };
 
 export const tutorialDaRota = (caminho: string | null): Tutorial | null => (caminho ? TUTORIAIS[caminho] ?? null : null);
