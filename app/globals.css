@@ -2811,3 +2811,5 @@ select option:checked { background-color: var(--rl-noite-3); }
 .banco-foto--vazia { overflow: hidden; min-width: 0; display: flex; align-items: center; justify-content: center; }
 .banco-foto--vazia .silhueta-arma { max-width: 78%; height: auto; max-height: 78%; aspect-ratio: 120 / 48; }
 .tier-item, .tier-linha li { min-width: 0; }
+.nav-passe--ativo { cursor: default; opacity: .85; }
+.nav-passe--ativo:hover { background: none; color: var(--rl-manga); }

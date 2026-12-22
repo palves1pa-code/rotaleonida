@@ -593,7 +593,7 @@ export function secoesProgresso(): SecaoPg[] {
     href: "/?aba=historia",
   };
   const extras: SecaoPg[] = [
-    { id: "conquistas", nome: "Conquistas", resumo: "Troféus e conquistas, com o caminho para a platina.", capa: capaDe("atracoes", "parques"), total: null, abas: [], href: "/conquistas" },
+    { id: "conquistas", nome: "Platina e 100%", resumo: "Troféus, checklist dos 100% com rota por condado, easter eggs e a sua retrospectiva.", capa: capaDe("atracoes", "parques"), total: null, abas: [], href: "/conquistas" },
     { id: "easter-eggs", nome: "Easter eggs", resumo: "Curiosidades e segredos de Leonida, com onde ver cada um.", capa: capaDe("easter-eggs"), total: pontosDe("easter-eggs").length || null, rotuloTotal: "no mapa", abas: [], href: "/easter-eggs" },
   ];
   // Capas próprias (fotos do jogo do site, 960×820, em /midia/progresso)

@@ -386,7 +386,8 @@
    "avisoEn": null,
    "alvoEn": "Kingpin Bowling back-office safe",
    "localEn": "Port Gellhorn",
-   "missaoEn": "Ch. II · Kolt & Associates"
+   "missaoEn": "Ch. II · Kolt & Associates",
+   "ponto": "rv-105d75ff83"
   },
   {
    "grupo": "operacoes",
@@ -409,7 +410,8 @@
    "avisoEn": null,
    "alvoEn": "Brooks Boatworks office safe",
    "localEn": "Port Gellhorn",
-   "missaoEn": "Ch. II · Kolt & Associates"
+   "missaoEn": "Ch. II · Kolt & Associates",
+   "ponto": "rv-1a77e332c0"
   },
   {
    "grupo": "operacoes",
@@ -432,7 +434,8 @@
    "avisoEn": null,
    "alvoEn": "La Cascara Motel top-floor safe",
    "localEn": "Port Gellhorn",
-   "missaoEn": "Ch. II · Kolt & Associates"
+   "missaoEn": "Ch. II · Kolt & Associates",
+   "ponto": "rv-bd7f4a67df"
   },
   {
    "grupo": "operacoes",
@@ -454,7 +457,8 @@
    "avisoEn": null,
    "alvoEn": "Nova Auto Junkyard office safe",
    "localEn": "Hamlet",
-   "missaoEn": "Ch. II · M7"
+   "missaoEn": "Ch. II · M7",
+   "ponto": "rv-7a4399929c"
   },
   {
    "grupo": "operacoes",
@@ -475,7 +479,8 @@
    "avisoEn": null,
    "alvoEn": "Sunrise RV Park dock warehouse safe",
    "localEn": "Grassrivers",
-   "missaoEn": "Ch. II · Kingfishers"
+   "missaoEn": "Ch. II · Kingfishers",
+   "ponto": "rv-19c328e0d2"
   },
   {
    "grupo": "operacoes",
@@ -495,7 +500,8 @@
    "avisoEn": "One source says 1886 or 1887.",
    "alvoEn": "Palmer Fishing Warehouse upstairs safe",
    "localEn": "Bobcat Key",
-   "missaoEn": null
+   "missaoEn": null,
+   "ponto": "rv-4c5c93f370"
   },
   {
    "grupo": "operacoes",
@@ -516,7 +522,8 @@
    "avisoEn": null,
    "alvoEn": "Farm Fix meth lab safe",
    "localEn": "Belville",
-   "missaoEn": "Ch. V"
+   "missaoEn": "Ch. V",
+   "ponto": "rv-7eba6f60bf"
   },
   {
    "grupo": "operacoes",
@@ -536,7 +543,8 @@
    "avisoEn": null,
    "alvoEn": "Thirsty Wolf clubhouse safe",
    "localEn": "Belville",
-   "missaoEn": null
+   "missaoEn": null,
+   "ponto": "rv-2454b54ecb"
   },
   {
    "grupo": "operacoes",
@@ -557,7 +565,8 @@
    "avisoEn": "Sources disagree on which safe it is: the apartment across the street or the second safe.",
    "alvoEn": "Illegal sneaker trade safe (Drip Drops)",
    "localEn": "La Perle",
-   "missaoEn": "Ch. III · San4San"
+   "missaoEn": "Ch. III · San4San",
+   "ponto": "rv-d256c2f682"
   },
   {
    "grupo": "operacoes",
@@ -578,7 +587,8 @@
    "avisoEn": null,
    "alvoEn": "Janjak's Garage office safe",
    "localEn": "La Perle",
-   "missaoEn": null
+   "missaoEn": null,
+   "ponto": "rv-83b45756ac"
   },
   {
    "grupo": "operacoes",
@@ -599,7 +609,8 @@
    "avisoEn": null,
    "alvoEn": "Casa Guardia safe",
    "localEn": "Little Cuba",
-   "missaoEn": "Ch. III · Guardia brothers"
+   "missaoEn": "Ch. III · Guardia brothers",
+   "ponto": "rv-6bde3d3ad3"
   },
   {
    "grupo": "operacoes",
@@ -620,7 +631,8 @@
    "avisoEn": null,
    "alvoEn": "Saber Shipping Yard office safe",
    "localEn": "Little Cuba",
-   "missaoEn": "Ch. III · Guardia brothers"
+   "missaoEn": "Ch. III · Guardia brothers",
+   "ponto": "rv-b840d1f168"
   },
   {
    "grupo": "operacoes",
@@ -641,7 +653,8 @@
    "avisoEn": null,
    "alvoEn": "Saber Shipping Facility warehouse safe",
    "localEn": "Balsero",
-   "missaoEn": "Ch. III · Guardia brothers"
+   "missaoEn": "Ch. III · Guardia brothers",
+   "ponto": "rv-f0b8c4e90e"
   },
   {
    "grupo": "operacoes",
@@ -661,7 +674,8 @@
    "avisoEn": null,
    "alvoEn": "Watson Bay safehouse safe",
    "localEn": "Watson Bay",
-   "missaoEn": null
+   "missaoEn": null,
+   "ponto": "rv-3fbc498ca9"
   },
   {
    "grupo": "operacoes",
@@ -681,7 +695,8 @@
    "avisoEn": null,
    "alvoEn": "Leonida Carrier Warehouse office safe",
    "localEn": "Balsero",
-   "missaoEn": null
+   "missaoEn": null,
+   "ponto": "rv-39aa9b0224"
   },
   {
    "grupo": "operacoes",
@@ -740,7 +755,8 @@
    "avisoEn": "One source warns it may vary.",
    "alvoEn": "Chatfield Storage & Logistics site office safe",
    "localEn": "Waxman Island",
-   "missaoEn": null
+   "missaoEn": null,
+   "ponto": "rv-5bd278f044"
   },
   {
    "grupo": "mundo",

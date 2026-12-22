@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Camera, ChevronDown, Crosshair, Crown, LayoutGrid, Shirt, Wrench } from "lucide-react";
+import { Calculator, Camera, ChevronDown, Crosshair, Crown, LayoutGrid, Shirt, Wrench } from "lucide-react";
 import { passe, useBloqueado } from "@/lib/passe";
 
 /** Recursos: sempre juntos, no começo e em destaque */
@@ -13,11 +13,10 @@ const RECURSOS: { href: string; nome: string; Icone: typeof LayoutGrid; breve?: 
   { href: "/flagra", nome: "Flagra", Icone: Camera },
   { href: "/armeiro", nome: "Armeiro", Icone: Crosshair },
   { href: "/oficina", nome: "Oficina", Icone: Wrench },
+  { href: "/calculadora", nome: "Calculadora", Icone: Calculator },
 ];
 /** Menu "Guias": o que não tem aba própria nos recursos */
 const GUIAS = [
-  { href: "/conquistas", nome: "Platina e 100%" },
-  { href: "/calculadora", nome: "Calculadora" },
   { href: "/dicas", nome: "Dicas" },
   { href: "/regioes", nome: "Regiões" },
   { href: "/inspirado-em", nome: "Jogo × Real" },
@@ -37,7 +36,7 @@ const PAI: Record<string, string> = {
   "/arsenal": "/armeiro", "/armas": "/armeiro", "/garagem": "/oficina", "/veiculos": "/oficina", "/roupas": "/outfit",
   "/colecoes": "/progresso", "/colecao": "/progresso", "/easter-eggs": "/progresso", "/guias": "/progresso", "/guia": "/progresso",
   "/onde-fica": "/progresso", "/categorias": "/progresso", "/categoria": "/progresso", "/local": "/progresso",
-  "/retrospectiva": "/conquistas", "/regiao": "/regioes",
+  "/conquistas": "/progresso", "/retrospectiva": "/progresso", "/regiao": "/regioes",
 };
 
 function Menu({ ativo, nome, itens }: { ativo: string; nome: string; itens: { href: string; nome: string }[] }) {
@@ -158,10 +157,14 @@ export function NavTopo() {
       </div>
       <Menu ativo={ativo} nome="Guias" itens={GUIAS} />
       <Menu ativo={ativo} nome="Ajuda" itens={AJUDA} />
-      {bloqueado && (
+      {bloqueado ? (
         <button type="button" className="nav-topo__item nav-passe" onClick={() => passe.abrir("menu")}>
           <Crown size={15} aria-hidden /> Passe
         </button>
+      ) : (
+        <span className="nav-topo__item nav-passe nav-passe--ativo" title="Seu Passe Leonida está ativo">
+          <Crown size={15} aria-hidden /> Passe ativo
+        </span>
       )}
     </nav>
   );

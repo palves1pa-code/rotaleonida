@@ -528,6 +528,9 @@ if (itensMG.length) {
     JSON.stringify(Object.fromEntries(Object.entries(lojas).map(([k, v]) => [origem[k] ?? k, { ...v, ponto: undefined }]))),
   );
   await mkdir(new URL("public/data/", raiz), { recursive: true });
+  // Código do cofre (data/codigos.json, campo "ponto") vai para o topo da ficha do ponto no mapa
+  const codigos = JSON.parse(await readFile(new URL("data/codigos.json", raiz), "utf8")).codigos;
+  for (const c of codigos) if (c.ponto && raros[c.ponto]) raros[c.ponto].ficha = [["Código", c.codigo], ...raros[c.ponto].ficha.filter(([k]) => k !== "Código")];
   await writeFile(new URL("public/data/raros.json", raiz), JSON.stringify(raros));
   // Variantes únicas para o Arsenal: as do GTABase (data/armas-variantes.json), ligadas ao ponto do
   // Map Genie quando existe (local, foto e slug), mais os pontos do Map Genie que não estão na lista.
