@@ -2790,3 +2790,8 @@ select option:checked { background-color: var(--rl-noite-3); }
 .busca-banco li a svg { color: var(--rl-manga); flex: none; }
 .busca-banco li a span { display: flex; flex-direction: column; min-width: 0; }
 .busca-banco h2 { margin-top: var(--rl-space-3); }
+/* Ficha do mapa: com 4 botões de ícone a fileira passava da largura e criava rolagem lateral */
+.cartao { overflow-x: hidden; }
+.cartao-acoes { flex-wrap: wrap; }
+.cartao-acoes .btn-achado { flex: 1 1 100%; min-width: 0; }
+.cartao-acoes .icone-btn { flex: 1 1 0; width: auto; min-width: 0; }
