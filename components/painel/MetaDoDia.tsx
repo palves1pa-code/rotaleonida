@@ -2,7 +2,8 @@
 // "Meta de hoje": a lista do que o jogador quer fazer nesta jogatina, com checklist.
 // Itens de texto livre ou locais do mapa (adicionados pela ficha do local ou pelo plano de jogo).
 import { useState } from "react";
-import { Check, MapPin, Plus, Target, Trash2 } from "lucide-react";
+import { Check, Flame, MapPin, Plus, Target, Trash2 } from "lucide-react";
+import { useSequencia } from "@/lib/sequencia";
 import { estaFeito, hoje, meta, META_MAX_TEXTO, useMeta } from "@/lib/meta";
 import { useIdioma, useT } from "@/lib/idioma";
 
@@ -15,6 +16,7 @@ export function MetaDoDia({ achados, onSelecionar }: Props) {
   const t = useT();
   const idioma = useIdioma();
   const m = useMeta();
+  const seq = useSequencia();
   const [texto, setTexto] = useState("");
   const feitos = m.itens.filter((i) => estaFeito(i, achados)).length;
   const total = m.itens.length;
@@ -38,8 +40,31 @@ export function MetaDoDia({ achados, onSelecionar }: Props) {
             {total ? t("{f} de {n} feitos", { f: feitos, n: total }) : t("Monte a lista do que quer fazer nesta jogatina")}
           </span>
         </span>
+        {seq.dias > 0 && (
+          <span className={`meta-dia__fogo${seq.hojeAtivo ? "" : " apagando"}`} title={t("Dias seguidos jogando")}>
+            <Flame size={15} aria-hidden /> {seq.dias}
+          </span>
+        )}
         <span className="rl-feature__palm menu-palm" aria-hidden />
       </summary>
+
+      <div className="meta-dia__seq">
+        <ol aria-label={t("Últimos 7 dias")}>
+          {seq.semana.map((d) => (
+            <li key={d.dia} className={d.ativo ? "ativo" : undefined} title={d.dia}>
+              <span>{new Date(`${d.dia}T12:00:00`).toLocaleDateString(idioma === "pt" ? "pt-BR" : idioma, { weekday: "narrow" })}</span>
+            </li>
+          ))}
+        </ol>
+        <p>
+          {seq.dias === 0
+            ? t("Marque um achado ou cumpra um item da meta hoje para começar sua sequência.")
+            : seq.hojeAtivo
+              ? t("{n} dias seguidos. Volte amanhã para manter.", { n: seq.dias })
+              : t("Sua sequência de {n} dias acaba hoje: marque um achado ou cumpra um item da meta.", { n: seq.dias })}
+          {seq.recorde > 1 && <> {t("Recorde: {n}.", { n: seq.recorde })}</>}
+        </p>
+      </div>
 
       {total > 0 && (
         <div className="rl-progress meta-dia__barra" aria-hidden>

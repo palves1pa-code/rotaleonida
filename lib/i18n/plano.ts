@@ -139,6 +139,12 @@ export const PLANO: Dicionario = {
   "Ver no mapa": { en: "See on the map", es: "Ver en el mapa" },
   "Tirar da meta": { en: "Remove from goals", es: "Quitar de la meta" },
   "Meta cumprida! 🎉": { en: "Goals complete! 🎉", es: "¡Meta cumplida! 🎉" },
+  "Dias seguidos jogando": { en: "Days in a row playing", es: "Días seguidos jugando" },
+  "Últimos 7 dias": { en: "Last 7 days", es: "Últimos 7 días" },
+  "Marque um achado ou cumpra um item da meta hoje para começar sua sequência.": { en: "Mark a find or complete a goal today to start your streak.", es: "Marca un hallazgo o cumple un objetivo hoy para empezar tu racha." },
+  "{n} dias seguidos. Volte amanhã para manter.": { en: "{n} days in a row. Come back tomorrow to keep it.", es: "{n} días seguidos. Vuelve mañana para mantenerla." },
+  "Sua sequência de {n} dias acaba hoje: marque um achado ou cumpra um item da meta.": { en: "Your {n}-day streak ends today: mark a find or complete a goal.", es: "Tu racha de {n} días termina hoy: marca un hallazgo o cumple un objetivo." },
+  "Recorde: {n}.": { en: "Best: {n}.", es: "Récord: {n}." },
   "Tirar da meta de hoje": { en: "Remove from today's goals", es: "Quitar de la meta de hoy" },
   "Pôr na meta de hoje": { en: "Add to today's goals", es: "Agregar a la meta de hoy" },
   // ---- campanha Passe liberado ----

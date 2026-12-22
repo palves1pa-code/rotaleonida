@@ -6,6 +6,7 @@ import { useSyncExternalStore } from "react";
 import { conta } from "./passe";
 import { evento } from "./eventos";
 import { progresso } from "./progresso";
+import { registrarDiaMeta } from "./sequencia";
 
 export type ItemMeta = { id: string; texto: string; ponto?: string; feito: boolean };
 export type Meta = { dia: string; itens: ItemMeta[] };
@@ -82,7 +83,10 @@ export const meta = {
     const feito = !(item.feito || (item.ponto ? progresso.ler().has(item.ponto) : false));
     if (item.ponto) progresso.definir(item.ponto, feito);
     gravar({ ...m, itens: m.itens.map((i) => (i.id === id ? { ...i, feito } : i)) });
-    if (feito) evento("meta_feito");
+    if (feito) {
+      registrarDiaMeta();
+      evento("meta_feito");
+    }
   },
   remover(id: string) {
     const m = ler();

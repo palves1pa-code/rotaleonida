@@ -2736,3 +2736,27 @@ select option:checked { background-color: var(--rl-noite-3); }
   .banco-cartao__corpo { padding: var(--rl-space-2); }
 }
 @media (max-width: 420px) { .banco-grade { grid-template-columns: 1fr; } }
+
+/* Sequência de dias na Meta de hoje */
+.meta-dia__fogo { display: inline-flex; align-items: center; gap: 3px; font-weight: 800; color: #FF8A3D; font-size: var(--rl-text-sm); margin-right: 4px; }
+.meta-dia__fogo.apagando { opacity: .55; }
+.meta-dia__seq { display: grid; gap: 6px; margin: var(--rl-space-2) 0; }
+.meta-dia__seq ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.meta-dia__seq li { display: grid; place-items: center; height: 26px; border-radius: 8px; background: var(--rl-noite-3); font-size: var(--rl-text-xs); color: var(--rl-text-muted); text-transform: uppercase; }
+.meta-dia__seq li.ativo { background: linear-gradient(135deg, #FF8A3D, #FF3D9A); color: #fff; font-weight: 700; }
+.meta-dia__seq p { margin: 0; font-size: var(--rl-text-xs); color: var(--rl-text-muted); }
+
+/* Motivos do Passe no painel (com os dados da própria pessoa) */
+.motivos-passe { display: grid; gap: var(--rl-space-2); margin-bottom: var(--rl-space-3); }
+.motivo { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: start; text-align: left; padding: 12px; border-radius: var(--rl-radius-card); border: 1px solid rgba(255, 193, 69, .35); background: linear-gradient(135deg, rgba(255, 193, 69, .10), rgba(255, 61, 154, .08)); color: var(--rl-text); font: inherit; cursor: pointer; }
+.motivo > svg:first-child { color: var(--rl-manga); margin-top: 2px; }
+.motivo b { display: block; font-size: var(--rl-text-sm); }
+.motivo small { display: block; color: var(--rl-text-muted); font-size: var(--rl-text-xs); margin-top: 2px; }
+.motivo--rota { cursor: default; grid-template-columns: auto 1fr; }
+.motivo--rota .chip-passe { margin-top: 8px; }
+.motivo__rota { list-style: none; margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--rl-noite-3); font-size: var(--rl-text-xs); display: grid; gap: 2px; }
+.motivo--teste { border-color: rgba(61, 220, 151, .45); background: linear-gradient(135deg, rgba(61, 220, 151, .12), rgba(77, 155, 255, .08)); grid-template-columns: auto 1fr; }
+.motivo--teste > svg:first-child { color: #3DDC97; }
+.motivos-passe__social { margin: 0; display: flex; align-items: center; gap: 6px; font-size: var(--rl-text-xs); color: var(--rl-text-muted); }
+.admin-janela { display: grid; gap: 6px; margin-bottom: 18px; padding: 12px; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-card); background: var(--rl-surface); }
+.admin-janela p { margin: 0; }
