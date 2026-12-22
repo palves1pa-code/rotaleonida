@@ -1,4 +1,5 @@
 "use client";
+import { JanelaTeste } from "./JanelaTeste";
 // Painel do dono: usuários cadastrados, quem tem o Passe e liberação manual.
 // Os dados vêm de /api/admin/* e só chegam para quem está na tabela public.admins.
 import { ResultadoEnquete } from "./ResultadoEnquete";
@@ -207,6 +208,7 @@ export function PainelAdmin() {
               </small>
             </div>
           </div>
+          <JanelaTeste />
           <div className="admin-filtros">
             <input type="search" placeholder="Buscar e-mail ou nome" value={busca} onChange={(e) => setBusca(e.target.value)} />
             {(

@@ -33,6 +33,7 @@ import { PainelCategorias } from "./painel/PainelCategorias";
 import { PainelHistoria } from "./painel/PainelHistoria";
 import { PlanoDeJogo } from "./painel/PlanoDeJogo";
 import { ComeceAqui } from "./painel/ComeceAqui";
+import { MotivosPasse } from "./painel/MotivosPasse";
 import { MetaDoDia } from "./painel/MetaDoDia";
 import { MelhoresCarros } from "./painel/MelhoresCarros";
 import { BotaoConta, ConviteConta } from "./BotaoConta";
@@ -688,6 +689,7 @@ export function AppMapa() {
               setPainelAberto(false);
             }}
           />
+          {aba === "mapa" && <MotivosPasse pontos={pontos} achados={achados} />}
           {(aba === "mapa" || aba === "rotas") && (
             <MetaDoDia
               achados={achados}
