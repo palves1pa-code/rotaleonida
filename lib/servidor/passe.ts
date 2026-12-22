@@ -126,6 +126,7 @@ export async function ativarPasse(r: Omit<Registro, "status"> & { pagoEm: string
     valor: r.valor,
     metodo: r.metodo,
     moeda: r.moeda,
+    origem: r.metodo === "stripe" ? "stripe" : "mercadopago",
     pago_em: r.pagoEm,
     atualizado_em: new Date().toISOString(),
   });

@@ -20,7 +20,7 @@ type Usuario = {
   ultimoLogin: string | null;
   achados: number;
   sincronizado: string | null;
-  passe: { status: string; origem: string; valor: number; metodo: string | null; pagoEm: string | null; observacao: string | null } | null;
+  passe: { status: string; origem: string; valor: number; metodo: string | null; moeda: string; pagoEm: string | null; observacao: string | null } | null;
   pagamentos: { id: string; status: string; valor: number | null; metodo: string | null; em: string }[];
 };
 type Filtro = "todos" | "premium" | "logados" | "pendentes" | "sem-passe";
@@ -110,7 +110,11 @@ export function PainelAdmin() {
       manuais: l.filter((u) => premium(u) && u.passe?.origem === "manual").length,
       logados: l.filter((u) => !premium(u)).length,
       pendentes: l.filter(pendente).length,
-      receita: pagos.reduce((s, u) => s + (u.passe?.valor ?? 0), 0),
+      // Mercado Pago cobra em real; Stripe (fora do Brasil) em dólar: somados separados, sem converter
+      receitaBrl: pagos.filter((u) => u.passe?.moeda !== "USD").reduce((s, u) => s + (u.passe?.valor ?? 0), 0),
+      receitaUsd: pagos.filter((u) => u.passe?.moeda === "USD").reduce((s, u) => s + (u.passe?.valor ?? 0), 0),
+      vendasMp: pagos.filter((u) => u.passe?.moeda !== "USD").length,
+      vendasStripe: pagos.filter((u) => u.passe?.moeda === "USD").length,
       hoje: l.filter((u) => u.criado.slice(0, 10) === new Date().toISOString().slice(0, 10)).length,
     };
   }, [usuarios]);
@@ -191,8 +195,16 @@ export function PainelAdmin() {
               <small>pagamento pendente</small>
             </div>
             <div className="admin-card">
-              <b>R$ {totais.receita.toFixed(2).replace(".", ",")}</b>
-              <small>vendido pelo Mercado Pago</small>
+              <b>R$ {totais.receitaBrl.toFixed(2).replace(".", ",")}</b>
+              <small>
+                Mercado Pago ({totais.vendasMp} {totais.vendasMp === 1 ? "venda" : "vendas"})
+              </small>
+            </div>
+            <div className="admin-card">
+              <b>US$ {totais.receitaUsd.toFixed(2).replace(".", ",")}</b>
+              <small>
+                Stripe ({totais.vendasStripe} {totais.vendasStripe === 1 ? "venda" : "vendas"})
+              </small>
             </div>
           </div>
           <div className="admin-filtros">

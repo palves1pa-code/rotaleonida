@@ -29,7 +29,7 @@ export type UsuarioAdmin = {
   ultimoLogin: string | null;
   achados: number;
   sincronizado: string | null;
-  passe: { status: string; origem: string; valor: number; metodo: string | null; pagoEm: string | null; observacao: string | null } | null;
+  passe: { status: string; origem: string; valor: number; metodo: string | null; moeda: string; pagoEm: string | null; observacao: string | null } | null;
   pagamentos: { id: string; status: string; valor: number | null; metodo: string | null; em: string }[];
 };
 
@@ -43,7 +43,7 @@ export async function listarUsuarios(): Promise<UsuarioAdmin[]> {
     if (data.users.length < 1000) break;
   }
   const [passes, dados, pags] = await Promise.all([
-    sb.from("passes").select("user_id,status,origem,valor,metodo,pago_em,observacao"),
+    sb.from("passes").select("user_id,status,origem,valor,metodo,moeda,pago_em,observacao"),
     sb.from("dados_usuario").select("user_id,achados,atualizado_em"),
     sb.from("pagamentos").select("pagamento_id,user_id,status,valor,metodo,atualizado_em").order("atualizado_em", { ascending: false }),
   ]);
@@ -70,7 +70,7 @@ export async function listarUsuarios(): Promise<UsuarioAdmin[]> {
         achados: d?.achados?.length ?? 0,
         sincronizado: d?.atualizado_em ?? null,
         passe: p
-          ? { status: p.status, origem: p.origem, valor: Number(p.valor), metodo: p.metodo, pagoEm: p.pago_em, observacao: p.observacao }
+          ? { status: p.status, origem: p.origem, valor: Number(p.valor), metodo: p.metodo, moeda: p.moeda ?? "BRL", pagoEm: p.pago_em, observacao: p.observacao }
           : null,
         pagamentos: porPag.get(u.id) ?? [],
       };
