@@ -1,7 +1,8 @@
 "use client";
 // Lista de códigos com busca (nome, lugar ou o próprio código) e filtro por grupo.
 import { useMemo, useState } from "react";
-import { AlertTriangle, Search } from "lucide-react";
+import { AlertTriangle, Lock, Search } from "lucide-react";
+import { passe, useBloqueado } from "@/lib/passe";
 
 export type Codigo = {
   grupo: "historia" | "operacoes" | "mundo";
@@ -29,6 +30,7 @@ const GRUPOS = {
 const sem = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 export function ListaCodigos({ codigos, fontes, en }: { codigos: Codigo[]; fontes: Fontes; en: boolean }) {
+  const bloqueado = useBloqueado();
   const [busca, setBusca] = useState("");
   const [grupo, setGrupo] = useState<Codigo["grupo"] | "todos">("todos");
   const lista = useMemo(() => {
@@ -36,9 +38,11 @@ export function ListaCodigos({ codigos, fontes, en }: { codigos: Codigo[]; fonte
     return codigos.filter(
       (c) =>
         (grupo === "todos" || c.grupo === grupo) &&
-        (!q || sem([c.alvo, c.alvoEn, c.local, c.codigo, c.missao ?? "", c.missaoEn ?? ""].join(" ")).includes(q)),
+        (!q || sem([c.alvo, c.alvoEn, c.local, bloqueado ? "" : c.codigo, c.missao ?? "", c.missaoEn ?? ""].join(" ")).includes(q)),
     );
-  }, [codigos, busca, grupo]);
+  }, [codigos, busca, grupo, bloqueado]);
+  // sem o Passe, só o 1º código de cada grupo fica aberto (amostra); os outros ficam borrados
+  const abertos = useMemo(() => new Set((["historia", "operacoes", "mundo"] as const).map((g) => codigos.find((c) => c.grupo === g)).filter(Boolean)), [codigos]);
 
   return (
     <div className="codigos">
@@ -60,6 +64,12 @@ export function ListaCodigos({ codigos, fontes, en }: { codigos: Codigo[]; fonte
           </button>
         ))}
       </div>
+      {bloqueado && (
+        <button className="chip chip-passe" onClick={() => passe.abrir("codigo")}>
+          <Lock size={13} strokeWidth={2.5} aria-hidden /> {en ? `Unlock all ${codigos.length} codes` : `Liberar os ${codigos.length} códigos`}
+          <span className="passe-mini">Passe</span>
+        </button>
+      )}
       {(["historia", "operacoes", "mundo"] as const).map((g) => {
         const doGrupo = lista.filter((c) => c.grupo === g);
         if (!doGrupo.length) return null;
@@ -80,7 +90,16 @@ export function ListaCodigos({ codigos, fontes, en }: { codigos: Codigo[]; fonte
                           {missao && <> · {missao}</>}
                         </small>
                       </span>
-                      <code className={`codigo__num${c.codigo.length > 8 ? " codigo__num--longo" : ""}`}>{c.codigo}</code>
+                      {bloqueado && !abertos.has(c) ? (
+                        <button className="codigo__num codigo__num--pago" onClick={() => passe.abrir("codigo")} aria-label={en ? "See code with the Pass" : "Ver o código com o Passe"}>
+                          <span className="plano-borrado" aria-hidden>
+                            {"0".repeat(Math.min(c.codigo.length, 8))}
+                          </span>
+                          <Lock size={14} aria-hidden />
+                        </button>
+                      ) : (
+                        <code className={`codigo__num${c.codigo.length > 8 ? " codigo__num--longo" : ""}`}>{c.codigo}</code>
+                      )}
                     </div>
                     <p>{en ? c.comoEn : c.como}</p>
                     {aviso && (

@@ -38,7 +38,7 @@ interface Props {
 /** Grupos em que "o mais perto que falta" faz sentido (coleções e atividades) */
 // Sem o Passe: o que tem dentro dos containers SCOOP e quanto vale, e o valor de venda dos carros raros, ficam borrados
 const PAGO_SCOOP = new Set(["Dentro", "Já acharam dentro", "Veículo", "Venda do veículo", "Arma", "Valor citado"]);
-const PAGO_TODOS = new Set(["Valor de venda"]);
+const PAGO_TODOS = new Set(["Valor de venda", "Código"]);
 const FRASE_CONTEUDO = /conte[úu]do|encontr|cheio|dentro|\$/i;
 const ocultar = (v: string) => v.replace(/[^\s]/g, "•").slice(0, 28);
 
@@ -58,7 +58,8 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
   const bloqueado = useBloqueado();
   const ehScoop = p.id.startsWith("rv-sc-");
   const pago = (k: string) => bloqueado && (PAGO_TODOS.has(k) || (ehScoop && PAGO_SCOOP.has(k)));
-  const motivoPago = ehScoop ? "scoop" : "valor";
+  const ehCofre = p.categoria === "cofres";
+  const motivoPago = ehScoop ? "scoop" : ehCofre ? "codigo" : "valor";
   // no texto do SCOOP, as frases sobre o conteúdo (o que acharam, quanto vale) também são do Passe
   const ondeFrases = raro?.onde ? (bloqueado && ehScoop ? raro.onde.split(/(?<=\.)\s+/) : [raro.onde]) : [];
   const ondeLivre = ondeFrases.filter((f) => !(bloqueado && ehScoop && FRASE_CONTEUDO.test(f))).join(" ");
@@ -174,7 +175,7 @@ export function CartaoPonto({ ponto: p, achado, onFechar, onAlternarAchado, miss
           )}
           {(ondeTemPago || raro.ficha.some(([k]) => pago(k))) && (
             <button className="chip chip-passe" onClick={() => passe.abrir(motivoPago)}>
-              <Lock size={13} strokeWidth={2.5} aria-hidden /> {t(ehScoop ? "Ver o que tem dentro e quanto vale" : "Ver quanto vale na venda")}
+              <Lock size={13} strokeWidth={2.5} aria-hidden /> {t(ehScoop ? "Ver o que tem dentro e quanto vale" : ehCofre ? "Ver o código do cofre" : "Ver quanto vale na venda")}
               <span className="passe-mini">Passe</span>
             </button>
           )}

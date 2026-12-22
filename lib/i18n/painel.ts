@@ -8,6 +8,8 @@ export const PAINEL: Dicionario = {
 
   // GanharDinheiro
   "Rota do dinheiro": { en: "Money route", es: "Ruta del dinero" },
+  "Ver o código do cofre": { en: "See the safe code", es: "Ver el código de la caja fuerte" },
+  "Código": { en: "Code", es: "Código" },
   "Quanto falta pra comprar": { en: "How much more to buy it", es: "Cuánto falta para comprarlo" },
   "Escolha o que quer e veja um plano para juntar o dinheiro": { en: "Pick what you want and get a plan to raise the money", es: "Elige lo que quieres y mira un plan para juntar el dinero" },
   "Calculadora": { en: "Calculator", es: "Calculadora" },

@@ -6,7 +6,7 @@ import { Protocol } from "pmtiles";
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { ENQUADRAMENTO_INICIAL, LIMITES } from "@/lib/coords";
 import type { PontoCliente } from "@/lib/pontos-cliente";
-import { CREDITO_MAPA, TILES_URL } from "@/lib/site";
+import { CREDITO_MAPA, MIDIA_URL, TILES_URL } from "@/lib/site";
 import { COR } from "@/lib/marca";
 import { useIdioma } from "@/lib/idioma";
 import { traduzir, type Idioma } from "@/lib/traducao";
@@ -194,7 +194,8 @@ export const MapaLeonida = forwardRef<MapaHandle, Props>(function MapaLeonida(
       container: container.current,
       style: {
         version: 8,
-        glyphs: `${origem}/glyphs/{fontstack}/{range}.pbf`,
+        // letras do mapa no R2 (não contam requisições na Vercel)
+        glyphs: `${new URL(MIDIA_URL, origem).href.replace(/\/$/, "")}/glyphs/{fontstack}/{range}.pbf`,
         sources: {
           leonida: {
             type: "raster",

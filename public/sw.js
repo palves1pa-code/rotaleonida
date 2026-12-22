@@ -84,6 +84,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.pathname === MAPA) return e.respondWith(mapaParcial(req)); // mapa: daqui ou do R2
+  if (url.pathname.startsWith("/glyphs/")) return e.respondWith(cachePrimeiro(req)); // letras do mapa (R2): guardadas para o modo offline
   if (url.origin !== self.location.origin) return; // fotos (R2), OpenStreetMap etc.: direto na rede
   if (/^\/(_next\/static|glyphs|marca)\//.test(url.pathname)) return e.respondWith(cachePrimeiro(req));
   if (url.pathname.startsWith("/data/")) return e.respondWith(redePrimeiro(req));

@@ -2813,3 +2813,4 @@ select option:checked { background-color: var(--rl-noite-3); }
 .tier-item, .tier-linha li { min-width: 0; }
 .nav-passe--ativo { cursor: default; opacity: .85; }
 .nav-passe--ativo:hover { background: none; color: var(--rl-manga); }
+.codigo__num--pago { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; border: 1px dashed var(--rl-manga); background: none; color: var(--rl-manga); font: inherit; }

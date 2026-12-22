@@ -30,6 +30,7 @@ const TITULO: Record<MotivoPasse, string> = {
   garagem: "A garagem ideal completa é do Passe Leonida",
   comparar: "Comparar lado a lado é do Passe Leonida",
   menu: "Passe Leonida: o mapa completo",
+  codigo: "Os códigos dos cofres e portas são do Passe Leonida",
   liberado: "Passe liberado",
 };
 
