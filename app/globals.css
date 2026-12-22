@@ -2681,3 +2681,58 @@ select option:checked { background-color: var(--rl-noite-3); }
 .garagem__passe { list-style: none; margin: 4px 0; }
 .comparador .chip-passe { margin: var(--rl-space-3) 0; }
 .montador-preco-base .chip-passe { margin-top: 0; }
+
+/* ---------- Banco de veículos e armas (/veiculos, /armas) ---------- */
+.banco-barra { display: flex; flex-wrap: wrap; gap: var(--rl-space-2); align-items: center; margin-bottom: var(--rl-space-3); }
+.banco-busca { flex: 1 1 220px; }
+.banco-barra select { min-height: 40px; border-radius: var(--rl-radius-chip); background: var(--rl-surface); color: var(--rl-text); border: 1px solid var(--rl-border); padding: 0 var(--rl-space-3); font: inherit; }
+.banco-vista { display: flex; gap: var(--rl-space-1); }
+.banco-grupos { margin-top: var(--rl-space-2); }
+.banco-conta { color: var(--rl-text-muted); font-size: var(--rl-text-sm); margin: var(--rl-space-3) 0; }
+.banco-grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rl-space-3); grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.banco-cartao { display: flex; flex-direction: column; height: 100%; text-decoration: none; background: var(--rl-surface); border: 1px solid var(--rl-border); border-radius: var(--rl-radius-card); overflow: hidden; transition: border-color .15s, transform .15s; }
+.banco-cartao:hover { border-color: var(--rl-manga); transform: translateY(-2px); }
+.banco-cartao__corpo { padding: var(--rl-space-3); display: grid; gap: 6px; }
+.banco-cartao h3 { margin: 0 0 4px; font-family: var(--rl-font-display); font-weight: var(--rl-weight-display); text-transform: uppercase; font-size: var(--rl-text-lg); line-height: 1.05; }
+.banco-pilula { justify-self: start; display: inline-flex; align-items: center; gap: 4px; font-size: var(--rl-text-xs); font-weight: var(--rl-weight-label); padding: 2px 8px; border-radius: 999px; background: var(--rl-noite-3); color: var(--rl-manga); }
+.banco-foto { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: radial-gradient(ellipse at 50% 70%, var(--rl-noite-3), var(--rl-noite-2)); }
+.banco-foto--vazia { display: grid; place-items: center; color: var(--rl-text-muted); }
+.banco-foto--arma { object-fit: contain; padding: var(--rl-space-3); box-sizing: border-box; }
+.banco-atr { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: var(--rl-text-xs); color: var(--rl-text-muted); }
+.banco-atr b { color: var(--rl-text); font-variant-numeric: tabular-nums; }
+.banco-atr__trilho { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--rl-noite-3); overflow: hidden; }
+.banco-atr__trilho i { display: block; height: 100%; border-radius: 3px; }
+.banco-mini { margin: 6px 0 0; padding-top: 8px; border-top: 1px solid var(--rl-border); display: grid; gap: 4px; font-size: var(--rl-text-xs); }
+.banco-mini div { display: flex; justify-content: space-between; gap: 8px; }
+.banco-mini dt { color: var(--rl-text-muted); }
+.banco-mini dd { margin: 0; font-weight: var(--rl-weight-label); }
+.banco-tabela-rolagem { overflow-x: auto; border: 1px solid var(--rl-border); border-radius: var(--rl-radius-card); }
+.banco-tabela { width: 100%; border-collapse: collapse; font-size: var(--rl-text-sm); }
+.banco-tabela th, .banco-tabela td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--rl-border); white-space: nowrap; }
+.banco-tabela th { color: var(--rl-text-muted); font-weight: var(--rl-weight-label); font-size: var(--rl-text-xs); background: var(--rl-noite-2); position: sticky; top: 0; }
+.banco-tabela td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
+.banco-mais { display: block; margin: var(--rl-space-4) auto; }
+.banco .chip-passe { margin-top: var(--rl-space-3); }
+.banco-heroi { display: grid; gap: var(--rl-space-4); grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; margin: var(--rl-space-3) 0 var(--rl-space-5); }
+.banco-heroi .banco-foto { border-radius: var(--rl-radius-card); border: 1px solid var(--rl-border); }
+.banco-heroi h1 { margin: 6px 0; text-transform: uppercase; }
+.banco-valor { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.banco-valor small { color: var(--rl-text-muted); }
+.banco-valor b { font-size: var(--rl-text-lg); color: var(--rl-manga); }
+.banco-acoes { display: flex; flex-wrap: wrap; gap: var(--rl-space-2); margin-top: var(--rl-space-3); }
+.banco-bloco { background: var(--rl-surface); border: 1px solid var(--rl-border); border-radius: var(--rl-radius-card); padding: var(--rl-space-4); margin-bottom: var(--rl-space-3); display: grid; gap: 10px; }
+.banco-bloco h2 { margin: 0; }
+.banco-bloco .banco-atr { font-size: var(--rl-text-sm); }
+.banco-bloco .banco-atr__trilho { height: 8px; }
+.banco-specs { margin: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.banco-specs div { background: var(--rl-noite-2); padding: 10px 12px; border-radius: 10px; }
+.banco-specs dt { font-size: var(--rl-text-xs); color: var(--rl-text-muted); }
+.banco-specs dd { margin: 2px 0 0; font-weight: var(--rl-weight-label); }
+.banco-vizinhos { display: flex; justify-content: space-between; gap: var(--rl-space-3); flex-wrap: wrap; margin: var(--rl-space-4) 0; }
+@media (max-width: 720px) {
+  .banco-heroi { grid-template-columns: 1fr; }
+  .banco-grade { grid-template-columns: 1fr 1fr; gap: var(--rl-space-2); }
+  .banco-cartao h3 { font-size: var(--rl-text-md); }
+  .banco-cartao__corpo { padding: var(--rl-space-2); }
+}
+@media (max-width: 420px) { .banco-grade { grid-template-columns: 1fr; } }

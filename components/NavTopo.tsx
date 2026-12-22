@@ -15,6 +15,7 @@ const RECURSOS: { href: string; nome: string; Icone: typeof LayoutGrid; breve?: 
 ];
 /** Listagens: dentro do menu "Guias", em ordem alfabética */
 const GUIAS = [
+  { href: "/armas", nome: "Armas" },
   { href: "/categorias", nome: "Categorias" },
   { href: "/dicas", nome: "Dicas" },
   { href: "/guias", nome: "Checklists" },
@@ -23,6 +24,7 @@ const GUIAS = [
   { href: "/inspirado-em", nome: "Jogo × Real" },
   { href: "/regioes", nome: "Regiões" },
   { href: "/roupas", nome: "Roupas" },
+  { href: "/veiculos", nome: "Veículos" },
 ];
 /** Demais páginas, sem destaque, em ordem alfabética (o menu Guias entra entre Dúvidas e Sobre) */
 const ANTES = [
@@ -34,7 +36,7 @@ const ANTES = [
 const DEPOIS = [{ href: "/sobre", nome: "Sobre" }];
 
 // Páginas filhas que acendem o item do menu
-const PAI: Record<string, string> = { "/arsenal": "/progresso", "/colecoes": "/progresso", "/colecao": "/progresso", "/garagem": "/progresso", "/conquistas": "/progresso", "/easter-eggs": "/progresso", "/regiao": "/regioes", "/categoria": "/categorias", "/local": "/categorias", "/guia": "/guias", "/onde-fica": "/guias", "/dicas": "/dicas" };
+const PAI: Record<string, string> = { "/arsenal": "/progresso", "/colecoes": "/progresso", "/colecao": "/progresso", "/garagem": "/progresso", "/conquistas": "/progresso", "/easter-eggs": "/progresso", "/regiao": "/regioes", "/categoria": "/categorias", "/local": "/categorias", "/guia": "/guias", "/onde-fica": "/guias", "/dicas": "/dicas", "/veiculos": "/veiculos", "/armas": "/armas" };
 
 function Guias({ ativo }: { ativo: string }) {
   const [aberto, setAberto] = useState(false);

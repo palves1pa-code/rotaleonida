@@ -1,3 +1,4 @@
+import { armasBanco, veiculosBanco } from "@/lib/servidor/catalogo";
 import type { MetadataRoute } from "next";
 import { CATEGORIAS } from "@/lib/categorias";
 import { cidadesReais, pontosComPagina, pontosDaCategoria } from "@/lib/dados";
@@ -73,6 +74,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/outfit"), changeFrequency: "weekly", priority: 0.7 },
     { url: u("/oficina"), changeFrequency: "weekly", priority: 0.7 },
     { url: u("/armeiro"), changeFrequency: "weekly", priority: 0.7 },
+    { url: u("/veiculos"), changeFrequency: "weekly", priority: 0.8 },
+    { url: u("/armas"), changeFrequency: "weekly", priority: 0.8 },
+    ...veiculosBanco().map((v) => ({ url: u(`/veiculos/${v.id}`), changeFrequency: "monthly" as const, priority: 0.5 })),
+    ...armasBanco().map((a) => ({ url: u(`/armas/${a.id}`), changeFrequency: "monthly" as const, priority: 0.5 })),
     ...GRUPOS.filter((g) => pecasDoGrupo(g).length).map((g) => ({ url: u(`/roupas/${g.slug}`), changeFrequency: "weekly" as const, priority: 0.7 })),
     ...GRUPOS.filter((g) => !grupoListaTudo(g)).flatMap((g) => tiposDoGrupo(g).map(([t]) => ({ url: u(urlTipo(g, t)), changeFrequency: "weekly" as const, priority: 0.6 }))),
     ...PECAS.map((p) => ({ url: u(urlPeca(p)), changeFrequency: "monthly" as const, priority: 0.4 })),

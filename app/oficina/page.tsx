@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Clapperboard, ExternalLink, GitCompareArrows, LayoutGrid, Trophy, Wrench } from "lucide-react";
 import { Estudio } from "@/components/estudio/Estudio";
 import { GaragemIdeal } from "@/components/garagem/GaragemIdeal";
@@ -30,7 +31,11 @@ export default function PaginaOficina() {
       <h1>Oficina</h1>
       <p className="h1-sub">
         Escolha o carro, veja os atributos, onde achar e quanto ele vale, e compare com outros. A troca de peças chega quando o jogo
-        revelar as peças e os preços das oficinas.
+        revelar as peças e os preços das oficinas. Quer ver todos lado a lado, por classe? Abra o{" "}
+        <Link prefetch={false} href="/veiculos">
+          banco de veículos
+        </Link>
+        .
       </p>
       <Estudio
         pagina="oficina"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Crosshair, ExternalLink, GitCompareArrows, Swords } from "lucide-react";
 import { Estudio } from "@/components/estudio/Estudio";
 import { ArsenalApp } from "@/components/ArsenalApp";
@@ -20,7 +21,11 @@ export default function PaginaArmeiro() {
       <h1>Armeiro</h1>
       <p className="h1-sub">
         Escolha a arma, veja os atributos, o preço na loja e como conseguir, e compare com outras. Os acessórios chegam quando o
-        jogo revelar quais são e quanto custam.
+        jogo revelar quais são e quanto custam. Quer ver todas por tipo? Abra o{" "}
+        <Link prefetch={false} href="/armas">
+          banco de armas
+        </Link>
+        .
       </p>
       <Estudio
         pagina="armeiro"
