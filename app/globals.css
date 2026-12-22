@@ -2805,3 +2805,5 @@ select option:checked { background-color: var(--rl-noite-3); }
 .calc-mix span { display: inline-flex; align-items: center; gap: 4px; }
 .calc-acoes { display: grid; gap: 10px; margin-top: 10px; }
 .calc-extras { display: flex; gap: 8px; align-items: center; font-size: var(--rl-text-sm); }
+.nav-passe { cursor: pointer; border: 1px solid var(--rl-manga); color: var(--rl-manga); background: none; gap: 5px; border-radius: 999px; }
+.nav-passe:hover { background: var(--rl-manga); color: var(--rl-noite); }

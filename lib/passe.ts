@@ -19,7 +19,7 @@ export function liberadoAgora(agora = Date.now()) {
   return PASSE_LIBERADO && agora <= FIM_LIBERADO;
 }
 
-export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias" | "completo" | "plano" | "teste" | "liberado" | "scoop" | "valor" | "garagem" | "comparar";
+export type MotivoPasse = "rota" | "pinos" | "offline" | "atalho" | "progresso" | "favoritos" | "ranking" | "lendarias" | "completo" | "plano" | "teste" | "liberado" | "scoop" | "valor" | "garagem" | "comparar" | "menu";
 
 let motivoAberto: MotivoPasse | null = null;
 const ouvintes = new Set<() => void>();

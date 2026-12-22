@@ -21,6 +21,9 @@ export default function Sessao() {
       </p>
       <PlanejadorSessao />
       <p>
+        <Link prefetch={false} href="/">A Meta de hoje e o Plano de jogo também ficam no painel do mapa →</Link>
+      </p>
+      <p>
         <Link prefetch={false} href="/conquistas">Checklist dos 100% com rota por condado →</Link>
       </p>
     </Pagina>

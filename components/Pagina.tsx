@@ -28,6 +28,9 @@ export function Pagina({ children }: { children: React.ReactNode }) {
         </p>
         <p style={{ marginTop: "var(--rl-space-5)" }}>{CREDITO_MAPA}</p>
         <p>
+          <Link prefetch={false} href="/guias">Checklists</Link> · <Link prefetch={false} href="/categorias">Categorias</Link> · <Link prefetch={false} href="/roupas">Roupas</Link> · <Link prefetch={false} href="/sessao">O que fazer hoje</Link> · <Link prefetch={false} href="/retrospectiva">Retrospectiva 2026</Link> · <Link prefetch={false} href="/garagem">Garagem ideal</Link> · <Link prefetch={false} href="/arsenal">Arsenal</Link> · <Link prefetch={false} href="/veiculos">Veículos</Link> · <Link prefetch={false} href="/armas">Armas</Link> · <Link prefetch={false} href="/tier-list">Tier list</Link> · <Link prefetch={false} href="/calculadora">Calculadora</Link>
+        </p>
+        <p>
           <Link prefetch={false} href="/novidades">Novidades</Link> · <Link prefetch={false} href="/indicar">Indique e ganhe</Link> · <Link prefetch={false} href="/sobre">Sobre e créditos</Link> · <Link prefetch={false} href="/privacidade">Política de Privacidade</Link> · <Link prefetch={false} href="/termos">Termos de uso</Link>
         </p>
         <p className="aviso-legal">{AVISO_LEGAL}</p>

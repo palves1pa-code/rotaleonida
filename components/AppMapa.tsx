@@ -5,7 +5,7 @@ import { useOutfit } from "@/lib/outfit";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, Crown, Egg, Layers, Watch, KeyRound, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, ChevronDown, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
+import { Calculator, Camera, Crown, Egg, Layers, Watch, KeyRound, Crosshair, Shirt, Wrench, Bookmark, BookOpen, Skull, ChevronRight, ChevronUp, ChevronDown, Route, Download, Info, Lightbulb, LightbulbOff, Map as IconeMapa, MapPinPlus, Search, SlidersHorizontal, Smartphone, Star, X, Globe2, EyeOff, Eye, MapPinned, MessageSquarePlus, ListChecks } from "lucide-react";
 import { pinos as pinosStore, usePinos } from "@/lib/pinos";
 import { registrarServiceWorker, useInstalarApp, useMapaOffline, useTelaLigada } from "@/lib/offline";
 import { CATEGORIAS, CATEGORIA_POR_ID } from "@/lib/categorias";
@@ -852,6 +852,17 @@ export function AppMapa() {
                 />
                 </div>
               )}
+              <div className="rotas-prontas atalho">
+                <Link prefetch={false} href="/calculadora" className="rl-feature">
+                  <span className="rl-feature__icon">
+                    <Calculator size={22} strokeWidth={2.4} aria-hidden />
+                  </span>
+                  <span className="rl-feature__txt">
+                    <span className="rl-feature__title">{t("Quanto falta pra comprar")}</span>
+                    <span className="rl-feature__sub">{t("Escolha o que quer e veja um plano para juntar o dinheiro")}</span>
+                  </span>
+                </Link>
+              </div>
 
               {(
                 <div className="atalho-vip">
@@ -1136,7 +1147,10 @@ export function AppMapa() {
             <p>
               <Link prefetch={false} href="/perguntas-frequentes">{t("Perguntas frequentes")}</Link> · <Link prefetch={false} href="/conquistas">{t("Conquistas")}</Link> ·{" "}
               <Link prefetch={false} href="/easter-eggs">Easter eggs</Link> · <Link prefetch={false} href="/arsenal">{t("Arsenal (beta)")}</Link> · <Link prefetch={false} href="/roupas">{t("Roupas")}</Link> · <Link prefetch={false} href="/outfit">{t("Montar outfit")}</Link> · <Link prefetch={false} href="/armeiro">{t("Armeiro")}</Link> · <Link prefetch={false} href="/oficina">{t("Oficina")}</Link> ·{" "}
-              <Link prefetch={false} href="/regioes">{t("Regiões")}</Link> ·{" "}
+              <Link prefetch={false} href="/regioes">{t("Regiões")}</Link> · <Link prefetch={false} href="/calculadora">{t("Calculadora")}</Link> ·{" "}
+              <Link prefetch={false} href="/guias">{t("Checklists")}</Link> · <Link prefetch={false} href="/sessao">{t("O que fazer hoje")}</Link> ·{" "}
+              <Link prefetch={false} href="/tier-list">Tier list</Link> · <Link prefetch={false} href="/veiculos">{t("Veículos")}</Link> · <Link prefetch={false} href="/armas">{t("Armas")}</Link> ·{" "}
+              <Link prefetch={false} href="/garagem">{t("Garagem ideal")}</Link> · <Link prefetch={false} href="/retrospectiva">{t("Retrospectiva 2026")}</Link> ·{" "}
               <Link prefetch={false} href="/inspirado-em">{t("Jogo × Real")}</Link> · <Link prefetch={false} href="/categorias">{t("Categorias")}</Link> ·{" "}
               <Link prefetch={false} href="/sobre">{t("Sobre, créditos e licenças")}</Link> · <Link prefetch={false} href="/privacidade">{t("Privacidade")}</Link> · <Link prefetch={false} href="/termos">{t("Termos de uso")}</Link>
             </p>

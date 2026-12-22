@@ -3,7 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Camera, ChevronDown, Crosshair, LayoutGrid, Shirt, Wrench } from "lucide-react";
+import { Camera, ChevronDown, Crosshair, Crown, LayoutGrid, Shirt, Wrench } from "lucide-react";
+import { passe, useBloqueado } from "@/lib/passe";
 
 /** Recursos: sempre juntos, no começo e em destaque */
 const RECURSOS: { href: string; nome: string; Icone: typeof LayoutGrid; breve?: boolean }[] = [
@@ -13,40 +14,39 @@ const RECURSOS: { href: string; nome: string; Icone: typeof LayoutGrid; breve?: 
   { href: "/armeiro", nome: "Armeiro", Icone: Crosshair },
   { href: "/oficina", nome: "Oficina", Icone: Wrench },
 ];
-/** Listagens: dentro do menu "Guias", em ordem alfabética */
+/** Menu "Guias": o que não tem aba própria nos recursos */
 const GUIAS = [
-  { href: "/armas", nome: "Armas" },
+  { href: "/conquistas", nome: "Platina e 100%" },
   { href: "/calculadora", nome: "Calculadora" },
-  { href: "/categorias", nome: "Categorias" },
   { href: "/dicas", nome: "Dicas" },
-  { href: "/guias", nome: "Checklists" },
-  { href: "/sessao", nome: "O que fazer hoje" },
-  { href: "/retrospectiva", nome: "Retrospectiva 2026" },
-  { href: "/inspirado-em", nome: "Jogo × Real" },
   { href: "/regioes", nome: "Regiões" },
-  { href: "/roupas", nome: "Roupas" },
-  { href: "/tier-list", nome: "Tier list" },
-  { href: "/veiculos", nome: "Veículos" },
+  { href: "/inspirado-em", nome: "Jogo × Real" },
 ];
-/** Demais páginas, sem destaque, em ordem alfabética (o menu Guias entra entre Dúvidas e Sobre) */
-const ANTES = [
+/** Menu "Ajuda" */
+const AJUDA = [
   { href: "/codigos", nome: "Códigos" },
   { href: "/controles", nome: "Controles" },
-  { href: "/indicar", nome: "Indique e ganhe" },
   { href: "/perguntas-frequentes", nome: "Dúvidas" },
+  { href: "/sobre", nome: "Sobre" },
 ];
-const DEPOIS = [{ href: "/sobre", nome: "Sobre" }];
+// Páginas fora do menu (continuam no ar e no sitemap): Checklists, Categorias, Roupas, O que fazer hoje,
+// Retrospectiva, Garagem ideal, Arsenal, Veículos, Armas e Tier list. Elas acendem a aba onde moram.
 
 // Páginas filhas que acendem o item do menu
-const PAI: Record<string, string> = { "/arsenal": "/progresso", "/colecoes": "/progresso", "/colecao": "/progresso", "/garagem": "/progresso", "/conquistas": "/progresso", "/easter-eggs": "/progresso", "/regiao": "/regioes", "/categoria": "/categorias", "/local": "/categorias", "/guia": "/guias", "/onde-fica": "/guias", "/dicas": "/dicas", "/veiculos": "/veiculos", "/armas": "/armas" };
+const PAI: Record<string, string> = {
+  "/arsenal": "/armeiro", "/armas": "/armeiro", "/garagem": "/oficina", "/veiculos": "/oficina", "/roupas": "/outfit",
+  "/colecoes": "/progresso", "/colecao": "/progresso", "/easter-eggs": "/progresso", "/guias": "/progresso", "/guia": "/progresso",
+  "/onde-fica": "/progresso", "/categorias": "/progresso", "/categoria": "/progresso", "/local": "/progresso",
+  "/retrospectiva": "/conquistas", "/regiao": "/regioes",
+};
 
-function Guias({ ativo }: { ativo: string }) {
+function Menu({ ativo, nome, itens }: { ativo: string; nome: string; itens: { href: string; nome: string }[] }) {
   const [aberto, setAberto] = useState(false);
   const [pos, setPos] = useState({ top: 0, left: 0 });
   const botao = useRef<HTMLButtonElement>(null);
   const caixa = useRef<HTMLDivElement>(null);
   const fechar = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const dentro = GUIAS.some((g) => g.href === ativo);
+  const dentro = itens.some((g) => g.href === ativo);
 
   // O menu do topo rola na horizontal no celular, então a lista fica fixa na tela, logo abaixo do botão
   const abrir = () => {
@@ -105,7 +105,7 @@ function Guias({ ativo }: { ativo: string }) {
         aria-current={dentro ? "page" : undefined}
         onClick={() => (aberto ? setAberto(false) : abrir())}
       >
-        Guias <ChevronDown size={16} aria-hidden className="nav-guias__seta" />
+        {nome} <ChevronDown size={16} aria-hidden className="nav-guias__seta" />
       </button>
       {/* Fora do menu (portal): o menu do topo tem máscara de fade no celular, que cortaria a lista */}
       {aberto && createPortal(
@@ -116,7 +116,7 @@ function Guias({ ativo }: { ativo: string }) {
           onPointerEnter={(e) => e.pointerType === "mouse" && abrir()}
           onPointerLeave={(e) => e.pointerType === "mouse" && sairDepois()}
         >
-          {GUIAS.map((g) => (
+          {itens.map((g) => (
             <Link prefetch={false}
               key={g.href}
               href={g.href}
@@ -139,11 +139,7 @@ export function NavTopo() {
   const rota = usePathname() ?? "";
   const base = "/" + (rota.split("/")[1] ?? "");
   const ativo = PAI[base] ?? base;
-  const item = (i: { href: string; nome: string }) => (
-    <Link prefetch={false} key={i.href} href={i.href} className="nav-topo__item" aria-current={ativo === i.href ? "page" : undefined}>
-      {i.nome}
-    </Link>
-  );
+  const bloqueado = useBloqueado();
   return (
     <nav className="nav-topo" aria-label="Seções do site">
       <div className="nav-recursos">
@@ -160,9 +156,13 @@ export function NavTopo() {
           </Link>
         ))}
       </div>
-      {ANTES.map(item)}
-      <Guias ativo={ativo} />
-      {DEPOIS.map(item)}
+      <Menu ativo={ativo} nome="Guias" itens={GUIAS} />
+      <Menu ativo={ativo} nome="Ajuda" itens={AJUDA} />
+      {bloqueado && (
+        <button type="button" className="nav-topo__item nav-passe" onClick={() => passe.abrir("menu")}>
+          <Crown size={15} aria-hidden /> Passe
+        </button>
+      )}
     </nav>
   );
 }

@@ -29,6 +29,7 @@ const TITULO: Record<MotivoPasse, string> = {
   valor: "Quanto o carro vale na venda é do Passe Leonida",
   garagem: "A garagem ideal completa é do Passe Leonida",
   comparar: "Comparar lado a lado é do Passe Leonida",
+  menu: "Passe Leonida: o mapa completo",
   liberado: "Passe liberado",
 };
 

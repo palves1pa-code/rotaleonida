@@ -8,6 +8,15 @@ export const PAINEL: Dicionario = {
 
   // GanharDinheiro
   "Rota do dinheiro": { en: "Money route", es: "Ruta del dinero" },
+  "Quanto falta pra comprar": { en: "How much more to buy it", es: "Cuánto falta para comprarlo" },
+  "Escolha o que quer e veja um plano para juntar o dinheiro": { en: "Pick what you want and get a plan to raise the money", es: "Elige lo que quieres y mira un plan para juntar el dinero" },
+  "Calculadora": { en: "Calculator", es: "Calculadora" },
+  "Checklists": { en: "Checklists", es: "Checklists" },
+  "O que fazer hoje": { en: "What to do today", es: "Qué hacer hoy" },
+  "Veículos": { en: "Vehicles", es: "Vehículos" },
+  "Armas": { en: "Weapons", es: "Armas" },
+  "Garagem ideal": { en: "Ideal garage", es: "Garaje ideal" },
+  "Retrospectiva 2026": { en: "2026 recap", es: "Resumen 2026" },
   "Carros que valem mais e assaltos, em ordem": {
     en: "Top-value cars and robberies, in order",
     es: "Autos que valen más y asaltos, en orden",
