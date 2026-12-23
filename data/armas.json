@@ -1,5 +1,5 @@
 {
- "_fonte": "Lista: GTA Wiki (Fandom), CC BY-SA 3.0 (subpágina Weapons in GTA VI/table e página atual, dados extraídos do jogo). Preço na loja, como obter, carregador, \"inspirada em\", se aceita modificação e atributos: GTABase.com (uso autorizado pelo dono do site; preço com uma só fonte = precoFonteUnica). Atributos conferidos com o GTATracker.gg (uso autorizado) nas 20 armas que ele publica; as demais têm só o GTABase (atributosFonteUnica). Textos em português escritos por nós. Fotos das armas: GTABase.com (uso autorizado), convertidas e hospedadas pela Rota Leonida; campo foto = página de origem.",
+ "_fonte": "Lista: GTA Wiki (Fandom), CC BY-SA 3.0 (subpágina Weapons in GTA VI/table e página atual, dados extraídos do jogo). Preço na loja, como obter, carregador, \"inspirada em\", se aceita modificação e atributos: GTABase.com (uso autorizado pelo dono do site; preço com uma só fonte = precoFonteUnica). Atributos conferidos com o GTATracker.gg (uso autorizado) nas 20 armas que ele publica; as demais têm só o GTABase (atributosFonteUnica). Textos em português escritos por nós. Fotos das armas: GTABase.com (uso autorizado), convertidas e hospedadas pela Rota Leonida; campo foto = página de origem. Preços e atributos conferidos em gravações da loja de armas feitas pela Rota Leonida no jogo (dez/2026): quando divergem, vale o que aparece no jogo (atributosConferidosNoJogo / precoConferidoNoJogo).",
  "fonteUrl": "https://gta.fandom.com/wiki/Weapons_in_GTA_VI",
  "fontes": [
   {
@@ -194,9 +194,10 @@
    "original": "Hunting Knife",
    "tipo": "corpo-a-corpo",
    "silhueta": "corpo-a-corpo",
-   "preco": null,
-   "comoObter": null,
-   "modificavel": "sim"
+   "preco": 125,
+   "comoObter": "Comprada nas lojas de armas.",
+   "modificavel": "sim",
+   "precoConferidoNoJogo": true
   },
   {
    "id": "pipe-wrench",
@@ -1070,12 +1071,13 @@
    "inspiradaEm": "Micro Draco",
    "atributos": {
     "dano": 5.4,
-    "precisao": 4.5,
-    "manuseio": 6.1,
+    "precisao": 3.5,
+    "manuseio": 7.1,
     "alcance": 4.5
    },
    "obrigatoria100": true,
-   "foto": "gtaboss:kozlov-hind"
+   "foto": "gtaboss:kozlov-hind",
+   "atributosConferidosNoJogo": true
   },
   {
    "id": "kozlov-kz-59",
@@ -1282,13 +1284,13 @@
    "inspiradaEm": "Remington 700 BDL",
    "atributos": {
     "dano": 6.5,
-    "precisao": 8.0,
-    "manuseio": 4.5,
-    "alcance": 7.5
+    "precisao": 8.8,
+    "manuseio": 3.6,
+    "alcance": 8.4
    },
-   "atributosFonteUnica": true,
    "obrigatoria100": true,
-   "foto": "bolt-action-sniper"
+   "foto": "bolt-action-sniper",
+   "atributosConferidosNoJogo": true
   },
   {
    "id": "shrewsbury-sm-69",
@@ -1304,13 +1306,13 @@
    "inspiradaEm": "Remington 700PSS",
    "atributos": {
     "dano": 6.8,
-    "precisao": 7.6,
-    "manuseio": 4.0,
-    "alcance": 7.5
+    "precisao": 8.4,
+    "manuseio": 3.1,
+    "alcance": 8.4
    },
-   "atributosFonteUnica": true,
    "obrigatoria100": true,
-   "foto": "sm-69"
+   "foto": "sm-69",
+   "atributosConferidosNoJogo": true
   },
   {
    "id": "shrewsbury-sms-01",
