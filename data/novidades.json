@@ -2,6 +2,41 @@
   "_sobre": "Novidades do site, da mais nova para a mais antiga. Ao publicar uma versão nova, acrescente um item no topo: o pop-up aparece uma vez para quem já visitou o site. 'qtd' é quantas coisas entraram naquele item (soma no total da versão). Campos 'en' e 'es' trazem a tradução (se faltar, aparece o português).",
   "versoes": [
     {
+      "versao": "3.7",
+      "data": "2026-12-23",
+      "titulo": "Acessórios das armas, direto da loja do jogo",
+      "en": {
+        "titulo": "Weapon attachments, straight from the in-game store"
+      },
+      "es": {
+        "titulo": "Accesorios de armas, directo de la tienda del juego"
+      },
+      "itens": [
+        {
+          "emoji": "🔧",
+          "texto": "Armeiro com acessórios de verdade: Klose K17, Girardi ES9 e Hawk & Little Mediator com cada peça, preço e efeito nos atributos, gravados por nós na loja do jogo",
+          "link": "/armeiro",
+          "en": {
+            "texto": "Gunsmith with real attachments: Klose K17, Girardi ES9 and Hawk & Little Mediator with every part, price and stat effect, recorded by us in the in-game store"
+          },
+          "es": {
+            "texto": "Armero con accesorios reales: Klose K17, Girardi ES9 y Hawk & Little Mediator con cada pieza, precio y efecto en los atributos, grabados por nosotros en la tienda del juego"
+          }
+        },
+        {
+          "emoji": "🧨",
+          "texto": "Munição e equipamento: preço de munição, facas, granadas, bombas adesivas, colete e mochila de paraquedas",
+          "link": "/armeiro",
+          "en": {
+            "texto": "Ammo and gear: prices for ammo, knives, grenades, sticky bombs, body armor and parachute"
+          },
+          "es": {
+            "texto": "Munición y equipo: precio de munición, cuchillos, granadas, bombas adhesivas, chaleco y paracaídas"
+          }
+        }
+      ]
+    },
+    {
       "versao": "3.6",
       "data": "2026-12-22",
       "titulo": "Calculadora, tier list e códigos no mapa",

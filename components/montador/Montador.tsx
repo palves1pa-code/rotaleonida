@@ -1,7 +1,7 @@
 "use client";
 // Montador: Armeiro e Oficina usam o mesmo componente.
-// Item, foto, preço, ficha, atributos e onde achar são reais (com fonte). Peças e acessórios ficam "em breve":
-// nenhuma fonte publicou os do jogo, então a tela só lista os encaixes, sem preço nem efeito inventado.
+// Item, foto, preço, ficha, atributos e onde achar são reais (com fonte). Acessórios das armas que gravamos na loja
+// do jogo aparecem com preço e efeito (PecasJogo); nas outras armas e nos carros, a tela só lista os encaixes ("em breve").
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, Bell, Car, Check, ChevronDown, Lock, MapPin, Search, Star, X } from "lucide-react";
@@ -11,6 +11,7 @@ import type { ConfigMontador } from "@/lib/montador";
 import { formatarNumero } from "@/lib/texto";
 import { evento } from "@/lib/eventos";
 import { passe, useBloqueado } from "@/lib/passe";
+import { PecasJogo, resumoEscolhas, type Escolhas } from "./PecasJogo";
 
 interface Props {
   config: ConfigMontador;
@@ -59,6 +60,9 @@ export function Montador({ config, recurso, rotuloPecas }: Props) {
   const seletor = useRef<HTMLDialogElement>(null);
   const nomeTipo = config.bases[0]?.icone === "carro" ? "carro" : "arma";
   const [avisado, setAvisado] = useState(false);
+  const [escolhas, setEscolhas] = useState<Escolhas>({});
+  useEffect(() => setEscolhas({}), [baseId]);
+  const gravadas = useMemo(() => bases.filter((b) => config.acessorios?.[b.id]), [bases, config.acessorios]);
   // sem o Passe, o valor de venda do carro fica borrado (o preço da arma na loja continua aberto)
   const bloqueado = useBloqueado();
   const chaveAviso = `rotaleonida:aviso:${recurso}`;
@@ -70,6 +74,17 @@ export function Montador({ config, recurso, rotuloPecas }: Props) {
 
   const base = bases.find((b) => b.id === baseId) ?? bases[0];
   if (!base) return null;
+  const acc = config.acessorios?.[base.id];
+  const efeitos = acc ? resumoEscolhas(acc, escolhas).efeitos : {};
+  const escolher = (compId: string, i: number | null) => {
+    setEscolhas((e) => {
+      const n = { ...e };
+      if (i == null) delete n[compId];
+      else n[compId] = i;
+      return n;
+    });
+    evento(`${recurso}_peca_escolhida`);
+  };
   const fichaVisivel = base.ficha.filter(([k]) => k !== "Preço" && k !== "Valor de venda");
   const avisar = () => {
     try {
@@ -179,13 +194,19 @@ export function Montador({ config, recurso, rotuloPecas }: Props) {
           <ul className="montador-stats">
             {atributos.map((a) => {
               const v = Math.max(0, Math.min(100, base.stats[a.id] ?? 0));
+              const d = Math.round((efeitos[a.id] ?? 0) * 10);
+              const fim = Math.max(0, Math.min(100, v + d));
               return (
                 <li key={a.id}>
                   <span>{a.nome}</span>
                   <span className="montador-barra">
-                    <i style={{ width: `${v}%` }} />
+                    <i style={{ width: `${Math.min(v, fim)}%` }} />
+                    {d !== 0 && <i className={d > 0 ? "mais" : "menos"} style={{ left: `${Math.min(v, fim)}%`, width: `${Math.abs(fim - v)}%` }} />}
                   </span>
-                  <b>{dez(v)}</b>
+                  <b>
+                    {dez(fim)}
+                    {d !== 0 && <small className={d > 0 ? "mais" : "menos"}> {d > 0 ? "+" : "−"}{dez(Math.abs(d))}</small>}
+                  </b>
                 </li>
               );
             })}
@@ -230,14 +251,33 @@ export function Montador({ config, recurso, rotuloPecas }: Props) {
         </section>
 
         <div className="montador-direita">
+          {acc ? (
+            <PecasJogo acc={acc} atributos={atributos} escolhas={escolhas} onEscolher={escolher} onLimpar={() => setEscolhas({})} />
+          ) : (
           <section className="montador-slots montador-breve" aria-label={rotuloPecas}>
             <h3 className="montador-sub">
               {rotuloPecas} <span className="selo-exemplo">em breve</span>
             </h3>
-            <p className="dica">
-              Nenhuma fonte publicou ainda {rotuloPecas === "Peças" ? "as peças das oficinas" : "os acessórios das lojas"} do jogo, com preço e
-              efeito. Quando sair, você troca cada encaixe aqui, vê o total e traça a rota pelas lojas no mapa.
-            </p>
+            {gravadas.length > 0 ? (
+              <>
+                <p className="dica">
+                  Estamos gravando a loja de armas do jogo arma por arma. Já dá para ver peças, preços e efeitos destas:
+                </p>
+                <div className="pecas-gravadas">
+                  {gravadas.map((b) => (
+                    <button key={b.id} className="chip chip-mini" onClick={() => setBaseId(b.id)}>
+                      {b.nome}
+                    </button>
+                  ))}
+                </div>
+                <p className="dica">Encaixes que a loja mostra (cada arma tem os seus):</p>
+              </>
+            ) : (
+              <p className="dica">
+                Nenhuma fonte publicou ainda {rotuloPecas === "Peças" ? "as peças das oficinas" : "os acessórios das lojas"} do jogo, com preço e
+                efeito. Quando sair, você troca cada encaixe aqui, vê o total e traça a rota pelas lojas no mapa.
+              </p>
+            )}
             <ul className="montador-breve__lista">
               {slots.map((s) => (
                 <li key={s.id}>
@@ -250,6 +290,7 @@ export function Montador({ config, recurso, rotuloPecas }: Props) {
               {avisado ? "Anotado! Avisamos aqui quando lançar" : `Quero ${rotuloPecas.toLowerCase()} quando lançar`}
             </button>
           </section>
+          )}
         </div>
       </div>
     </div>

@@ -1139,9 +1139,9 @@
     "manuseio": 5.6,
     "alcance": 7.0
    },
-   "atributosFonteUnica": true,
    "obrigatoria100": true,
-   "foto": "mediator"
+   "foto": "mediator",
+   "atributosConferidosNoJogo": true
   },
   {
    "id": "hillinger-m306",
@@ -1192,7 +1192,6 @@
    "tipo": "fuzis-taticos",
    "fabricante": "Wortham",
    "preco": 1400,
-   "precoFonteUnica": true,
    "comoObter": "Comprada nas lojas de armas (Ammu-Nation e lojas independentes).",
    "modificavel": "sim",
    "carregador": 20,
@@ -1205,7 +1204,8 @@
    },
    "atributosFonteUnica": true,
    "obrigatoria100": true,
-   "foto": "w-14"
+   "foto": "w-14",
+   "precoConferidoNoJogo": true
   },
   {
    "id": "wortham-w-22",

@@ -1,0 +1,136 @@
+{
+ "_fonte": "Gravações da loja de armas feitas pela Rota Leonida no jogo (dez/2026). Só entra o que apareceu na tela: nome, descrição, preço e efeito de cada peça. Opções que a gravação não mostrou ficam sem preço ('a conferir'). Efeitos na escala do jogo (0 a 10).",
+ "componentesDoJogo": {
+  "cano": "Cano",
+  "armacao": "Armação",
+  "empunhadura": "Empunhadura",
+  "empunhadura-frontal": "Empunhadura frontal",
+  "guarda-maos": "Guarda-mãos",
+  "mira-ferro": "Mira de ferro",
+  "luz": "Luz",
+  "carregador": "Carregador",
+  "magwell": "Magwell",
+  "bocal": "Bocal e silenciador",
+  "mira-optica": "Mira óptica",
+  "slide": "Slide",
+  "empunhadura-pistola": "Empunhadura de pistola",
+  "coronha": "Coronha",
+  "gatilho": "Gatilho"
+ },
+ "lojas": [
+  { "nome": "Pawn & Gun", "abas": ["Arma curta", "Arma longa", "Munição e equipamento"] },
+  { "nome": "Gellhorn Outfitters", "abas": ["Arma curta", "Arma longa", "Munição e equipamento", "Conjunto"] }
+ ],
+ "notasLoja": [
+  "Arma curta reúne pistolas, revólveres e submetralhadoras compactas (\"compactas, imprecisas e com disparos rápidos\"). Arma longa reúne submetralhadoras, escopetas, fuzis de assalto, fuzis táticos e rifles de precisão.",
+  "Algumas armas aparecem bloqueadas com \"Compre mais 4 armas para desbloquear\" (vimos na Hawk & Little .38, Girardi AZ1200, Girardi Verro e Wortham WCR1).",
+  "Itens podem estar \"Esgotado no momento\". O pagamento sai do saldo do BuckMe.",
+  "A aba Conjunto vende kits que \"incluem arma e modificações\": o conjunto Hawk & Little custa $2,500."
+ ],
+ "equipamento": [
+  {
+   "grupo": "Munição",
+   "itens": [
+    { "nome": "Munição de pistola (50)", "preco": 24 },
+    { "nome": "Munição de revólver (50)", "preco": 32 }
+   ],
+   "nota": "A loja tem 9 tipos de munição; anotamos o preço destes dois."
+  },
+  {
+   "grupo": "Facas",
+   "itens": [
+    { "nome": "Faca de caça", "preco": 125 },
+    { "nome": "Faca de bushcraft", "preco": 230 },
+    { "nome": "Faca de mergulho", "preco": 300 }
+   ]
+  },
+  {
+   "grupo": "Explosivos",
+   "itens": [
+    { "nome": "Granada de fragmentação", "preco": 140, "nota": "Até 5 ($700 comprando o máximo)" },
+    { "nome": "Bomba adesiva", "preco": 185, "nota": "Até 5 ($925 comprando o máximo)" },
+    { "nome": "Pacote de explosivos", "preco": 1500, "nota": "Reabastece granadas e bombas adesivas. Requer um veículo pessoal." }
+   ]
+  },
+  {
+   "grupo": "Equipamento",
+   "itens": [
+    { "nome": "Colete balístico", "preco": 250, "nota": "Até 3 no porta-malas" },
+    { "nome": "Mochila de paraquedas", "preco": 300 }
+   ]
+  }
+ ],
+ "armas": {
+  "klose-k17": {
+   "componentes": [
+    { "id": "cano", "desc": "Aumenta o dano à distância.", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true }, { "nome": "Pesado", "preco": 235 } ] },
+    { "id": "armacao", "desc": "Permite componentes adicionais.", "total": 2, "opcoes": [ { "nome": "Padrão", "preco": 140 } ] },
+    { "id": "mira-ferro", "desc": "Facilita a mira manual.", "total": 2, "opcoes": [ { "nome": "Padrão", "preco": 70 }, { "nome": "Brilho noturno" } ] },
+    { "id": "luz", "desc": "Ilumina alvos no escuro.", "total": 2, "opcoes": [ { "nome": "Compacta Brighthour", "preco": 110, "nota": "Acione enquanto mira" } ] },
+    { "id": "carregador", "desc": "Altera a capacidade de munição.", "total": 4, "opcoes": [ { "nome": "17 projéteis", "preco": 95 }, { "nome": "33 projéteis", "preco": 155 } ] },
+    { "id": "magwell", "desc": "Adiciona um toque estético extra.", "opcoes": [ { "nome": "Protuberante", "preco": 70 } ] },
+    { "id": "bocal", "desc": "Reduz recuo e ruído.", "total": 6, "opcoes": [ { "nome": "Protetor de rosca", "preco": 160 }, { "nome": "Compensador Klose", "preco": 205 } ] },
+    { "id": "mira-optica", "desc": "Aciona a visão em 1ª pessoa.", "opcoes": [ { "nome": "Microscópica Stiff Tip", "preco": 130 } ] },
+    { "id": "slide", "desc": "Estilos visuais adaptados.", "total": 2, "opcoes": [ { "nome": "Padrão", "preco": 100 } ] },
+    { "id": "gatilho", "desc": "Ajusta o peso e a sensibilidade do gatilho.", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true }, { "nome": "Competição", "preco": 150 } ] }
+   ],
+   "estetica": {
+    "paleta": [ { "nome": "Tático moderno", "preco": 555 } ],
+    "cores": [
+     { "parte": "Armação primária", "exemplos": [ { "nome": "Furtividade (pigmento de polímero)", "preco": 150 }, { "nome": "Tubarão (metálico coatrez)", "preco": 250 } ] },
+     { "parte": "Partes secundárias e componentes", "exemplos": [ { "nome": "Pantera (fosco coatrez)", "preco": 150 }, { "nome": "Tubarão (metálico coatrez)", "preco": 235 } ] },
+     { "parte": "Partes menores e detalhes", "exemplos": [ { "nome": "Pantera (fosco coatrez)", "preco": 110 }, { "nome": "Tubarão (metálico coatrez)", "preco": 175 } ] },
+     { "parte": "Mecanismos internos", "exemplos": [ { "nome": "Pantera (fosco coatrez)", "preco": 90 }, { "nome": "Tubarão (metálico coatrez)", "preco": 140 }, { "nome": "Bronze-escuro", "preco": 140 } ] },
+     { "parte": "Peças de polímero", "exemplos": [ { "nome": "Furtividade (pigmento de polímero)", "preco": 135 } ] }
+    ],
+    "envelopamento": [ { "nome": "Camuflado Multitarn", "preco": 350 } ]
+   }
+  },
+  "girardi-es9": {
+   "componentes": [
+    { "id": "cano", "desc": "Aumenta o dano à distância.", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true } ] },
+    { "id": "armacao", "desc": "Permite componentes adicionais.", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true }, { "nome": "Modelo tático", "preco": 215, "nota": "Adiciona trilho para luzes" } ] },
+    { "id": "empunhadura", "desc": "Opções estéticas substituíveis.", "total": 2, "opcoes": [ { "nome": "Polímero", "aplicado": true }, { "nome": "Madeira", "preco": 115 } ] },
+    { "id": "mira-ferro", "desc": "Facilita a mira manual.", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true }, { "nome": "Adaptada", "preco": 80, "nota": "Zoom suave ao mirar sem miras ópticas" } ] },
+    { "id": "luz", "desc": "Ilumina alvos no escuro.", "total": 2, "opcoes": [ { "nome": "Compacta Brighthour", "preco": 325, "nota": "Acione enquanto mira" }, { "nome": "Compacta Convert" } ] },
+    { "id": "carregador", "desc": "Altera a capacidade de munição.", "total": 3, "opcoes": [ { "nome": "15 projéteis", "aplicado": true }, { "nome": "30 projéteis", "carregador": 30 } ] },
+    { "id": "magwell", "desc": "Adiciona um toque estético extra.", "opcoes": [ { "nome": "Protuberante", "preco": 70 } ] },
+    { "id": "bocal", "desc": "Reduz recuo e ruído.", "total": 6, "opcoes": [ { "nome": "Protetor de rosca", "preco": 160 }, { "nome": "Freio de boca", "preco": 175 }, { "nome": "Silenciador Aftermath" } ] },
+    { "id": "mira-optica", "desc": "Aciona a visão em 1ª pessoa.", "opcoes": [ { "nome": "Microscópica Stiff Tip", "preco": 130 }, { "nome": "Microscópica Flexor" }, { "nome": "Microscópica Convert" } ] },
+    { "id": "slide", "desc": "Estilos visuais adaptados.", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true } ] },
+    { "id": "gatilho", "desc": "Ajusta o peso e a sensibilidade do gatilho.", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true }, { "nome": "Competição", "preco": 150 } ] }
+   ],
+   "estetica": {
+    "paleta": [ { "nome": "Tático moderno", "preco": 685 }, { "nome": "Operações no deserto", "preco": 855 } ],
+    "cores": [
+     { "parte": "Armação primária", "acabamentos": ["Fosco coatrez (Clássico)", "Metálico coatrez (Premium)"] },
+     { "parte": "Partes secundárias e componentes", "acabamentos": ["Fosco coatrez (Clássico)", "Metálico coatrez (Premium)"] },
+     { "parte": "Partes menores e detalhes", "acabamentos": ["Fosco coatrez (Clássico)", "Metálico coatrez (Premium)"] },
+     { "parte": "Mecanismos internos", "acabamentos": ["Fosco coatrez (Clássico)", "Metálico coatrez (Premium)", "Fosco (Especial)"] },
+     { "parte": "Peças de polímero", "acabamentos": ["Pigmento de polímero", "Fosco coatrez (Clássico)", "Metálico coatrez (Premium)"] }
+    ]
+   }
+  },
+  "hawk-little-mediator": {
+   "componentes": [
+    { "id": "cano", "desc": "Aumenta o dano à distância.", "total": 2, "opcoes": [ { "nome": "Padrão de 16\"", "aplicado": true }, { "nome": "Carabina de 14\"", "preco": 320, "efeitos": { "manuseio": 0.4, "alcance": -0.4 } } ] },
+    { "id": "empunhadura-frontal", "desc": "Aumenta a velocidade de recuperação após disparar.", "total": 4, "opcoes": [ { "nome": "Compacta Treadbound", "preco": 215, "efeitos": { "precisao": 0.3, "manuseio": -0.3 } }, { "nome": "Modelo tático Treadbound", "preco": 260, "efeitos": { "precisao": 0.5, "manuseio": -0.5 } }, { "nome": "Modelo tático Aftermath" } ] },
+    { "id": "guarda-maos", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true }, { "nome": "Modelo tático", "preco": 130, "nota": "Compatível com empunhaduras frontais" } ] },
+    { "id": "luz", "desc": "Ilumina alvos no escuro.", "total": 4, "opcoes": [ { "nome": "Compacta Brighthour", "preco": 110, "nota": "Acione enquanto mira", "efeitos": { "manuseio": -0.2 } }, { "nome": "Compacta Convert", "preco": 130, "nota": "Acione enquanto mira", "efeitos": { "manuseio": -0.3 } }, { "nome": "Modelo tático Aftermath", "efeitos": { "manuseio": -0.5 } } ] },
+    { "id": "carregador", "desc": "Altera a capacidade de munição.", "total": 3, "opcoes": [ { "nome": "17 projéteis", "aplicado": true }, { "nome": "24 projéteis", "preco": 110, "carregador": 24 } ] },
+    { "id": "bocal", "desc": "Reduz recuo e ruído.", "total": 7, "opcoes": [ { "nome": "Protetor de rosca", "aplicado": true }, { "nome": "Quebra-chamas", "preco": 160 }, { "nome": "Silenciador Aftermath" } ] },
+    { "id": "mira-optica", "desc": "Aciona a visão em 1ª pessoa.", "opcoes": [ { "nome": "Curto alcance", "nota": "Várias retículas" }, { "nome": "Médio alcance", "nota": "Várias retículas" }, { "nome": "Longo alcance", "nota": "Várias retículas" } ] },
+    { "id": "empunhadura-pistola", "total": 2, "opcoes": [ { "nome": "Padrão", "preco": 220 }, { "nome": "Modelo tático" } ] },
+    { "id": "coronha", "total": 3, "opcoes": [ { "nome": "Modular", "preco": 220 } ] },
+    { "id": "gatilho", "total": 2, "opcoes": [ { "nome": "Padrão", "aplicado": true }, { "nome": "Competição" } ] }
+   ],
+   "estetica": {
+    "paleta": [ { "nome": "Tático moderno", "preco": 555 }, { "nome": "Operações no deserto", "preco": 645 } ],
+    "cores": [
+     { "parte": "Armação primária", "desc": "Estrutura principal, receptor ou armação.", "acabamentos": ["Pigmento de polímero", "Fosco coatrez (Clássico)", "Metálico coatrez (Premium)"] },
+     { "parte": "Peças de polímero", "desc": "Coronhas, empunhaduras e outras partes plásticas.", "acabamentos": ["Pigmento de polímero", "Fosco coatrez (Clássico)", "Metálico coatrez (Premium)"] }
+    ]
+   }
+  }
+ }
+}

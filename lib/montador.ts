@@ -3,12 +3,14 @@
 // GTATracker.gg nas 20 armas que ele publica). Calibre e modo de disparo: GTATracker.
 // Atributos dos carros (0 a 10): GTATracker.gg (uso autorizado), não verificados por nós.
 // Foto dos carros: GTA Boss (render) e, sem ela, Map Genie. Valor, ficha e onde achar dos raros: Map Genie (uso autorizado). Lojas: o nosso mapa.
-// Exemplo: acessórios, peças e seus preços (nenhuma fonte publica os do jogo): aparecem como "preço estimado".
+// Acessórios das armas: data/armas-acessorios.json, gravados por nós na loja do jogo (só as armas já gravadas).
+// Peças dos carros: nenhuma fonte publica as do jogo; a Oficina só lista os encaixes ("em breve").
 // Oficina: catálogo de data/veiculos.json (scripts/importar-veiculos.mjs): atributos do GTATracker e da GTABase
 // (uso autorizado, com crédito), Standouts e valores da GTABase.
 import raros from "@/public/data/raros.json";
 import gtt from "@/data/gtatracker-previa.json";
 import dadosArmas from "@/data/armas.json";
+import acessoriosJogo from "@/data/armas-acessorios.json";
 import catalogo from "@/data/veiculos.json";
 import { urlFotoVeiculo } from "@/lib/fotoVeiculo";
 import { PONTOS } from "./dados";
@@ -46,6 +48,31 @@ export interface Base {
   /** versão única de um modelo (Standout) */
   standout?: boolean;
 }
+/** Peças gravadas na loja do jogo (data/armas-acessorios.json). Efeitos na escala 0 a 10. */
+export interface OpcaoJogo {
+  nome: string;
+  preco?: number;
+  aplicado?: boolean;
+  nota?: string;
+  carregador?: number;
+  efeitos?: Record<string, number>;
+}
+export interface ComponenteJogo {
+  id: string;
+  nome: string;
+  desc?: string;
+  total?: number;
+  opcoes: OpcaoJogo[];
+}
+export interface EsteticaJogo {
+  paleta?: { nome: string; preco: number }[];
+  cores?: { parte: string; desc?: string; acabamentos?: string[]; exemplos?: { nome: string; preco: number }[] }[];
+  envelopamento?: { nome: string; preco: number }[];
+}
+export interface AcessoriosJogo {
+  componentes: ComponenteJogo[];
+  estetica?: EsteticaJogo;
+}
 export interface Loja {
   nome: string;
   slug: string;
@@ -60,6 +87,8 @@ export interface ConfigMontador {
   atributos: Atributo[];
   slots: Slot[];
   lojas: Loja[];
+  /** acessórios conferidos no jogo, por id da base (só no Armeiro) */
+  acessorios?: Record<string, AcessoriosJogo>;
 }
 
 type Ficha = { onde: string | null; ficha: [string, string][]; fotos?: number };
@@ -80,15 +109,14 @@ const ATR_ARMA: Atributo[] = [
   { id: "precisao", nome: "Precisão" },
   { id: "manuseio", nome: "Manuseio" },
 ];
-const SLOTS_ARMA: Slot[] = [
-  { id: "cano", nome: "Cano", opcoes: [op("cano-longo", "Cano longo", 950, { alcance: 12, precisao: 4, manuseio: -6 }), op("cano-curto", "Cano curto", 620, { manuseio: 8, alcance: -6 })] },
-  { id: "boca", nome: "Boca do cano", opcoes: [op("supressor", "Supressor", 1200, { alcance: -4, precisao: 2 }), op("compensador", "Compensador", 480, { precisao: 6, manuseio: -2 })] },
-  { id: "mira", nome: "Mira", opcoes: [op("holografica", "Holográfica", 700, { precisao: 8 }), op("luneta", "Luneta 4x", 1350, { precisao: 14, alcance: 6, manuseio: -8 })] },
-  { id: "laser", nome: "Laser", opcoes: [op("laser-verde", "Laser tático", 520, { precisao: 6, manuseio: 2 })] },
-  { id: "empunhadura", nome: "Empunhadura", opcoes: [op("vertical", "Empunhadura vertical", 410, { precisao: 6, manuseio: -3 }), op("angulada", "Empunhadura angulada", 430, { manuseio: 6 })] },
-  { id: "carregador", nome: "Carregador", opcoes: [op("estendido", "Carregador estendido", 880, { dano: 4, manuseio: -5 }), op("rapido", "Troca rápida", 760, { manuseio: 6 })] },
-  { id: "coronha", nome: "Coronha", opcoes: [op("coronha-leve", "Coronha leve", 390, { manuseio: 8, precisao: -4 }), op("coronha-pesada", "Coronha reforçada", 540, { precisao: 6, manuseio: -4 })] },
-];
+// encaixes que a loja do jogo mostra (sem preço: cada arma tem os seus, em data/armas-acessorios.json)
+const SLOTS_ARMA: Slot[] = Object.entries(acessoriosJogo.componentesDoJogo).map(([id, nome]) => ({ id, nome, opcoes: [] }));
+const NOMES_COMP = acessoriosJogo.componentesDoJogo as Record<string, string>;
+const ACESSORIOS: Record<string, AcessoriosJogo> = Object.fromEntries(
+  Object.entries(acessoriosJogo.armas as Record<string, { componentes: Omit<ComponenteJogo, "nome">[]; estetica?: EsteticaJogo }>).map(
+    ([id, a]) => [id, { ...a, componentes: a.componentes.map((c) => ({ ...c, nome: NOMES_COMP[c.id] ?? c.id })) }],
+  ),
+);
 
 type ArmaGTT = (typeof gtt)["armas"][number];
 const MODO: Record<string, string> = { "Full Auto": "Automático", "Semi-Auto": "Semiautomático", "Bolt-Action": "Ferrolho", "Pump-Action": "Pump", "Single Shot": "Tiro único", "Burst": "Rajada" };
@@ -114,7 +142,7 @@ export function configArmeiro(): ConfigMontador {
         foto: "foto" in a && a.foto ? midia(`/midia/armas/${a.id}.webp`) : null,
         icone: a.silhueta ?? a.tipo,
         preco: a.preco ?? null,
-        precoRotulo: a.preco ? "Preço na loja (GTABase)" : "Preço da arma: a confirmar",
+        precoRotulo: !a.preco ? "Preço da arma: a confirmar" : "precoConferidoNoJogo" in a && a.precoConferidoNoJogo ? "Preço na loja (conferido no jogo)" : "Preço na loja (GTABase)",
         ficha: (
           [
             // tipo do nosso catálogo (GTA Wiki e GTABase), igual ao do Arsenal
@@ -125,7 +153,7 @@ export function configArmeiro(): ConfigMontador {
             ["Disparo", g?.modo ? MODO[g.modo] ?? g.modo : null],
             ["Calibre", g?.calibre ?? null],
             ["Aceita modificação", a.modificavel ? MODIFICAVEL[a.modificavel] : null],
-            ["Fonte dos atributos", a.atributosFonteUnica ? "só GTABase" : "GTABase e GTATracker"],
+            ["Fonte dos atributos", "atributosConferidosNoJogo" in a && a.atributosConferidosNoJogo ? "Conferidos no jogo" : a.atributosFonteUnica ? "só GTABase" : "GTABase e GTATracker"],
           ] as [string, string | null][]
         ).filter((x): x is [string, string] => !!x[1]),
         onde: a.comoObter ?? null,
@@ -134,7 +162,7 @@ export function configArmeiro(): ConfigMontador {
       };
     })
     .sort((a, b) => a.nome.localeCompare(b.nome));
-  return { fonteAtributos: "GTABase e GTATracker", bases, atributos: ATR_ARMA, slots: SLOTS_ARMA, lojas: lojasDa("armas") };
+  return { fonteAtributos: "GTABase e GTATracker", bases, atributos: ATR_ARMA, slots: SLOTS_ARMA, lojas: lojasDa("armas"), acessorios: ACESSORIOS };
 }
 
 // ---------- Oficina ----------
